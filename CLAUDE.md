@@ -1,5 +1,10 @@
 # Instructions for Claude Code
 
+The owner also authorized the private HF organization copy and corresponding GitHub
+handoff update. Read `docs/ORGANIZATION_ACCESS.md`; use the verified current registry,
+not personal-source IDs inside historical snapshots. This grants no model/GPU execution,
+paid usage, collaborator invitation or automatic new-result publication permission.
+
 Read `docs/PRIVATE_RELEASE.md` FIRST for the owner's narrow initial private-publication
 authorization and current remote receipts. Historical no-upload wording below does not
 undo that release; it still does not authorize a new study, live calls, GPU or paid usage.

@@ -1,0 +1,180 @@
+"""One-off owner-authorized private dataset copy; not a research execution gate."""
+import argparse
+import json
+import os
+from pathlib import Path
+import resource
+import sys
+import threading
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from rehab_benchmark.data import sha256
+
+REPORT = ROOT / "reports/org_copy_20260912"
+ORG = "adaptive-rehab-research"
+SOURCES = {
+    "inputs": ("8a8e9a650f1ff0293b2e6247193b62ee9a8b7a7e", "inputs_attempt2_receipt.json"),
+    "runs": ("1d039e188531e896f3eb6880fd4cdcae3479ceb2", "runs_receipt.json"),
+}
+
+
+def save(path, value):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+    temp.replace(path)
+
+
+def file_objects(api, repo, commit):
+    info = api.repo_info(repo, repo_type="dataset", revision=commit, files_metadata=True)
+    if info.private is not True or info.sha != commit:
+        raise ValueError("Private immutable revision required")
+    return {s.rfilename: {"blob_id": s.blob_id, "size_bytes": s.size,
+                         "lfs_sha256": getattr(s.lfs, "sha256", None)} for s in info.siblings}
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("kind", choices=SOURCES)
+    p.add_argument("--execute-owner-authorized", action="store_true")
+    p.add_argument("--method", choices=["server-copy", "verified-upload"], default="server-copy")
+    p.add_argument("--attempt", type=int, choices=[1, 2, 3], default=1)
+    args = p.parse_args()
+    if not args.execute_owner_authorized:
+        raise ValueError("Explicit owner authorization required")
+    started = time.monotonic()
+    def monitor():
+        while True:
+            if time.monotonic() - started > 1800 or resource.getrusage(resource.RUSAGE_SELF).ru_maxrss > 1280 * 1024**2:
+                os._exit(137)
+            time.sleep(1)
+    threading.Thread(target=monitor, daemon=True).start()
+    expected, receipt_name = SOURCES[args.kind]
+    source = "ywen0511/adaptive-rehab-" + args.kind
+    target = ORG + "/adaptive-rehab-" + args.kind
+    previous_path = ROOT / "reports/upload_20260912" / receipt_name
+    previous = json.loads(previous_path.read_text())
+    if previous["status"] != "verified_remote" or previous["remote_revision"] != expected or previous["repo_id"] != source:
+        raise ValueError("Source receipt mismatch")
+    entries = [dict(r) for r in previous["files"]]
+    card = ROOT / "docs/cards" / (args.kind.upper() + "_README.md")
+    for row in entries:
+        if row["path"] == "README.md":
+            row.update(size_bytes=card.stat().st_size, sha256=sha256(card))
+    path = REPORT / (args.kind + ("_upload" if args.method == "verified-upload" else "")
+                     + ("_attempt" + str(args.attempt) if args.attempt > 1 else "") + "_receipt.json")
+    if path.exists():
+        raise ValueError("Receipt exists; reconcile instead of blind retry")
+    receipt = {"status": "started", "repo_id": target, "repo_type": "dataset",
+               "source_repo_id": source, "source_revision": expected,
+               "source_receipt": previous_path.relative_to(ROOT).as_posix(),
+               "source_receipt_sha256": sha256(previous_path), "files": entries,
+               "file_count": len(entries), "total_bytes": sum(r["size_bytes"] for r in entries),
+               "remote_revision": None, "copy_revision": None,
+               "method": args.method,
+               "metadata_override": {"path": "README.md", "source": card.relative_to(ROOT).as_posix(),
+                                     "sha256": sha256(card), "reason": "organization address and current handoff; same restricted terms"}}
+    save(path, receipt)
+    try:
+        from huggingface_hub import HfApi, CommitOperationAdd, snapshot_download, hf_hub_download
+        api = HfApi(endpoint="https://huggingface.co")
+        if api.whoami()["name"] != "ywen0511":
+            raise ValueError("Wrong owner")
+        if {m.username for m in api.list_organization_members(ORG)} != {"ywen0511"}:
+            raise ValueError("Organization membership changed; review access first")
+        info = api.repo_info(source, repo_type="dataset")
+        if info.private is not True or info.sha != expected:
+            raise ValueError("Source changed")
+        original_tree = file_objects(api, source, expected)
+        if set(original_tree) != {r["path"] for r in entries} | {".gitattributes"}:
+            raise ValueError("Source inventory has unexpected files")
+        cache = ROOT / ".handoff_checks" / ("org_" + args.kind + "_" + str(time.time_ns()))
+        if args.method == "verified-upload":
+            source_cache = ROOT / previous["download_root"]
+            for row in previous["files"]:
+                f = source_cache / row["path"]
+                if f.stat().st_size != row["size_bytes"] or sha256(f) != row["sha256"]:
+                    raise ValueError("Previously downloaded source snapshot changed")
+            attrs = Path(hf_hub_download(source, ".gitattributes", repo_type="dataset",
+                         revision=expected, cache_dir=cache, force_download=True))
+            if api.repo_exists(target, repo_type="dataset"):
+                raise ValueError("Destination exists; no overwrite or blind retry")
+        # Creation cannot overwrite an existing destination. No visibility change on sources.
+        receipt["status"] = "copy_pending_or_uncertain"
+        save(path, receipt)
+        print("Copying PRIVATE " + source + " to " + target, flush=True)
+        if args.method == "server-copy":
+            api.duplicate_repo(source, to_id=target, repo_type="dataset", private=True, exist_ok=False)
+        else:
+            api.create_repo(target, repo_type="dataset", private=True, exist_ok=False)
+        copied = api.repo_info(target, repo_type="dataset")
+        receipt.update(copy_revision=copied.sha, status="copied_verification_pending")
+        save(path, receipt)
+        if copied.private is not True:
+            raise ValueError("New destination is not private")
+        if args.method == "server-copy" and (copied.sha != expected or file_objects(api, target, copied.sha) != original_tree):
+            raise ValueError("Copied history or file objects differ")
+        if args.method == "verified-upload" and set(api.list_repo_files(target, repo_type="dataset", revision=copied.sha)) - {".gitattributes"}:
+            raise ValueError("New repository has unexpected files")
+        receipt["status"] = "metadata_commit_pending_or_uncertain"
+        save(path, receipt)
+        additions = [CommitOperationAdd(path_in_repo="README.md", path_or_fileobj=card)]
+        if args.method == "verified-upload":
+            additions += [CommitOperationAdd(path_in_repo=row["path"], path_or_fileobj=source_cache / row["path"])
+                          for row in entries if row["path"] != "README.md"]
+            additions.append(CommitOperationAdd(path_in_repo=".gitattributes", path_or_fileobj=attrs))
+        commit = api.create_commit(target, repo_type="dataset", parent_commit=copied.sha,
+            operations=additions,
+            commit_message="Document private organization handoff; preserve scientific evidence", num_threads=1).oid
+        receipt.update(remote_revision=commit, status="uploaded_verification_pending")
+        save(path, receipt)
+        tree = file_objects(api, target, commit)
+        if {k:v for k,v in tree.items() if k != "README.md"} != {k:v for k,v in original_tree.items() if k != "README.md"}:
+            raise ValueError("Unexpected payload change")
+        print("Downloading all " + str(len(entries)) + " selected files for SHA-256 verification", flush=True)
+        download = Path(snapshot_download(target, repo_type="dataset", revision=commit,
+            cache_dir=cache, force_download=True, max_workers=2))
+        for row in entries:
+            f = download / row["path"]
+            if f.stat().st_size != row["size_bytes"] or sha256(f) != row["sha256"]:
+                raise ValueError("Remote byte mismatch")
+        final_source, final_target = api.repo_info(source, repo_type="dataset"), api.repo_info(target, repo_type="dataset")
+        if not final_source.private or final_source.sha != expected or not final_target.private or final_target.sha != commit:
+            raise ValueError("Privacy/head changed during verification")
+        receipt.update(status="verified_remote", verified_files=len(entries), source_unchanged=True,
+                       copied_current_payload_git_objects_equal=True,
+                       full_git_history_preserved=args.method == "server-copy",
+                       preserved_gitattributes=tree[".gitattributes"],
+                       gitattributes_sha256=sha256(download / ".gitattributes"),
+                       download_root=download.relative_to(ROOT).as_posix())
+        print("VERIFIED " + target + "@" + commit, flush=True)
+    except BaseException as error:
+        receipt["failure_type"] = type(error).__name__
+        response = getattr(error, "response", None)
+        if response is not None:
+            receipt["http_status"] = response.status_code
+            # Save only the server's bounded error text after removing the actual in-memory
+            # credential and known credential-shaped strings; never save headers/tracebacks.
+            import re
+            from huggingface_hub import get_token
+            message = str(getattr(error, "server_message", "") or "")[:1000]
+            token = get_token()
+            if token:
+                message = message.replace(token, "[REDACTED]")
+            message = re.sub(r"(?:hf_|gh[pousr]_|github_pat_)[A-Za-z0-9_-]+", "[REDACTED]", message)
+            receipt["sanitized_server_error"] = message
+            print("HTTP " + str(response.status_code) + ": " + message, flush=True)
+        raise
+    finally:
+        receipt.update(elapsed_seconds=time.monotonic()-started,
+                       peak_python_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024**2)
+        save(path, receipt)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:
+        print("COPY STOPPED: " + type(error).__name__ + "; inspect non-secret receipt", flush=True)
+        raise SystemExit(1) from None

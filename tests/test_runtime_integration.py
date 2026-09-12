@@ -222,6 +222,29 @@ def test_upload_verify_idempotent_and_mock_labeled(tmp_path):
     assert second["status"] == "verified_mock_only" and not second["remote_verified"]
 
 
+@pytest.mark.parametrize("kind", ["inputs", "runs"])
+def test_organization_destinations_use_same_verified_algorithm(tmp_path, kind):
+    root = tmp_path / "payload"
+    root.mkdir()
+    (root / "evidence.txt").write_text("synthetic test only")
+    result = pub.publish_verified(
+        root,
+        "adaptive-rehab-research/adaptive-rehab-" + kind,
+        "runs/unit" if kind == "runs" else "",
+        MockStore(),
+        tmp_path / "receipt.json",
+        1000,
+        lambda _: None,
+    )
+    assert result["status"] == "verified_mock_only"
+    assert not result["remote_verified"]
+
+
+def test_organization_allowlist_does_not_unlock_live_upload():
+    with pytest.raises(ValueError, match="ZERO-COST LOCK"):
+        pub.HuggingFaceStore()
+
+
 def test_lost_commit_ack_reconciles_without_second_upload(tmp_path):
     store = MockStore()
     store.lose_ack = True

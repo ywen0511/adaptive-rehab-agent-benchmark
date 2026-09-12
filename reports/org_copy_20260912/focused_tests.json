@@ -1,0 +1,8 @@
+{
+  "returncode": 0,
+  "elapsed_seconds": 1.5036305830581114,
+  "peak_child_rss_mib": 118.03125,
+  "network": "denied_by_python_audit_hook",
+  "model_calls": 0,
+  "log": "reports/org_copy_20260912/focused_tests.log"
+}

@@ -1,12 +1,18 @@
 # Adaptive Rehab Agent Benchmark
 
 **START HERE — private publication and receiving instructions:** [Private release](docs/PRIVATE_RELEASE.md).
-The owner authorized initial private upload and official authentication only. Consult
+The owner authorized initial private upload, official authentication, and later private
+HF organization copies with the corresponding GitHub handoff update. Consult
 the immutable-revision receipts for actual transfer status; historical reports are preserved.
 **Initial private delivery is complete:** 632 input files and 308 run files were remotely
 verified, code was pushed, and same-Mac clean-clone installation/download/replay passed.
 Read the [publication report](reports/upload_20260912/FINAL_REPORT.md). This does not
 establish another-machine/GPU acceptance or permission to start a live-model study.
+**Organization handoff update:** the two datasets were copied into the private
+`adaptive-rehab-research` organization; all 940 selected files were downloaded and verified.
+Updated-route installation/input-fetch/replay passed in a new same-Mac code-only directory
+and isolated environment. Read the [organization copy report](reports/org_copy_20260912/FINAL_REPORT.md).
+The receiving person still needs their own GitHub/HF access; no collaborator was added.
 The owner requires **zero additional monetary charges**. Real model calls, GPU jobs and
 remote research runs remain unapproved. [Zero-cost handoff](docs/ZERO_COST_HANDOFF.md)
 still defines model-execution restrictions; file publication is not study authorization.
@@ -21,7 +27,9 @@ not this entire working directory. `github/` is code/docs/tests/manifests only;
 historical evidence, including failures. No cache, venv or new checkpoint is required.
 The [preparation report](reports/delivery_20260911/FINAL_REPORT.md) records actual checks.
 Current publication status and pinned input revision are in `configs/remotes.json` and
-`reports/upload_20260912/`, not the historical local-only report.
+`reports/org_copy_20260912/`, not the historical local-only report. Initial personal-source
+publication evidence remains unchanged under `reports/upload_20260912/`.
+For collaborator access, read [Organization access](docs/ORGANIZATION_ACCESS.md).
 
 **Latest implementation:** [Runtime and publication handoff](docs/RUNTIME_HANDOFF.md)
 documents fixed-history/closed-loop dispatch, durable response resume, lazy local model
@@ -101,12 +109,15 @@ The selected handoff uses private GitHub for code, documentation, configs, schem
 small summaries, and private Hugging Face repositories for the complete frozen input
 bundle, run artifacts, and learned checkpoints.
 
-The owner-confirmed Hugging Face namespace is `ywen0511`. Configured destinations are
-`ywen0511/adaptive-rehab-inputs` (dataset), `ywen0511/adaptive-rehab-runs` (dataset), and
-`ywen0511/adaptive-rehab-models` (model). All three repositories have been created and
-their private visibility verified. The owner subsequently authorized initial publication
-and official CLI authentication. Current transfer/verification state and immutable input
-revision are recorded in `configs/remotes.json` and the private-release receipts.
+The current Hugging Face input/result namespace is `adaptive-rehab-research` (display
+name **Yan Wen**). Configured datasets are `adaptive-rehab-research/adaptive-rehab-inputs`
+and `adaptive-rehab-research/adaptive-rehab-runs`, both private copies of the original
+personal sources. The personal source repositories remain unchanged. Current transfer/
+verification state and immutable revisions are recorded in `configs/remotes.json` and
+`reports/org_copy_20260912/`. GitHub access does not grant HF organization membership.
+The existing `ywen0511/adaptive-rehab-models` remains an unused personal placeholder;
+no new checkpoint or organization model repository exists or is needed for receiving.
+Future model hosting and new-result write access require separate owner approval.
 Do not fall back to public repositories or infer a successful upload without a receipt.
 The local copied inputs remain unchanged. Read `docs/REMOTE_STORAGE.md` first for the
 selected route; it takes precedence over the older optional Git LFS instructions.

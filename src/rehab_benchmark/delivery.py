@@ -119,12 +119,31 @@ def check_destinations(remote):
     hf = remote["hugging_face"]
     if hf["visibility"] != "private":
         raise ValueError("Private HF destinations required")
-    for key, repo, kind in (
-        ("input_dataset", "adaptive-rehab-inputs", "dataset"),
-        ("output_dataset", "adaptive-rehab-runs", "dataset"),
-        ("output_model", "adaptive-rehab-models", "model"),
+    # Exact historical and owner-approved organization routes only. Keep old delivery
+    # snapshots verifiable; accepting a destination does not unlock live publication.
+    routes = {
+        (
+            "ywen0511/adaptive-rehab-inputs",
+            "ywen0511/adaptive-rehab-runs",
+            "ywen0511/adaptive-rehab-models",
+        ),
+        (
+            "adaptive-rehab-research/adaptive-rehab-inputs",
+            "adaptive-rehab-research/adaptive-rehab-runs",
+            "ywen0511/adaptive-rehab-models",
+        ),
+    }
+    if (
+        tuple(hf[key]["repo_id"] for key in ("input_dataset", "output_dataset", "output_model"))
+        not in routes
     ):
-        if hf[key]["repo_id"] != "ywen0511/" + repo or hf[key]["repo_type"] != kind:
+        raise ValueError("HF destination requires owner review")
+    for key, kind in (
+        ("input_dataset", "dataset"),
+        ("output_dataset", "dataset"),
+        ("output_model", "model"),
+    ):
+        if hf[key]["repo_type"] != kind:
             raise ValueError("HF destination requires owner review")
     revision = hf["input_dataset"]["revision"]
     if revision is not None and not re.fullmatch(r"[0-9a-f]{40}", revision):

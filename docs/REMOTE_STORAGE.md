@@ -1,5 +1,11 @@
 # Selected remote storage and owner handoff
 
+ORGANIZATION UPDATE: the current input/run routes are the owner-approved copies under
+`adaptive-rehab-research`. See `PRIVATE_RELEASE.md`, `ORGANIZATION_ACCESS.md` and
+`configs/remotes.json` for verified revisions. Personal IDs and null-state statements
+below are historical source/setup records, not the current receiving route. No new model
+repo was copied or created; its personal placeholder is not required for receiving.
+
 CURRENT PUBLICATION: `PRIVATE_RELEASE.md` and `reports/upload_20260912/` now take
 precedence for the initial owner-authorized upload/authentication and revision status.
 The older no-upload/undefined-revision descriptions below are historical gates, not

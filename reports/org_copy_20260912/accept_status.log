@@ -1,0 +1,30 @@
+{
+  "status": "offline_only_live_locked",
+  "incremental_cost_limit_usd": 0,
+  "credentials_inspected": false,
+  "network_requests": 0,
+  "gpu_probed_or_used": false,
+  "input_revision": "ba9e1b0b9551f31f19f8ca5a54a3a675bc06a9bd",
+  "local_gpu": {
+    "implemented": true,
+    "released": false,
+    "blockers": [
+      "GPU identity/VRAM unavailable",
+      "zero-cost allocation unverified",
+      "model/revision/runtime unselected",
+      "backend acceptance pending"
+    ]
+  },
+  "subscription_cli": {
+    "implemented": true,
+    "released": false,
+    "blockers": [
+      "official CLI/account route unverified",
+      "included quota and no-overage unverified",
+      "tool/context isolation unverified",
+      "synthetic export and batch release pending"
+    ]
+  },
+  "remote_delivery": "organization_copies_verified_receiving_acceptance_pending",
+  "remote_status_basis": "saved_registry_not_live_account_query"
+}

@@ -12,7 +12,14 @@ from pathlib import Path
 from .data import json_hash, sha256
 from .delivery import checked, inventory, require_operation, safe_relative
 
-REPOS = {"ywen0511/adaptive-rehab-inputs", "ywen0511/adaptive-rehab-runs"}
+# Historical destinations remain for receipt reconciliation. New organization destinations
+# are owner-approved; production constructors still reject upload before credential access.
+REPOS = {
+    "ywen0511/adaptive-rehab-inputs",
+    "ywen0511/adaptive-rehab-runs",
+    "adaptive-rehab-research/adaptive-rehab-inputs",
+    "adaptive-rehab-research/adaptive-rehab-runs",
+}
 
 
 def revision(value):

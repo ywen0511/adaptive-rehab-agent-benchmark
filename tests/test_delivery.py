@@ -66,7 +66,34 @@ def test_dataset_card_license_link_is_https(kind):
     metadata = yaml.safe_load(text.split("---", 2)[1])
     url = urlparse(metadata["license_link"])
     assert url.scheme == "https" and url.netloc == "huggingface.co"
-    assert url.path == f"/datasets/ywen0511/adaptive-rehab-{kind.lower()}/blob/main/README.md"
+    assert url.path == (
+        f"/datasets/adaptive-rehab-research/adaptive-rehab-{kind.lower()}/blob/main/README.md"
+    )
+
+
+@pytest.mark.parametrize("namespace", ["ywen0511", "adaptive-rehab-research"])
+def test_only_exact_approved_destination_routes(namespace):
+    config = json.loads((delivery.ROOT / "configs/remotes.json").read_text())
+    hf = config["hugging_face"]
+    hf["input_dataset"]["repo_id"] = namespace + "/adaptive-rehab-inputs"
+    hf["output_dataset"]["repo_id"] = namespace + "/adaptive-rehab-runs"
+    delivery.check_destinations(config)
+    hf["input_dataset"]["repo_id"] = "unapproved/adaptive-rehab-inputs"
+    with pytest.raises(ValueError, match="owner review"):
+        delivery.check_destinations(config)
+
+
+def test_mixed_destination_route_and_unapproved_model_rejected():
+    config = json.loads((delivery.ROOT / "configs/remotes.json").read_text())
+    hf = config["hugging_face"]
+    hf["input_dataset"]["repo_id"] = "adaptive-rehab-research/adaptive-rehab-inputs"
+    hf["output_dataset"]["repo_id"] = "ywen0511/adaptive-rehab-runs"
+    with pytest.raises(ValueError, match="owner review"):
+        delivery.check_destinations(config)
+    hf["output_dataset"]["repo_id"] = "adaptive-rehab-research/adaptive-rehab-runs"
+    hf["output_model"]["repo_id"] = "adaptive-rehab-research/adaptive-rehab-models"
+    with pytest.raises(ValueError, match="owner review"):
+        delivery.check_destinations(config)
 
 
 @pytest.mark.parametrize("value", ["../x", "/x", "a/../x", "a\\b", "./x", "a//b", "", "."])

@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "repo_id": "ywen0511/adaptive-rehab-inputs",
+      "private": true,
+      "revision": "8a8e9a650f1ff0293b2e6247193b62ee9a8b7a7e",
+      "server_used_storage_bytes": 945569521
+    },
+    {
+      "repo_id": "ywen0511/adaptive-rehab-runs",
+      "private": true,
+      "revision": "1d039e188531e896f3eb6880fd4cdcae3479ceb2",
+      "server_used_storage_bytes": 109353600
+    },
+    {
+      "repo_id": "adaptive-rehab-research/adaptive-rehab-inputs",
+      "private": true,
+      "revision": "ba9e1b0b9551f31f19f8ca5a54a3a675bc06a9bd",
+      "server_used_storage_bytes": 945569521
+    },
+    {
+      "repo_id": "adaptive-rehab-research/adaptive-rehab-runs",
+      "private": true,
+      "revision": "01850577ba60388cd5e76da8428129dd69b2bb4b",
+      "server_used_storage_bytes": 109353600
+    }
+  ],
+  "organization_members": [
+    "ywen0511"
+  ],
+  "credential_values_saved": false
+}

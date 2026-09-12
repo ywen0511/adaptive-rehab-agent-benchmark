@@ -2,33 +2,42 @@
 
 ## Authority and actual state
 
-The owner explicitly authorized the initial private upload to the three destinations
-below, official GitHub/HF authentication and official local credential storage. No
+The owner explicitly authorized initial private publication, official GitHub/HF
+authentication and official local credential storage, then copying the two private
+datasets into `adaptive-rehab-research` and updating this GitHub handoff. No
 credentials belong in this repository, payload, README, command history or logs.
 This is NOT authorization for another machine to start a study, use GPU or real LLMs,
 buy services, make repositories public, or publish new results automatically.
 
-`configs/remotes.json` is the current destination/revision registry. Transfer receipts
-under `reports/upload_20260912/` distinguish `started`, `commit_pending_or_uncertain`,
+`configs/remotes.json` is the current destination/revision registry. Current organization
+receipts are under `reports/org_copy_20260912/`; original personal-source receipts remain
+unchanged under `reports/upload_20260912/`. Receipts distinguish `started`, `commit_pending_or_uncertain`,
 `uploaded_verification_pending` and `verified_remote`. Only the last establishes byte
 verification. A failed initial attempt is retained, not erased or relabeled successful.
-The FINAL_REPORT in that directory records completed private delivery and same-Mac
-clean-clone acceptance. `remote_clone_acceptance.json` identifies the tested code commit.
-Only documentation, registry status and acceptance receipts are added afterward; the
-accepted implementation and fixed HF revisions are unchanged.
+The original publication report and `remote_clone_acceptance.json` record the initial
+same-Mac clean-clone acceptance. The organization copy is a later revision with narrowly
+updated destination allowlists/tests, registry and docs, not changed scientific code.
+Read `reports/org_copy_20260912/FINAL_REPORT.md` for its actual acceptance and limitations.
+Historical blocked/failure reports remain evidence of those earlier attempts, not current
+success receipts. No collaborator was invited by the copy operation.
 
-Verified HF input revision: `8a8e9a650f1ff0293b2e6247193b62ee9a8b7a7e` (632 files).
-Verified HF run revision: `1d039e188531e896f3eb6880fd4cdcae3479ceb2` (308 files).
-Both were downloaded after upload and every selected file's size/SHA-256 matched.
-See `inputs_attempt2_receipt.json` and `runs_receipt.json` for exact inventories.
+Current organization input revision: `ba9e1b0b9551f31f19f8ca5a54a3a675bc06a9bd` (632 files).
+Current organization run revision: `01850577ba60388cd5e76da8428129dd69b2bb4b` (308 files).
+Use `inputs_upload_attempt3_receipt.json` and `runs_upload_receipt.json` under the new
+report directory: only `verified_remote` proves complete download/size/SHA-256 checks.
+All scientific payloads/run artifacts retain their exact source bytes and paths. Only
+the independent README cards change to the new address. This is a snapshot copy, not a
+copy of full Git history; the original source revisions/receipt hashes remain recorded.
 
 | Content | Private repository | Source / remote path |
 | --- | --- | --- |
 | Code, English docs, configs, tests, frozen manifests, non-secret receipts | GitHub `ywen0511/adaptive-rehab-agent-benchmark` | Code-only checkout |
-| Frozen scientific inputs and inherited source checkpoints | HF dataset `ywen0511/adaptive-rehab-inputs` | `reference/` paths in registry |
-| Historical CPU results and offline fake-response evidence | HF dataset `ywen0511/adaptive-rehab-runs` | Original `runs/<run_id>/` paths |
+| Frozen scientific inputs and inherited source checkpoints | HF dataset `adaptive-rehab-research/adaptive-rehab-inputs` | `reference/` paths in registry |
+| Historical CPU results and offline fake-response evidence | HF dataset `adaptive-rehab-research/adaptive-rehab-runs` | Original `runs/<run_id>/` paths |
 
 `ywen0511/adaptive-rehab-models` has no new checkpoint payload. No policy was trained.
+It remains a personal placeholder, not covered by organization membership and not needed
+for receiving. Future model-output hosting and result write permissions require approval.
 The input and run inventories include all selected evidence, not a success-only subset.
 Historical runs keep their original code/config/manifests. Byte-preserving upload does
 not certify that every old run passes today's scientific validator.
@@ -37,12 +46,18 @@ The owner account was checked before transfer: private storage 0 / 100 GB, egres
 0 / 20 TB, no current usage charges. The total selected inputs/results were about
 1.36 GB. No storage purchase, API inference, GPU job, hosted CI or paid product is used.
 Recheck quota before future uploads; this historical observation is not unlimited credit.
+Organization copy used the fresh standard-free organization (no paid plan returned),
+documented 100 GB private allowance and the same approximately 1.36 GB snapshot. See the
+copy plan for the exact quota-check basis; no payment method or billing setting was changed.
 
 ## Receiving setup (only when the owner instructs you to receive the handoff)
 
 1. Obtain access to the existing private GitHub repository and HF datasets through
    the receiving platform's official integration/secret manager. A private URL alone
    gives no access. Do not copy the preparing computer's credentials or account files.
+   The HF datasets now require membership in `adaptive-rehab-research`; start with the
+   collaborator's own **read** role/token. See `ORGANIZATION_ACCESS.md`. GitHub invitation
+   and organization membership/app grant are separate permissions.
 2. Clone the code repository. Use Python 3.11 and the checked-in `uv.lock`. Install
    free public dependencies into an isolated environment, never a system/Conda environment.
 3. Supply `HF_TOKEN` through the platform's secret manager. The existing downloader
@@ -80,8 +95,8 @@ verify the receipt hashes before replay. Do not place them inside the evaluated 
 tool/filesystem context. Runtime replay requires no new model calls:
 
 ```bash
-uv run --offline --locked hf download ywen0511/adaptive-rehab-runs \
-  --repo-type dataset --revision 1d039e188531e896f3eb6880fd4cdcae3479ceb2 \
+uv run --offline --locked hf download adaptive-rehab-research/adaptive-rehab-runs \
+  --repo-type dataset --revision 01850577ba60388cd5e76da8428129dd69b2bb4b \
   --include 'runs/20260911_runtime_workflow_demo_v1/*' --local-dir outputs
 uv run --offline --locked python scripts/runtime_workflow.py replay \
   --run-dir outputs/runs/20260911_runtime_workflow_demo_v1

@@ -2,14 +2,17 @@
 pretty_name: Adaptive Rehab Restricted Frozen Inputs
 license: other
 license_name: restricted-research-use
-license_link: https://huggingface.co/datasets/ywen0511/adaptive-rehab-inputs/blob/main/README.md
+license_link: https://huggingface.co/datasets/adaptive-rehab-research/adaptive-rehab-inputs/blob/main/README.md
 ---
 
 # Restricted frozen scientific inputs
 
-Private dataset: `ywen0511/adaptive-rehab-inputs`. Owner-controlled research access only.
+Private dataset: `adaptive-rehab-research/adaptive-rehab-inputs`.
+Owner-controlled organization research access only. Copied from the personal source
+`ywen0511/adaptive-rehab-inputs`; the original repository remains unchanged.
 Publication and immutable-revision verification receipts are kept in the private code
 repository. This card alone does not establish successful verification.
+See `docs/PRIVATE_RELEASE.md` and `reports/org_copy_20260912/` there for current revisions.
 
 Three immutable bundles under `reference/`: adaptive_visit_ssm (624 files),
 supplemental_stage33_34 (2 files), supplemental_manuscript_20260911 (2 files), each with

@@ -2,13 +2,16 @@
 pretty_name: Adaptive Rehab Restricted Experiment Evidence
 license: other
 license_name: restricted-research-use
-license_link: https://huggingface.co/datasets/ywen0511/adaptive-rehab-runs/blob/main/README.md
+license_link: https://huggingface.co/datasets/adaptive-rehab-research/adaptive-rehab-runs/blob/main/README.md
 ---
 
-# Local experiment evidence prepared for private transfer
+# Restricted experiment evidence: organization handoff
 
-Destination: `ywen0511/adaptive-rehab-runs` (private dataset). Not uploaded or remotely
-verified by the preparation phase. All files retain their original `runs/<run_id>/` paths.
+Private dataset: `adaptive-rehab-research/adaptive-rehab-runs`. Copied from
+`ywen0511/adaptive-rehab-runs`; the original repository remains unchanged.
+All evidence retains its original `runs/<run_id>/` paths and bytes. Current revisions and
+verification receipts are in the private code repository: `docs/PRIVATE_RELEASE.md` and
+`reports/org_copy_20260912/`. This card alone does not establish successful verification.
 
 Includes historical development runs and reported successful CPU/offline fake-response
 experiments; any failed run directories are retained when present. Preparation failures

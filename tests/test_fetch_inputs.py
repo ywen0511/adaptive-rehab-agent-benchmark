@@ -20,6 +20,27 @@ def test_registry_has_fixed_private_github() -> None:
     assert config["hugging_face"]["visibility"] == "private"
 
 
+@pytest.mark.parametrize("key", ["input_dataset", "output_dataset"])
+def test_pinned_registry_matches_organization_copy_receipt(key) -> None:
+    config = json.loads((ROOT / "configs/remotes.json").read_text())
+    dest = config["hugging_face"][key]
+    receipt = json.loads((ROOT / dest["verification_receipt"]).read_text())
+    assert receipt["status"] == "verified_remote"
+    assert receipt["repo_id"] == dest["repo_id"]
+    assert receipt["remote_revision"] == dest["revision"]
+    assert receipt["verified_files"] == receipt["file_count"] == len(receipt["files"])
+    assert sum(r["size_bytes"] for r in receipt["files"]) == receipt["total_bytes"]
+    source = ROOT / receipt["source_receipt"]
+    assert fetch.sha256(source) == receipt["source_receipt_sha256"]
+    original = json.loads(source.read_text())
+    assert original["repo_id"] == receipt["source_repo_id"]
+    assert original["remote_revision"] == receipt["source_revision"]
+    # Only the separate repository card may change; all frozen payload/run bytes match.
+    assert [r for r in receipt["files"] if r["path"] != "README.md"] == [
+        r for r in original["files"] if r["path"] != "README.md"
+    ]
+
+
 def test_unconfigured_or_mutable_destination_rejected(monkeypatch) -> None:
     monkeypatch.delenv("HF_INPUT_DATASET_REPO_ID", raising=False)
     config = json.loads((ROOT / "configs/remotes.json").read_text())

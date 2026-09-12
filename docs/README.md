@@ -1,5 +1,8 @@
 # Documentation index
 
+- [ORGANIZATION_ACCESS.md](ORGANIZATION_ACCESS.md) — private HF organization membership,
+  account versus OAuth grants, read-only receipt and separately approved future writes
+
 - [PRIVATE_RELEASE.md](PRIVATE_RELEASE.md) — START HERE: initial private publication,
   immutable revision receipts, receiving-machine bootstrap and remaining authorization
 

@@ -1,5 +1,11 @@
 # Zero-incremental-cost handoff: START HERE
 
+ORGANIZATION UPDATE: use `PRIVATE_RELEASE.md` / `configs/remotes.json` for the subsequently
+authorized private organization dataset copies and verified revisions. Historical payloads
+below still record their original personal destinations. Do not republish those snapshots
+over the new route. `ORGANIZATION_ACCESS.md` defines separate member/access setup; no live
+model/GPU/paid execution or automatic new-result publication is released by this copy.
+
 PUBLICATION UPDATE: `PRIVATE_RELEASE.md` supersedes this document's historical no-upload,
 no-authentication and null-input-revision status for the owner-approved initial private
 publication only. Read the current registry/receipts. No real-model/GPU or paid execution

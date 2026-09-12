@@ -2,6 +2,13 @@
 
 These instructions apply to the entire repository.
 
+ORGANIZATION COPY UPDATE: the owner additionally authorized copying the two existing
+private HF datasets into `adaptive-rehab-research`, verifying the copies, and updating
+the existing private GitHub handoff. Read `docs/PRIVATE_RELEASE.md` and
+`docs/ORGANIZATION_ACCESS.md`. Original personal repositories and historical receipts
+remain unchanged. This does not invite members, grant future result writes, or release
+models/GPU/paid services. Registry revisions require verified organization receipts.
+
 PUBLICATION UPDATE (2026-09-12 UTC): read `docs/PRIVATE_RELEASE.md` FIRST. The owner
 authorized the initial private GitHub/HF publication, official CLI authentication and
 official credential storage. This narrowly supersedes the historical no-upload wording

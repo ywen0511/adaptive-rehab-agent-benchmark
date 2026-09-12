@@ -1,0 +1,132 @@
+"""Owner-authorized same-Mac copied-checkout acceptance of organization data routing."""
+import json
+import os
+from pathlib import Path
+import resource
+import shutil
+import subprocess
+import sys
+import threading
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT = ROOT / "reports/org_copy_20260912"
+BASE = ROOT / ".handoff_checks/org_acceptance_20260912"
+CLONE = BASE / "checkout"
+UV = Path("/private/tmp/rehab-build-tools.KLUZJ3/bin/uv")
+sys.path.insert(0, str(ROOT / "src"))
+from rehab_benchmark.delivery import code_files, sha256
+
+
+def main():
+    started = time.monotonic()
+    def guard():
+        while True:
+            if time.monotonic() - started > 1800 or resource.getrusage(resource.RUSAGE_SELF).ru_maxrss > 256 * 1024**2:
+                os._exit(137)
+            time.sleep(.2)
+    threading.Thread(target=guard, daemon=True).start()
+    receipt_path = REPORT / "acceptance.json"
+    if BASE.exists() or receipt_path.exists():
+        raise ValueError("Preserve previous acceptance; no blind rerun")
+    CLONE.mkdir(parents=True)
+    files = []
+    for name in code_files(ROOT):
+        src, dst = ROOT / name, CLONE / name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+        if sha256(src) != sha256(dst):
+            raise ValueError("Code copy mismatch")
+        files.append({"path": name, "sha256": sha256(dst), "size_bytes": dst.stat().st_size})
+    receipt = {"status": "started", "checks": [], "copied_code_files": files,
+               "limitations": "same Mac copied checkout; fresh venv, reused managed Python/public dependency cache and owner authentication; not collaborator/Linux/independent-machine acceptance"}
+    def save():
+        temp = receipt_path.with_suffix(".tmp")
+        temp.write_text(json.dumps(receipt, indent=2) + "\n")
+        temp.replace(receipt_path)
+    save()
+    env = dict(os.environ)
+    env.update({k:"1" for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS")})
+    env.update(HF_HUB_DISABLE_PROGRESS_BARS="1", HF_HUB_DISABLE_TELEMETRY="1",
+               HF_XET_HIGH_PERFORMANCE="0", HF_XET_NUM_CONCURRENT_RANGE_GETS="2", TMPDIR=str(BASE))
+    python = str(CLONE / ".venv/bin/python")
+    def command(name, args, timeout=120, authenticated=False):
+        log = REPORT / ("accept_" + name + ".log")
+        child_env = dict(env)
+        child_env.pop("HF_TOKEN", None)
+        if authenticated:
+            from huggingface_hub import get_token
+            token = get_token()
+            if not token:
+                raise ValueError("Official authentication missing")
+            child_env["HF_TOKEN"] = token
+        if args[:2] == [python, "-I"] and args[2] != "-c":
+            runner = (
+                "import os, resource, runpy, sys, threading, time\n"
+                "def guard():\n while True:\n  if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss > 1280*1024**2: os._exit(137)\n  time.sleep(.1)\n"
+                "threading.Thread(target=guard,daemon=True).start()\n"
+                "sys.argv=sys.argv[1:]\nrunpy.run_path(sys.argv[0],run_name='__main__')"
+            )
+            args = [python, "-I", "-c", runner, *args[2:]]
+        begin = time.monotonic()
+        with log.open("x") as handle:
+            p = subprocess.run(args, cwd=BASE, env=child_env, stdout=handle,
+                               stderr=subprocess.STDOUT, timeout=timeout)
+        receipt["checks"].append({"name":name, "returncode":p.returncode,
+                                  "elapsed_seconds":time.monotonic()-begin,
+                                  "log":log.relative_to(ROOT).as_posix()})
+        save()
+        if p.returncode:
+            raise ValueError("Acceptance check failed")
+        print("PASSED " + name, flush=True)
+    try:
+        command("install", [str(UV), "sync", "--project", str(CLONE), "--offline", "--locked",
+                            "--all-groups", "--extra", "hub", "--python", str(ROOT / ".venv/bin/python")])
+        command("isolated_import", [python,"-I","-c",
+            "import sys; from pathlib import Path; from rehab_benchmark.data import ROOT; "
+            "assert ROOT==Path(sys.argv[1]); assert Path(sys.prefix)==ROOT/'.venv'; print(sys.version); print(ROOT)",str(CLONE)])
+        command("status", [python,"-I",str(CLONE / "scripts/prepare_delivery.py"),"status"])
+        command("preflight", [python,"-I",str(CLONE / "scripts/runtime_workflow.py"),"preflight"])
+        command("fetch_inputs", [python,"-I",str(CLONE / "scripts/fetch_inputs.py")], 1200, True)
+        command("verify_inputs", [python,"-I",str(CLONE / "scripts/verify_bundle.py")])
+        from huggingface_hub import snapshot_download
+        registry = json.loads((CLONE / "configs/remotes.json").read_text())
+        dest = registry["hugging_face"]["output_dataset"]
+        remote = json.loads((CLONE / dest["verification_receipt"]).read_text())
+        if remote["status"] != "verified_remote" or dest["revision"] != remote["remote_revision"]:
+            raise ValueError("Unverified run registry")
+        prefix = "runs/20260911_runtime_workflow_demo_v1/"
+        selected = [r for r in remote["files"] if r["path"].startswith(prefix)]
+        if len(selected) != 6:
+            raise ValueError("Unexpected runtime fixture")
+        snapshot_download(dest["repo_id"],repo_type="dataset",revision=dest["revision"],
+                          allow_patterns=[r["path"] for r in selected],local_dir=CLONE / "outputs",
+                          max_workers=2,force_download=True)
+        for row in selected:
+            f = CLONE / "outputs" / row["path"]
+            if f.stat().st_size != row["size_bytes"] or sha256(f) != row["sha256"]:
+                raise ValueError("Runtime hash mismatch")
+        command("runtime_replay",[python,"-I",str(CLONE / "scripts/runtime_workflow.py"),"replay",
+                                   "--run-dir",str(CLONE / "outputs" / prefix)])
+        if any(sha256(CLONE / r["path"]) != r["sha256"] for r in files):
+            raise ValueError("Acceptance modified code-only payload")
+        receipt.update(status="passed", runtime_files_verified=6, new_model_calls=0,
+                       input_repo=registry["hugging_face"]["input_dataset"]["repo_id"],
+                       input_revision=registry["hugging_face"]["input_dataset"]["revision"],
+                       run_repo=dest["repo_id"],run_revision=dest["revision"])
+    except BaseException as error:
+        receipt.update(status="failed",failure_type=type(error).__name__)
+        raise
+    finally:
+        receipt.update(elapsed_seconds=time.monotonic()-started,
+                       peak_child_rss_mib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss/1024**2,
+                       peak_parent_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024**2)
+        save()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:
+        print("ACCEPTANCE STOPPED: " + type(error).__name__ + "; inspect preserved receipt/logs",flush=True)
+        raise SystemExit(1) from None
