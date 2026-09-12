@@ -1,0 +1,46 @@
+{
+  "checkout": ".handoff_checks/delivery_789bc95f9523/checkout",
+  "checks": [
+    {
+      "name": "install",
+      "returncode": 0,
+      "log": ".handoff_checks/delivery_789bc95f9523/install.log"
+    },
+    {
+      "name": "import",
+      "returncode": 0,
+      "log": ".handoff_checks/delivery_789bc95f9523/import.log"
+    },
+    {
+      "name": "missing_inputs",
+      "returncode": 1,
+      "log": ".handoff_checks/delivery_789bc95f9523/missing_inputs.log"
+    },
+    {
+      "name": "missing_revision",
+      "returncode": 1,
+      "log": ".handoff_checks/delivery_789bc95f9523/missing_revision.log"
+    },
+    {
+      "name": "status",
+      "returncode": 0,
+      "log": ".handoff_checks/delivery_789bc95f9523/status.log"
+    },
+    {
+      "name": "synthetic",
+      "returncode": 0,
+      "log": ".handoff_checks/delivery_789bc95f9523/synthetic.log"
+    }
+  ],
+  "limitations": "same Mac/interpreter/public package cache; no remote retrieval",
+  "status": "passed",
+  "byte_identical_files": [
+    "probes.jsonl",
+    "trajectories.jsonl",
+    "raw_events.jsonl",
+    "metrics.json",
+    "worlds.json",
+    "fake_accounting.json",
+    "request_plan.json"
+  ]
+}

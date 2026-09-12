@@ -1,0 +1,13 @@
+agent:
+  id: llm_direct
+  provider: required_at_runtime
+  model: required_at_runtime
+  temperature: 0.0
+  top_p: 1.0
+  max_output_tokens: 256
+  response_schema: schemas/action.schema.json
+  repair_attempts: 1
+  fallback_policy: uniform_budget
+  cache: required
+  replay_live_calls: forbidden
+  retain_raw_response: true

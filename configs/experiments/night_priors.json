@@ -1,0 +1,62 @@
+{
+  "action_units": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "budget_units": 12,
+  "dose_unit": 0.25,
+  "estimated_memory_mib": 900,
+  "gap_probabilities": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "gap_values": [
+    1.0,
+    2.0,
+    7.0,
+    14.0
+  ],
+  "horizon": 12,
+  "initializations": [
+    "deterministic",
+    "stationary_ou"
+  ],
+  "max_runtime_seconds": 600,
+  "noise_scales": [
+    0.25,
+    2.0
+  ],
+  "policies": [
+    "uniform_budget",
+    "privileged_oracle",
+    "prior_unknown_schedule",
+    "posterior_unknown_schedule",
+    "prior_known_schedule",
+    "posterior_known_schedule",
+    "known_parameters_unknown_schedule"
+  ],
+  "prior_conditions": [
+    "in_support",
+    "offset_truth",
+    "narrow_support"
+  ],
+  "schedule_seed": 77119,
+  "seeds": [
+    101,
+    202,
+    303,
+    404
+  ],
+  "source": "synthetic_not_empirically_learned_prior",
+  "transitions": 24192,
+  "version": "night_prior_v1",
+  "weights": [
+    "uniform",
+    "skewed_positive"
+  ],
+  "worlds": 72
+}

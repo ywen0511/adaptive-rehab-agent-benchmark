@@ -1,0 +1,20 @@
+{
+  "version": "synthetic_affine_family_v1",
+  "b": 0.6,
+  "D_intercept": 0.65,
+  "D_slope": -0.5,
+  "kappa_intercept": 0.025,
+  "kappa_slope": 0.225,
+  "tau_intercept": 8,
+  "tau_slope": 32,
+  "sigma_base": 0.15,
+  "q_base": 0.0005,
+  "candidate_count": 9,
+  "full_support": [0, 1],
+  "narrow_support": [0.25, 0.75],
+  "truth_in_support": [0.0, 0.5, 1.0],
+  "truth_offset": [0.0625, 0.5625, 0.9375],
+  "skew_log_slope": -4,
+  "task_code": 0,
+  "clinical_prior": false
+}

@@ -1,0 +1,112 @@
+# Coding-agent contract
+
+These instructions apply to the entire repository.
+
+PUBLICATION UPDATE (2026-09-12 UTC): read `docs/PRIVATE_RELEASE.md` FIRST. The owner
+authorized the initial private GitHub/HF publication, official CLI authentication and
+official credential storage. This narrowly supersedes the historical no-upload wording
+below for that publication only. Do not copy credentials into this repository. Model/GPU
+execution, paid services, public sharing and automatic remote study runs remain locked.
+Receiving setup/download/verification requires the owner's handoff instruction and private
+access; it does not grant permission to run models or publish new scientific results.
+The fixed execution-policy guard remains unchanged. Current remote revisions and receipts,
+not historical null-revision descriptions, determine whether inputs can be fetched.
+
+LATEST OVERRIDE: read `docs/ZERO_COST_HANDOFF.md` first. The owner authorized LOCAL
+upload preparation only, with ZERO incremental monetary cost. Do not run another
+machine, use GPU, invoke real models, access credentials, upload, commit or push.
+`configs/execution_policy.json` is fail-closed; changing a boolean is not authorization.
+The only current model routes are offline fake responses and saved-response replay.
+Historical protocol spending caps and publication commands do not override this rule.
+Use `scripts/prepare_delivery.py` for this phase's separate <=600-second preparation
+ledger. Do not reset historical ledgers. Do not execute hosted CI on push/PR.
+Update: read `docs/RUNTIME_HANDOFF.md`. Local model/official CLI transports and HF
+publication logic now exist and are tested with injected doubles. Real acceptance and
+owner release remain absent; do not alter the live lock or invoke credentials/services.
+Use `--phase runtime` for the new authorized <=600-second offline integration ledger;
+do not reset or replace earlier ledgers. No paid route is implemented or permitted.
+On receipt, report missing revision/private inputs; do not launch a study automatically.
+
+Latest authorization: the owner approved the synthetic same-model JSON/controlled-English
+direction and OFFLINE adapter implementation/verification. Read `docs/PILOT_OFFLINE_HANDOFF.md`.
+Use `scripts/pilot_offline.py` and its separate <=600-second cumulative ledger for this
+phase, not the completed night ledger. No live calls, credentials, fees, GPU or publication.
+The historical pilot draft remains unchanged; it is not an approved live execution config.
+
+## Mission
+
+Implement the benchmark described in `README.md` and `docs/` without changing its
+scientific question, frozen data splits, model equations, or paired comparison design.
+
+`docs/SCIENTIFIC_AUDIT.md` resolves errors in the earlier scaffold and takes precedence
+over conflicting older descriptions. `docs/CPU_FOUNDATION.md` describes the implemented
+CPU subset. `docs/FEASIBILITY_PROTOCOL.md` covers the newer bounded inference/planning
+tier and explicit scientific decision draft. The current goal excludes GPU, paid APIs, large training/evaluation,
+and upload. Later full-study work queues do not authorize running those tasks now.
+The expanded authorization and current evidence are in `docs/NIGHT_PROTOCOL.md`,
+`docs/NIGHT_HANDOFF.md` and `reports/night_20260911/FINAL_REPORT.md`. It has a separate
+shared 3,600-second CPU ledger, <=600 seconds per command and <=2 GiB memory; use
+`scripts/night_cpu.py`, never reset its ledger to obtain more allowance. No credentials,
+Git commits/pushes, HF uploads or remote-permission changes are authorized this goal.
+The prospective plan and separately labeled exploratory amendments must remain distinct.
+
+## Non-negotiable rules
+
+1. Read `README.md` and every file in `docs/` before editing implementation code.
+2. Treat `reference/` payloads and manifests as immutable evidence. Never edit them in
+   place. Additions need a separate versioned supplement and provenance.
+3. Treat `legacy/mal_prototype_2026/` as inactive history. Never import it from active code.
+4. Use repository-relative paths. Active code must not contain `/Users/`, `/home/`, or a
+   hard-coded workspace root.
+5. Never regenerate or alter frozen patient splits. A missing or mismatched artifact is a
+   hard failure.
+6. Never use future outcomes or held-out outcomes for training, retrieval, prompts,
+   normalization or model selection. Past outcomes already observed in the current
+   evaluation rollout are legitimate feedback in BOTH representations; no cross-test
+   episode learning/selection is allowed.
+7. Keep the vector and Track-A language evaluations paired at the episode and RNG-draw
+   level. Representation must be the only intended difference.
+8. Never expose latent states, fitted patient parameters, future data, or split labels to
+   an ordinary evaluated agent. Explicitly labeled privileged diagnostics may receive
+   parameters and/or schedule through a separate trusted factory; these are information
+   ablations, not ordinary-agent or representation advantages.
+9. Preserve raw LLM output, parsed output, requested action, executed action, and any
+   fallback. Do not silently repair actions.
+10. Do not describe predictive associations as causal effects or simulated results as
+    evidence for real clinical use.
+11. Use `uv`; update the lock file when dependencies change. Commit only when authorized.
+   The CPU foundation must not import PyTorch or call external model APIs.
+    Tests may isolate hash-verified pure NumPy reference functions for tiny golden cases;
+    never execute a historical module's top-level pipeline or import its GPU dependencies.
+12. Add tests for every scientific invariant before or with its implementation.
+13. Do not run the full benchmark until smoke and small gates pass.
+14. Do not push, open a pull request, publish to Hugging Face, or expose restricted data
+    unless the task explicitly authorizes external publication and credentials are
+    provided through environment variables.
+
+## Required workflow
+
+1. Verify the source bundle with `scripts/verify_bundle.py`.
+2. Follow `docs/IMPLEMENTATION_PLAN.md` in order.
+3. Keep configs declarative; do not hide scientific constants inside Python modules.
+4. Save a resolved config and provenance manifest for every run.
+5. Validate outputs before upload.
+6. Upload large durable artifacts to Hugging Face and small summaries to a GitHub branch
+   only when authorized.
+7. Report deviations, failed gates, and unresolved questions explicitly.
+
+## Definition of done
+
+For the current feasibility goal, completion means a reaudited implementation, scientific
+decision draft, substantive bounded CPU evidence, independently reconstructed metrics
+and replay, synchronized docs and honest pending owner decisions. Remote publication,
+independent-machine validation, RL/LLM training/evaluation and full-study claims are
+explicitly deferred; their gates below apply to the later complete benchmark.
+The expanded night goal additionally requires broad coverage/headroom evidence,
+multi-candidate prior robustness, matched information-loss language/vector materials,
+semantic tamper rejection and copied-directory installation/reproduction. Completion of
+this local authorized goal does not imply clinical validity or a remotely delivered release.
+
+Passing unit tests alone is insufficient. All completion gates in `README.md` and
+`docs/IMPLEMENTATION_PLAN.md` must pass, the output bundle must validate, and durable
+artifacts must be independently retrievable.

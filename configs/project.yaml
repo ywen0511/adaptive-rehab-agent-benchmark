@@ -1,0 +1,38 @@
+project:
+  name: adaptive-rehab-agent-benchmark
+  research_use_only: true
+  source_bundle: reference/adaptive_visit_ssm/BUNDLE_MANIFEST.json
+  supplemental_bundle: reference/supplemental_stage33_34/MANIFEST.json
+  manuscript_supplement: reference/supplemental_manuscript_20260911/MANIFEST.json
+  implemented_tier: offline_cpu_feasibility
+  full_evaluation_enabled: false
+
+model:
+  family: stage33_equilibrium_baseline_m1
+  state_count: 1
+  parameterization: equilibrium_baseline_deviation_state
+  observation_gamma: 0.300
+  learning_gamma: 0.500
+  initialization: deterministic
+  input_form: post_observation_impulse
+  observation_family: gaussian_identity_rate
+  interaction: none
+
+reproducibility:
+  seeds: [101, 202, 303]
+  source_prediction_split: stage34_frozen_split_patientwide_chronological
+  policy_test_split_status: draft_not_owner_approved
+  historical_stage02_split_version: adaptive_ssm_shared_splits_v2_balanced_20260902
+  require_clean_selection_freeze: true
+  require_paired_episode_plan: true
+
+storage:
+  remote_config: configs/remotes.json
+  github_repo: ywen0511/adaptive-rehab-agent-benchmark
+  github_summary_root: reports/runs
+  local_run_root: outputs/runs
+  input_repo_env: HF_INPUT_DATASET_REPO_ID
+  output_dataset_repo_env: HF_OUTPUT_DATASET_REPO_ID
+  output_model_repo_env: HF_OUTPUT_MODEL_REPO_ID
+  token_env: HF_TOKEN
+  default_remote_visibility: private

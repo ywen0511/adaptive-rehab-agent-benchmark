@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/adaptive-rehab/metrics.schema.json",
+  "title": "Benchmark metrics",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "primary_metric", "cells"],
+  "properties": {
+    "schema_version": {"const": "benchmark_metrics_v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "primary_metric": {"const": "oracle_regret"},
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["policy_id", "representation", "seed", "n_episodes", "utility", "oracle_regret"],
+        "properties": {
+          "policy_id": {"type": "string"},
+          "representation": {"type": "string"},
+          "seed": {"type": "integer"},
+          "n_episodes": {"type": "integer", "minimum": 0},
+          "utility": {"type": "number"},
+          "oracle_regret": {"type": "number"},
+          "normalized_score": {"type": ["number", "null"]},
+          "invalid_action_rate": {"type": "number", "minimum": 0, "maximum": 1},
+          "fallback_rate": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    }
+  }
+}

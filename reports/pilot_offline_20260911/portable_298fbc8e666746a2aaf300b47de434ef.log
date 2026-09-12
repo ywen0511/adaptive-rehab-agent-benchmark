@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/scripts/pilot_offline.py", line 145, in <module>
+    main()
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/scripts/pilot_offline.py", line 87, in main
+    child(args.kind, args.run_dir)
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/scripts/pilot_offline.py", line 70, in child
+    print(json.dumps(pilot_offline.portable(), indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/src/rehab_benchmark/pilot_offline.py", line 625, in portable
+    raise ValueError(
+ValueError: Isolated uv executable must be on PATH for portability; no download attempted

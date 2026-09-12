@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "probes": 432,
+  "trajectory_steps": 1152,
+  "live_calls": 0,
+  "scope": "fake-response regeneration and semantic replay"
+}

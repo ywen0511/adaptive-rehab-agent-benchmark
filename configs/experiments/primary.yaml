@@ -1,0 +1,29 @@
+experiment:
+  status: future_study_sketch_not_executable
+  execution_enabled: false
+  id: primary_vector_language
+  tier: full
+  representations: [vector, language_track_a]
+  policies:
+    - random_feasible
+    - minimum_dose
+    - uniform_budget
+    - front_loaded
+    - back_loaded
+    - last_outcome_heuristic
+    - privileged_oracle
+    - m1_mpc
+    - vector_rl
+    - llm_direct
+    - llm_tool
+    - llm_pure_icl
+    - llm_retrieval
+  splits:
+    - known_patient_task
+    - new_patient
+    - new_task
+    - new_patient_new_task
+  seeds: [101, 202, 303]
+  patient_bootstrap_draws: 2000
+  freeze_before_test: true
+  publish: false

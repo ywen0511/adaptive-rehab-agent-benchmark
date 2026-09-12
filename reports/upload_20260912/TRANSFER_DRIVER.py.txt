@@ -1,0 +1,131 @@
+"""One-off owner-authorized transfer of an exact frozen delivery, not a live-model gate."""
+import argparse
+import json
+import os
+from pathlib import Path
+import resource
+import sys
+import threading
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from rehab_benchmark.delivery import inventory, sha256, verify
+
+EXPECTED = "148a67ce6678036c562f14cdbe079564adffe12ab80b016ec2ae48276d37aa0c"
+PAYLOAD = ROOT / "delivery/20260911T224527Z_f4a45375"
+REPORT = ROOT / "reports/upload_20260912"
+
+
+def save(path, value):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+    temp.replace(path)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("kind", choices=["inputs", "runs"])
+    parser.add_argument("--execute-owner-authorized", action="store_true")
+    parser.add_argument("--attempt", type=int, default=1)
+    args = parser.parse_args()
+    if not args.execute_owner_authorized:
+        raise ValueError("Explicit owner-authorized execution required")
+    started = time.monotonic()
+    def monitor():
+        while True:
+            if time.monotonic() - started > 1800 or resource.getrusage(resource.RUSAGE_SELF).ru_maxrss > 1280 * 1024**2:
+                os._exit(137)
+            time.sleep(1)
+    threading.Thread(target=monitor, daemon=True).start()
+    if sha256(PAYLOAD / "DELIVERY_MANIFEST.json") != EXPECTED:
+        raise ValueError("Selected manifest changed")
+    verify(PAYLOAD)
+    manifest = json.loads((PAYLOAD / "DELIVERY_MANIFEST.json").read_text())
+    key = "huggingface_" + args.kind
+    original_entries = manifest["payloads"][key]
+    entries = [dict(r) for r in original_entries]
+    root = PAYLOAD / key
+    card = ROOT / "docs/cards" / (args.kind.upper() + "_README.md")
+    for row in entries:
+        if row["path"] == "README.md":
+            row.update(size_bytes=card.stat().st_size, sha256=sha256(card))
+    def source(name):
+        return card if name == "README.md" else root / name
+    repo = "ywen0511/adaptive-rehab-" + args.kind
+    if len(entries) > 1000 or sum(r["size_bytes"] for r in entries) > 1_400_000_000:
+        raise ValueError("Authorized payload bound exceeded")
+    if not 1 <= args.attempt <= 3:
+        raise ValueError("Attempt limit exceeded")
+    path = REPORT / (args.kind + ("" if args.attempt == 1 else "_attempt" + str(args.attempt)) + "_receipt.json")
+    if path.exists():
+        raise ValueError("Existing receipt: inspect status; no blind retry")
+    receipt = {"status": "started", "repo_id": repo, "repo_type": "dataset",
+               "source_manifest_sha256": EXPECTED, "files": entries,
+               "metadata_override": {"path": "README.md", "source": card.relative_to(ROOT).as_posix(), "sha256": sha256(card), "reason": "HF server requires HTTPS license_link; no frozen reference change"},
+               "file_count": len(entries), "total_bytes": sum(r["size_bytes"] for r in entries),
+               "validated_free_storage_bytes_before_batch": 100_000_000_000,
+               "remote_revision": None, "semantic_claim": "byte-preserving delivery, not validation of all historical studies"}
+    save(path, receipt)
+    try:
+        from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download, snapshot_download
+        api = HfApi(endpoint="https://huggingface.co")
+        if api.whoami()["name"] != "ywen0511":
+            raise ValueError("Wrong authenticated owner")
+        info = api.repo_info(repo, repo_type="dataset")
+        if info.private is not True or len(info.sha) != 40:
+            raise ValueError("Private immutable repository required")
+        parent = info.sha
+        existing = set(api.list_repo_files(repo, repo_type="dataset", revision=parent))
+        cache = ROOT / ".handoff_checks" / ("remote_" + args.kind + "_" + str(time.time_ns()))
+        additions = []
+        for entry in entries:
+            if entry["path"] in existing:
+                old = Path(hf_hub_download(repo, entry["path"], repo_type="dataset", revision=parent, cache_dir=cache, force_download=True))
+                if old.stat().st_size != entry["size_bytes"] or sha256(old) != entry["sha256"]:
+                    raise ValueError("Remote collision; no differing file overwrite")
+            else:
+                additions.append(CommitOperationAdd(path_in_repo=entry["path"], path_or_fileobj=source(entry["path"])))
+        if inventory(root) != original_entries or any(source(r["path"]).stat().st_size != r["size_bytes"] or sha256(source(r["path"])) != r["sha256"] for r in entries):
+            raise ValueError("Local payload changed")
+        again = api.repo_info(repo, repo_type="dataset")
+        if not again.private or again.sha != parent:
+            raise ValueError("Remote privacy/head changed")
+        receipt.update(status="commit_pending_or_uncertain", parent_revision=parent, added_files=len(additions))
+        save(path, receipt)
+        print(f"Uploading {len(additions)} files to PRIVATE {repo}; preserving existing files", flush=True)
+        commit = api.create_commit(repo, repo_type="dataset", revision="main", parent_commit=parent,
+                                  operations=additions, num_threads=1,
+                                  commit_message="Add frozen rehabilitation research handoff inputs" if args.kind == "inputs" else "Preserve rehabilitation CPU results and offline evidence").oid if additions else parent
+        if len(commit) != 40:
+            raise ValueError("Invalid immutable commit")
+        receipt.update(status="uploaded_verification_pending", remote_revision=commit)
+        save(path, receipt)
+        print(f"Committed {commit}; downloading all selected files for hash verification", flush=True)
+        download = Path(snapshot_download(repo, repo_type="dataset", revision=commit,
+                         allow_patterns=[r["path"] for r in entries], cache_dir=cache,
+                         force_download=True, max_workers=2))
+        for entry in entries:
+            target = download / entry["path"]
+            if target.stat().st_size != entry["size_bytes"] or sha256(target) != entry["sha256"]:
+                raise ValueError("Remote byte verification failed")
+        final = api.repo_info(repo, repo_type="dataset", revision=commit)
+        if final.private is not True or final.sha != commit:
+            raise ValueError("Final remote privacy/revision failure")
+        receipt.update(status="verified_remote", verified_files=len(entries), download_root=download.relative_to(ROOT).as_posix())
+        print(f"VERIFIED {repo}@{commit}: {len(entries)} files", flush=True)
+    except BaseException as error:
+        receipt["failure_type"] = type(error).__name__
+        raise
+    finally:
+        receipt.update(elapsed_seconds=time.monotonic()-started,
+                       peak_python_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024**2)
+        save(path, receipt)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:
+        print("TRANSFER STOPPED: " + type(error).__name__ + "; inspect non-secret receipt", flush=True)
+        raise SystemExit(1) from None

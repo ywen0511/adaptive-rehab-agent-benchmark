@@ -1,0 +1,6 @@
+{
+  "checkout": ".handoff_checks/pilot_7bae17de611e/checkout",
+  "status": "passed",
+  "source_config": "393c6e902c29afb377117f871520f1e58334bfc52aeed0c081bd5d2defde93db",
+  "limitation": "same macOS machine; cached public deps; no remote inputs"
+}

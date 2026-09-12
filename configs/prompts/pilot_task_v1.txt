@@ -1,0 +1,36 @@
+This is a synthetic rehabilitation simulation, not medical advice or a clinical note.
+Choose one feasible normalized completed dose. Return only a JSON object with one field:
+{"normalized_dose": <number>}. Do not return a rationale. No tools, retrieval, examples,
+external memory or previous conversation are available. The complete allowed history is
+provided in this request. Maximize the mean of the 12 generated visit outcomes while
+respecting the total integer-unit budget and the feasible-action flags. Feasibility is
+a simulation constraint, not a statement of clinical safety. Negative outcomes are kept.
+
+M1: phi=exp(-gap/tau); process variance=q*tau/2*(1-phi^2).
+z_prior=phi*z_previous_post+process_noise.
+y=b+z_prior+D*dose^0.3+observation_noise, observation variance=sigma^2.
+z_post=z_prior+kappa*dose^0.5. Zero raised to either power is zero.
+The current dose is chosen before the current observation and before its learning impulse.
+The candidate prior below is shared task knowledge, not the true parameter identity.
+Actual future gaps, future outcomes and the latent state are unavailable. Future gaps
+are independently distributed according to the supplied distribution. Initialization is
+z=0 for deterministic or Normal(0,q*tau/2) for stationary_ou, candidate-conditionally.
+No candidate is identified as true; truth may fall outside the candidate set.
+
+Both input formats describe these same observable fields:
+task_code: a task code, not patient identity.
+visit: current zero-based decision index. horizon: total visit count.
+gap_days: already elapsed current gap. elapsed_days: time since first visit.
+dose_unit: normalized dose per integer unit.
+initial_budget_units and remaining_budget_units: starting and current resource budget.
+action_units: available integer doses; multiply by dose_unit to obtain normalized_dose.
+action_mask: true means feasible now, including reservation of minimum future doses.
+history rows: [visit index, gap days, normalized executed dose, observed outcome in reps/second].
+padding_mask: true means a real completed row; false means padding, not an observation.
+For JSON, feature_names maps each values entry; history_i_visit/gap/dose/outcome describes
+row i. outcome_present_mask=false on a real row means its outcome is unavailable and
+its numeric zero is ONLY a placeholder. In language, null means unavailable. Do not
+impute a missing value as an observed zero. Rounded or missing values carry no hidden
+precision. Other languages' field labels refer to the same quantities described here.
+
+Shared candidate prior (JSON):

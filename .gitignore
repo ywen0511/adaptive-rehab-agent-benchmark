@@ -1,0 +1,41 @@
+__pycache__/
+*.py[codz]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+.bootstrap/
+.handoff_checks/
+.env
+.env.*
+!.env.example
+dist/
+build/
+.DS_Store
+
+# Run products are staged locally and published through the artifact protocol.
+outputs/runs/*
+!outputs/runs/.gitkeep
+
+# Never commit credentials or local Hugging Face state.
+*.token
+.huggingface/
+
+# Temporary/partial artifact transfers.
+*.part
+*.tmp
+
+# Prepared local upload copies; never upload this whole parent directory.
+delivery/
+
+# Zero-cost code/HF route: preserve local payloads, keep only trusted manifests in Git.
+# Exclusion is NOT evidence that remote inputs have been uploaded or verified.
+reference/adaptive_visit_ssm/*
+!reference/adaptive_visit_ssm/BUNDLE_MANIFEST.json
+reference/supplemental_stage33_34/*
+!reference/supplemental_stage33_34/MANIFEST.json
+reference/supplemental_manuscript_20260911/*
+!reference/supplemental_manuscript_20260911/MANIFEST.json

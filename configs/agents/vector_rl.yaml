@@ -1,0 +1,9 @@
+agent:
+  id: vector_rl
+  algorithm: select_on_validation
+  candidate_algorithms: [dqn, ppo]
+  observation: vector
+  action_space: discrete_frozen_grid
+  checkpoint_every_updates: 10000
+  selection_metric: validation_oracle_regret
+  test_access_during_training: forbidden

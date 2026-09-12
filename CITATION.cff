@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, cite the repository and the associated adaptive visit SSM paper."
+title: "Adaptive Rehab Agent Benchmark"
+type: software
+authors:
+  - family-names: Ye
+    given-names: Dongze
+version: 0.1.0
+date-released: 2026-09-10
+license: MIT
+repository-code: "https://github.com/ywen0511/adaptive-rehab-agent-benchmark"

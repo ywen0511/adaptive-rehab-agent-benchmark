@@ -1,0 +1,260 @@
+{
+  "checks": [
+    {
+      "elapsed_seconds": 1.0941792079247534,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_d06b70a87893/01_locked_offline_install.log",
+      "log_sha256": "a7bf0dbb89a632ce98e068386a32a4d640b1c8de5b9b2fe7d9e2c8ec2c4b73ed",
+      "name": "locked_offline_install",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "elapsed_seconds": 0.02025349996984005,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_d06b70a87893/02_isolated_import_nonproject_cwd.log",
+      "log_sha256": "295a90c3e3822c2f122d0b40c4bf4be3fd2c0da906f94c76ae0a036efa5d4676",
+      "name": "isolated_import_nonproject_cwd",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "elapsed_seconds": 8.836174584110267,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_d06b70a87893/03_code_only_tests.log",
+      "log_sha256": "fe8dc2f3017f5961102eb9044332557d713ba2d3f8204d88b5293ebbfaa11c0d",
+      "name": "code_only_tests",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "elapsed_seconds": 0.047339709009975195,
+      "expected_success": false,
+      "log": ".handoff_checks/portable_d06b70a87893/04_missing_payload_stops.log",
+      "log_sha256": "53569a6ed0bcd10244d3276af013740781cd69c1dce39610f7c2d58ab6d70463",
+      "name": "missing_payload_stops",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "elapsed_seconds": 0.0234902499942109,
+      "expected_success": false,
+      "log": ".handoff_checks/portable_d06b70a87893/05_unlocked_revision_stops.log",
+      "log_sha256": "2634c8f4bd17ed4d96b93702a22fa243062ec3ad6d37f0153987429f227d620f",
+      "name": "unlocked_revision_stops",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "elapsed_seconds": 1.1234702920773998,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_d06b70a87893/06_synthetic_nonproject_cwd.log",
+      "log_sha256": "b5e8c0c8b8936bcc9631182561f1324f568fb637a0e7a4a5903d26a28d5c505d",
+      "name": "synthetic_nonproject_cwd",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "elapsed_seconds": 1.0501745420042425,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_d06b70a87893/07_synthetic_replay_nonproject_cwd.log",
+      "log_sha256": "a4f5dac15e2cff66bb1fe66db0b3cfa23db822e10ce491575ea9fa965040accc",
+      "name": "synthetic_replay_nonproject_cwd",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "elapsed_seconds": 1.3282518329797313,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_d06b70a87893/08_full_input_integrity_nonproject_cwd.log",
+      "log_sha256": "f3d91793d2662dde5bc288ba2d643751876211046da762711c5f87301c43e96e",
+      "name": "full_input_integrity_nonproject_cwd",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "elapsed_seconds": 1.4245152910007164,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_d06b70a87893/09_atlas_nonproject_cwd.log",
+      "log_sha256": "8cda08852ce3b60c83af2a3d49d1b1b48847759ae0b1cb4ba2991c8440b755ae",
+      "name": "atlas_nonproject_cwd",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "elapsed_seconds": 0.897407167009078,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_d06b70a87893/10_atlas_replay_nonproject_cwd.log",
+      "log_sha256": "18907a07720b2205eee0a6b1d50256ff0965ef4ecffcd22f5fd112a8de867d7d",
+      "name": "atlas_replay_nonproject_cwd",
+      "passed": true,
+      "returncode": 0
+    }
+  ],
+  "directory": ".handoff_checks/portable_d06b70a87893",
+  "environment": {
+    "device": "cpu",
+    "git": {
+      "commit": "UNCOMMITTED_NO_GIT",
+      "dirty": true
+    },
+    "gpu_used": false,
+    "llm_api_calls": 0,
+    "machine": "arm64",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "pyarrow": "23.0.1",
+      "pyyaml": "6.0.3"
+    },
+    "platform": "macOS-14.8.3-arm64-arm-64bit",
+    "python": "3.11.16",
+    "source_files": [
+      {
+        "path": "src/rehab_benchmark/__init__.py",
+        "sha256": "5d07decb67cf9f86055acad0bf1fc01734a3000a6403fd4508728ca639528e57"
+      },
+      {
+        "path": "src/rehab_benchmark/__main__.py",
+        "sha256": "449a1bb2f040fee3e8fb4885cdd9f8f2c6715e7001ba626d44eda65d2c4af2f9"
+      },
+      {
+        "path": "src/rehab_benchmark/analytic_headroom.py",
+        "sha256": "f186757d90ea7d2fb736fad6df80606d9a435fecaec741549713559a6fc8d549"
+      },
+      {
+        "path": "src/rehab_benchmark/artifacts.py",
+        "sha256": "61e5def3e12b15bc2973e171bca50b3d537c4c4ead86fe6415a50deebc6209bb"
+      },
+      {
+        "path": "src/rehab_benchmark/cli.py",
+        "sha256": "80c3eee9eaa411c829f30f91644eccbfaa8a746ce88b5f0ee7977fff54ec9744"
+      },
+      {
+        "path": "src/rehab_benchmark/data.py",
+        "sha256": "9392bd274a2432a0d6089b3e0a73f043232670b4f7c13f5e54bbddeecb20b752"
+      },
+      {
+        "path": "src/rehab_benchmark/environment.py",
+        "sha256": "44f24cf0e65c74bb1ce28a1b5d2cc80764bbfe481a912f43fa3755af2d039af6"
+      },
+      {
+        "path": "src/rehab_benchmark/evaluation.py",
+        "sha256": "ce12483f117fbce2fd30ad712bdf6aebf9a754b0ce6b65e0cf6fcfaa0bb57094"
+      },
+      {
+        "path": "src/rehab_benchmark/feasibility.py",
+        "sha256": "f83f781d221a0c59f4150eeafbddb8f38c9a04e09b66891461d012d508d24fc3"
+      },
+      {
+        "path": "src/rehab_benchmark/feasibility_analysis.py",
+        "sha256": "c5e60cc2807e1b02da2004393d711177b84e43ad309fe7a8fcb8fe1e58098caf"
+      },
+      {
+        "path": "src/rehab_benchmark/language_variants.py",
+        "sha256": "bdc06cf06a3f23a6d78ec1e24121b8c6d9c821184f88cee6321b8c84884d6f8e"
+      },
+      {
+        "path": "src/rehab_benchmark/metric_audit.py",
+        "sha256": "604515ae5e67fc4dec455bfc210cafd485d77fd14ee8f5f288570f3d639344a5"
+      },
+      {
+        "path": "src/rehab_benchmark/model.py",
+        "sha256": "75d4cd3ea91191a942d951cd0497524e3285a0e215c7300feebff8d440f6081c"
+      },
+      {
+        "path": "src/rehab_benchmark/night_acceptance.py",
+        "sha256": "3bc3c5ca94f943106577f07bbefa554b53d59b1d71ac193e51c0186fb9ad1097"
+      },
+      {
+        "path": "src/rehab_benchmark/night_atlas.py",
+        "sha256": "34b8cef4d16cc7cba66859a0319332bdeb06e0f81fc641590fb3f49b91291307"
+      },
+      {
+        "path": "src/rehab_benchmark/night_decomposition.py",
+        "sha256": "3291d5cecf88f4396b4647970e9bc1ba7e8f67c71303026852cf50021fd02c52"
+      },
+      {
+        "path": "src/rehab_benchmark/night_language.py",
+        "sha256": "b8b1f7c3d1f730ca619c0fbb1f2aac2846e83334a3c25ba4ea40e4c8c0ed79b6"
+      },
+      {
+        "path": "src/rehab_benchmark/night_portability.py",
+        "sha256": "b9314d5c44f648fa1ced6ad180f49e8a3a221cb56d7a829cf9162c9ea6d088e6"
+      },
+      {
+        "path": "src/rehab_benchmark/night_priors.py",
+        "sha256": "fca992cf7ead419ce1879eef9b5d2092e90a39fec00d258f0267956dac763daa"
+      },
+      {
+        "path": "src/rehab_benchmark/night_resources.py",
+        "sha256": "c634e3d154f4602099ae42a2da667278a92e4179ad4e4ed4f0112da95b7af03f"
+      },
+      {
+        "path": "src/rehab_benchmark/planning.py",
+        "sha256": "2eb9ddd59a7136d1bc0c7bb68c74d0cb5347709a1068b8b3dde58298cb0b68f6"
+      },
+      {
+        "path": "src/rehab_benchmark/policies.py",
+        "sha256": "6596c858cfb07bbba08abdfdc2e3bae35cf278bb9218e1526bc3dd8684a96f64"
+      },
+      {
+        "path": "src/rehab_benchmark/representations.py",
+        "sha256": "3319339597a574cc8cc55090f9bf0b52d6827414cee9015a9ec830b60936c88e"
+      },
+      {
+        "path": "scripts/build_bundle_manifest.py",
+        "sha256": "5dcce1b79747e28dffbc582253a966d239202e970ea0416ec0bb8ed9cf16ffef"
+      },
+      {
+        "path": "scripts/fetch_inputs.py",
+        "sha256": "746382afa6c23fc09d706dbf2c922d542b48b58a7cfeb30b6d01c4130d44bbf4"
+      },
+      {
+        "path": "scripts/night_cpu.py",
+        "sha256": "efd010984b9895b7c3db54a29bab8edaa3f226d200bc524d31a8c8caaef2ad88"
+      },
+      {
+        "path": "scripts/publish_run.py",
+        "sha256": "f2066c75e975b4ba8f9a1f73bbd1c13ea469cd170998b7ddcb0ffc806d6e7db0"
+      },
+      {
+        "path": "scripts/validate_run.py",
+        "sha256": "724841f4941ad498f9f781d2d20e47db50fdf66ce313c95fc9cd56eb9f93e0f8"
+      },
+      {
+        "path": "scripts/verify_bundle.py",
+        "sha256": "5d99e6738462bb179a51c1913f19f8e9c266fd907759133ff4ed65d87a1793c8"
+      },
+      {
+        "path": "schemas/action.schema.json",
+        "sha256": "5ef36d3548771a871e0974f40dad9c9408d89c142bc7794936af1693eec904ef"
+      },
+      {
+        "path": "schemas/language_observation.schema.json",
+        "sha256": "dcc4f0c272e5389516272118c2e38b051eae6714a6adac286c4dbfcddf78ba68"
+      },
+      {
+        "path": "schemas/metrics.schema.json",
+        "sha256": "0e3f704d9a536def3e40b561aa5cd3a07a674e07fafc1b3d5fd8c19819939368"
+      },
+      {
+        "path": "schemas/run_manifest.schema.json",
+        "sha256": "7a45c89c1c7addc107fa923e7300f14554e4ac6b8e43c8c50a43ae631d1e3a92"
+      },
+      {
+        "path": "schemas/vector_observation.schema.json",
+        "sha256": "a363ec89ebe7e2f76740da42bf0c486bc18c5d0a62601a0d8b7ac63ae92d67f2"
+      }
+    ],
+    "source_tree_sha256": "7a6a654287ed1a7b176b6aa3e311e97a64c7474a6039cb6b585ce6ea3b8f993e",
+    "uv_lock_sha256": "a30227621ee46892f7b70c954efe59d454748cf88519d1217119eab513fb13e9"
+  },
+  "not_linux_or_remote_validation": true,
+  "original_lock_sha256": "a30227621ee46892f7b70c954efe59d454748cf88519d1217119eab513fb13e9",
+  "portable_lock_sha256": "a30227621ee46892f7b70c954efe59d454748cf88519d1217119eab513fb13e9",
+  "publication_performed": false,
+  "scope": "same_machine_macos_copied_checkout_cached_dependencies",
+  "status": "passed"
+}

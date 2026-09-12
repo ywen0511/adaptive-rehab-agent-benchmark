@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/adaptive-rehab/action.schema.json",
+  "title": "Rehabilitation agent action",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["normalized_dose"],
+  "properties": {
+    "normalized_dose": {"type": "number", "minimum": 0},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "rationale": {"type": ["string", "null"], "maxLength": 4000}
+  }
+}

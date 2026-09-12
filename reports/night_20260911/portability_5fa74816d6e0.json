@@ -1,0 +1,494 @@
+{
+  "checks": [
+    {
+      "command": [
+        "/private/tmp/rehab-build-tools.KLUZJ3/bin/uv",
+        "sync",
+        "--offline",
+        "--locked",
+        "--all-groups",
+        "--python",
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.venv/bin/python"
+      ],
+      "elapsed_seconds": 1.0701237090397626,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/01_locked_offline_install.log",
+      "log_sha256": "59aad836fa324128152a7b6658f2246c4fb6e6287ab0f2bdb4e143cbda44de8d",
+      "name": "locked_offline_install",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": false
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/python",
+        "-I",
+        "-c",
+        "from pathlib import Path; import sys, rehab_benchmark; p=Path(rehab_benchmark.__file__).resolve(); assert Path(sys.prefix).parent in p.parents, (sys.prefix,p); print('ISOLATED_IMPORT_PASS',sys.prefix,p)"
+      ],
+      "elapsed_seconds": 0.02311750000808388,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/02_isolated_import_nonproject_cwd.log",
+      "log_sha256": "ff5bc2f213a52965f115acd03f398a58c4301075d7495c60130c62012dc4b1c7",
+      "name": "isolated_import_nonproject_cwd",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": false
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/python",
+        "-m",
+        "pytest",
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/tests",
+        "-q",
+        "--basetemp",
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/pytest_code_only"
+      ],
+      "elapsed_seconds": 5.192754541989416,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/03_code_only_tests.log",
+      "log_sha256": "bec8f0cdb02e90666f770d26f856b7b1fdb3916b3d0c23ebcd957f84d84ba7ae",
+      "name": "code_only_tests",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/rehab-verify"
+      ],
+      "elapsed_seconds": 0.05172370793297887,
+      "expected_error": "BUNDLE VERIFICATION FAILED",
+      "expected_success": false,
+      "log": ".handoff_checks/portable_5fa74816d6e0/04_missing_payload_stops.log",
+      "log_sha256": "b21cfa605576bdfcfc8ed77a4f44b517082c251a24c7fbb4a345167f74aad3a4",
+      "name": "missing_payload_stops",
+      "passed": true,
+      "returncode": 1,
+      "rss_guard_wrapper": true
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/python",
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/scripts/fetch_inputs.py"
+      ],
+      "elapsed_seconds": 0.026454915991052985,
+      "expected_error": "full immutable 40-character commit SHA",
+      "expected_success": false,
+      "log": ".handoff_checks/portable_5fa74816d6e0/05_unlocked_revision_stops.log",
+      "log_sha256": "2634c8f4bd17ed4d96b93702a22fa243062ec3ad6d37f0153987429f227d620f",
+      "name": "unlocked_revision_stops",
+      "passed": true,
+      "returncode": 1,
+      "rss_guard_wrapper": true
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/rehab-eval",
+        "--config",
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/configs/experiments/cpu_smoke.json"
+      ],
+      "elapsed_seconds": 1.1219949170481414,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/06_synthetic_nonproject_cwd.log",
+      "log_sha256": "e54555ba30a22a21d2977899bed9331140c110ff8f87f3e605590c5f3af52373",
+      "name": "synthetic_nonproject_cwd",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/rehab-replay",
+        "--run-dir",
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/outputs/runs/20260911T085110Z_cpu_smoke_v1_f3916515"
+      ],
+      "elapsed_seconds": 1.055321375024505,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/07_synthetic_replay_nonproject_cwd.log",
+      "log_sha256": "a4f5dac15e2cff66bb1fe66db0b3cfa23db822e10ce491575ea9fa965040accc",
+      "name": "synthetic_replay_nonproject_cwd",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/rehab-verify"
+      ],
+      "elapsed_seconds": 1.3667525829514489,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/08_full_input_integrity_nonproject_cwd.log",
+      "log_sha256": "f3d91793d2662dde5bc288ba2d643751876211046da762711c5f87301c43e96e",
+      "name": "full_input_integrity_nonproject_cwd",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/rehab-eval",
+        "--config",
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/configs/experiments/cpu_atlas_diagnostic.json"
+      ],
+      "elapsed_seconds": 1.4243540419265628,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/09_atlas_nonproject_cwd.log",
+      "log_sha256": "d7d1cbd0531d0b4af5dc809e1e1aedf6d512ddcceaba4017c3e80086c393b2c3",
+      "name": "atlas_nonproject_cwd",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/rehab-replay",
+        "--run-dir",
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/outputs/runs/20260911T085115Z_cpu_atlas_diagnostic_v1_d6523dce"
+      ],
+      "elapsed_seconds": 0.9101463329279795,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/10_atlas_replay_nonproject_cwd.log",
+      "log_sha256": "18907a07720b2205eee0a6b1d50256ff0965ef4ecffcd22f5fd112a8de867d7d",
+      "name": "atlas_replay_nonproject_cwd",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/python",
+        "-m",
+        "rehab_benchmark.night_atlas"
+      ],
+      "elapsed_seconds": 7.892071082955226,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/11_night_atlas_independent_reproduction.log",
+      "log_sha256": "2ee382ab27b61b639c98f1df12365d83284c33d29e94fa7a20d86e8e6c8d5325",
+      "name": "night_atlas_independent_reproduction",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "artifact": "results.json",
+      "name": "atlas_bitwise_output_match",
+      "passed": true,
+      "sha256": "7e66186240d1cc0b5412bf8a48ae58afeecf5c7cd82a7f86b5f93d6fb6409403"
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/python",
+        "-m",
+        "rehab_benchmark.night_replay"
+      ],
+      "elapsed_seconds": 6.197783208917826,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/12_night_atlas_independent_replay.log",
+      "log_sha256": "ee90844a556047b6687cd429ab43dec955840c0364c7c58f65dfb85d1e02de9b",
+      "name": "night_atlas_independent_replay",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/python",
+        "-m",
+        "rehab_benchmark.night_priors"
+      ],
+      "elapsed_seconds": 8.900582208065316,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/13_night_priors_independent_reproduction.log",
+      "log_sha256": "b853864191bd7d5214abf69fed87755019cf5ee45e66d965f4065c18bd0d7ba2",
+      "name": "night_priors_independent_reproduction",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "artifact": "trajectories.jsonl",
+      "name": "priors_bitwise_output_match",
+      "passed": true,
+      "sha256": "4afa2bd476ecda4973c0db4d2539a43201e7665262f169f7af79e7689ce52d02"
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/python",
+        "-m",
+        "rehab_benchmark.night_replay"
+      ],
+      "elapsed_seconds": 9.496584250009619,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/14_night_priors_independent_replay.log",
+      "log_sha256": "bec034e937c3fa0ae5891d995ccc02af45da6c53d29f4b2e92fea7680ac8fef8",
+      "name": "night_priors_independent_replay",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/python",
+        "-m",
+        "rehab_benchmark.night_language"
+      ],
+      "elapsed_seconds": 2.1431188338901848,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/15_night_language_independent_reproduction.log",
+      "log_sha256": "ff3561f70b86c7b8d67f8d20291255f531f861775466b400f45aad5c06902900",
+      "name": "night_language_independent_reproduction",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "artifact": "materials.jsonl",
+      "name": "language_bitwise_output_match",
+      "passed": true,
+      "sha256": "f188964678198fcb73417f0a28f6fafa39c883c75707b61b60ebd93e2cca3a7d"
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/python",
+        "-m",
+        "rehab_benchmark.night_replay"
+      ],
+      "elapsed_seconds": 1.3569960419554263,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/16_night_language_independent_replay.log",
+      "log_sha256": "56e2268cab34b4d343c9634b85a4f8eb89af96e1691de57ccc6a96e20d60d29d",
+      "name": "night_language_independent_replay",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/python",
+        "-m",
+        "rehab_benchmark.night_decomposition"
+      ],
+      "elapsed_seconds": 1.9046753749717027,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/17_night_decomposition_independent_reproduction.log",
+      "log_sha256": "68786073034ce47d10797232145d9d2bcd371e9447af8dfe854311cf081dcebe",
+      "name": "night_decomposition_independent_reproduction",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    },
+    {
+      "artifact": "results.json",
+      "name": "decomposition_bitwise_output_match",
+      "passed": true,
+      "sha256": "0f382d51b60f6cd4361b7aae409dab44057abe7dae5d316f3ef9e6f2f824ee35"
+    },
+    {
+      "command": [
+        "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/portable_5fa74816d6e0/checkout/.venv/bin/python",
+        "-m",
+        "rehab_benchmark.night_replay"
+      ],
+      "elapsed_seconds": 1.7527109999209642,
+      "expected_error": null,
+      "expected_success": true,
+      "log": ".handoff_checks/portable_5fa74816d6e0/18_night_decomposition_independent_replay.log",
+      "log_sha256": "f49c111790e319fbba634d3a73bcf97fdb68d5c3ad7a45c4effc65f5e033ea61",
+      "name": "night_decomposition_independent_replay",
+      "passed": true,
+      "returncode": 0,
+      "rss_guard_wrapper": true
+    }
+  ],
+  "directory": ".handoff_checks/portable_5fa74816d6e0",
+  "environment": {
+    "device": "cpu",
+    "git": {
+      "commit": "UNCOMMITTED_NO_GIT",
+      "dirty": true
+    },
+    "gpu_used": false,
+    "llm_api_calls": 0,
+    "machine": "arm64",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "pyarrow": "23.0.1",
+      "pyyaml": "6.0.3"
+    },
+    "platform": "macOS-14.8.3-arm64-arm-64bit",
+    "python": "3.11.16",
+    "source_files": [
+      {
+        "path": "src/rehab_benchmark/__init__.py",
+        "sha256": "5d07decb67cf9f86055acad0bf1fc01734a3000a6403fd4508728ca639528e57"
+      },
+      {
+        "path": "src/rehab_benchmark/__main__.py",
+        "sha256": "449a1bb2f040fee3e8fb4885cdd9f8f2c6715e7001ba626d44eda65d2c4af2f9"
+      },
+      {
+        "path": "src/rehab_benchmark/analytic_headroom.py",
+        "sha256": "f186757d90ea7d2fb736fad6df80606d9a435fecaec741549713559a6fc8d549"
+      },
+      {
+        "path": "src/rehab_benchmark/artifacts.py",
+        "sha256": "61e5def3e12b15bc2973e171bca50b3d537c4c4ead86fe6415a50deebc6209bb"
+      },
+      {
+        "path": "src/rehab_benchmark/cli.py",
+        "sha256": "80c3eee9eaa411c829f30f91644eccbfaa8a746ce88b5f0ee7977fff54ec9744"
+      },
+      {
+        "path": "src/rehab_benchmark/data.py",
+        "sha256": "9392bd274a2432a0d6089b3e0a73f043232670b4f7c13f5e54bbddeecb20b752"
+      },
+      {
+        "path": "src/rehab_benchmark/environment.py",
+        "sha256": "44f24cf0e65c74bb1ce28a1b5d2cc80764bbfe481a912f43fa3755af2d039af6"
+      },
+      {
+        "path": "src/rehab_benchmark/evaluation.py",
+        "sha256": "ce12483f117fbce2fd30ad712bdf6aebf9a754b0ce6b65e0cf6fcfaa0bb57094"
+      },
+      {
+        "path": "src/rehab_benchmark/feasibility.py",
+        "sha256": "f83f781d221a0c59f4150eeafbddb8f38c9a04e09b66891461d012d508d24fc3"
+      },
+      {
+        "path": "src/rehab_benchmark/feasibility_analysis.py",
+        "sha256": "c5e60cc2807e1b02da2004393d711177b84e43ad309fe7a8fcb8fe1e58098caf"
+      },
+      {
+        "path": "src/rehab_benchmark/language_variants.py",
+        "sha256": "bdc06cf06a3f23a6d78ec1e24121b8c6d9c821184f88cee6321b8c84884d6f8e"
+      },
+      {
+        "path": "src/rehab_benchmark/metric_audit.py",
+        "sha256": "604515ae5e67fc4dec455bfc210cafd485d77fd14ee8f5f288570f3d639344a5"
+      },
+      {
+        "path": "src/rehab_benchmark/model.py",
+        "sha256": "75d4cd3ea91191a942d951cd0497524e3285a0e215c7300feebff8d440f6081c"
+      },
+      {
+        "path": "src/rehab_benchmark/night_acceptance.py",
+        "sha256": "3bc3c5ca94f943106577f07bbefa554b53d59b1d71ac193e51c0186fb9ad1097"
+      },
+      {
+        "path": "src/rehab_benchmark/night_atlas.py",
+        "sha256": "d5022b91dcc6c63e3b3b50ad7de91a1b219e2a529d0eaa29f28f3b90b009c7f2"
+      },
+      {
+        "path": "src/rehab_benchmark/night_decomposition.py",
+        "sha256": "3291d5cecf88f4396b4647970e9bc1ba7e8f67c71303026852cf50021fd02c52"
+      },
+      {
+        "path": "src/rehab_benchmark/night_language.py",
+        "sha256": "0a6760529ae8dc33b8d2f3e234f165ecfb6498d59488abc64cf43c0e205734d9"
+      },
+      {
+        "path": "src/rehab_benchmark/night_portability.py",
+        "sha256": "f8959383f8b5f3a3cd18fd911b87850b203ec8805bb68c614a2f9abd52dc6faa"
+      },
+      {
+        "path": "src/rehab_benchmark/night_priors.py",
+        "sha256": "673fab125c457806b6e94b230db74a9c29750452cc6f457ace8f2c09c68997d4"
+      },
+      {
+        "path": "src/rehab_benchmark/night_replay.py",
+        "sha256": "4193abb7b42e10bce4989c6ea313d759f007d66719668a1f7e17177badb0eedc"
+      },
+      {
+        "path": "src/rehab_benchmark/night_resources.py",
+        "sha256": "a9b138f581c5209bc0559ae1292f2926120c669b0017617da4da60848509e679"
+      },
+      {
+        "path": "src/rehab_benchmark/night_summary.py",
+        "sha256": "36a77f5d0c6ff04d7c7e3fdc621033c9c540e70154b0d054910a19295052ee7a"
+      },
+      {
+        "path": "src/rehab_benchmark/planning.py",
+        "sha256": "2eb9ddd59a7136d1bc0c7bb68c74d0cb5347709a1068b8b3dde58298cb0b68f6"
+      },
+      {
+        "path": "src/rehab_benchmark/policies.py",
+        "sha256": "eba5945274dde9b082f264c16cd95459484181e9c37149f68527d7a3dd33d2c9"
+      },
+      {
+        "path": "src/rehab_benchmark/representations.py",
+        "sha256": "3319339597a574cc8cc55090f9bf0b52d6827414cee9015a9ec830b60936c88e"
+      },
+      {
+        "path": "scripts/build_bundle_manifest.py",
+        "sha256": "5dcce1b79747e28dffbc582253a966d239202e970ea0416ec0bb8ed9cf16ffef"
+      },
+      {
+        "path": "scripts/fetch_inputs.py",
+        "sha256": "746382afa6c23fc09d706dbf2c922d542b48b58a7cfeb30b6d01c4130d44bbf4"
+      },
+      {
+        "path": "scripts/night_cpu.py",
+        "sha256": "2e47f6d9a84b828cf2ec161c8ac92c4851c186f2472cbab0be3ae5eed6edffdb"
+      },
+      {
+        "path": "scripts/publish_run.py",
+        "sha256": "f2066c75e975b4ba8f9a1f73bbd1c13ea469cd170998b7ddcb0ffc806d6e7db0"
+      },
+      {
+        "path": "scripts/validate_run.py",
+        "sha256": "724841f4941ad498f9f781d2d20e47db50fdf66ce313c95fc9cd56eb9f93e0f8"
+      },
+      {
+        "path": "scripts/verify_bundle.py",
+        "sha256": "5d99e6738462bb179a51c1913f19f8e9c266fd907759133ff4ed65d87a1793c8"
+      },
+      {
+        "path": "schemas/action.schema.json",
+        "sha256": "5ef36d3548771a871e0974f40dad9c9408d89c142bc7794936af1693eec904ef"
+      },
+      {
+        "path": "schemas/language_observation.schema.json",
+        "sha256": "dcc4f0c272e5389516272118c2e38b051eae6714a6adac286c4dbfcddf78ba68"
+      },
+      {
+        "path": "schemas/metrics.schema.json",
+        "sha256": "0e3f704d9a536def3e40b561aa5cd3a07a674e07fafc1b3d5fd8c19819939368"
+      },
+      {
+        "path": "schemas/run_manifest.schema.json",
+        "sha256": "7a45c89c1c7addc107fa923e7300f14554e4ac6b8e43c8c50a43ae631d1e3a92"
+      },
+      {
+        "path": "schemas/vector_observation.schema.json",
+        "sha256": "a363ec89ebe7e2f76740da42bf0c486bc18c5d0a62601a0d8b7ac63ae92d67f2"
+      }
+    ],
+    "source_tree_sha256": "88848fd9121921ecfc3bc4222da2faa23a0ef753249a1569ab73d5feb3ccc0e2",
+    "uv_lock_sha256": "a30227621ee46892f7b70c954efe59d454748cf88519d1217119eab513fb13e9"
+  },
+  "not_linux_or_remote_validation": true,
+  "original_lock_sha256": "a30227621ee46892f7b70c954efe59d454748cf88519d1217119eab513fb13e9",
+  "portable_lock_sha256": "a30227621ee46892f7b70c954efe59d454748cf88519d1217119eab513fb13e9",
+  "publication_performed": false,
+  "scope": "same_machine_macos_copied_checkout_cached_dependencies",
+  "status": "passed"
+}

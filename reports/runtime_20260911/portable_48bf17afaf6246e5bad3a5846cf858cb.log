@@ -1,0 +1,56 @@
+{
+  "checkout": ".handoff_checks/delivery_5cb5fe11282c/checkout",
+  "checks": [
+    {
+      "name": "install",
+      "returncode": 0,
+      "log": ".handoff_checks/delivery_5cb5fe11282c/install.log"
+    },
+    {
+      "name": "import",
+      "returncode": 0,
+      "log": ".handoff_checks/delivery_5cb5fe11282c/import.log"
+    },
+    {
+      "name": "missing_inputs",
+      "returncode": 1,
+      "log": ".handoff_checks/delivery_5cb5fe11282c/missing_inputs.log"
+    },
+    {
+      "name": "missing_revision",
+      "returncode": 1,
+      "log": ".handoff_checks/delivery_5cb5fe11282c/missing_revision.log"
+    },
+    {
+      "name": "status",
+      "returncode": 0,
+      "log": ".handoff_checks/delivery_5cb5fe11282c/status.log"
+    },
+    {
+      "name": "synthetic",
+      "returncode": 0,
+      "log": ".handoff_checks/delivery_5cb5fe11282c/synthetic.log"
+    },
+    {
+      "name": "runtime_demo",
+      "returncode": 0,
+      "log": ".handoff_checks/delivery_5cb5fe11282c/runtime_demo.log"
+    },
+    {
+      "name": "runtime_replay",
+      "returncode": 0,
+      "log": ".handoff_checks/delivery_5cb5fe11282c/runtime_replay.log"
+    }
+  ],
+  "limitations": "same Mac/interpreter/public package cache; no remote retrieval",
+  "status": "passed",
+  "byte_identical_files": [
+    "probes.jsonl",
+    "trajectories.jsonl",
+    "raw_events.jsonl",
+    "metrics.json",
+    "worlds.json",
+    "fake_accounting.json",
+    "request_plan.json"
+  ]
+}

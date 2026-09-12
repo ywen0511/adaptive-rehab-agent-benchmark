@@ -1,0 +1,153 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/reports/night_20260911/evidence_f9e62f9144f3
+{
+  "source_runs": {
+    "atlas": {
+      "path": "outputs/runs/20260911T081602Z_night_atlas_1426ff02",
+      "manifest_sha256": "1a75e35e890dc49f52254b6df8032063b10a7a874b6b06828bf43ddf296a08ad"
+    },
+    "priors": {
+      "path": "outputs/runs/20260911T081855Z_night_priors_6a05942f",
+      "manifest_sha256": "bb3fdb9fbc1c4436b588857e99fbcf21d741ecdecb36ae148fcd2a4bd6429e59"
+    },
+    "language": {
+      "path": "outputs/runs/20260911T082058Z_night_language_028d8b74",
+      "manifest_sha256": "c9c76d11e6ffbbee3130bcb88d88deeb3e3ec3dc32504c9082a44d843f481dee"
+    },
+    "decomposition": {
+      "path": "outputs/runs/20260911T082351Z_night_decomposition_d7eb972e",
+      "manifest_sha256": "f6758a6baf42f99e2ccb100f9ca7e89486c47a74df31be76fd77a9c76c6c82ab"
+    }
+  },
+  "coverage": {
+    "selected_patients": 240,
+    "selected_episodes": 240,
+    "occupied_eligible_cross_strata": 240,
+    "uncovered_occupied_strata": 0,
+    "possible_cross_strata": 240,
+    "empty_cross_strata": 0,
+    "per_task_selected_counts": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "eligible_visits_quantiles": {
+      "0.0": 25.0,
+      "0.25": 32.0,
+      "0.5": 46.0,
+      "0.75": 83.0,
+      "0.9": 179.0,
+      "0.95": 279.0,
+      "1.0": 1529.0
+    },
+    "selected_visits_quantiles": {
+      "0.0": 25.0,
+      "0.25": 32.0,
+      "0.5": 48.0,
+      "0.75": 75.25,
+      "0.9": 126.39999999999998,
+      "0.95": 223.04999999999998,
+      "1.0": 670.0
+    }
+  },
+  "atlas_related_case_descriptives_not_independent_samples": {
+    "n": 6480,
+    "above_001": 278,
+    "above_005": 0,
+    "headroom_quantiles": {
+      "0.0": 0.0,
+      "0.25": 0.0003745300523239903,
+      "0.5": 0.0013192501064429873,
+      "0.75": 0.003173093773985794,
+      "0.9": 0.006368098849301012,
+      "0.95": 0.00944997710296422,
+      "1.0": 0.03509278422936246
+    },
+    "direct_share_quantiles": {
+      "0.0": 0.7394781818475875,
+      "0.25": 0.920948709081718,
+      "0.5": 0.947500034518467,
+      "0.75": 0.9662647645607703,
+      "0.9": 0.9774389452438272,
+      "0.95": 0.982404047392094,
+      "1.0": 0.9948157750419544
+    },
+    "by_grid": {
+      "coarse": {
+        "size": 2160,
+        "mean": 0.004206449151642768,
+        "median": 0.002757998546209506,
+        "max": 0.03509278422936246
+      },
+      "fine": {
+        "size": 2160,
+        "mean": 0.001174034698660629,
+        "median": 0.0007529301818560707,
+        "max": 0.012199438946915109
+      },
+      "standard": {
+        "size": 2160,
+        "mean": 0.002211487907954269,
+        "median": 0.0014198825413010985,
+        "max": 0.020753378698997516
+      }
+    },
+    "tiny_denominator": 424,
+    "balanced_front_worse_than_uniform_cases": 129,
+    "balanced_front_regret_quantiles": {
+      "0.0": -4.440892098500626e-16,
+      "0.25": 0.0,
+      "0.5": 8.133590093328813e-06,
+      "0.75": 0.0006566167984510957,
+      "0.9": 0.001722417300199919,
+      "0.95": 0.0024398116422272628,
+      "1.0": 0.011396245399691196
+    },
+    "balanced_front_above_001": 1,
+    "balanced_front_regret_max_by_grid": {
+      "coarse": 0.011396245399691196,
+      "fine": 0.007058034047263795,
+      "standard": 0.007445944520327319
+    }
+  },
+  "prior": {
+    "conditions": 24,
+    "positive_feedback_conditions": 15,
+    "negative_feedback_conditions": 1,
+    "zero_feedback_conditions": 8,
+    "prediction_improves_but_no_decision_gain": [
+      "in_support_skewed_positive_n2.0_deterministic",
+      "in_support_skewed_positive_n2.0_stationary_ou",
+      "narrow_support_skewed_positive_n2.0_deterministic",
+      "narrow_support_skewed_positive_n2.0_stationary_ou",
+      "narrow_support_uniform_n2.0_deterministic",
+      "offset_truth_skewed_positive_n2.0_deterministic",
+      "offset_truth_skewed_positive_n2.0_stationary_ou"
+    ],
+    "failed_requests": 0,
+    "fallbacks": 0,
+    "exceptions": 0,
+    "transitions": 24192,
+    "uncertainty_unit": "four paired noise seeds conditional on three fixed synthetic profiles/schedules"
+  }
+}

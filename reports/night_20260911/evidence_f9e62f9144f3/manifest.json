@@ -1,0 +1,58 @@
+{
+  "files": [
+    {
+      "path": "coverage_strata.csv",
+      "remote_repo": null,
+      "remote_revision": null,
+      "sha256": "b4e212153c1e7b0538f3d69c96612c73f87832da131da5a3cfa5bbe572a2dce5",
+      "size_bytes": 5984
+    },
+    {
+      "path": "exploratory_strong_baseline_per_world_seed.csv",
+      "remote_repo": null,
+      "remote_revision": null,
+      "sha256": "fc4dc0a018a36f4867dd72099c8dfe6b66a78aeccd19f881fc9d63a15e786020",
+      "size_bytes": 90744
+    },
+    {
+      "path": "exploratory_strong_baseline_summary.csv",
+      "remote_repo": null,
+      "remote_revision": null,
+      "sha256": "b34bdfaadee357a5d3e47d0b4264f584f34b24a08505f5a151b8d80c198b2982",
+      "size_bytes": 3213
+    },
+    {
+      "path": "prior_seed_means.csv",
+      "remote_repo": null,
+      "remote_revision": null,
+      "sha256": "80df7a3cbc2a1a28ff5c6480ba98ac6684f15e7e0bf6a553f79d3584b49bd07d",
+      "size_bytes": 11373
+    },
+    {
+      "path": "summary.json",
+      "remote_repo": null,
+      "remote_revision": null,
+      "sha256": "d9d17d6819111c5d7ba237a5a19cb796cae85599103ed4821a9c51a4efb0d19d",
+      "size_bytes": 4163
+    }
+  ],
+  "source_runs": {
+    "atlas": {
+      "manifest_sha256": "1a75e35e890dc49f52254b6df8032063b10a7a874b6b06828bf43ddf296a08ad",
+      "path": "outputs/runs/20260911T081602Z_night_atlas_1426ff02"
+    },
+    "decomposition": {
+      "manifest_sha256": "f6758a6baf42f99e2ccb100f9ca7e89486c47a74df31be76fd77a9c76c6c82ab",
+      "path": "outputs/runs/20260911T082351Z_night_decomposition_d7eb972e"
+    },
+    "language": {
+      "manifest_sha256": "c9c76d11e6ffbbee3130bcb88d88deeb3e3ec3dc32504c9082a44d843f481dee",
+      "path": "outputs/runs/20260911T082058Z_night_language_028d8b74"
+    },
+    "priors": {
+      "manifest_sha256": "bb3fdb9fbc1c4436b588857e99fbcf21d741ecdecb36ae148fcd2a4bd6429e59",
+      "path": "outputs/runs/20260911T081855Z_night_priors_6a05942f"
+    }
+  },
+  "status": "complete_local_unpublished"
+}

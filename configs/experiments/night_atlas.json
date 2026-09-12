@@ -1,0 +1,46 @@
+{
+  "budget_multipliers": [
+    0.6,
+    1.0,
+    1.4
+  ],
+  "dose_unit": 0.05,
+  "fit_seed": 101,
+  "grids": {
+    "coarse": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "fine": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "standard": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ]
+  },
+  "horizons": [
+    16,
+    32,
+    64
+  ],
+  "max_dp_operations": 2000000000,
+  "max_runtime_seconds": 600,
+  "memory_limit_mib": 2048,
+  "per_case_dp_operations": 2000000,
+  "per_task": 12,
+  "selection": "task_x_rank_length3_gap2_kappa_tau_over_D2_patient_preferred_sha256_v1",
+  "version": "night_atlas_v1"
+}

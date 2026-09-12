@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/adaptive-rehab/language-observation.schema.json",
+  "title": "Language observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "track", "text", "template_version"],
+  "properties": {
+    "schema_version": {"const": "language_observation_v1"},
+    "track": {"enum": ["A_information_parity", "B_realistic_stress"]},
+    "text": {"type": "string", "minLength": 1},
+    "template_version": {"type": "string", "minLength": 1},
+    "render_seed": {"type": ["integer", "null"], "minimum": 0},
+    "corruptions": {"type": "array", "items": {"type": "string"}},
+    "canonical_record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

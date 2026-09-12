@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/adaptive-rehab/vector-observation.schema.json",
+  "title": "Vector observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "values", "feature_names", "padding_mask", "action_mask"],
+  "properties": {
+    "schema_version": {"const": "vector_observation_v1"},
+    "values": {"type": "array", "items": {"type": "number"}},
+    "feature_names": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "padding_mask": {"type": "array", "items": {"type": "boolean"}},
+    "action_mask": {"type": "array", "items": {"type": "boolean"}},
+    "canonical_record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

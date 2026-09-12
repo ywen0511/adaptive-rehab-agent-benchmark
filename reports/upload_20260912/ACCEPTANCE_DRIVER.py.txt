@@ -1,0 +1,109 @@
+"""Validate an actual private remote clone; credentials remain in memory only."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import resource
+import subprocess
+import sys
+import threading
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+CLONE = ROOT / ".handoff_checks/github_received_20260912"
+REPORT = ROOT / "reports/upload_20260912"
+started = time.monotonic()
+
+
+def monitor():
+    while True:
+        if time.monotonic() - started > 1800 or resource.getrusage(resource.RUSAGE_SELF).ru_maxrss > 1280 * 1024**2:
+            os._exit(137)
+        time.sleep(1)
+
+
+def main():
+    threading.Thread(target=monitor, daemon=True).start()
+    receipt_path = REPORT / "remote_clone_acceptance.json"
+    if receipt_path.exists():
+        raise ValueError("Acceptance receipt exists; inspect before rerun")
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=CLONE, text=True).strip()
+    receipt = {"status": "started", "github_commit": commit, "checks": [],
+               "limitations": "same Mac; public package cache and owner-approved authentication; no Linux/GPU/LLM acceptance"}
+    def save():
+        temp = receipt_path.with_suffix(".tmp")
+        temp.write_text(json.dumps(receipt, indent=2)+"\n")
+        temp.replace(receipt_path)
+    save()
+    try:
+        from huggingface_hub import get_token, snapshot_download
+        env = dict(os.environ)
+        env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1",
+                   HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_PROGRESS_BARS="1",
+                   HF_XET_HIGH_PERFORMANCE="0", HF_XET_NUM_CONCURRENT_RANGE_GETS="2",
+                   TMPDIR=str(ROOT / ".handoff_checks"))
+        token = get_token()
+        if not token:
+            raise ValueError("Official authentication missing")
+        env["HF_TOKEN"] = token
+        python = str(CLONE / ".venv/bin/python")
+        def command(name, args, timeout=120):
+            log = REPORT / ("accept_" + name + ".log")
+            if args[:2] == [python, "-I"] and args[2] != "-c":
+                runner = (
+                    "import os, resource, runpy, sys, threading, time; "
+                    "exec('def guard():\\n while True:\\n  if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss > 1280*1024**2: os._exit(137)\\n  time.sleep(.1)'); "
+                    "threading.Thread(target=guard,daemon=True).start(); "
+                    "sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name='__main__')"
+                )
+                args = [python, "-I", "-c", runner, *args[2:]]
+            with log.open("x") as out:
+                result = subprocess.run(args, cwd=ROOT / ".handoff_checks", env=env,
+                                        stdout=out, stderr=subprocess.STDOUT, timeout=timeout)
+            receipt["checks"].append({"name": name, "returncode": result.returncode, "log": log.relative_to(ROOT).as_posix()})
+            save()
+            if result.returncode:
+                raise ValueError("Acceptance command failed")
+            print("PASSED " + name, flush=True)
+        command("isolated_import", [python,"-I","-c",
+            "import sys; from pathlib import Path; from rehab_benchmark.data import ROOT; "
+            "assert ROOT==Path(sys.argv[1]); assert Path(sys.prefix)==ROOT/'.venv'; print(sys.version); print(ROOT)", str(CLONE)])
+        command("status", [python,"-I",str(CLONE/"scripts/prepare_delivery.py"),"status"])
+        command("preflight", [python,"-I",str(CLONE/"scripts/runtime_workflow.py"),"preflight"])
+        command("fetch_inputs", [python,"-I",str(CLONE/"scripts/fetch_inputs.py")], timeout=1200)
+        command("verify_inputs", [python,"-I",str(CLONE/"scripts/verify_bundle.py")])
+        run_receipt = json.loads((CLONE/"reports/upload_20260912/runs_receipt.json").read_text())
+        if run_receipt["status"] != "verified_remote":
+            raise ValueError("Unverified run revision in clone")
+        prefix = "runs/20260911_runtime_workflow_demo_v1/"
+        files = [r for r in run_receipt["files"] if r["path"].startswith(prefix)]
+        if not files:
+            raise ValueError("Runtime fixture missing")
+        snapshot_download(run_receipt["repo_id"], repo_type="dataset", revision=run_receipt["remote_revision"],
+                          token=token, allow_patterns=[r["path"] for r in files],
+                          local_dir=CLONE/"outputs", max_workers=2, force_download=True)
+        for row in files:
+            p = CLONE/"outputs"/row["path"]
+            if p.stat().st_size!=row["size_bytes"] or hashlib.sha256(p.read_bytes()).hexdigest()!=row["sha256"]:
+                raise ValueError("Runtime download hash mismatch")
+        receipt["runtime_files_verified"] = len(files)
+        command("runtime_replay", [python,"-I",str(CLONE/"scripts/runtime_workflow.py"),"replay",
+                                   "--run-dir",str(CLONE/"outputs"/prefix)])
+        receipt.update(status="passed", input_revision=json.loads((CLONE/"configs/remotes.json").read_text())["hugging_face"]["input_dataset"]["revision"],
+                       run_revision=run_receipt["remote_revision"], new_model_calls=0)
+    except BaseException as error:
+        receipt.update(status="failed", failure_type=type(error).__name__)
+        raise
+    finally:
+        receipt["elapsed_seconds"] = time.monotonic()-started
+        receipt["peak_parent_rss_mib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024**2
+        receipt["peak_child_rss_mib"] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss/1024**2
+        save()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:
+        print("ACCEPTANCE STOPPED: " + type(error).__name__ + "; preserved logs", flush=True)
+        raise SystemExit(1) from None

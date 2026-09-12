@@ -1,0 +1,349 @@
+EEEEEEE...E..EEEEEEEEE............................................EEEE.. [ 74%]
+....................E....                                                [100%]
+==================================== ERRORS ====================================
+_________________ ERROR at setup of test_no_network_end_to_end _________________
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+__ ERROR at setup of test_unsafe_configs_rejected_before_writes[device-cuda] ___
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+__ ERROR at setup of test_unsafe_configs_rejected_before_writes[publish-True] __
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_unsafe_configs_rejected_before_writes[allow_network-True] _
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_unsafe_configs_rejected_before_writes[episodes-1000] __
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+___ ERROR at setup of test_unsafe_configs_rejected_before_writes[mode-full] ____
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+__ ERROR at setup of test_unsafe_configs_rejected_before_writes[seeds-value5] __
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+___________ ERROR at setup of test_degenerate_normalization_is_null ____________
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_____ ERROR at setup of test_invalid_policy_response_fallback_is_retained ______
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+___ ERROR at setup of test_synthetic_run_does_not_require_reference_payload ____
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_raw_policy_output_is_preserved_even_if_invalid[response0] _
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_raw_policy_output_is_preserved_even_if_invalid[not json] _
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_raw_policy_output_is_preserved_even_if_invalid[{"normalized_dose":0}] _
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_rehashed_wrong_metrics_are_rejected[episode_metrics.parquet] _
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+___ ERROR at setup of test_rehashed_wrong_metrics_are_rejected[metrics.json] ___
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+___ ERROR at setup of test_rehashed_wrong_metrics_are_rejected[summary.csv] ____
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_ ERROR at setup of test_rehashed_wrong_metrics_are_rejected[paired_metrics.json] _
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+__________ ERROR at setup of test_verified_hydration_and_idempotency ___________
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+__________ ERROR at setup of test_existing_evidence_never_overwritten __________
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+____________ ERROR at setup of test_corrupt_download_writes_nothing ____________
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+________________ ERROR at setup of test_symlink_target_rejected ________________
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+_______ ERROR at setup of test_feasibility_end_to_end_parity_and_replay ________
+
+self = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/tests_38d60feae6cf'
+
+../../../../.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/pathlib.py:1116: FileNotFoundError
+=========================== short test summary info ============================
+ERROR tests/test_cpu_evaluation.py::test_no_network_end_to_end - FileNotFound...
+ERROR tests/test_cpu_evaluation.py::test_unsafe_configs_rejected_before_writes[device-cuda]
+ERROR tests/test_cpu_evaluation.py::test_unsafe_configs_rejected_before_writes[publish-True]
+ERROR tests/test_cpu_evaluation.py::test_unsafe_configs_rejected_before_writes[allow_network-True]
+ERROR tests/test_cpu_evaluation.py::test_unsafe_configs_rejected_before_writes[episodes-1000]
+ERROR tests/test_cpu_evaluation.py::test_unsafe_configs_rejected_before_writes[mode-full]
+ERROR tests/test_cpu_evaluation.py::test_unsafe_configs_rejected_before_writes[seeds-value5]
+ERROR tests/test_cpu_evaluation.py::test_degenerate_normalization_is_null - F...
+ERROR tests/test_cpu_evaluation.py::test_invalid_policy_response_fallback_is_retained
+ERROR tests/test_cpu_evaluation.py::test_synthetic_run_does_not_require_reference_payload
+ERROR tests/test_cpu_evaluation.py::test_raw_policy_output_is_preserved_even_if_invalid[response0]
+ERROR tests/test_cpu_evaluation.py::test_raw_policy_output_is_preserved_even_if_invalid[not json]
+ERROR tests/test_cpu_evaluation.py::test_raw_policy_output_is_preserved_even_if_invalid[{"normalized_dose":0}]
+ERROR tests/test_cpu_evaluation.py::test_rehashed_wrong_metrics_are_rejected[episode_metrics.parquet]
+ERROR tests/test_cpu_evaluation.py::test_rehashed_wrong_metrics_are_rejected[metrics.json]
+ERROR tests/test_cpu_evaluation.py::test_rehashed_wrong_metrics_are_rejected[summary.csv]
+ERROR tests/test_cpu_evaluation.py::test_rehashed_wrong_metrics_are_rejected[paired_metrics.json]
+ERROR tests/test_fetch_inputs.py::test_verified_hydration_and_idempotency - F...
+ERROR tests/test_fetch_inputs.py::test_existing_evidence_never_overwritten - ...
+ERROR tests/test_fetch_inputs.py::test_corrupt_download_writes_nothing - File...
+ERROR tests/test_fetch_inputs.py::test_symlink_target_rejected - FileNotFound...
+ERROR tests/test_planning_feasibility.py::test_feasibility_end_to_end_parity_and_replay
+75 passed, 22 errors in 0.49s
+{"name": "pytest", "status": "failed", "error": "AssertionError('pytest exit 1')", "traceback": "Traceback (most recent call last):\n  File \"/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/src/rehab_benchmark/night_acceptance.py\", line 22, in check\n    result = function()\n             ^^^^^^^^^^\n  File \"/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/src/rehab_benchmark/night_acceptance.py\", line 50, in tests\n    raise AssertionError(f\"pytest exit {code}\")\nAssertionError: pytest exit 1\n", "elapsed_seconds": 0.5779049589764327}
+{"name": "supplement_integrity", "status": "passed", "result": "supplemental_stage33_34_v1", "elapsed_seconds": 0.011648708023130894}
+{"name": "manuscript_integrity", "status": "passed", "result": "supplemental_manuscript_20260911_v1", "elapsed_seconds": 0.01729720795992762}
+{"name": "atlas_full_reconstruction", "status": "passed", "result": 6480, "elapsed_seconds": 5.176032374962233}
+{"name": "priors_full_reconstruction", "status": "failed", "error": "AssertionError('DataFrame.columns are different\\n\\nAttribute \"names\" are different\\n[left]:  [None]\\n[right]: [\\'policy\\']')", "traceback": "Traceback (most recent call last):\n  File \"/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/src/rehab_benchmark/night_acceptance.py\", line 22, in check\n    result = function()\n             ^^^^^^^^^^\n  File \"/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/src/rehab_benchmark/night_acceptance.py\", line 75, in <lambda>\n    lambda source=source, validator=validator: validator(source),\n                                               ^^^^^^^^^^^^^^^^^\n  File \"/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/src/rehab_benchmark/night_priors.py\", line 298, in validate\n    pd.testing.assert_frame_equal(\n  File \"/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.venv/lib/python3.11/site-packages/pandas/_testing/asserters.py\", line 1264, in assert_frame_equal\n    assert_index_equal(\n  File \"/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.venv/lib/python3.11/site-packages/pandas/_testing/asserters.py\", line 339, in assert_index_equal\n    assert_attr_equal(\"names\", left, right, obj=obj)\n  File \"/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.venv/lib/python3.11/site-packages/pandas/_testing/asserters.py\", line 421, in assert_attr_equal\n    raise_assert_detail(obj, msg, left_attr, right_attr)\n  File \"/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.venv/lib/python3.11/site-packages/pandas/_testing/asserters.py\", line 620, in raise_assert_detail\n    raise AssertionError(msg)\nAssertionError: DataFrame.columns are different\n\nAttribute \"names\" are different\n[left]:  [None]\n[right]: ['policy']\n", "elapsed_seconds": 8.970904207904823}
+{"name": "language_full_reconstruction", "status": "passed", "result": 384, "elapsed_seconds": 0.1896227920660749}
+{"name": "decomposition_full_reconstruction", "status": "passed", "result": 6480, "elapsed_seconds": 0.952633999986574}
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+{"name": "historical_replay_20260911T072037Z_cpu_information_feasibility_v1_80dcf0df", "status": "passed", "result": 46080, "elapsed_seconds": 12.467720375047065}
+{"name": "historical_replay_20260911T072113Z_cpu_atlas_headroom_v1_cb3ea20e", "status": "passed", "result": 24192, "elapsed_seconds": 4.451676374999806}
+NIGHT ACCEPTANCE /Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/reports/night_20260911/acceptance_38d60feae6cf.json status=failed

@@ -1,0 +1,39 @@
+{
+  "github": {
+    "repo_id": "ywen0511/adaptive-rehab-agent-benchmark",
+    "url": "https://github.com/ywen0511/adaptive-rehab-agent-benchmark",
+    "visibility": "private",
+    "default_branch": "main",
+    "results_branch_prefix": "results/",
+    "results_path": "reports/runs"
+  },
+  "hugging_face": {
+    "visibility": "private",
+    "repository_creation_status": "all_three_created_and_private_verified_in_owner_browser",
+    "input_dataset": {
+      "repo_id": "ywen0511/adaptive-rehab-inputs",
+      "proposed_name": "adaptive-rehab-inputs",
+      "repo_type": "dataset",
+      "revision": "8a8e9a650f1ff0293b2e6247193b62ee9a8b7a7e",
+      "verification_receipt": "reports/upload_20260912/inputs_attempt2_receipt.json",
+      "path_in_repo": "reference/adaptive_visit_ssm",
+      "supplemental_path_in_repo": "reference/supplemental_stage33_34",
+      "manuscript_path_in_repo": "reference/supplemental_manuscript_20260911"
+    },
+    "output_dataset": {
+      "repo_id": "ywen0511/adaptive-rehab-runs",
+      "proposed_name": "adaptive-rehab-runs",
+      "repo_type": "dataset",
+      "revision": "1d039e188531e896f3eb6880fd4cdcae3479ceb2",
+      "verification_receipt": "reports/upload_20260912/runs_receipt.json",
+      "path_template": "runs/{run_id}"
+    },
+    "output_model": {
+      "repo_id": "ywen0511/adaptive-rehab-models",
+      "proposed_name": "adaptive-rehab-models",
+      "repo_type": "model",
+      "path_template": "runs/{run_id}/checkpoints"
+    }
+  },
+  "handoff_status": "hf_payloads_uploaded_and_verified_github_acceptance_pending"
+}

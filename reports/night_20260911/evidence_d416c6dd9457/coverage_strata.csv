@@ -1,0 +1,241 @@
+task,visits_bin,median_gap_bin,parameter_index_bin,eligible,selected
+Bicep Curls,0,0,0,14,1
+Bicep Curls,0,0,1,44,1
+Bicep Curls,0,1,0,42,1
+Bicep Curls,0,1,1,57,1
+Bicep Curls,1,0,0,30,1
+Bicep Curls,1,0,1,39,1
+Bicep Curls,1,1,0,39,1
+Bicep Curls,1,1,1,49,1
+Bicep Curls,2,0,0,74,1
+Bicep Curls,2,0,1,34,1
+Bicep Curls,2,1,0,36,1
+Bicep Curls,2,1,1,14,1
+Clapping,0,0,0,20,1
+Clapping,0,0,1,59,1
+Clapping,0,1,0,46,1
+Clapping,0,1,1,78,1
+Clapping,1,0,0,34,1
+Clapping,1,0,1,50,1
+Clapping,1,1,0,68,1
+Clapping,1,1,1,52,1
+Clapping,2,0,0,100,1
+Clapping,2,0,1,42,1
+Clapping,2,1,0,37,1
+Clapping,2,1,1,25,1
+Finger Tapping,0,0,0,8,1
+Finger Tapping,0,0,1,30,1
+Finger Tapping,0,1,0,31,1
+Finger Tapping,0,1,1,42,1
+Finger Tapping,1,0,0,20,1
+Finger Tapping,1,0,1,27,1
+Finger Tapping,1,1,0,35,1
+Finger Tapping,1,1,1,29,1
+Finger Tapping,2,0,0,52,1
+Finger Tapping,2,0,1,29,1
+Finger Tapping,2,1,0,20,1
+Finger Tapping,2,1,1,11,1
+Flipping,0,0,0,5,1
+Flipping,0,0,1,16,1
+Flipping,0,1,0,19,1
+Flipping,0,1,1,39,1
+Flipping,1,0,0,18,1
+Flipping,1,0,1,22,1
+Flipping,1,1,0,15,1
+Flipping,1,1,1,25,1
+Flipping,2,0,0,47,1
+Flipping,2,0,1,11,1
+Flipping,2,1,0,15,1
+Flipping,2,1,1,7,1
+Gripping,0,0,0,7,1
+Gripping,0,0,1,40,1
+Gripping,0,1,0,31,1
+Gripping,0,1,1,54,1
+Gripping,1,0,0,20,1
+Gripping,1,0,1,30,1
+Gripping,1,1,0,46,1
+Gripping,1,1,1,37,1
+Gripping,2,0,0,78,1
+Gripping,2,0,1,24,1
+Gripping,2,1,0,17,1
+Gripping,2,1,1,15,1
+Key Pinch,0,0,0,8,1
+Key Pinch,0,0,1,27,1
+Key Pinch,0,1,0,31,1
+Key Pinch,0,1,1,28,1
+Key Pinch,1,0,0,14,1
+Key Pinch,1,0,1,22,1
+Key Pinch,1,1,0,24,1
+Key Pinch,1,1,1,35,1
+Key Pinch,2,0,0,51,1
+Key Pinch,2,0,1,20,1
+Key Pinch,2,1,0,14,1
+Key Pinch,2,1,1,11,1
+Reach to Target #1,0,0,0,30,1
+Reach to Target #1,0,0,1,79,1
+Reach to Target #1,0,1,0,53,1
+Reach to Target #1,0,1,1,114,1
+Reach to Target #1,1,0,0,50,1
+Reach to Target #1,1,0,1,65,1
+Reach to Target #1,1,1,0,85,1
+Reach to Target #1,1,1,1,76,1
+Reach to Target #1,2,0,0,136,1
+Reach to Target #1,2,0,1,54,1
+Reach to Target #1,2,1,0,60,1
+Reach to Target #1,2,1,1,27,1
+Reach to Target #2,0,0,0,13,1
+Reach to Target #2,0,0,1,55,1
+Reach to Target #2,0,1,0,44,1
+Reach to Target #2,0,1,1,87,1
+Reach to Target #2,1,0,0,39,1
+Reach to Target #2,1,0,1,58,1
+Reach to Target #2,1,1,0,54,1
+Reach to Target #2,1,1,1,49,1
+Reach to Target #2,2,0,0,101,1
+Reach to Target #2,2,0,1,33,1
+Reach to Target #2,2,1,0,48,1
+Reach to Target #2,2,1,1,18,1
+Reach to Target #3,0,0,0,14,1
+Reach to Target #3,0,0,1,43,1
+Reach to Target #3,0,1,0,54,1
+Reach to Target #3,0,1,1,55,1
+Reach to Target #3,1,0,0,22,1
+Reach to Target #3,1,0,1,56,1
+Reach to Target #3,1,1,0,43,1
+Reach to Target #3,1,1,1,46,1
+Reach to Target #3,2,0,0,82,1
+Reach to Target #3,2,0,1,32,1
+Reach to Target #3,2,1,0,34,1
+Reach to Target #3,2,1,1,19,1
+Rolling,0,0,0,6,1
+Rolling,0,0,1,22,1
+Rolling,0,1,0,25,1
+Rolling,0,1,1,43,1
+Rolling,1,0,0,22,1
+Rolling,1,0,1,20,1
+Rolling,1,1,0,22,1
+Rolling,1,1,1,32,1
+Rolling,2,0,0,55,1
+Rolling,2,0,1,19,1
+Rolling,2,1,0,14,1
+Rolling,2,1,1,9,1
+Rotation,0,0,0,12,1
+Rotation,0,0,1,43,1
+Rotation,0,1,0,38,1
+Rotation,0,1,1,51,1
+Rotation,1,0,0,22,1
+Rotation,1,0,1,35,1
+Rotation,1,1,0,45,1
+Rotation,1,1,1,43,1
+Rotation,2,0,0,79,1
+Rotation,2,0,1,26,1
+Rotation,2,1,0,21,1
+Rotation,2,1,1,20,1
+Shoulder Abduction,0,0,0,17,1
+Shoulder Abduction,0,0,1,36,1
+Shoulder Abduction,0,1,0,33,1
+Shoulder Abduction,0,1,1,65,1
+Shoulder Abduction,1,0,0,31,1
+Shoulder Abduction,1,0,1,37,1
+Shoulder Abduction,1,1,0,41,1
+Shoulder Abduction,1,1,1,43,1
+Shoulder Abduction,2,0,0,78,1
+Shoulder Abduction,2,0,1,28,1
+Shoulder Abduction,2,1,0,27,1
+Shoulder Abduction,2,1,1,19,1
+Shoulder Flexion,0,0,0,20,1
+Shoulder Flexion,0,0,1,51,1
+Shoulder Flexion,0,1,0,39,1
+Shoulder Flexion,0,1,1,79,1
+Shoulder Flexion,1,0,0,40,1
+Shoulder Flexion,1,0,1,44,1
+Shoulder Flexion,1,1,0,53,1
+Shoulder Flexion,1,1,1,53,1
+Shoulder Flexion,2,0,0,93,1
+Shoulder Flexion,2,0,1,36,1
+Shoulder Flexion,2,1,0,39,1
+Shoulder Flexion,2,1,1,22,1
+Shoulder Rotation,0,0,0,12,1
+Shoulder Rotation,0,0,1,29,1
+Shoulder Rotation,0,1,0,33,1
+Shoulder Rotation,0,1,1,59,1
+Shoulder Rotation,1,0,0,23,1
+Shoulder Rotation,1,0,1,35,1
+Shoulder Rotation,1,1,0,39,1
+Shoulder Rotation,1,1,1,37,1
+Shoulder Rotation,2,0,0,73,1
+Shoulder Rotation,2,0,1,28,1
+Shoulder Rotation,2,1,0,20,1
+Shoulder Rotation,2,1,1,14,1
+Thumb Opposition,0,0,0,10,1
+Thumb Opposition,0,0,1,25,1
+Thumb Opposition,0,1,0,28,1
+Thumb Opposition,0,1,1,36,1
+Thumb Opposition,1,0,0,14,1
+Thumb Opposition,1,0,1,26,1
+Thumb Opposition,1,1,0,28,1
+Thumb Opposition,1,1,1,31,1
+Thumb Opposition,2,0,0,50,1
+Thumb Opposition,2,0,1,23,1
+Thumb Opposition,2,1,0,18,1
+Thumb Opposition,2,1,1,9,1
+Touches,0,0,0,29,1
+Touches,0,0,1,83,1
+Touches,0,1,0,68,1
+Touches,0,1,1,120,1
+Touches,1,0,0,55,1
+Touches,1,0,1,75,1
+Touches,1,1,0,87,1
+Touches,1,1,1,84,1
+Touches,2,0,0,152,1
+Touches,2,0,1,57,1
+Touches,2,1,0,60,1
+Touches,2,1,1,33,1
+Twisting,0,0,0,5,1
+Twisting,0,0,1,32,1
+Twisting,0,1,0,39,1
+Twisting,0,1,1,43,1
+Twisting,1,0,0,23,1
+Twisting,1,0,1,32,1
+Twisting,1,1,0,26,1
+Twisting,1,1,1,39,1
+Twisting,2,0,0,66,1
+Twisting,2,0,1,21,1
+Twisting,2,1,0,20,1
+Twisting,2,1,1,14,1
+Wrist Deviation,0,0,0,16,1
+Wrist Deviation,0,0,1,57,1
+Wrist Deviation,0,1,0,47,1
+Wrist Deviation,0,1,1,77,1
+Wrist Deviation,1,0,0,32,1
+Wrist Deviation,1,0,1,47,1
+Wrist Deviation,1,1,0,64,1
+Wrist Deviation,1,1,1,54,1
+Wrist Deviation,2,0,0,106,1
+Wrist Deviation,2,0,1,37,1
+Wrist Deviation,2,1,0,30,1
+Wrist Deviation,2,1,1,25,1
+Wrist Flexion,0,0,0,16,1
+Wrist Flexion,0,0,1,64,1
+Wrist Flexion,0,1,0,56,1
+Wrist Flexion,0,1,1,80,1
+Wrist Flexion,1,0,0,39,1
+Wrist Flexion,1,0,1,53,1
+Wrist Flexion,1,1,0,64,1
+Wrist Flexion,1,1,1,61,1
+Wrist Flexion,2,0,0,114,1
+Wrist Flexion,2,0,1,39,1
+Wrist Flexion,2,1,0,36,1
+Wrist Flexion,2,1,1,29,1
+Wrist Supination,0,0,0,15,1
+Wrist Supination,0,0,1,42,1
+Wrist Supination,0,1,0,43,1
+Wrist Supination,0,1,1,60,1
+Wrist Supination,1,0,0,28,1
+Wrist Supination,1,0,1,40,1
+Wrist Supination,1,1,0,43,1
+Wrist Supination,1,1,1,49,1
+Wrist Supination,2,0,0,79,1
+Wrist Supination,2,0,1,36,1
+Wrist Supination,2,1,0,32,1
+Wrist Supination,2,1,1,14,1

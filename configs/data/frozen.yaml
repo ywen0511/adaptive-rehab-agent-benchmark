@@ -1,0 +1,17 @@
+data:
+  stage34_patientwide_observations: reference/supplemental_stage33_34/stage34_observations.parquet
+  stage33_parameters_by_seed: reference/supplemental_stage33_34/patient_task_parameter_by_seed.csv
+  supplemental_manifest: reference/supplemental_stage33_34/MANIFEST.json
+  authoritative_prediction_split: stage34_frozen_split_patientwide_chronological
+  historical_stage02_files_below_are_not_stage34_split: true
+  canonical_table: reference/adaptive_visit_ssm/data/visit_task_analysis.csv
+  episode_manifest: reference/adaptive_visit_ssm/data/episode_manifest.csv
+  split_manifest: reference/adaptive_visit_ssm/data/analysis_split_manifest.csv
+  primary_cohort: reference/adaptive_visit_ssm/data/cohort_manifest_ge25.csv
+  task_normalization: reference/adaptive_visit_ssm/data/task_p95_by_split.csv
+  stage08_observations: reference/adaptive_visit_ssm/data/stage08/stage08_observations.parquet
+  stage08_adjacent_pairs: reference/adaptive_visit_ssm/data/stage08/stage08_adjacent_pairs.parquet
+  historical_stage02_split_version: adaptive_ssm_shared_splits_v2_balanced_20260902
+  identifiers_are_restricted: true
+  timestamps_are_restricted: true
+  redistribution_approved: false

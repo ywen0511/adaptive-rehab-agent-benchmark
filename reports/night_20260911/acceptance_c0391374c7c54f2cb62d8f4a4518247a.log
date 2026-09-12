@@ -1,0 +1,13 @@
+........................................................................ [ 72%]
+............................                                             [100%]
+100 passed in 3.07s
+{"name": "pytest", "status": "passed", "result": 0, "elapsed_seconds": 3.153270540991798}
+{"name": "supplement_integrity", "status": "passed", "result": "supplemental_stage33_34_v1", "elapsed_seconds": 0.011989290942437947}
+{"name": "manuscript_integrity", "status": "passed", "result": "supplemental_manuscript_20260911_v1", "elapsed_seconds": 0.015706749982200563}
+{"name": "atlas_full_reconstruction", "status": "passed", "result": 6480, "elapsed_seconds": 5.15933574992232}
+{"name": "priors_full_reconstruction", "status": "passed", "result": 24192, "elapsed_seconds": 8.93922850000672}
+{"name": "language_full_reconstruction", "status": "passed", "result": 384, "elapsed_seconds": 0.1876877920003608}
+{"name": "decomposition_full_reconstruction", "status": "passed", "result": 6480, "elapsed_seconds": 0.9412206669803709}
+{"name": "historical_replay_20260911T072037Z_cpu_information_feasibility_v1_80dcf0df", "status": "passed", "result": 46080, "elapsed_seconds": 12.319024374941364}
+{"name": "historical_replay_20260911T072113Z_cpu_atlas_headroom_v1_cb3ea20e", "status": "passed", "result": 24192, "elapsed_seconds": 4.41013174992986}
+NIGHT ACCEPTANCE /Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/reports/night_20260911/acceptance_5e22414a7150.json status=passed

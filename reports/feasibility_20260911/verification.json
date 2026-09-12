@@ -1,0 +1,22 @@
+{
+  "status": "local_feasibility_verified_not_remotely_published",
+  "date": "2026-09-11",
+  "runtime": {"python": "3.11.16", "uv": "0.12.13", "platform": "macOS arm64", "gpu_used": false, "external_model_calls": 0},
+  "pytest": {"passed": 84, "failed": 0},
+  "ruff_lint": "passed",
+  "ruff_format": "passed",
+  "source_tree_sha256": "696db7c83074e1d67757094fb6f73db336ab820b31d3dba228ad465d8b783c6c",
+  "uv_lock_sha256": "a30227621ee46892f7b70c954efe59d454748cf88519d1217119eab513fb13e9",
+  "original_frozen_bundle": {"version": "adaptive_rehab_handoff_20260910_v5", "files": 624, "bytes": 961668502, "verification": "passed"},
+  "data_supplement": {"version": "supplemental_stage33_34_v1", "verification": "passed", "modified": false},
+  "manuscript_supplement": {"version": "supplemental_manuscript_20260911_v1", "verification": "passed", "copied_not_moved": true},
+  "runs": [
+    {"run_id": "20260911T072017Z_cpu_information_pilot_v1_548bc7fc", "transitions": 1920, "replay": "passed"},
+    {"run_id": "20260911T072037Z_cpu_information_feasibility_v1_80dcf0df", "transitions": 46080, "replay_including_posterior_actions": "passed", "independent_metric_reconstruction": "passed"},
+    {"run_id": "20260911T072113Z_cpu_atlas_headroom_v1_cb3ea20e", "transitions": 24192, "replay": "passed", "independent_metric_reconstruction": "passed"},
+    {"run_id": "20260911T073059Z_analytic_horizon_v2_eeb85003", "analytic_cases": 144, "independent_convolution_and_csv_reconstruction": "passed", "selection_status": "posthoc"}
+  ],
+  "derived_direct_term_share_144_analytic_cases": {"minimum": 0.8788916252435625, "median": 0.9641149809914924, "maximum": 0.9951707561887796, "formula": "D*sum(oracle_dose^0.3)/(actual_horizon*oracle_action_value_per_visit)"},
+  "remaining_gates": ["owner_approved_final_scientific_scope", "owner_approved_policy_split", "realistic_language_design", "authenticated_private_upload_and_pinned_revision", "independent_remote_linux_verification"],
+  "gpu_or_llm_next_stage": "not_recommended_before_owner_reviews_small_empirical_headroom"
+}

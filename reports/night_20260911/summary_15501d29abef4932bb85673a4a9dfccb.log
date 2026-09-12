@@ -1,0 +1,17 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/src/rehab_benchmark/night_summary.py", line 128, in <module>
+    run()
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/src/rehab_benchmark/night_summary.py", line 39, in run
+    from .night_atlas import schedules
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/src/rehab_benchmark/night_atlas.py", line 24, in <module>
+    CONFIG = load_config(
+             ^^^^^^^^^^^^
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/src/rehab_benchmark/night_resources.py", line 17, in load_config
+    raise ValueError(
+ValueError: Night configuration changed: declare and review a new version before running

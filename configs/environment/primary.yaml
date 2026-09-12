@@ -1,0 +1,31 @@
+environment:
+  status: future_study_sketch_see_cpu_json_configs
+  id: AdaptiveRehabDose-v0
+  task_mode: fixed_patient_task
+  schedule_mode: frozen_empirical_gaps
+  controlled_action: normalized_dose
+  parameter_mode: frozen_empirical_atlas
+  initialization: deterministic
+  outcome: raw_repetitions_per_second
+  reward: mean_longitudinal_outcome
+  terminal_outcome_secondary: true
+  invalid_action_mode: fallback
+  expose_privileged_state: false
+
+action_grid:
+  source: training_only_quantiles
+  include_zero_research_action: false
+  quantiles: [0.10, 0.25, 0.50, 0.75, 0.90]
+  freeze_before_test: true
+  extrapolation: reject
+
+budget:
+  source: training_only_episode_distribution
+  statistic: median_total_normalized_dose
+  multiplier: 1.0
+  freeze_before_test: true
+
+history:
+  length: 8
+  padding: left
+  include_action_mask: true

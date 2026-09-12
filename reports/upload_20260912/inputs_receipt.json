@@ -1,0 +1,3178 @@
+{
+  "added_files": 632,
+  "elapsed_seconds": 3.197226082906127,
+  "failure_type": "ValueError",
+  "file_count": 632,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "74ccb7a629d421e26f47964b1b939406469262f97565eb673c5675b4ec4fe5d2",
+      "size_bytes": 1456
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/00_environment.txt",
+      "sha256": "bc8c29c692a361e3fb965267f6f62863b27a511ca31025eee1cca680f8ebf45a",
+      "size_bytes": 649
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/00_status.md",
+      "sha256": "13e63f6a7722a235ba6733177c422cbb3c68c40bd356863f07355e154708950d",
+      "size_bytes": 74718
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/BUNDLE_MANIFEST.json",
+      "sha256": "96e728e2e1c213ec831f143f4f018f254441c575199868870effe0607c51419b",
+      "size_bytes": 153984
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/EXECUTION_PLAN_ADAPTIVE_VISIT_HIERARCHICAL_SSM.md",
+      "sha256": "c5edb6892479bc25c32ceca004d0046aee3a1a52c97e9e082c2b2e5ed4d370dc",
+      "size_bytes": 24603
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/README.md",
+      "sha256": "e9402c9ebf4991afa2fa831a3f28cae7622d3f2542d9575c84461370a6cd0e4a",
+      "size_bytes": 722
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/REPRODUCIBILITY.md",
+      "sha256": "7c7e0a4a31b239b17019b65981778a40b6025eda91c60388a72dbcbf6bf329b7",
+      "size_bytes": 1185
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/README_sessions_with_event_visits_CN_EN.md",
+      "sha256": "cd99c40ec17a6f5e1e42de37ccb60ae43f9dca4765e5799c02b3265bedbcdacf",
+      "size_bytes": 32048
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/analysis_split_manifest.csv",
+      "sha256": "d222043f76220dedc95acce2f1d77ba6d5792a0ef41434d4ee67c2e6f4f5fb5b",
+      "size_bytes": 39108428
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/build_sessions_event_visits_adaptive_02Sep2026.py",
+      "sha256": "82595c415862c44db263a73306df1957e01757db9e10d2e85bf8b978e00d02cc",
+      "size_bytes": 24974
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/cohort_manifest_ge20.csv",
+      "sha256": "6c4b4f48a15a9b5722ed616c171306206026bab4f1cc19375049f949c2804744",
+      "size_bytes": 7866369
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/cohort_manifest_ge25.csv",
+      "sha256": "fd6526f31ca033b134a1ec51a7fa10b570f9a2f54fc8c8bb4a1982fcb54b816d",
+      "size_bytes": 6306618
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/cohort_manifest_ge30.csv",
+      "sha256": "dda9d9070357c92697abddd7aa8a7c5b2c09f23bcffae3e1b520de1901a71c5a",
+      "size_bytes": 5195864
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/cohort_manifest_ge50_screen.csv",
+      "sha256": "0bd8e5f064f005f662ae8f104f314eec1b2665c21bab72bc856bf0559f528906",
+      "size_bytes": 2807815
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/episode_manifest.csv",
+      "sha256": "9ed96444b19fd0dc702fd92c49d3cc43c434cc8676d66042ccda638389ee5840",
+      "size_bytes": 42036033
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/split_fold_balance.csv",
+      "sha256": "61ea906ea84708c4544df86d0de5accf4ee3322422a543fb4571a30584316e7c",
+      "size_bytes": 5060
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/stage01_summary.json",
+      "sha256": "2f20e87b6656fa07526f9578f7725feea8f881dfa3a77773e9b93faa64c3d962",
+      "size_bytes": 1910
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/stage02_summary.json",
+      "sha256": "3d70ecfc953f3703d9d84624fbcc07a785d310ff693f460a653764ea03f2bd43",
+      "size_bytes": 2162
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/stage08/stage08_adjacent_pairs.parquet",
+      "sha256": "431fa490e107e41df21f74eaeb82a0b4eb3dd23f376fe180d4bc81cdcb37f85a",
+      "size_bytes": 70528845
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/stage08/stage08_data_summary.json",
+      "sha256": "985ed69447cefc8ab5022ba00eeeb8696a949cac871de5d02416f29bab75075f",
+      "size_bytes": 1246
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/stage08/stage08_observations.parquet",
+      "sha256": "15ace1795dc7b7b3d0e939fd25bffa736e61565f9851f8c341cfc98efbe54dcb",
+      "size_bytes": 36562876
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/task_episode_distributions.csv",
+      "sha256": "5e6a846293718d36668fda93964468997485658a08681ee166c020a1bb4fe4e3",
+      "size_bytes": 94191
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/task_p95_by_split.csv",
+      "sha256": "e46f0e127ae0b0fa94d8d1c5be5489b0aa8030969a667bf6e6001aa3aa8544be",
+      "size_bytes": 222455
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/task_visit_distributions.csv",
+      "sha256": "ad59eb96fc356d90275f055db79a4bb7b203cb683cb76ce32b5c76c784cd27f4",
+      "size_bytes": 60981
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/data/visit_task_analysis.csv",
+      "sha256": "b6d85e3ddef77bfc78d18df608e34400f3a526ca2b24ac7659948b027c2206d9",
+      "size_bytes": 610320560
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manifests/RUN_MANIFEST.json",
+      "sha256": "ed44010fa65c5e12d25d4c46c89847a8d53de40904294df9af167933a64ac693",
+      "size_bytes": 6890
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manifests/STAGE02_MANIFEST.json",
+      "sha256": "327f7fb6445778af36a5e8e38d1ff83fb9694604a69349f4587e678c5bd60442",
+      "size_bytes": 7112
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manifests/STAGE03_MANIFEST.json",
+      "sha256": "583c51970e0b5d89e0a02f67e3f9dbb1a1c444c26e9697ad5351fd4afe064950",
+      "size_bytes": 7445
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manifests/STAGE33_MANIFEST.json",
+      "sha256": "50b13adf568ecd72af087982369c51195e56c88da2f1d288d5ae7ebb16d8e914",
+      "size_bytes": 4745
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manifests/STAGE34_MANIFEST.json",
+      "sha256": "af7179c980aaab7167c76da151ffd4c91deb676a7705453e9588b717b52fc7e0",
+      "size_bytes": 3403
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manifests/STAGE35_MANIFEST.json",
+      "sha256": "cdf9c888c8df4954f2b810991897d93d4bc8563dbaddcda3cde75a393ea940e9",
+      "size_bytes": 1732
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manifests/STAGE36_MANIFEST.json",
+      "sha256": "4fcaa25040d6cc80a938ef883efcc579c827e843f06e6508aa7d894ef1c7d0f8",
+      "size_bytes": 1550
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manifests/STAGE37_MANIFEST.json",
+      "sha256": "df19c51b9f5d503e6d3ee2d956d55339a0d2531fb967443ecf9459a97a2c6201",
+      "size_bytes": 4686
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manifests/STAGE38_MANIFEST.json",
+      "sha256": "6425830f737bd34f3cd8edd521b943cea05b8814a8594a7680417ff390d6f44b",
+      "size_bytes": 1182
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manuscript/JOURNAL_FOCUSED_STAGE36_UPDATE_MANIFEST.json",
+      "sha256": "01574f53a1d484d7b8ffe430cba1b4ed71fd61f926a9294ad806e2a2cdd000a9",
+      "size_bytes": 1320
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manuscript/JOURNAL_FOCUSED_STAGE37_SUPPLEMENT_UPDATE_MANIFEST.json",
+      "sha256": "a652f3ee6764b5cfdddb977945ab575f9cd1c8b32d904cbd43b7aa7f93a81d7c",
+      "size_bytes": 1845
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manuscript/JOURNAL_FOCUSED_STAGE38_CLASSICAL_UPDATE_MANIFEST.json",
+      "sha256": "a209d4882aa6b37f18ad653f9ba3bf1813d2c6e7f05e9cbb464f8fbdf07a4cc3",
+      "size_bytes": 7075
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manuscript/Journal_Focused_Equilibrium_Hierarchical_Learning_Manuscript_EN.docx",
+      "sha256": "ac9ccaa6f238b830291a0f36f2a807a9bf581440a41d3db96f5fb0432140f1b4",
+      "size_bytes": 1607826
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manuscript/Journal_Focused_Equilibrium_Hierarchical_Learning_Manuscript_ZH.docx",
+      "sha256": "1c8b809ca6e9017f6e0b195b42996dd0d3eea033ab9bc24cf834aca45b815e24",
+      "size_bytes": 29376301
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manuscript/a11y_stage36_en.json",
+      "sha256": "1d9d96b8eea534f01ce9e1d5f907953ece2802b67b9b1c46505ef8ac7e218179",
+      "size_bytes": 203
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/manuscript/a11y_stage36_zh.json",
+      "sha256": "d47682e60cd70843cc62e23b6c7179b0d42646ab5c17e36b1a3fbb6521339ef8",
+      "size_bytes": 203
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/reports/10_data_dictionary.md",
+      "sha256": "aacab401e8a3f6caa9b86ec0bce3dd9d8e7ca135235c72603c81942a6ffd0a34",
+      "size_bytes": 15834
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/reports/14_experiment_protocol.md",
+      "sha256": "a59253592b999d8f7051ee5c94d62a79a48f432719d4b6b7814deb232d68edab",
+      "size_bytes": 3632
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/reports/33_equilibrium_model_migration.md",
+      "sha256": "ce2ddcc7e7621e26b1570434ad55b78791405e015f69fa591a86048b87a35264",
+      "size_bytes": 11859
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/reports/34_equilibrium_neural_benchmark.md",
+      "sha256": "c67d6d8e00a61b4316a5ff9025a9634916f97b3104fa3968d55aa1c145ae8d6b",
+      "size_bytes": 9670
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/reports/35_simulation_representativeness.md",
+      "sha256": "6b75ad1c3a2f28690ab7aa4b3d8c915b97fa15e5719e516910abe637451e883a",
+      "size_bytes": 8350
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/reports/36_parameter_necessity_ablation.md",
+      "sha256": "43f9d9409c9e06b30b437da3acddf5f92551a47ed794d5d9ee4f36bd3d86e9b4",
+      "size_bytes": 7803
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/reports/37_initialization_sensitivity.md",
+      "sha256": "e4227a95b068e7397431e7194291aede6294b7ff805d7cfa0545e56dbff7cd00",
+      "size_bytes": 5574
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/reports/38_classical_prediction_benchmarks.md",
+      "sha256": "55da5c311de0c1b5657f51568aa79a3bf97ad08f13df46ec70dc14894a5e5254",
+      "size_bytes": 8353
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_fit_registry.csv",
+      "sha256": "424fec744434e2435140d87cec9553ac969c02bd26e619801b817ff1dc203e69",
+      "size_bytes": 3745995
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_descriptive_all_seed101_210635055c64ecedbb3e.pt",
+      "sha256": "4707f0878256461ef27812bf881a617b81d5c9c8e5fd38bb679d32720aa58216",
+      "size_bytes": 401573
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_descriptive_all_seed202_105f08f512e8ad7fc790.pt",
+      "sha256": "26c1ea94eff0947d8e97f72764bb9b19ebaad26db100c5fad80c813511f93820",
+      "size_bytes": 401573
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_descriptive_all_seed303_0e0c9482fc4c03fd7535.pt",
+      "sha256": "33b14fef7374914486715a508aa80eeea31ce2a27a9d3f05e613e0656939899e",
+      "size_bytes": 401573
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_all_seed101_cdaf3f978e2bea3baf08.pt",
+      "sha256": "bbdc8224f0762c9b5920b1cc5f32c39b5276096739600efb23ce648ac4625a13",
+      "size_bytes": 51997
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_all_seed202_aca4195e55de332f6eaf.pt",
+      "sha256": "0a1228c16c5ce948ae31d502365d576b43d374ae9ce7c43c108b1e78d786192c",
+      "size_bytes": 51997
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_all_seed303_d073b645df67430bd0f9.pt",
+      "sha256": "9f4ae04353d7aecc66f14f779b75252a82e0166fffd131716833d815748055da",
+      "size_bytes": 51997
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_patient_half_p1_A_4b9ae573888173aa097e.pt",
+      "sha256": "e8137dc6526ecd0f5b57addd22a64208e4fe76f2a30549f3b2a23edc49d3f589",
+      "size_bytes": 32757
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_patient_half_p1_B_5ea6603f7007eeb84499.pt",
+      "sha256": "dd08738c5b57f02f6ecea9ada3a30e884901e5e6931c0df2501c09042c2e1e36",
+      "size_bytes": 33781
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_patient_half_p2_A_e21a5f4dd3cfa51c919e.pt",
+      "sha256": "1a284ec3a05a6a6848d34a87d31e5f2a5889130aeac91185747ffd650168d7ac",
+      "size_bytes": 33525
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_patient_half_p2_B_bbfac295c894959e09f9.pt",
+      "sha256": "4dbd8efc1def740fa7a7f5a941e4791d2323e36e8954e228bf7084098f4ff232",
+      "size_bytes": 33269
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_patient_half_p3_A_9ce6603df54142bb4cd9.pt",
+      "sha256": "bbdd52bada90315b4afafa09be909756faa760b1bf660e7e208782ab13888b4c",
+      "size_bytes": 33269
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_patient_half_p3_B_ba652c39769a18be31b8.pt",
+      "sha256": "b90c71411d3701b8d8022e464450d03794fff59d2f6714a8aea6286cd1e1cb97",
+      "size_bytes": 33269
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_patient_half_p4_A_96437c03041227dea3c2.pt",
+      "sha256": "e959fb8097fb63ba37d7c7f40a036e23ca2ae5ae80f06ca7e1ac02030fc00791",
+      "size_bytes": 34293
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_patient_half_p4_B_013ae11be57d9ac0312b.pt",
+      "sha256": "20695284f51058dec297844d167516c47ed342f8d59196ba46bf6672782b0ba3",
+      "size_bytes": 33013
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_patient_half_p5_A_2ee66d22266388aeaec6.pt",
+      "sha256": "da945e2a5c39a32ddc7bb1607fef0fa416264172d3096280b91d56b9a91b55ff",
+      "size_bytes": 33781
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_patient_half_p5_B_de3c227d87eface608ce.pt",
+      "sha256": "6ffc73a78efcfb22558d0cc141c60238c924b4323ef66cab5624339cbb175a63",
+      "size_bytes": 32757
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_task_half_p1_A_7ff6fa6f0befc17cbc98.pt",
+      "sha256": "4cf79fc15663f7cec61085e3a5d43725b0cbe57cf1169eba236f962327207dc0",
+      "size_bytes": 32393
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_task_half_p1_B_ab981d15c88e2f6a7916.pt",
+      "sha256": "d4887e16fdc195e22dae07f107baa0693522255518d2a4c1ce955921744955fa",
+      "size_bytes": 39561
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_task_half_p2_A_b566067dc91865327316.pt",
+      "sha256": "642e04b268be0c64b138e034249fc69de1826e0f921cb29800221e5ef15f3268",
+      "size_bytes": 32905
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_task_half_p2_B_0e401393714d961e148f.pt",
+      "sha256": "4199decd99788869ff1498f357a8c02cb2668cd609ecc0fb8107d4c060bc0fd2",
+      "size_bytes": 39049
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_task_half_p3_A_90da472c05f287c66365.pt",
+      "sha256": "9086d141f8b7ea54b7ece660ef02496902b6f0e969c938ff9e7c0c8aec2c2ccf",
+      "size_bytes": 37513
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_task_half_p3_B_31898c28f86088b6a58a.pt",
+      "sha256": "103fe760347f228738c2fb6e3416945422b6d283f1d6bffc078a9e79d198ba75",
+      "size_bytes": 34441
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_task_half_p4_A_91dfbb6d163aed25d2d1.pt",
+      "sha256": "b7d02e6540f8755dc665caa24670a3960a14aa4f13240daa2a826e5abad47be1",
+      "size_bytes": 37001
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_task_half_p4_B_72bcddbe65016aa83778.pt",
+      "sha256": "6af326a2e3eae4553dc02fb5de0a57ea5f88d0cf396cae0cf863c3023903052d",
+      "size_bytes": 35977
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_task_half_p5_A_94874d4472747e7edfd9.pt",
+      "sha256": "1399b025680ef07da267e005b0b2265a878fe0ee212a6955c554311d83c31f46",
+      "size_bytes": 39049
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_npositive_task_half_p5_B_7debb73ac6aa3fd6e53d.pt",
+      "sha256": "02abfeb024f7dff6ce17f481777aa3a53d0a012dfd64a6aaa695fe97e627badf",
+      "size_bytes": 32905
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p1_A_354489fae4e16b01f64c.pt",
+      "sha256": "d8958bad3296cef1c2fe2a1202e3c9f7719d582a428a0740e184cd5573d14cf9",
+      "size_bytes": 208205
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p1_A_6269e8cdfa69d62ab195.pt",
+      "sha256": "b2f5b4430f70e1ef8d2db1fe6c27e1dbd09b797f465b71f37ee287860ead6d42",
+      "size_bytes": 208205
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p1_B_46e7fa8b6a171d31288b.pt",
+      "sha256": "0c5b24563d8084512e78cfb2b8cbf8bb601feb14b034feea4d126d87542f461a",
+      "size_bytes": 207437
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p1_B_78cfeec71d62ae5099e7.pt",
+      "sha256": "d3ecd772e6d809b5d1e230f6121986d393ea98f95c692bfd35aa7079383284a3",
+      "size_bytes": 207437
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p2_A_0332f791dc9ecce35952.pt",
+      "sha256": "04b5759d89750da2644115dbea3b0b662df01e84f0e8c923e4c6507ed078c3ba",
+      "size_bytes": 208205
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p2_A_f35293f5af3cf18abab1.pt",
+      "sha256": "d282e281e6d4e8b93069b68f146ce2e068b65a5a731c7548fdc51aa9a75556e4",
+      "size_bytes": 208205
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p2_B_ac01a7debd02bbc01c71.pt",
+      "sha256": "85fb305a05d88ddca171fb3730114965f11b0e7fedae47e7242695d9b78081b5",
+      "size_bytes": 207437
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p2_B_ad7dda9012ade669972c.pt",
+      "sha256": "ae4d994484241e3106583e0055d95ca085afba171300eacb2477b64a9ba93f3b",
+      "size_bytes": 207437
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p3_A_6730709ee73260fa3207.pt",
+      "sha256": "bcf7c6be037ec155145e91cd302674b85c697a039e2c4a5fe61f776fb14a09d5",
+      "size_bytes": 207821
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p3_A_ac6b9a77fdc9952e0471.pt",
+      "sha256": "fa4f3b4a92701848d3206ddbfe3dbb7bfdcc4db1009bdeecdd8e9b361be1ff7b",
+      "size_bytes": 208205
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p3_B_7323320580003de7bf8e.pt",
+      "sha256": "2f16724f264caa742f010db2eb6391f1719a5f26ef92fc4c19bed43b7f5aeaab",
+      "size_bytes": 207437
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p4_A_0007f1024b5d088089dd.pt",
+      "sha256": "60dae9057af5e00d6723928bc4b435a07638ee241e3afa3f41125cc79940e3a5",
+      "size_bytes": 207949
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p4_B_23f5569849e1e09061a0.pt",
+      "sha256": "73fa1a7207cf206b408a816563f2831d3740cd67357585618781e6127b03c35a",
+      "size_bytes": 207693
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p5_A_c1a4068071fdbcf34683.pt",
+      "sha256": "ccbf0eb82d8ca8a0bd50fd9cc7213bd352a41b7bf6b296e7ba4e4e66f631faa3",
+      "size_bytes": 208205
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_patient_half_p5_B_ae3d2a4aa6ead06da9c6.pt",
+      "sha256": "5ed9a52df246b00a9cd7fa645f10da077fa2de3b49c4e760c7ceb9ee834ba978",
+      "size_bytes": 207693
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_task_half_p1_A_f73d34ddc1138f887c72.pt",
+      "sha256": "863050b047d536b65e8b1b644f0522fcb7defa90590c80cc19709f208b15f371",
+      "size_bytes": 239329
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_task_half_p1_B_cbb51df3563ce5f171d7.pt",
+      "sha256": "1fee177a502d7c75640be3a1c84462608a1a83ef3ff93544f19cc7a69e2c9518",
+      "size_bytes": 237537
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_task_half_p2_A_2e20a9b975e14f179505.pt",
+      "sha256": "71b71ae4532018659cb23d8e94bd7b8d57db07c65462000360b8f13571fdad8b",
+      "size_bytes": 238305
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_task_half_p2_B_0720a56e4b18bdc7dab4.pt",
+      "sha256": "22fa4eb19929d22f31ec1dd9ba08f392c9267e3578f91784b037c6e3ee44c140",
+      "size_bytes": 239585
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_task_half_p3_A_da3abecb5887adc71a99.pt",
+      "sha256": "2a87c71be71d495715f09ba71ad0c03dd3a7434399637effc7de61cf7c90fc3f",
+      "size_bytes": 241633
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_task_half_p3_B_f2ef1d73b11e099fea26.pt",
+      "sha256": "202973f7eecaff14a764881c81f588b26ee15b213987d0022a159dfecf6322fd",
+      "size_bytes": 236257
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_task_half_p4_A_e9f8d8c23608b139ea50.pt",
+      "sha256": "c95c0c929f0f6332850f3e64f00f39460277d512ce659200c15666cc3a3e10a7",
+      "size_bytes": 242401
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_task_half_p4_B_c1ccbb068cb8170f4574.pt",
+      "sha256": "96d230398f0ddb247f901db20c4ff0c1fc3e89895ab831b784d8eb4850596615",
+      "size_bytes": 236001
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_task_half_p5_A_7fcab3d8ee639ed814f4.pt",
+      "sha256": "f82c6e032288db37dec8510aac0c802084be00af4e92e31b85da001a2482e4ab",
+      "size_bytes": 239585
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_task_half_p5_B_e7542b0b2d73806d288b.pt",
+      "sha256": "31c1b3957b4571648558952b12ddc940e471e7cfcb5dd0d1c2db4092dd790bd5",
+      "size_bytes": 238305
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_temporal_early_seed101_4174fde709a7e2ce8e8b.pt",
+      "sha256": "635c1bbd265eff6c466f1a784d657bd1d0335ef3aa15cbbde3928aef9facce19",
+      "size_bytes": 289601
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_temporal_early_seed202_5994002b23a3bf52ceb9.pt",
+      "sha256": "7ffd099fca64218e3f022dd214b66c613d4264ecc1a010716ef978e8cc6aa787",
+      "size_bytes": 289601
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_temporal_early_seed303_6a5d3fc23235d3bd9c4e.pt",
+      "sha256": "a29396d9cd2ec75b312d17d4b20616db46292b979c4c1718c668ff8a5937359b",
+      "size_bytes": 289601
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_temporal_late_seed101_fe5b8ee64c7b47afeb9e.pt",
+      "sha256": "ed72ba8ac4c0353cd783666ea06c5c4b8a13aeca2eda70a477aec767fa261d2f",
+      "size_bytes": 304925
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_temporal_late_seed202_b9bb3066404862687a8b.pt",
+      "sha256": "ec1cdad5dedb7906b866216665477b2666088f0c39da03c43dbd6c19ca8529ed",
+      "size_bytes": 304925
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/atlas_states/s33_atlas_temporal_late_seed303_41b911a27acea52585b4.pt",
+      "sha256": "aa4b13c66c13c9d0bb516da4acb19861f5541cd2fd8aba95e8db6a4e0269aec2",
+      "size_bytes": 304925
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/derived_parameter_atlas.csv",
+      "sha256": "b7da368e0d8a672d871f7fd7af3fca06d4b9c715313e7f79a81a76861e2d5296",
+      "size_bytes": 351112
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/final_model_decision.csv",
+      "sha256": "4a63d6c966cd5a6126f0f923348b208473e52dd633ad839b4adffbcfd229c664",
+      "size_bytes": 1373
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/final_scientific_findings.csv",
+      "sha256": "9e6b57ca78bb8b8eb1330b9e682532b37ec6acbb699b4eff426470c2611d01c2",
+      "size_bytes": 1810
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/frozen_model_specification.json",
+      "sha256": "cf1fc1c8dfe48d52a6f2007f26afbfc92fdcd8aa29f439d72d0ce83e599db510",
+      "size_bytes": 1573
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/independent_validation_results.json",
+      "sha256": "b04acaeb1677b90f49f6e24f2a6b54b9242e009e2fd55125381a84304cae936c",
+      "size_bytes": 9904
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/patient_parameter_atlas.csv",
+      "sha256": "92d0fddb56dd8fb684e72916a519bed01f114b7d871cfe493602016bac79ca45",
+      "size_bytes": 526424
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/patient_task_total_parameter_atlas.csv",
+      "sha256": "694b87f94f3b8cac1937e1e26bbf93d0722ec016591f6057e6a72fb4fd63051f",
+      "size_bytes": 3538921
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/prediction_metrics.csv",
+      "sha256": "5041530eb86b0ca59d727cc9d54164d6162c4b72c3f588c955fc95e7f5c740de",
+      "size_bytes": 2217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/primary_fit_summary.csv",
+      "sha256": "0e92ce20df56be67567f9d2da303dc114e7eaa8ff94402544c69d2497346873e",
+      "size_bytes": 304466
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/provenance_hash_manifest.csv",
+      "sha256": "e2e61bbd8cb2bfcdef8990cb395fc6733421e54d0b16e1728414233952731d2d",
+      "size_bytes": 79713
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/ranking_decision_table.csv",
+      "sha256": "84f0597a6599a50f9867c10686a810e5770c12c61dcd1326304d35ce777c9d9c",
+      "size_bytes": 1583
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_origin_M1_vs_last.csv",
+      "sha256": "abfa8c7e7ded4f97b6dc04b3d2309d9913262b79bebadb6f3623e42993614525",
+      "size_bytes": 1046
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_origin_fits.csv",
+      "sha256": "7598fc289712374800c61cc72e9ad5412519948e578a76ed66391680638e08ef",
+      "size_bytes": 11720
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_origin_score_summary.csv",
+      "sha256": "97b288cc6f7b94f75554e191cf4e3b9a1151868784a8fdddbe84120b84cdd5b7",
+      "size_bytes": 3460
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.5_M0_202_31304ca76986409863a2.pt",
+      "sha256": "a9b5c17d8cf3d85a46fe84ad3199d7694c58ed15e788456ff85f3a303923e966",
+      "size_bytes": 401049
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.5_M0_202_56c208dc045054a25cc0.pt",
+      "sha256": "0f927c4256d66ea556bba613ceaaaaa7fffa6224f49b53d79a47d5b95c0be6b5",
+      "size_bytes": 400665
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.5_M0_202_d71dbc5f14a8a6633b29.pt",
+      "sha256": "1f30b0b5b3f287abb794224291e17f03cc7a666b2afe824b40f3b074466ce0c5",
+      "size_bytes": 401049
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.5_M1_101_8c75f976cfc4e61e198a.pt",
+      "sha256": "5bcb51130e12387ebfe434b6374c86434049d93bc59891249ef2424b022e29c2",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.5_M1_101_a0e9502b495a1e98e8cb.pt",
+      "sha256": "69dc88944c10909ec4f619139178c59a3aac51a2b18e310b72472e91438bc0ab",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.5_M1_202_0279f383dce5207b8779.pt",
+      "sha256": "2715af02739e37e870fa88befd2209b82cb65c981ec4bfb235aafc9c5562360b",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.5_M1_202_2015d35af949562a9856.pt",
+      "sha256": "34667c4083b61a89252e4df57699b150838cb2f389c26c5b91d858aba52170b6",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.5_M1_303_744d0559c768cfa2dd1d.pt",
+      "sha256": "4c5f1d010bb98b2b9e8c95d8299d528470c7a4fbbd94e879959fa85eaab128b0",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.5_M1_303_f48be10a2ddb4c0ea7b6.pt",
+      "sha256": "99fdc6d39b42334534ce298e3404519ed62ffa7d7612d8672610194a39083cbd",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.5_M2_202_59a2a377b660fa0e8cf9.pt",
+      "sha256": "ab2df8f3c4e9de60bb6a3ee2446fd2e95a5f254178ffdea99e4af8264cc37ca4",
+      "size_bytes": 401049
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.5_M2_202_e4f80e4dac3afd26dda1.pt",
+      "sha256": "24b930c03b3fbe5ccffce653a0fd8288014ab3d149af2785ddac2c55224c78ae",
+      "size_bytes": 401049
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.6_M0_202_855ddc3e3a55e92f86a6.pt",
+      "sha256": "53dbc394b60096a60d4a68b3187a496abe39d3fc61095e9ad1235336e6249c32",
+      "size_bytes": 401049
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.6_M1_101_60d3c5bb6d95788bb41c.pt",
+      "sha256": "37f47d2bf3dd3e242f3c08f7e40c7a28aaff437e86ed3538c5c0b9cb5cfd0679",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.6_M1_101_99a853315058b5fb4c33.pt",
+      "sha256": "a4d45f0c514e41f9d08bfe90a7f1e9522838dbb89e8b4b3b69d70c204240146c",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.6_M1_202_645e1c3bd767a6b241ce.pt",
+      "sha256": "3b89496d08c5b555d413a41b5aa0924da5e8633016e733262d2dea66a5230c58",
+      "size_bytes": 400729
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.6_M1_202_c918dc8733f661195b5c.pt",
+      "sha256": "8c84c9ac82353f83e93c1fe38d3913484be28a0758b8afa25752f082ea31e342",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.6_M1_303_1c8767ceef57779b8a75.pt",
+      "sha256": "6070627a7ca77ab5c7bff543b7f863c83eac8fc3471eb54c233694c0e7307f49",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.6_M1_404_a4fed08a2a7071f7a6fb.pt",
+      "sha256": "bf6e7113108d0a193ec8e37cf7cfdaed9baf6bb20383b6df12a5b924d3a1b56e",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.6_M1_505_9c38b55e51dc25f8fb5e.pt",
+      "sha256": "5d1c70bb805e282e8a90fec15a32fb46ba4d1b7fa37199a0f39bb618af7b1fbd",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.6_M2_202_4c435170d7df5b65a16d.pt",
+      "sha256": "b92220380027dbffdb002702d6558593f07fdeaaa027d21eefa34b1a1758da78",
+      "size_bytes": 401049
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.7_M0_202_0fb09edb64cae82f7d6a.pt",
+      "sha256": "224aafb853460c7ce1d052f539c8595cd282f7b265a2ffcc71be86490ce7cb92",
+      "size_bytes": 401049
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.7_M1_101_13432cd2268f3afd49e7.pt",
+      "sha256": "d6ecd3d8d03bc32397747e5220c617a480526a61effc327289e39453f0eb6a96",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.7_M1_202_c7b70d095552d60c45e9.pt",
+      "sha256": "1b0dbe5e91360cc3137edb5b38367bd6e62f6c349a3584d8c1e50c6e5b5eb222",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.7_M1_303_510ecfe9f8b5ef693264.pt",
+      "sha256": "c3f565a2f332a66db0977abaa030b2a062ad9b9a16f240024e4a0ce9e414a346",
+      "size_bytes": 401113
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/rolling_states/s33_rolling_0.7_M2_202_7adc77f9718c7af978d4.pt",
+      "sha256": "33018a8cf1e63a3cc3d2b65981e0cfedd02aeeb7719d265fa244f1cddf62e1cd",
+      "size_bytes": 401049
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/sensitivity_comparison_summary.csv",
+      "sha256": "25a1189cfd28664bcda5b87e747293e0b9d07bc0b209df897fb04853b6ed0b50",
+      "size_bytes": 3970
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage33_equilibrium_model_migration/task_parameter_atlas.csv",
+      "sha256": "74b41072ad00960ea102765821a4c9e41b9e76ccf846382b43dabeb64ad499c8",
+      "size_bytes": 7047
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/benchmark_decision.csv",
+      "sha256": "4384f3394dff94cae42f928c2e3fdc468da181c798e2bddc2fa90ab6d405bb2b",
+      "size_bytes": 210
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/data_manifest.json",
+      "sha256": "5d73c2b8ae3013554ddbb811656585113efc9e36e5e0665a8c20c1c0869c8522",
+      "size_bytes": 687
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/independent_validation_results.json",
+      "sha256": "9ef537277010e63242d99f470e76671f52ac6216b3a7b8a908f66642bc996517",
+      "size_bytes": 5422
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/main_model_comparison_by_seed.csv",
+      "sha256": "79fcd95881e01a756d7b695b407804c3770c25f8272468d94cc9cf4b6acabfea",
+      "size_bytes": 16607
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/main_model_comparison_summary.csv",
+      "sha256": "7caee269e8a6dad50abb7ae16c3af541288f2ce5575a6d6c7b3c40e3346aa890",
+      "size_bytes": 4305
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/patient_paired_bootstrap_summary.csv",
+      "sha256": "deb77dcfce87d39718a4cd4dba82e260c3b88ed0da6afeb3381e7d68e3b5d254",
+      "size_bytes": 10240
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/reference_metrics.csv",
+      "sha256": "874e2ab9ec8f6ab44c5d8bd9809cc3e1ce7be541cc1071c08a8c29db0bbc9ab1",
+      "size_bytes": 3870
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/rolling_origin_comparison.csv",
+      "sha256": "00a089f3c238f42c7998fdb9ff0ac6cd4fe3233cc86424a3fdff4ce6407c057c",
+      "size_bytes": 2403
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/gru_seed101_origin60.pt",
+      "sha256": "4e5bb02f6710d4f6062988c0edd4f955c569400f82a739ce846ffb6dc5186962",
+      "size_bytes": 457481
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/gru_seed101_origin60_smoke.pt",
+      "sha256": "ed2ae58b039654b646f653ce26dd77306455c8beab969722acebd772291a19a2",
+      "size_bytes": 456469
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/gru_seed202_origin50.pt",
+      "sha256": "84fb7714b21931d4d890979954d94c461ea268594adab83a06bd0124b933cfa1",
+      "size_bytes": 457481
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/gru_seed202_origin60.pt",
+      "sha256": "35561fe9fef880a74823acff81a02aa7c8c4caf15ff66a009ba844b7766453c0",
+      "size_bytes": 457481
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/gru_seed202_origin70.pt",
+      "sha256": "caea97e15f3049124c5cc293839017cba458ba202b02ae0409353581e41107a1",
+      "size_bytes": 457481
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/gru_seed303_origin60.pt",
+      "sha256": "f4a5df195d0ffa484b53f52ebd2d7d628cec81428224a2d91e1bfea7b8b103bf",
+      "size_bytes": 457481
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/lstm_seed101_origin60.pt",
+      "sha256": "d3091c870a3395304b878a288cac64304fd5527cd9515fa21b7c53fad2b55321",
+      "size_bytes": 602507
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/lstm_seed101_origin60_smoke.pt",
+      "sha256": "7c76eab287c3c59c7e91e13916d6ec20989870b314ca2261b674d2c1c44ac4f5",
+      "size_bytes": 601495
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/lstm_seed202_origin50.pt",
+      "sha256": "17eca22b319b64b88b957289bb8f11b6a11c22ff83fcec97f015d738049d327a",
+      "size_bytes": 602507
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/lstm_seed202_origin60.pt",
+      "sha256": "bdb99b11ee1a7035d201c5e49a4014595926df25a03b39270c2965a5ebf2ca0b",
+      "size_bytes": 602507
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/lstm_seed202_origin70.pt",
+      "sha256": "07826a84701d4f0ddfab143b3fce1383e7da8c78e873aeb4df47f01e2db02e1c",
+      "size_bytes": 602507
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/lstm_seed303_origin60.pt",
+      "sha256": "80df133515bcfb75cfd8457c4c307c95133341da5a9a4cded8d2924bff93a486",
+      "size_bytes": 602507
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/transformer_seed101_origin60.pt",
+      "sha256": "b858e77e299cab05244596ae63aad9b77127e3d776fd8f317ffdd67f37afff27",
+      "size_bytes": 2692543
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/transformer_seed101_origin60_fixedpe_lr0p001.pt",
+      "sha256": "2830688f2d34a5b7c80966f75c348a26c536633035b9c67a9672851e838e4a79",
+      "size_bytes": 2108694
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/transformer_seed101_origin60_lr0p001.pt",
+      "sha256": "f920eb4406e0b11940dabf35319ccd1795e0858693c78f01d41422851609328f",
+      "size_bytes": 2694559
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/transformer_seed101_origin60_smoke.pt",
+      "sha256": "7ee7e275aa950eb81745c9b0d86c03ecc406d5aeef734b183917e17bab6f5b54",
+      "size_bytes": 1827559
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/transformer_seed202_origin50_lr0p001.pt",
+      "sha256": "fb10f37df7a4b5bf420fdfc7e53d49694876aea74abf068498aaefdeced9e4ec",
+      "size_bytes": 2694815
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/transformer_seed202_origin60_lr0p001.pt",
+      "sha256": "faaf8ed269d2bde953adffe7052a0b52bcdd8c789f1d7dd9bbd52f8a14303dc1",
+      "size_bytes": 2695071
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/transformer_seed202_origin70_lr0p001.pt",
+      "sha256": "cd178bd10661ed46b9a9784fa1cefaf15e45129f501f814858c68d781e1c7782",
+      "size_bytes": 2694559
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage34_neural_benchmark/states/transformer_seed303_origin60_lr0p001.pt",
+      "sha256": "b45c46f49b03a200bb46f4996f76fa402625260cbd05f9ef9d436c577c2812fd",
+      "size_bytes": 2694687
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/conditional_output_similarity.csv",
+      "sha256": "0bdb59a3e0e1b4b37e16949789f50041da36d7cd0a7f7f4a5d20546a73a00bcb",
+      "size_bytes": 5568
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/configuration.json",
+      "sha256": "3d1b965cf727befb0ab2ec46f70c3e94c6b21fc49e9409ae2d2d7bf6921c1f43",
+      "size_bytes": 3285
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/figures/figure01_all_data_replication.png",
+      "sha256": "75af49a8d9306f0e5ce1967a7a7b40ab31d179602632ada37f2ef7d9cab400e5",
+      "size_bytes": 280081
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/figures/figure02_heldout_rolling_replication.png",
+      "sha256": "d797c8b7725be0b0987a59d3602623f99c7e065c348f99380da67d6dcfaade43",
+      "size_bytes": 133327
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/independent_validation_results.json",
+      "sha256": "6df986791151f0fb25e683c269800d25b3ab5d7ee255670310c5bb296a53090e",
+      "size_bytes": 4296
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/observable_coverage_calibration.csv",
+      "sha256": "2dc87b11f6e990111cb33e5ae7c045dc712ee88aa435c4e24ee081ef52624165",
+      "size_bytes": 26403
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/observable_distribution_similarity.csv",
+      "sha256": "c0daeb263b9f56b30658d185bfa2002e551814ef759a65149ec378cf0e4d2943",
+      "size_bytes": 29283
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/observable_longitudinal_similarity.csv",
+      "sha256": "7af580d7c4941bc10a96f495a5a7520f9ba84972c72ea5aaa6b21d397b189f0f",
+      "size_bytes": 10269
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/provenance_hash_manifest.csv",
+      "sha256": "7a7b87887e065c98c9d1b750b0ee19f9738b58a05142345174dbda59cd070fd2",
+      "size_bytes": 871
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/provenance_hash_manifest_stage35.csv",
+      "sha256": "20ab7d0ca09596a09f53737407d1af4955521df4ba1f41133f788b44549812c5",
+      "size_bytes": 2366
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/real_simulated_classifier.csv",
+      "sha256": "5b72d492be6636b2c11feea485dad7ee18b8a75a69efd4c49d9264b99ef1de3b",
+      "size_bytes": 649
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/representativeness_decision.csv",
+      "sha256": "9c5b2a7848c56793966ad1739f01bb5a58c6e13609ea633bdae5fa01dca692a7",
+      "size_bytes": 654
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/simulated_output_sample_all_data_replication.parquet",
+      "sha256": "aa3ffd0c0d58c1ce3726cf3d4e0ef2d1edbc405951a1eae4382fab07af58a2ce",
+      "size_bytes": 1767521
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/simulated_output_sample_heldout_origin_0.50.parquet",
+      "sha256": "29c53e732f31a6560a0df94928bf98821537d8d65542ec625f62197632c69f57",
+      "size_bytes": 1746716
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/simulated_output_sample_heldout_origin_0.60.parquet",
+      "sha256": "2b0144ab7f162a6fda94d227fba09c3c4ce707243dfcd6ca95f89f5e0c693a5c",
+      "size_bytes": 1737027
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/simulated_output_sample_heldout_origin_0.70.parquet",
+      "sha256": "99fc3557f3020e13e2b801069e13d87b4475039664dde1142b4ae4e2bcc27ae6",
+      "size_bytes": 1714743
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage35_simulation_representativeness/simulation_replicate_manifest.csv",
+      "sha256": "ba17e7afeeee7ff9d0688d30c5758260f04f7a7f6bb0ce2ae57b63deea1749a0",
+      "size_bytes": 3036
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/final_component_decisions.csv",
+      "sha256": "8ad764a39b0e177a3868ba912c192a56ec2a528b09e01407734935cbce39a1ca",
+      "size_bytes": 1254
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/independent_validation_results.json",
+      "sha256": "cf4524abe93577cee84e20ed1d8ae250d9d048cd23ef0d2dbda74aebb1b148bc",
+      "size_bytes": 2323
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/loading_scale_equivalence.csv",
+      "sha256": "1e5ba5388da8a521051f93a62532bb4ba8c1eb0459389a73354bcead54e82eaa",
+      "size_bytes": 491
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/patient_bootstrap.csv",
+      "sha256": "6ba08363f8371547c4ba026c20dbf1ab3c9a5bf88efc265ef4cd89a5bfdc863e",
+      "size_bytes": 1689249
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/patient_bootstrap_summary.csv",
+      "sha256": "61210f5f87e403a778fed2ad1a7291c6d119d25a1f3bff26c7380db505f9efb7",
+      "size_bytes": 3030
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/provenance_hash_manifest.csv",
+      "sha256": "0c5c4634096034f858ff9d6a8915045415d6503a8b4745b1c5732676c5fc2edd",
+      "size_bytes": 3676
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/real_ablation_fits.csv",
+      "sha256": "3058a45e8247ff8dff078d3f16ec474053a983230b8ccffe59a18eccb3c292c2",
+      "size_bytes": 15426
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/real_ablation_summary.csv",
+      "sha256": "5458268a03bff9c243c4f09c2ad7c3579be188b3c475c58d8125011a9fb20c2b",
+      "size_bytes": 2128
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/real_patient_sufficient.csv",
+      "sha256": "564e09cbbe412c25b453381b60d442dfdc67616d643043bfac2980b3819cd316",
+      "size_bytes": 4679924
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/simulation_selection.csv",
+      "sha256": "db13c208019281b544f15abb3122284c8dc724c7751419eae4716d8d46de41f0",
+      "size_bytes": 2226
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/simulation_truth_fit.csv",
+      "sha256": "94e1ad939424a118abaa2717ae5ac01ea879df2f879c89ae3b610f1e8c193c08",
+      "size_bytes": 30520
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/simulation_truth_fit_formal.csv",
+      "sha256": "7dffe1fefe9a0c0306143477276123c5168a96535cd74cab3f22942ace01d464",
+      "size_bytes": 30681
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/smoke_results.csv",
+      "sha256": "ff543784cfb25c25b95dabe06537e9c517f585d43eff2023de5d1f32978f9a51",
+      "size_bytes": 4510
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/stage36_run_state.json",
+      "sha256": "e562e1c03d32221ac07e4b5e4bb9558285da8a5c50283b33a780997ab205af98",
+      "size_bytes": 160
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_real_D0_101_0ebc7a6b675ae969cd73.pt",
+      "sha256": "ca04e77a2f774d36245a942d2497222cec7ab86c4148b13decd10563fd8f6cf5",
+      "size_bytes": 400349
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_real_D0_202_d98a521af90c46572291.pt",
+      "sha256": "0b5ac16d32fe3923df5aff82bff57d144acd7a511da4928c401c26d352292a20",
+      "size_bytes": 400349
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_real_D0_303_2ca63e257eab3d9f2e59.pt",
+      "sha256": "8efda50739b6211fe2e7bdb2e95f3ad1ae2cff2fffe0514d75e38caba81aa4c2",
+      "size_bytes": 400349
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_real_Q0_101_1600b130ae5570e01f37.pt",
+      "sha256": "db10612ff2ef10f28d10176a0bcf6044eaab2cf6456d36b8308c173ec927aa2e",
+      "size_bytes": 400349
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_real_Q0_202_baa817189a86c4368ccb.pt",
+      "sha256": "716066e18dde18ccabdaa08fc47188763694ddeaa59b3a47121e954b2c29db7c",
+      "size_bytes": 400349
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_real_Q0_303_fb6f6b116327ce40dd99.pt",
+      "sha256": "195cf778e7ce65978f0ed89503e66ed5453de2a0fc171f32788b75a087eeb7de",
+      "size_bytes": 400349
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_real_TAU3650_101_26920d3f4f218db1800d.pt",
+      "sha256": "6edfff85bb4146bc2046889aa3c88a4490dfef2f3fceb8dfe6dd10517b90cdf7",
+      "size_bytes": 401041
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_real_TAU3650_202_b04118dd7f5572a085f0.pt",
+      "sha256": "705808a6550e6b335053be23e688a46c49396468db1d0422e4b4999bbcdc5c12",
+      "size_bytes": 401041
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_real_TAU3650_303_181f9246e2aaf9a8d728.pt",
+      "sha256": "329902a6b4988718b548d6d6348d5ce265f38b3a304e6425d804c37ad475f564",
+      "size_bytes": 401041
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_real_TAU365_101_57d68de4c927817bb6f2.pt",
+      "sha256": "3a6c56875864ce5c12ed7810a8b181d17598df171661c8f46acef7893d237c0f",
+      "size_bytes": 401005
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_real_TAU365_202_127f6374b503a6d325fa.pt",
+      "sha256": "ba73ca07edef2ba83859fe545d65d3dac642c900dd64057e57faa46a3d907e79",
+      "size_bytes": 401005
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_real_TAU365_303_43059fd1e12e9f6bff68.pt",
+      "sha256": "b0b8876e8a35b5b6ec16c8415bf3f377e7dbda5faea744a93d744eadb1592ee2",
+      "size_bytes": 401005
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_D0_D0_101_223c5c15b6e74ea371db.pt",
+      "sha256": "9ef629ef0f8c7f93aa7ed55932c5369ca2610f86510daba8b3271502ed6f6189",
+      "size_bytes": 27941
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_D0_D0_202_fe02b5da39e36c74b3b0.pt",
+      "sha256": "bf8651c7ccf60303e07a3881945a1e9000c29327d58811eb7f5f54ea85c6aacd",
+      "size_bytes": 27941
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_D0_D0_303_3afa85fe677da01f73ac.pt",
+      "sha256": "21439e99197d9cf4d3f243be99da40b63c58d7bed8dce41ca5cfda4f5aff2f2e",
+      "size_bytes": 27941
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_D0_PRIMARY_101_3c788aa6ee0e78b0d2dd.pt",
+      "sha256": "98d049cfa36d534977846ee341f8679ef0e95f3cf47e07263b6be35ad5f0cad5",
+      "size_bytes": 29145
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_D0_PRIMARY_202_b0b6f12bf23e04a81c7b.pt",
+      "sha256": "2e77d48f0d776a946d002d07b91fc9fcac48dc3dcda7012d95912a047e321155",
+      "size_bytes": 29145
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_D0_PRIMARY_303_2a5352e3fbd2d03becf8.pt",
+      "sha256": "3e55d45c0b25ab304f19885528e28aa7852a7fe9f7c9194db376708b294e2b61",
+      "size_bytes": 29145
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_FULL_D0_101_e537bb9a7863f0a44165.pt",
+      "sha256": "f64717d3700ab1116b591f0fbae46f380cb29ffebc97f7eeba40854ed2b1bf2d",
+      "size_bytes": 29037
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_FULL_D0_202_d8fe23f661c280582c45.pt",
+      "sha256": "2d579e4d039c5b1c1b02f984bee330e43c23d2870aff662853efb32d0012ec50",
+      "size_bytes": 29037
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_FULL_D0_303_d65390de6d324ef09767.pt",
+      "sha256": "cc369fc18fc730468378c101e28efce3de47ff15b064cf0be95c1dde82774866",
+      "size_bytes": 29037
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_FULL_PRIMARY_101_4f72ee44cff540edea16.pt",
+      "sha256": "8558c4d7099d2fffc21ef6bc595d282fe879c4b780f9f8229da616826fa6d0aa",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_FULL_PRIMARY_202_3f28cb5642965e488fa3.pt",
+      "sha256": "377553ae28a44e8769ff80a8f3523dd0fe4d47c0777f4dc14bda6efc05216259",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_FULL_PRIMARY_303_29c89663f75a8daec5a7.pt",
+      "sha256": "98c076ac4041555bb38ea8e326a3531ea1010c9375e4af276ff02d8219ebbfda",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_FULL_Q0_101_3e6594da3b7dc1a1d1a3.pt",
+      "sha256": "973b724052cdd82b0aa9877648a13a396030a9b1916532ad25e5aa392e22aa0b",
+      "size_bytes": 29037
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_FULL_Q0_202_876d5c473ef44feb961d.pt",
+      "sha256": "951e3fcd778120a7ecd581df8bbfc341d318a0bed3fbdea3e8232022d817034a",
+      "size_bytes": 29037
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_FULL_Q0_303_6fc942bbc661adcf826d.pt",
+      "sha256": "3c7606804068e3fbd05d72bb20c69b886ae8fd137a7f8c3b91ffd9bba5c08c55",
+      "size_bytes": 29037
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_FULL_TAU3650_101_9b4ccd4494b316daff56.pt",
+      "sha256": "a033390421bb1a52ca97dccc6f8d2cf34d38b8e96dcf6857fd0c0623c210e13b",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_FULL_TAU3650_202_ae6a661108aed7ee2c93.pt",
+      "sha256": "2ee367855db511d7a3a13ac8173dfc0701416507ca56dc121f1446fac7503d68",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_FULL_TAU3650_303_03fbd634096bd54c27b6.pt",
+      "sha256": "16034bb128e368a9b0e532e1bc98fff88d20d55f3b3d52fe428038f1a4970aad",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_Q0_PRIMARY_101_4d3e19cf55790fdbdde5.pt",
+      "sha256": "2c542e57aff49b6b92b64973d04d08f2d9564c965334bddaba64f0e88040e31b",
+      "size_bytes": 29145
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_Q0_PRIMARY_202_13e75ea056e49574382a.pt",
+      "sha256": "2433213eda799795500ad8119c3cbb522642dc041a6d85433aeb6a6ef3b7a0e0",
+      "size_bytes": 29145
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_Q0_PRIMARY_303_b3a3b4068c6b215914f4.pt",
+      "sha256": "e96cdc4b3dafdbdb5fbc46cfa7aeef8c3dfa6ac4669091070ed9d8ae229cb8a1",
+      "size_bytes": 29145
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_Q0_Q0_101_baea9ed2ad3adfd3c230.pt",
+      "sha256": "4b8799d873ed7fdd5726cc1291efa45161b48fe653eda2c80e561f07b8043831",
+      "size_bytes": 27941
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_Q0_Q0_202_304c1795179ffd80c76a.pt",
+      "sha256": "340d2b3a491e9becbe7dc319ac5af3ab16b4d91118683228e2a2370a609c18ec",
+      "size_bytes": 27941
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_Q0_Q0_303_0d3644ddb2dfd6cba735.pt",
+      "sha256": "b339929ddaa5c514f0742c939f01b1ca40c4e79c1de4670a8a69cfe2b41ca1d0",
+      "size_bytes": 27941
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_TAU3650_PRIMARY_101_06e6f4ca97bb03a7aa35.pt",
+      "sha256": "1f67586073c6d721a5d98f773227c70b551616718ae475d088872f4f324b2d51",
+      "size_bytes": 29325
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_TAU3650_PRIMARY_202_3ff9d73fe0ad5d658b53.pt",
+      "sha256": "cd3958a8ba489861a563c9dcc8d553a1a888a9736edfab1d1cf99cde877bffb3",
+      "size_bytes": 29325
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_TAU3650_PRIMARY_303_20f63ea00b35dd161d3f.pt",
+      "sha256": "2d4944e12d100eddaecf7e7d9cc2eaf0240f625fc53edfa710df9a456a3aee9a",
+      "size_bytes": 29325
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_TAU3650_TAU3650_101_479072a1f05d4fb4371b.pt",
+      "sha256": "3334a45adb3c7c0066c0e3b453aaa8adf67eccc4aa3a4b6e9c954f0294726771",
+      "size_bytes": 29325
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_TAU3650_TAU3650_202_7c58575ed1ea05c4f764.pt",
+      "sha256": "e5eec924874278e535b7bbb04697311a99034520a04d93199228e21a92959694",
+      "size_bytes": 29325
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_TAU3650_TAU3650_303_4e43825f2811c2a8ca02.pt",
+      "sha256": "e2582f619d3f446cd4de9a469e78f01ce332dad11c40b965655f7e1ec7e41bd4",
+      "size_bytes": 29325
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_D0_D0_101_3ba20ccd63b6cdc1d82c.pt",
+      "sha256": "ee934b47ff49928f69c8ee9a6176a34007aafd3204d16069aad89316709f3d35",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_D0_D0_202_1fad251c9ef117278ac8.pt",
+      "sha256": "0ccf2f5ffbcd23cbf20d9ad642710e3f42acbfb4ad37070589ec8e7eb9b8597e",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_D0_D0_303_f6d4aa357aec1ef54410.pt",
+      "sha256": "5f07a747321bb0bb955883e37bb30a239d040451196b2a132df1b4c9f776510a",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_D0_PRIMARY_101_6972e6f3e382388ff112.pt",
+      "sha256": "aa0e72059a130d8b919885f6741cecbe09158262b0fce5b554e285ffbb29e12b",
+      "size_bytes": 29397
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_D0_PRIMARY_202_d2668761835b7888f3e8.pt",
+      "sha256": "f58022a7a5df7b3a468c69d0a16a69e67d49c30d4f9b7fcf7e8fddab96845c0f",
+      "size_bytes": 29397
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_D0_PRIMARY_303_9b49f5c8561c10f557bf.pt",
+      "sha256": "da4b1f8d1bd1136b4c699e3bfd566101c5724efcae61a0126d0c664861ff406a",
+      "size_bytes": 29397
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_FULL_D0_101_1c17efbd8c55fc069440.pt",
+      "sha256": "b644e8efcd054cf6029db9fe6b464c2ac4e61a8cde0220ce4a8914d1853b46b8",
+      "size_bytes": 29289
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_FULL_D0_202_6268cc73873ce8745278.pt",
+      "sha256": "5ed97ea4e82f687f98d6bdcfcd39036414af0bc5deb916459e7a7e6db3c739b5",
+      "size_bytes": 29289
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_FULL_D0_303_ee53211f30e7e76a562f.pt",
+      "sha256": "3a1dc5818d672218a3a507ddd3ffdd64857aa3b9c01d53270800f892e5b665b2",
+      "size_bytes": 29289
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_FULL_PRIMARY_101_a9b9508338cc591a837d.pt",
+      "sha256": "fd0af8413c12b88c99a793456a5749b8e95d2f6bccd07e9ca9f88acfabbc2be9",
+      "size_bytes": 29469
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_FULL_PRIMARY_202_2e267694eb15e0a54779.pt",
+      "sha256": "ede1610717650d23e7db82142a96d6c2c2bdadd8f6f7831981d252d6b80be4fe",
+      "size_bytes": 29469
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_FULL_PRIMARY_303_87199f44e6e140fe3972.pt",
+      "sha256": "f072d3256eb36fb2867fb39f85954ba931d31f2b284a5f026007bf1e7540fc5a",
+      "size_bytes": 29469
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_FULL_Q0_101_3ce8d506c1ecbd8e15a2.pt",
+      "sha256": "0b8fadac2ba067b95e7b1e58603662c8c9a608b943496639d905ef7554dd7d3a",
+      "size_bytes": 29289
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_FULL_Q0_202_3b05ee14130dac79f13c.pt",
+      "sha256": "d3fc40ac83e706671b6975387d7baafdd93440945f4412bcbd997bf63bb437ca",
+      "size_bytes": 29289
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_FULL_Q0_303_004be92bfe7b756f22e3.pt",
+      "sha256": "f3b45c519eaa540a0765f96d89022659c7ef450ea68187e724607ed14dd42d2f",
+      "size_bytes": 29289
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_FULL_TAU3650_101_22391b2f365ecd433649.pt",
+      "sha256": "738c855de91183a7322b31ed288d67fde52c4a19be908ca7829a3e38b6c1e17c",
+      "size_bytes": 29469
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_FULL_TAU3650_202_c27870fd1d91e06d79c4.pt",
+      "sha256": "d3e21b43ec0ec4f01f615eb4a1e762de07ec8045a1800a083cb2d8be7d7906b9",
+      "size_bytes": 29469
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_FULL_TAU3650_303_03be64bba74c0d0910c9.pt",
+      "sha256": "6eceb54df601d9cbcd109773dd47e8ffeee71bc39bd886524d00d10bc7728861",
+      "size_bytes": 29469
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_Q0_PRIMARY_101_f838214a63b34310a301.pt",
+      "sha256": "4d30fc3aa33728623a4ea0f358ba97cdeaf14a014ad774fcda2a51f7a410ac3d",
+      "size_bytes": 29397
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_Q0_PRIMARY_202_c7e9f7049b6f619c7895.pt",
+      "sha256": "46c46a45880d2aacc923535b1a763140050dfff65f1e12fcc7732255a7168b8e",
+      "size_bytes": 29397
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_Q0_PRIMARY_303_f2eca34aeffd9b8fa7ec.pt",
+      "sha256": "c56e9842f8c9374090e014ada4dee5f369588a1b26748711233889981df57a62",
+      "size_bytes": 29397
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_Q0_Q0_101_c74bb77fb83922bb9ea1.pt",
+      "sha256": "821c739d473ab71abbd3ba0929eceda11b5d89e6957f03468c445d1bc1cf007c",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_Q0_Q0_202_f6b8b1311b8a890b6d94.pt",
+      "sha256": "c1cb13dd23d5d2b75533d0ff92e74c8ccfb7ffa7672f17cfe96ab9e7810140d5",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_Q0_Q0_303_7d1f105864e6e57ee838.pt",
+      "sha256": "a3815eb26f6cefaa2f8ca1fc446103f26df1099fce89dee88dc9f39daaef9f46",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_TAU3650_PRIMARY_101_7e18b71f4ddbd884ef07.pt",
+      "sha256": "55d4a8196ca2ffbf705eb9aaac17658cd421094317cc1d1a3343e696f3c2f84f",
+      "size_bytes": 29641
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_TAU3650_PRIMARY_202_c30a6441e96782a75929.pt",
+      "sha256": "fd6e50cdf1d81377e1f103966a92d0b36b00be47f9cac9db9149aff23ba9f98b",
+      "size_bytes": 29641
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_TAU3650_PRIMARY_303_7ba92c566180b877733c.pt",
+      "sha256": "bd5258c0c63eb646ba17aec8de251c183ddaa9d9bde5c30546779cd7d410c246",
+      "size_bytes": 29641
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_TAU3650_TAU3650_101_75e34ebf5830123446a1.pt",
+      "sha256": "3ea10266da25146ac723ac551f09cabd0a85943c514a82ed25fc1cf861474d1a",
+      "size_bytes": 29641
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_TAU3650_TAU3650_202_3572d28d4a6f8055c832.pt",
+      "sha256": "b3089ad4ecf79acd2765d11251df991411f91667e924055cc597a0a677083baf",
+      "size_bytes": 29641
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_formal_TAU3650_TAU3650_303_8c6a716296771e4cb0d5.pt",
+      "sha256": "de80360a22c5d466957f312c74eb700b436ef35178cea145bd4168cee27d9feb",
+      "size_bytes": 29641
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_D0_D0_101_29b500c0736db177aea9.pt",
+      "sha256": "8bad3226d265330d1b72c2ec53306341b631941d35f071c8ae0d0293055b5157",
+      "size_bytes": 29145
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_D0_D0_202_b99dccfe95052600bdf0.pt",
+      "sha256": "f2ed5a9dfc8b40c0454d7e22b600d6c1056c9ece9209e983675d7a721306afd4",
+      "size_bytes": 29145
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_D0_D0_303_62bdeb82e621a31f04e8.pt",
+      "sha256": "3b3bf1d8262e23f7b2fb746e97c95ecfc49a5eccb9648d03cf169f1d2b22cdf9",
+      "size_bytes": 29145
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_FULL_D0_101_0d757509981ad1d75d2b.pt",
+      "sha256": "a91e4657ee05eade9147112832e7d644c5873fa40b25c4985b047f293e2c0aff",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_FULL_D0_202_29ada11af9a4f52e07f3.pt",
+      "sha256": "5629778ae445351843f614458a0f2f01bd0beeb96bfed1a11c56b979a1a17ece",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_FULL_D0_303_f72d209056e9eeb36866.pt",
+      "sha256": "0ae42d2eb7465ec8bee0052dadd91802cd56c96191252185015ee63a8b213f94",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_FULL_Q0_101_7556be0d1b98e6826ece.pt",
+      "sha256": "382e5ac2a32f0175fc4cf461336da117d4e4fbdfbf8c91f555b5b9e148b8e5c1",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_FULL_Q0_202_7de73221dac757fe8189.pt",
+      "sha256": "465b55b198b1e8fada77f19dd4069d9438cabd02c4cee11b4d96cc029753f3a5",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_FULL_Q0_303_68b40ed5d81f800a0ab0.pt",
+      "sha256": "64678cc1027667f003498b7ec3ef6c09d708b1962f4afb5bce557b9abbaf7b19",
+      "size_bytes": 29217
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_FULL_TAU3650_101_28cb2ada2b9b754273da.pt",
+      "sha256": "0cb72bb6dcd8052fc4f1280ab447678e2e065ab685977769c84f34f3446714d8",
+      "size_bytes": 29397
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_FULL_TAU3650_202_f66d5dd5af91c7532792.pt",
+      "sha256": "6f3c04b9f38526508aaaa3865c30af05b526dcb7fdb1856f0562da50a60ee8c6",
+      "size_bytes": 29397
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_FULL_TAU3650_303_94337c099520672c0fd5.pt",
+      "sha256": "d52cf5bfd50ad00362873d3fe9d60394b90742d3168a39544b924085b5b8067c",
+      "size_bytes": 29397
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_Q0_Q0_101_426ab641e1ea4a1aa982.pt",
+      "sha256": "7ec342aaf8bf37b7d9fc600b9254ff15ffb8f10995cce9d2b743c682df5f0b47",
+      "size_bytes": 29145
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_Q0_Q0_202_7d3fcfdf55c20b0c6ae4.pt",
+      "sha256": "11c7e9dbbde2294e41f876588e523ef8dd1e83c5976741d18ef134b9c2f18d74",
+      "size_bytes": 29145
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_Q0_Q0_303_57d3884f44caaedd102f.pt",
+      "sha256": "ad461119a7b9141b23b65864369c966ced50fd7dad9ef46674e4ca10bd6b643d",
+      "size_bytes": 29145
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_TAU3650_TAU3650_101_de332f78d03f35e8c319.pt",
+      "sha256": "bc931c503052dbcfd94c87b9a71d24bda4e05e7978b9e2efc1e67a06097a5093",
+      "size_bytes": 29505
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_TAU3650_TAU3650_202_d35b5140842f79a1e4f5.pt",
+      "sha256": "d42da2fccdf03b412c004e4cda5c69862d540f9037a69878ab82a22de42e2c7b",
+      "size_bytes": 29505
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_sim_warm_TAU3650_TAU3650_303_395fbc8c3a56f2e084e3.pt",
+      "sha256": "4c7709e33dc9946631a3e8e61b2283f686e48349e94c8e2cae6d172905aefb1d",
+      "size_bytes": 29505
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_smoke_D0_cfe082c313acf4195f7f.pt",
+      "sha256": "0ba2160c69db23741f54d548dd622c6c15976ca84c9c368bfb48dd6e9cae5af1",
+      "size_bytes": 14641
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_smoke_PRIMARY_a61735d869d30cfd94fc.pt",
+      "sha256": "b01e57f624e3d817c3a5f6b566d8a1cfe12e141577ffe754f1b481c72e43a8ea",
+      "size_bytes": 14885
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_smoke_Q0_1a0ea9ec933bfef9b755.pt",
+      "sha256": "9fb132e618853b6d272ff3995caf6008f8396787270083c569f890c32331937c",
+      "size_bytes": 14641
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage36_parameter_necessity/states/s36_smoke_TAU3650_68f196da61244a6c8c68.pt",
+      "sha256": "0ac4cca4c7d6b3cb30ba15a468c3668b88243abb4084101d2895c12ec099daa4",
+      "size_bytes": 14885
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/final_initialization_decision.csv",
+      "sha256": "cc9ff3456e21a910349e773e038059c0dabb9b963cb4c0496f9939a59257eead",
+      "size_bytes": 898
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/independent_validation_results.json",
+      "sha256": "f495b687633cec0660d16719b84e16ef543f39a9429bc9834584511bd1696396",
+      "size_bytes": 3577
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/initialization_code_audit.json",
+      "sha256": "fee6f04c9af9f1be6da5d926b8d97a6b8809ff23dbf281e94254b5644cad7219",
+      "size_bytes": 558
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/provenance_hash_manifest.csv",
+      "sha256": "bf690eb3721e0315b0718fc925ee37b584f7118fafe38816789c7660f0d168e1",
+      "size_bytes": 5458
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/real_early_diagnostics.csv",
+      "sha256": "203c54e48146046693f9e59739abd41a7e1325369c470318dd16ed025fab99bd",
+      "size_bytes": 4546
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/real_initialization_comparison.csv",
+      "sha256": "4065ace784db96d4ff4afe60df6bd2625e7962d105ac1ef1f7d0f73bd592c8ef",
+      "size_bytes": 12354
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/real_parameter_stability.csv",
+      "sha256": "d90effb016c28021e51ed56c13acf85f357fbb15dafbe84586e029313262f93c",
+      "size_bytes": 8701
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/real_patient_bootstrap.csv",
+      "sha256": "552c9e283287a4ffd7d0dfc567f37cbfb7ea01fe8dc39659dd2a846818771f62",
+      "size_bytes": 5624
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/real_patient_sufficient.csv",
+      "sha256": "88a98ef65b90c1b4eeae2fce2133a524d2750c74b792b689e1bfeb567e88f958",
+      "size_bytes": 3998579
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/simulation_initial_state_recovery.csv",
+      "sha256": "1af956d39d63c27f62016bf551814eb5fb37511e41c00f5fbc797829509db4c7",
+      "size_bytes": 3866
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/simulation_initial_state_smoke.csv",
+      "sha256": "ba32b2018e8ed7febbf3e4ff6ea3328c96c2e0fb07f0bb9397f66fb4afc129d9",
+      "size_bytes": 1389
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/simulation_parameter_recovery.csv",
+      "sha256": "0e6baffa51567f03c066639c3fcab1ce9ed980d59f34f5cce2c0bab29927af90",
+      "size_bytes": 55997
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/simulation_recovery_smoke.csv",
+      "sha256": "10a4cee989ed64494a0f6d28f4f3c69f7c0b0beea016f1105255630a113beaa9",
+      "size_bytes": 18655
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/simulation_selection_summary.csv",
+      "sha256": "0aeee6d523b167d142b92179cec1c581a5496a973019a41095d8671c99d44a7d",
+      "size_bytes": 2960
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/simulation_smoke.csv",
+      "sha256": "e1100a7e69a7f2990a6d826ea1c0e83fcceb260cae2538325d63bede0611005c",
+      "size_bytes": 12330
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/simulation_truth_fit.csv",
+      "sha256": "d74923c3720b982813b4086a7af935cef30c6c6a38766361ef4725fe2e9bdee0",
+      "size_bytes": 36294
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_real_learned_101_f20c68e532a6d7d5ca69.pt",
+      "sha256": "c4559089086c2aa263a0450b190ccbfd352f49006136b9a7a57b3722555ffff5",
+      "size_bytes": 401456
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_real_learned_202_b9814234ef67483b0eeb.pt",
+      "sha256": "fd30c2de2769959c25b4de702ac9efef94dfa4e7eead4ee9ac0dde9de90ae343",
+      "size_bytes": 401456
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_real_learned_303_0139ba576e8a039b13c2.pt",
+      "sha256": "20d72e629345bcb9a36c0813141dac0dc6c4233e5471560d70cf1ad5a29779c0",
+      "size_bytes": 401456
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_real_stationary_101_515705648b9c834fe1b9.pt",
+      "sha256": "71469f72ac79af1e7172eb5d86d9a3e4908bbabbbbd55429232760e1196936fb",
+      "size_bytes": 401213
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_real_stationary_202_6a2cfec1bc99a2d86acc.pt",
+      "sha256": "ffc209535a8e185c1cc4522c161177320d3012dbeb94285427f113db9c3390a1",
+      "size_bytes": 401213
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_real_stationary_303_1d290c7b684c157ce71d.pt",
+      "sha256": "a87dbdfa75c15f8ede00ce30aae85438fc6ef06fed82406a09c5251c46f80e74",
+      "size_bytes": 401213
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_deterministic_deterministic_101_70ddce12854a23450caf.pt",
+      "sha256": "5e16b2240837322c271239d3d4c5db97a4d34d557bfef8bdbefc815151a75a6b",
+      "size_bytes": 30905
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_deterministic_deterministic_202_4e1f5d3e899e6a8bcbdd.pt",
+      "sha256": "62a69448ea9c67c66986bc57c78ce9c38c9fc585f4e41683ed93e7e1e317205c",
+      "size_bytes": 30905
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_deterministic_deterministic_303_188da40fcc823fa79ea0.pt",
+      "sha256": "c26c5ded5c9d29dc48ef92631126502d45ea2baed3b7c5ff1073398f5c74bf8a",
+      "size_bytes": 30905
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_deterministic_learned_101_e39e3e3d7012169f4cd8.pt",
+      "sha256": "babf39306bbc35c64d3132d53e74fd27d6cb36da48c06bb4eefddfca2f381c18",
+      "size_bytes": 30356
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_deterministic_learned_202_c59d43f0deab3bb89711.pt",
+      "sha256": "9a20316db0a7bad49ed6938e9ea48368b4d405f21dd189ca64fc418a326da839",
+      "size_bytes": 30356
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_deterministic_learned_303_5bdeca4ffc57578df4dd.pt",
+      "sha256": "032d6fce9b7019dabcc65580ee3ba5763bf4195892de04bb11bf2822cdc9b956",
+      "size_bytes": 30356
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_deterministic_stationary_101_faf4cee392cc58c4b490.pt",
+      "sha256": "c000277984aab6b19c3f41d732d2b2901ed58534c1084fec1681153f05289ec3",
+      "size_bytes": 30669
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_deterministic_stationary_202_d758f761b58b58677b2f.pt",
+      "sha256": "e715aab4fb451519a19ff0b6dcd13d87cdc6c7bd0ca01bec50ccb91c996bda77",
+      "size_bytes": 30669
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_deterministic_stationary_303_08e7a4687d6dfdbc66d2.pt",
+      "sha256": "a504353b55f59630b4d81a5aca23f125441386e7d02834bbe0b800f62a1a2535",
+      "size_bytes": 30669
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_learned_deterministic_101_99d6f0ab4edf33277f76.pt",
+      "sha256": "9db9ca5f1dfd73dc2b5e2fa6fc42d727479fb6c9164328a2e4d3c5e581f46c0f",
+      "size_bytes": 29985
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_learned_deterministic_202_97c756217ad3f2c4a61e.pt",
+      "sha256": "30e8dc074cf150fcd67f456620e0bb9b40769ec602e23c0ee078c1a308282e30",
+      "size_bytes": 29985
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_learned_deterministic_303_811c26ee2062d7e31c81.pt",
+      "sha256": "8d4970276a3bbabc2a6277a1d2ea8fa91cff548c7e7abeb734e6059751988315",
+      "size_bytes": 29985
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_learned_learned_101_fe1612eb7523a15f4ef9.pt",
+      "sha256": "40288d1f0375db5fc9277bdb23af308e38691afc44bb7a9a2d991bc112f07dec",
+      "size_bytes": 30070
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_learned_learned_202_ba69521134e51c1589a8.pt",
+      "sha256": "e6fb9b70be6e0bac4cf506ef10f92e8ba1f17bd655c398a3fbb66f442a827ebe",
+      "size_bytes": 30070
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_learned_learned_303_b664b13ef6471761d774.pt",
+      "sha256": "13b3a03119d5211d846a11fcd4186d3415b5ea20cccbf33071224a806956b92e",
+      "size_bytes": 30070
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_learned_stationary_101_35bf2377a05c9f7c069b.pt",
+      "sha256": "07f7122217c6568e84f8d26f6d5df36b0d123981ac45113952da983e6accc9ac",
+      "size_bytes": 29813
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_learned_stationary_202_f487815a96c10af68fe4.pt",
+      "sha256": "bea86564e0e5bf11998b6cf6ead5edbb9e59e9398f55a5ca68e9ce8b6ed1346f",
+      "size_bytes": 29813
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_learned_stationary_303_79dabe46a81e80274496.pt",
+      "sha256": "df4220f0fdfc85b5b808ecc4753e995c9f3f21e5675c8afe38872e97d08e1833",
+      "size_bytes": 29813
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_stationary_deterministic_101_1d8a0dce0af6c5800f21.pt",
+      "sha256": "b9b8cd5ad387ddbd9c790e83e527215789b02d322e71ed2a620971c5bab065c1",
+      "size_bytes": 30669
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_stationary_deterministic_202_a1ae5eeef9b9c111261b.pt",
+      "sha256": "41bc927b9d16f6cac15ecffdec75e07c73a38398409818e38b540303c98175b0",
+      "size_bytes": 30669
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_stationary_deterministic_303_f21016b88979c1c29db7.pt",
+      "sha256": "98489be4f369303c4d4b29e30f80290463d905b9fe9ae7d29c43056ae5e0fbec",
+      "size_bytes": 30669
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_stationary_learned_101_b063785acd09312c1530.pt",
+      "sha256": "ccb1ef8e91db069fd76ecca76fc28775de2afa9ea0eb939bed89f9c738bd8ffb",
+      "size_bytes": 30181
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_stationary_learned_202_95273c8a6c2f716ed57c.pt",
+      "sha256": "69dae44761736d6c8a00dca1047efad98dbc777e4bc3bcb3fa0fb2abcedd2324",
+      "size_bytes": 30181
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_stationary_learned_303_be058ea5e2861ffab49f.pt",
+      "sha256": "d20fcb9eb48821aff3f688ead7344a11c476adf78fab647353eddc1c88358da1",
+      "size_bytes": 30181
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_stationary_stationary_101_73a5b6288d47d9d3d516.pt",
+      "sha256": "edaa767e1524883ec54a340b9bea9b607282bf119c1c62b8dbe9875e1a41234f",
+      "size_bytes": 29985
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_stationary_stationary_202_f1da2114801524dd50f0.pt",
+      "sha256": "dd40225c8fb24012c692439286753010e0e1f6a18d49155fb5ebf9f7b142724a",
+      "size_bytes": 29985
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_simulation_stationary_stationary_303_d2cb7bb12df88319ab73.pt",
+      "sha256": "ae825a72569b0952ab7d5cf730b92111217191f0957dc343eaaa502d8f95ed64",
+      "size_bytes": 29985
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_smoke_deterministic_deterministic_101_6fcdcd4ee6d3196c7a3d.pt",
+      "sha256": "4cf3d1c76ec3f52e28de55961c577c9d3fc2ba13633ffe75961c3b9b0566f10e",
+      "size_bytes": 14149
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_smoke_deterministic_learned_101_ccb9cc25b8242aa7abbf.pt",
+      "sha256": "6dcda2f0ef1d8baebeb0b160d2ce751d7b5c7d89d575b6fe9d95d40a0186cadf",
+      "size_bytes": 14235
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_smoke_deterministic_stationary_101_5f1c27aebfeb8c00463e.pt",
+      "sha256": "d5f5132b1bdcb982e643fbbf20b0a23393bedcc95a622203097e60a4bf9c2576",
+      "size_bytes": 14041
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_smoke_learned_deterministic_101_911c96ea425d32c25c34.pt",
+      "sha256": "b677e2a3e6e636e72a453515a35e7232c284b2d10a21ac1e06d489298469f8aa",
+      "size_bytes": 13869
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_smoke_learned_learned_101_d5176d1cdefb2d5f29ba.pt",
+      "sha256": "e2d65f3792a4cd8c554bd1a610f19dea049588bdd08ce9c440d1f296c2c76445",
+      "size_bytes": 13949
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_smoke_learned_stationary_101_fe4b8045ed4ee1cc1ac9.pt",
+      "sha256": "00e762811b74d673d1228d412cbe8d057bb53523ce4b69c4142d07990774e268",
+      "size_bytes": 13697
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_smoke_stationary_deterministic_101_12b09c9dc218a7ca3ab6.pt",
+      "sha256": "5dc79d37b0fdc0e486908ebbad4d93af772b1ec03692ed2f97f628457baf38c2",
+      "size_bytes": 14041
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_smoke_stationary_learned_101_a0a59f41577c95cf6411.pt",
+      "sha256": "b1b8661a6b98c67ca7b8aefccac398f175028bb0ce01786688642469d54fad1b",
+      "size_bytes": 14060
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage37_initialization_sensitivity/states/s37_smoke_stationary_stationary_101_01285152e8d2395dbee7.pt",
+      "sha256": "d51456160d2cd94b5c5f797c6c33860cc299e1a67b1e9438cc261c0ab3454697",
+      "size_bytes": 13869
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/data_and_leakage_audit.json",
+      "sha256": "d17eb02abc3c13ec0fa0ddb2789591d9737066d04481614d52aae7d908d20e71",
+      "size_bytes": 580
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/expanded_benchmark_decision.csv",
+      "sha256": "880fe6b72d9d380ceee2c3de9c6e8c7604512a69ef05b064cd7ea03bfbdd32c8",
+      "size_bytes": 196
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/expanded_block_benchmark.png",
+      "sha256": "4233e06aeb114c75df72046579b622d97812762c161451bbbf852d821ea99ae9",
+      "size_bytes": 110886
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/expanded_model_comparison_summary.csv",
+      "sha256": "3e167c469d1c0283455d618e0095ee569a413edea12ccd3783eaf7917fa2c5ef",
+      "size_bytes": 6078
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/expanded_rolling_origin_comparison.csv",
+      "sha256": "9db4e5ebc49903b96a5b6b3628e39d471bfecaa739628a8c69e38fc2cbc65117",
+      "size_bytes": 3550
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/formal_boost_screen.csv",
+      "sha256": "da4bbdb15d829cdfaccccb7014becf94c040ee7cadf35662816137a34dbce1b1",
+      "size_bytes": 5535
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/formal_mixed_screen.csv",
+      "sha256": "3e6ad34153b85518398baac1d6abc9efd8b8935570274c6553fd61fdfaecf5a0",
+      "size_bytes": 5460
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/hyperparameter_screen.csv",
+      "sha256": "a282f4e866f5b9f2f9e56cbed8e6ab11648e6bdac2fcd6202e47e7d16ea440c9",
+      "size_bytes": 10885
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/independent_validation_results.json",
+      "sha256": "6e2d8b2dcb92849446b56a45c50a62249ac288e835d5de0fe980f51b267300d8",
+      "size_bytes": 4469
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/metrics_origin60.csv",
+      "sha256": "2f56ede98d1148a289f4d8de9d81c0cca0ef9f3d8f266b7db81e6151af94328e",
+      "size_bytes": 2927
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/patient_paired_bootstrap_draws.csv",
+      "sha256": "61a230b8cea8a230c9d17a2ceefdeb193d341c78401799ef34a21bbdb104beea",
+      "size_bytes": 7204326
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/patient_paired_bootstrap_summary.csv",
+      "sha256": "45ccf94c930f07563d857e20e4657cecee980ade55c27df605c13b9f499bcbd4",
+      "size_bytes": 14284
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/patient_sufficient_statistics.csv",
+      "sha256": "8dd4365e046db262c985178d4e5fa206c6fb36d7f5287d65fcfde4350e6ee056",
+      "size_bytes": 660183
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/predictions_origin60.parquet",
+      "sha256": "82643ba032f0eaf65614c954812fdc3f686f519b81c74312bdb86997c619a306",
+      "size_bytes": 14598650
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/provenance_hash_manifest.csv",
+      "sha256": "53f471fab5deaa38a2904eb8983fdc1297e89ba3ae9b5adf70c1fc7add66a1a6",
+      "size_bytes": 9139
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/rolling_origin_fit_manifest.csv",
+      "sha256": "909fa8eb11adfd4685c055e90bbc2c6fb14a066067bd2486a694681eff5f0c95",
+      "size_bytes": 533
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/rolling_origin_metrics.csv",
+      "sha256": "085333c1fadd96dcb1c8acd9d523f3002b5721ec529b95357315610f290d4d6a",
+      "size_bytes": 1381
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/selected_configurations.csv",
+      "sha256": "fc556135bc120e28bf6f0448e21498c6933a083afcb1a32e33866223a5be7d18",
+      "size_bytes": 1427
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/smoke_boost_screen.csv",
+      "sha256": "c2944fd86f391471f67ca7c3eeeee6003535a097587d4d7e00d39013bf05bff0",
+      "size_bytes": 1009
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/smoke_mixed_screen.csv",
+      "sha256": "ebc65a3f5e4b1906612f3f8644961fec60318981407027106d14a39353c3e18f",
+      "size_bytes": 769
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/states/boost_block_origin60.joblib",
+      "sha256": "9abe603c7b6637e8f729aade343e07ef2f7bf626164cce54cf0b69949fc60153",
+      "size_bytes": 86748
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/states/boost_teacher_origin60.joblib",
+      "sha256": "7ed4b8a0948bb393b3d4aa6d798febef14a1de24c070e437f4d6a7d5f9e98883",
+      "size_bytes": 86745
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/states/mixed_block_origin60.joblib",
+      "sha256": "4419969645381190f4f7bc74b1e40d75c87b1df7c7974476b75b25e7db55e3f9",
+      "size_bytes": 10246
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/results/stage38_classical_benchmark/states/mixed_teacher_origin60.joblib",
+      "sha256": "645fd8adfdd4e012440f8a4db314cf32f8161252261c739f3aea0571887537e2",
+      "size_bytes": 10256
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/adaptive_ssm_core.py",
+      "sha256": "1c6ed58a7a46be54dd8c2db9cf75ad8340714395c35ece17cb5a706d3fa725ac",
+      "size_bytes": 16379
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/aggregate_stage16.py",
+      "sha256": "111355b4a8b1279081979a0214003b620d15d348bfd20dd005559b4bc9ef0845",
+      "size_bytes": 20134
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/aggregate_stage17.py",
+      "sha256": "42d6c0f133b746b265f41e0f24d872bf39c932ad8f1e5309a7a4eb6c6ff94ef9",
+      "size_bytes": 27874
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/aggregate_stage18.py",
+      "sha256": "77c3f7da8cd03d966b3feb4fa851a731ee55a5bcb36cc10a2796a2ec5d35684b",
+      "size_bytes": 32037
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/aggregate_stage19.py",
+      "sha256": "835ce55fae55f50b9980a825d6373ea628395698a66e9e45b40dbf19d90d4cd4",
+      "size_bytes": 41178
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/aggregate_stage20_gamma.py",
+      "sha256": "8003ee86e22122e22e91fe4226da786983c9f235452921dd6c29dfe709f8b694",
+      "size_bytes": 16400
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/aggregate_stage25_atlas.py",
+      "sha256": "d1e9fcf6d130b022aaf19d12bbf368b170ce9bca3191587b276e1d6d1266b244",
+      "size_bytes": 41865
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/analyze_stage33_rolling.py",
+      "sha256": "8fbe558d9a2721adbab44cc53e7bb7fee81c5b922c9b6ed24d0704dae65ee500",
+      "size_bytes": 8483
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage01_visit_task.py",
+      "sha256": "23626eab5cb3a87e8c0e9d0e738e266cb68b44570b5a359a4596c5dd6501d026",
+      "size_bytes": 54991
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage02_cohorts_splits.py",
+      "sha256": "b4e5398cb3bbdbd75703c5b1ad56cdc9a184bcbe9c7052f74c4503c21084e685",
+      "size_bytes": 37092
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage07_visit_variants.py",
+      "sha256": "22ba642fd7fc98370c5ea031bf23884d412a5b4cc40bf37f69def5d5fa195f03",
+      "size_bytes": 14804
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage08_analysis_data.py",
+      "sha256": "edcda821bfb465f67f1b836e34d6f8f66fe0b6d389b07333f5b1095bc6965a72",
+      "size_bytes": 8093
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage09_screen.py",
+      "sha256": "253ff9f727d3597751f65bc518c85fbe24e509eff4b034893b7f343f85924d9a",
+      "size_bytes": 6349
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage11_long_duration_variant.py",
+      "sha256": "0a3def3cb1421cd787f6e7f6fe22d452aeb410563b506fcc821538c2d76fd692",
+      "size_bytes": 10828
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage13_docx.py",
+      "sha256": "7f4b07a474ca59218e615fcc34c0d87bb088ed2924c876db5f383c246f3dc4c0",
+      "size_bytes": 30949
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage13_manuscript_assets.py",
+      "sha256": "06fbba2cda077ac1cad1c77479dfbc6d7f08db9d1ec954fcf9b934ed27d67f6f",
+      "size_bytes": 33207
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage17_report.py",
+      "sha256": "9e7a36564bed7111aeec6fa4a43c1202153a01beeabc135f7e9f50d7d5cede38",
+      "size_bytes": 28751
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage20_integrated_word_manuscripts.py",
+      "sha256": "c24ef9e816a5b1576ecf900844e0123c6df59c92cdc02555cfb6cbbcb10eb6bc",
+      "size_bytes": 54956
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage21_integrated_word_manuscripts.py",
+      "sha256": "139196cd127debbc9b0b42bd8f857ad6742c8b793bfe5bfb4d33cf5cd9276040",
+      "size_bytes": 25419
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage22_integrated_word_manuscripts.py",
+      "sha256": "29bad249de791d789b3f2504930d8e98ef07680d31001a2e19521befb87fac60",
+      "size_bytes": 31529
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage24_integrated_word_manuscripts.py",
+      "sha256": "683872fc3dd89c7f361db7e64c9a3131b1646dad2fb87252719f8afe87aab49f",
+      "size_bytes": 47500
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage25_integrated_word_manuscripts.py",
+      "sha256": "7e1e0d6944ca8264bf3e0083f379feaaa79dc404b54f3e72c3bc970aaf050bec",
+      "size_bytes": 39699
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage26_integrated_word_manuscripts.py",
+      "sha256": "582d98e93463322c4d86c30e2d555b29013f97bd796697ee3a85baeae931a636",
+      "size_bytes": 37048
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage27_integrated_word_manuscripts.py",
+      "sha256": "bb4b3bf23ae17422da7bbd291506c9b087d1416a074fc5e9bae115455b089efc",
+      "size_bytes": 26137
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage28_model_formula_manuscripts.py",
+      "sha256": "a73ed87e1362104d7d02b73380e67137ac60af3a5670d02196b00b9338be3067",
+      "size_bytes": 19581
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage30_r2_integrated_manuscripts.py",
+      "sha256": "d36cd6e81cd2ebd043f44d2202ab98355981b14113c107316cfa4b8ebaf91dca",
+      "size_bytes": 21575
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage33_figures.py",
+      "sha256": "abbd7645acb963308820e61901bec86dc234b236cf2e8af6907ec411b193efc1",
+      "size_bytes": 7245
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage33_manuscript.py",
+      "sha256": "11ad766d364b0ef5466413576209270acf577ec7144d5d29f387e514adf2f0ba",
+      "size_bytes": 72369
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage34_benchmark_data.py",
+      "sha256": "481aa1f88fb0a004f3deccc3c846c2865043f1cd08406cb0beb091d9ee30e6b9",
+      "size_bytes": 3165
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage35_manuscripts.py",
+      "sha256": "5512e1e25e4a0f753a77fde08413dd609bf1bc07ae8f14a21a40be94e5f3f0cb",
+      "size_bytes": 12907
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_stage36_manuscripts.py",
+      "sha256": "4186266da3848c8cae9a9c0d0073bb40c0a3e415516f43066dbb33ddd5a39680",
+      "size_bytes": 14566
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/build_submission_structure_manuscripts.py",
+      "sha256": "7588337f9ef6b0388148418c7e7e29a587943eeb81b7749e9b00ce5bb6639acc",
+      "size_bytes": 6488
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/complete_stage10.py",
+      "sha256": "e615b002c237936d520ee88dfd40c4b8de7315535b64907d8de0a674a7d75a42",
+      "size_bytes": 4545
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/complete_stage33.py",
+      "sha256": "4b1f6bf56312dc3649239288c917b7098e6fc66b1ce50e8405b8a02cebe779f5",
+      "size_bytes": 6516
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/extract_stage16_finalist_effects.py",
+      "sha256": "2e7ab8423b5cfa3ee5d4aef5ebe773d816a3378565e47ad06b0e77bbba63652a",
+      "size_bytes": 4506
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/extract_stage16_h0_diagnostics.py",
+      "sha256": "766f383148d06e68e014fc4eff9d573808be76b9b051948b6441eed739a3f50e",
+      "size_bytes": 4862
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/extract_stage16_patient_scale.py",
+      "sha256": "9ab445fccdbc856528c45f74aa899751f0d01b1b1fd9dc1da5015507293674dd",
+      "size_bytes": 2708
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/extract_stage16_stratified.py",
+      "sha256": "36067f8cc9f35d83f249a0c7dab66146ede4bc0c3390220a20887101885e968c",
+      "size_bytes": 6234
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/extract_stage16_task_effects.py",
+      "sha256": "c1aa7df5712c839117fe11fa3ea24ac15ca96209ab980152c8942cd2c8c2c4f0",
+      "size_bytes": 3748
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage07.py",
+      "sha256": "8bc62d28d3a55b43d6393a708cbe9917640a46ba11d07d8694e14dfe235bd23a",
+      "size_bytes": 33202
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage08.py",
+      "sha256": "9d49e76e3aa0cadbd5c002fc67109d3e39c178546fd8f0d1e54aa38f3c45d754",
+      "size_bytes": 20902
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage09.py",
+      "sha256": "383dc8d1d9a78155cf16d1e82f683e65d8cb9dee353ef0f40639df044cf5571a",
+      "size_bytes": 19144
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage10.py",
+      "sha256": "9aba797745c2c4df455723c3c08bffa27931ef497e93cff14be3634d8125cbb2",
+      "size_bytes": 31901
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage11.py",
+      "sha256": "256a2ba1777f8f12b048a2d34b4bdf9e8804e8d3e709d489bcd81d546d0390ba",
+      "size_bytes": 17330
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage12.py",
+      "sha256": "89f298cb80334e3e274d8de47dae8baba8d8949835d131cb4b25a66c8814a71b",
+      "size_bytes": 13093
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage13.py",
+      "sha256": "350e14b1a1a50d5c553f95fd02b29fe75b3ce4288bfafd8cf8d3da9e2e995bb5",
+      "size_bytes": 9523
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage16_manifest.py",
+      "sha256": "a686c1bb82aee6c886d0c4840f509b6a3cde337d6b55a3120799af7385140b55",
+      "size_bytes": 4563
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage17_manifest.py",
+      "sha256": "29bceec84d2ccb385fc0fe8fe7f826d9500bc51bcacd0c8cc15148beddbbd8b6",
+      "size_bytes": 5435
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage18.py",
+      "sha256": "b13ab2b0af80a098441e73702c86df5702306a2691b1130f4ee9bb9568c7e7cf",
+      "size_bytes": 4785
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage19.py",
+      "sha256": "72281244c8d8f841f0e10e3b674fafba9cba8c132b490c952683e36d148df33d",
+      "size_bytes": 25332
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage20_gamma.py",
+      "sha256": "2f2538055ee549ea7ed6133c9e80418539cd459cb600544984c047d3bee9654f",
+      "size_bytes": 15076
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage21_state_count.py",
+      "sha256": "60547c6c82d64d7ebf883ea74b740980357440d1c33e480322803913adbc41ee",
+      "size_bytes": 15886
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage22_effective_state.py",
+      "sha256": "0fa45a45be066055363dd554866720d05178a148251765a6fa6a3efa7978e90e",
+      "size_bytes": 19920
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage23_persistence.py",
+      "sha256": "9a5a4cd84814e1fddc877897810c652290a15e4596f5e740eacacf7d1537c37a",
+      "size_bytes": 25176
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage24_group_comparison.py",
+      "sha256": "0838496d702597df53d9601093f5ca956a1cd2648950afd87a98afe1328ecd2b",
+      "size_bytes": 30749
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage25_atlas.py",
+      "sha256": "27ea465e99023d851bf2d983b92f2e5f6120d30ad4a1096c131d5c9a1719c26a",
+      "size_bytes": 34176
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage33_manuscript.py",
+      "sha256": "fe82293216e065e96544647760a81164f5b86f4cecf389bf188c8110075a9252",
+      "size_bytes": 5700
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage33_results.py",
+      "sha256": "f1dd15b6cdd4f9d2b66b752493870bd51df44f5e0f047be4dd31815abed75b09",
+      "size_bytes": 31086
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage34_benchmark.py",
+      "sha256": "49586d8b5c1233f3854d48aee732dbd4ae2cb2b425e248d883a611ab8ca4b529",
+      "size_bytes": 22952
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage36.py",
+      "sha256": "c9d566d8f3f9d16f2934ddbeac0c5d16fe89ae08c2bd1ceb9be54893754c124d",
+      "size_bytes": 15486
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/finalize_stage38_classical_benchmark.py",
+      "sha256": "80b2ced09fd17b80b1ef8ee36e0601228b520043fd631b813cf7445ac7cb5550",
+      "size_bytes": 20673
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/format_times_new_roman_and_equations.py",
+      "sha256": "702a24c38b69dd47fcfd7e22689a2d8c8175079d1f4fb592a909c3632f24d3e0",
+      "size_bytes": 15817
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/freeze_stage33_model.py",
+      "sha256": "3a7abfd8c5a2b588fe5490b7172f4f73963a24cad7fbf01880d0f2b9c62278cd",
+      "size_bytes": 2963
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/hierarchical_full_core.py",
+      "sha256": "50667cae5acc38f8f9c45f5816ecd8f47ed13221b6a24a766fa022d143c9c35c",
+      "size_bytes": 3503
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/hierarchical_pilot_core.py",
+      "sha256": "fc60c48b87929c9c7c37af373a6e169481fecf90aa7f923bbee7201e499cd925",
+      "size_bytes": 9346
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/hierarchy_audit_core.py",
+      "sha256": "94b3506ef8489ee612b6c9bc9934c0273e7716b61761d84b4ee6d7deed179903",
+      "size_bytes": 8942
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/insert_stage37_supplement.py",
+      "sha256": "28f8c44f6a33cf76e513a743f93ff78c2005f61da6949bc2cd1ede05f24d4ce4",
+      "size_bytes": 9081
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/merge_stage17_full_candidates.py",
+      "sha256": "efded6ce9e274ec25bca6164c9ea5aa5b8e770b9d41ba62bca4fe0818be1cfea",
+      "size_bytes": 1947
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/reorganize_journal_manuscripts.py",
+      "sha256": "68c87f0140ad9b800e5dd28ccc0e76bfa267c058db563b4336bf1732b7395982",
+      "size_bytes": 20349
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage03_validation.py",
+      "sha256": "a3cf9fc831527b347b2ed1938ad062b2fcc86a07e7a43eb289781418635431c6",
+      "size_bytes": 27067
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage05_pilot.py",
+      "sha256": "f3ee0ea093c996e4eac6bbde757e0c700b73d5d72c61fe1239a3194a8144ecf6",
+      "size_bytes": 49292
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage06_primary.py",
+      "sha256": "0a9b84aac1bae1e74dad94f722240a3f187639e48811ca5aa9b1881ed4f24798",
+      "size_bytes": 61556
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage07_sensitivities.py",
+      "sha256": "624a427d7c68f07f87efe2ce0b7e42d73ec7044e409df13fef3574929b55527b",
+      "size_bytes": 37513
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage08_external_split_baselines.py",
+      "sha256": "e8962b20bc36ecc51af65f91dc0d2dfbea056d297013f7df803d86ee579e3748",
+      "size_bytes": 5961
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage08_neural_forward.py",
+      "sha256": "9b351b9eecc763e94ada5b299395c173c3fcd55217defa6827917a0af87b4151",
+      "size_bytes": 10534
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage08_scientific_findings.py",
+      "sha256": "f239a4bf28d87896111e2a9e15aa97f45e238229cf48b89de7daba344d1488bf",
+      "size_bytes": 23541
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage09_real.py",
+      "sha256": "044a14662afd737f18abf10243482fb485871689a221348907f9d1c33a2bf652",
+      "size_bytes": 7743
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage09_recovery.py",
+      "sha256": "d6b7e4788cd2a903ac5146267970c65399c11d62c47fcaae71892969f53408ea",
+      "size_bytes": 10281
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage11_bootstrap_convergence_audit.py",
+      "sha256": "6c48d5415de73d89346afb4e93ef24bbd5268663290ae05501bef1d71c2060c3",
+      "size_bytes": 4544
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage11_manuscript_robustness.py",
+      "sha256": "32ff6103eccd43c0a28950028884cd44b3d9995ff1eda7144903d8400878523a",
+      "size_bytes": 42229
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage12_predictive_calibration.py",
+      "sha256": "59350930272aca4d2580b371bfe4efb622c2a59da83f90426171d2ced7b453f1",
+      "size_bytes": 17148
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage14_bounded_link.py",
+      "sha256": "11aa16e6875064952d977a8e0b873e46861a51a2e5ff224d60ecec81fa62e964",
+      "size_bytes": 11959
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage14_rank1_controls.py",
+      "sha256": "be19a0012e5ca94728dc372ce2b8a3dbf87fd6d4537f4d5f453d4951b13da44c",
+      "size_bytes": 4988
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage14_rank_interaction.py",
+      "sha256": "e1abe0e084ff5483d47cc98e6d2422f449a5696dc21cc55a746fa83558fca354",
+      "size_bytes": 14546
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage14_task_retention.py",
+      "sha256": "44d45b5f82cfd751cb32fbc276264691245d485568c37d95b90f1f2a6ba2abae",
+      "size_bytes": 9536
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage14_task_retention_checks.py",
+      "sha256": "4985b4ea6b7a3e02f98057dec9bb7675d89276a6c323fbea92621e71a42dd236",
+      "size_bytes": 4841
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage14d_rank1_confirmation.py",
+      "sha256": "70acf4de3858ca422bf11d1c736918b5e991eead0e26aab68b3d265414bfb1e4",
+      "size_bytes": 18805
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage15_hierarchy_audit.py",
+      "sha256": "6bf17a0f82e36fdc02b1228cbb489e063c0930ee373f59573e48be6d686ecc0e",
+      "size_bytes": 18022
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage15_recovery.py",
+      "sha256": "ac7ffa13d93dda247e84f9e12d20d70f28e88bb1da97dc3a51d2cf0947cd5f03",
+      "size_bytes": 9273
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage16_cross_pair_recovery.py",
+      "sha256": "ec9816ba63e0564c61e3f46a37f5ac0f4b77b1bbf60732aaacfd7b051e23d888",
+      "size_bytes": 6035
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage16_h0_recovery.py",
+      "sha256": "90a80a1048e1356957ad2a3fea64f6a313a4ae114ae8c2013f63410a0a79d761",
+      "size_bytes": 8426
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage16_hierarchy_recovery.py",
+      "sha256": "826ec9ecf4fef710ff915b1bbf353c8939b0946f1715be8201209f1f4ada7810",
+      "size_bytes": 8249
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage16_joint_recovery.py",
+      "sha256": "3acc777506fb2c3556310bf05db3233b3d8b31c12ddb7cdeacca5a0a83cb03cb",
+      "size_bytes": 4992
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage16_recovery.py",
+      "sha256": "0b387a9f0cc64c6ab9bf9cacc404d54d2735124607c3dfdd8d8f31a75efbeee7",
+      "size_bytes": 16144
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage16_structure.py",
+      "sha256": "75eee7a3da548f6f16264d38cdd1b3920782e3bf8e751705a72e77f78278986b",
+      "size_bytes": 34277
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage17_data_audit.py",
+      "sha256": "4fda559f3c99abb858b8d50389ff081e389e6bce2c1f1fec438c6fdcaf0e82ec",
+      "size_bytes": 12348
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage17_models.py",
+      "sha256": "5aa6d9be3fbaa77717212bb0552943a739752d40b9c35464a5804f0043fb5827",
+      "size_bytes": 37391
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage17_recovery.py",
+      "sha256": "70ed88a69b2d470a553a21de58908284f27f469729b8f4dc023a8dbb35cd2f64",
+      "size_bytes": 11472
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage18_ideal_identifiability.py",
+      "sha256": "5d212143469a430e86eb2e75b0b7b8a7063a426be76fc2815e8b70797129f281",
+      "size_bytes": 15515
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage19.py",
+      "sha256": "2d80be5442d7df309bd3ca43ff2cb02b33811df742881c76ae0d1cfb8c08d0af",
+      "size_bytes": 34547
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage19_high_rotated.py",
+      "sha256": "8870cc157951ead48c5a807bfe692896f69019cb09988cf954c1b3ab5f2beee3",
+      "size_bytes": 2799
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage19_probe_rotated.py",
+      "sha256": "8504411a4fc33ddc9cf95d5549e756ac935cc3441fe2012f5a8aac1f240f3b6f",
+      "size_bytes": 1691
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage19_real_rotated.py",
+      "sha256": "dcd017822616055e4992246ca99e5736a6e901b1fd55e9ae55c15c8959d1c3ec",
+      "size_bytes": 3440
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage19_rotated.py",
+      "sha256": "687bb653edc48eeda51865152b791fd94cc8a07f9f56b870a09ffe46a749e8fd",
+      "size_bytes": 2562
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage20_gamma_refinement.py",
+      "sha256": "99075ba5704355cb51d65ca265ac402fe6b57d08a9de4ac7cfcaabf8426b20e2",
+      "size_bytes": 15794
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage21_state_count.py",
+      "sha256": "32aec49421cfde35c17cb955328de0dc4341ab42071279269696266a0b3b0d84",
+      "size_bytes": 15840
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage22_effective_state.py",
+      "sha256": "59467e1b1cfd0c7238d6cc021661ca1956ef6bd7d328fe7002ff08343138b6e3",
+      "size_bytes": 35717
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage23_persistence.py",
+      "sha256": "3f44513eef08420239c9e1041c0a177d2cffb8e3c6699e9537d49c1e46f163f2",
+      "size_bytes": 32313
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage24_group_comparison.py",
+      "sha256": "f7a02c35753386a60aaf35e576fcdc4454be1ee7d616cf5d24188d7df27b2a9c",
+      "size_bytes": 18728
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage25_observed_atlas.py",
+      "sha256": "e1fbd416a34682cfc717c03b61b8dbc3ce582f61fa46c5bbdd83f32fe0db26a7",
+      "size_bytes": 15552
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage26_crossed_generalization.py",
+      "sha256": "d0b189c89d0d8babc2026939b494a8135dabc95cbb7521bfd713989e8ba20108",
+      "size_bytes": 21360
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage27_patient_temporal_replication.py",
+      "sha256": "cad4f596371d7d8a0cd9c6b262ac9da29acc2beda127903147a1e5d80b254795",
+      "size_bytes": 26984
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage29_observed_outcome_r2.py",
+      "sha256": "4c2e09c4d451edd9a28923c6898fb3adbf8b49bca7090b2cf04cb8161ba75153",
+      "size_bytes": 35623
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage31_baseline_benchmark.py",
+      "sha256": "47879c9675c09701e15a25f597c567a23b2045d98d841e27fbcab4fcb8fdd29a",
+      "size_bytes": 29511
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage32_equilibrium_baseline.py",
+      "sha256": "42dbe49618cbaa3b2c37e5a09c56bc5c7362f95ca9081253a381f872f443ee8e",
+      "size_bytes": 33078
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage33_atlas.py",
+      "sha256": "82f13a99095eda603964a8254f4b376f1d17f5ee9cffd4ea6e6b55b2b3d2f5f1",
+      "size_bytes": 17454
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage33_audit.py",
+      "sha256": "3302be40bb86b4525e1fdba5fd4ae4450f74028c3d04f7e0f6b780e14694fc91",
+      "size_bytes": 3793
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage33_evaluation.py",
+      "sha256": "7084452af2d40ef415064360417896a1393ef2bec4911403bb5fd540a9abbba2",
+      "size_bytes": 16962
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage33_generalization.py",
+      "sha256": "e306934d3bea673b3104582bcf6b291fc9ae258b788fcbc3fff89103f8e77f13",
+      "size_bytes": 5328
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage33_group_comparison.py",
+      "sha256": "b1f41ad1ac9c02d539684bcfa8c342d3ef6f18ec6c7546c2e522f861aa62e1f6",
+      "size_bytes": 6179
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage33_interaction.py",
+      "sha256": "91a4c42db1149982a50d1b1f098bb0c87ad3e6209735594043b48fd43b45540e",
+      "size_bytes": 11700
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage33_npositive_atlas.py",
+      "sha256": "ad7d8fb5fc67dc86f8a4b441b18273e5b9db4c1973029eae7d31049853c6884e",
+      "size_bytes": 9288
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage33_nuisance.py",
+      "sha256": "98daa041b271cba023c6841e3566c18257153521f0bf761905373c128c6956e7",
+      "size_bytes": 4019
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage33_persistence.py",
+      "sha256": "14fb585387fb46a0b2154215ccf1d3b91c7b0c729b32930fc048d24ad0157a8e",
+      "size_bytes": 6120
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage33_selection.py",
+      "sha256": "32345c4fe6bd451e5eb2c01940d1027352d36b7babeb5ea817a5a0a379608ed8",
+      "size_bytes": 36334
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage33_sensitivities.py",
+      "sha256": "2af466062836317f127d704e956f12c54f297cdf480dbd26ccde8f89172ade0c",
+      "size_bytes": 11283
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage33_state_count.py",
+      "sha256": "0f052fd905c54e300099a19a8a8ef6317438c9740a16f3b778c018326d247559",
+      "size_bytes": 12189
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage34_neural_benchmark.py",
+      "sha256": "5de1171fc7d1e8304b2a4519bb745d00329d7ce283d94d1c160d8be41b8fc94f",
+      "size_bytes": 16179
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage34_reference_predictions.py",
+      "sha256": "6afbae597e9728154beec44b9122a3bfa7e9ebdf81e4fda2282951b42bad58d6",
+      "size_bytes": 6272
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage35_simulation_representativeness.py",
+      "sha256": "04c769ce218a3290b92cd3e5989ff0cbc43b6d1f443880a446641eea3bd0ab21",
+      "size_bytes": 39269
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage36_parameter_necessity.py",
+      "sha256": "39cd4186f56f40d46b8ae8f5a60ecf29621cfb3f185735207cee0096a6d13627",
+      "size_bytes": 18173
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage37_initialization.py",
+      "sha256": "acd876d3ff7c574de0ae408eef9068110c4f1b6602c6f726794af8d1d771f202",
+      "size_bytes": 33669
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/run_stage38_classical_benchmark.py",
+      "sha256": "bf8b47b9d539beae0bec3906282432df99d40be55166ffe3a9330202616d3681",
+      "size_bytes": 12488
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage04_exponent_audit.py",
+      "sha256": "61dfcb58baab896e206fdcdb7268d0a15f4481b2526a23f556a99451aed76c1a",
+      "size_bytes": 46251
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage07_data_core.py",
+      "sha256": "513b93756169b9b95bad799ea0aec698b0e1eb1d5328e4d9584bd51a7f96c7a3",
+      "size_bytes": 7807
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage07_sensitivity_core.py",
+      "sha256": "32c138a2fcb4242acccacfe9e4ae3edfc89efef5bf96bdbb27ab200996fdfa1a",
+      "size_bytes": 10081
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage09_state_core.py",
+      "sha256": "a73db1c4bb0f57daa6b8f0f6d3129344444527614a47d18f9a61841cc7e723d0",
+      "size_bytes": 9255
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage16_model_core.py",
+      "sha256": "22f935a51fbe1f181fb019785f67a2153cba7e02a5fdf356a7e1044243f45e9c",
+      "size_bytes": 19569
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage17_observation_core.py",
+      "sha256": "5194b7a9a98d7967b4466040eb976f9fb87bfbafe6e3368e1374df9be4fb0ba2",
+      "size_bytes": 13698
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage18_ideal_core.py",
+      "sha256": "63b9ab262c70da1e787db7ee39011275601bcd8afc91d4098610aeb04921f93a",
+      "size_bytes": 19121
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage19_core.py",
+      "sha256": "f8da3e515a58ee5605917756f26115904c7525e2c1cfe4afdecbe55e6e252643",
+      "size_bytes": 52979
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage20_gamma_core.py",
+      "sha256": "cb2d77ec1a85872a230d2dc9956823f95ab2cfb22d3254ffd96fc068e223cfbb",
+      "size_bytes": 4542
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage21_state_count_core.py",
+      "sha256": "b7dd296194037ba51ebd5792909b66a4c554e525cef46e5c6daf6aaf656486d3",
+      "size_bytes": 18649
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage22_effective_state_core.py",
+      "sha256": "72bacb3d9f48d05f888a4045f78eba68437f16c4bebd17469a6c27957a03fee0",
+      "size_bytes": 12666
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage23_persistence_core.py",
+      "sha256": "6c735db4f922e1f024533c87752d224ebd1dd64910d79e289513ed7091b572f5",
+      "size_bytes": 9839
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage24_group_core.py",
+      "sha256": "3fe12f9f72ed47d8e80527760ed0d7bc7652db7599aa674f2259cd1a4a2956d3",
+      "size_bytes": 5378
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage25_atlas_core.py",
+      "sha256": "4a3179e88898d5ccbfcc87b45d349681902d54c39b810564b82780ba006b8098",
+      "size_bytes": 29755
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage29_r2_core.py",
+      "sha256": "6d661fd7a7c9c740252a9c3728e7a0dc5f4dca98447d4206806abb91d90008fa",
+      "size_bytes": 2413
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage31_baseline_core.py",
+      "sha256": "59ac9e0a841e8f204d0d152a9447862b047ed469adaf561fcdf0433cd1afa03e",
+      "size_bytes": 6089
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage32_equilibrium_core.py",
+      "sha256": "191674221cc9718e954a3aefdf06469c41e9bed91110eec2c19090589629ab22",
+      "size_bytes": 15000
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage33_equilibrium_core.py",
+      "sha256": "a4ace2f590ca2cc199001a8efc969833a2525c2c89f9966dbd20c1cfe7a498f8",
+      "size_bytes": 19546
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage33_persistence_core.py",
+      "sha256": "5faab1c4bca1636173f4573e4d5588ba49aa13f19870e06091dba4ba3e710247",
+      "size_bytes": 5600
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage33_state_core.py",
+      "sha256": "143f536496bc61395dade6b8d0ba56955991183cb531690a62c00eeb70a3dd31",
+      "size_bytes": 6182
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage34_neural_core.py",
+      "sha256": "96b3198738fc8307d698358a34bd2466489b11a3e850f7b1282ad41c48d92248",
+      "size_bytes": 5375
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage36_ablation_core.py",
+      "sha256": "03e011023d534fd96a146a2f519226ba6cdf69ddcc76d571a34b208fb3573836",
+      "size_bytes": 12022
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage37_initialization_core.py",
+      "sha256": "56c8a46a8864112535c8432e573ed74ef7c8e491420c43dfa3db55c904b181fd",
+      "size_bytes": 20392
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/stage38_classical_core.py",
+      "sha256": "a06d4d8c2c3a4a10a07d27066f2cfc55a466173d9b914ce8e1fd3a25338f7e22",
+      "size_bytes": 9016
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/summarize_stage15.py",
+      "sha256": "b553fbe63b05652e1c4b8ce4166dbca813b583b6b5aea3e8bcf4dddcd254e2a8",
+      "size_bytes": 16891
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/test_hierarchy_audit_core.py",
+      "sha256": "395ff00198d6709750c407ca1bdb7fd9cba97ce34ffef7b7ed346ff8efbe94db",
+      "size_bytes": 3439
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/test_stage23_persistence.py",
+      "sha256": "09b3f8b4a3955684f8fe22516244376f8149a4fa271b8f7a6b1f93afea5dfe0d",
+      "size_bytes": 1645
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/test_stage24_group_comparison.py",
+      "sha256": "b00ec5a3bc9cb09a1d4710a1d98b843bf52958f17678071a6ef95ff5d0d3603b",
+      "size_bytes": 2795
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/update_native_equations_and_parameter_constraints.py",
+      "sha256": "a2c61f739a4fbcc3f234aa35365403715169768c8314298a48e32c224eb0a27b",
+      "size_bytes": 8130
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/update_parameter_table_methods_results.py",
+      "sha256": "73804520a13e1df6c4c72ed70e275ade8f668c5e88110f5ebaa48165f07d842d",
+      "size_bytes": 5998
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/update_stage34_manuscript.py",
+      "sha256": "ca6b2c44c85a3befc60978d094dd461118e43de3e42095a8ec8d275601937429",
+      "size_bytes": 25640
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/update_stage38_manuscript.py",
+      "sha256": "65040e9d44008b636624862fe9b3d19be81f2cdfcb9227fed0ac64c0af0a612c",
+      "size_bytes": 21087
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/update_table1_log_parameterization.py",
+      "sha256": "a47a68d8e0d753441f9dea260fe69d237f1418335767a3b72c8d44e99f653a40",
+      "size_bytes": 1473
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage04_outputs.py",
+      "sha256": "17c14828eee394bdc33aca64ffdaba4b46903d6f70b7d60248c1836ecd0b7a81",
+      "size_bytes": 6524
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage05_outputs.py",
+      "sha256": "0a32b5fb4826a6c4320ee79a9412fd48fd9afc031a130135abe581db94dfce52",
+      "size_bytes": 5961
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage06_fixed_scale_recovery.py",
+      "sha256": "293dfb0eddca69f81a54ab318adbd4b84cad3b1d2d18306660aef4e0a635719e",
+      "size_bytes": 6071
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage06_outputs.py",
+      "sha256": "ff1d8d740d37cd68e118437dd0a45fb9f70bdcd076ca4e8215e99a1637ca9c3a",
+      "size_bytes": 7842
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage07_outputs.py",
+      "sha256": "507c8291b2061f0ebca2346a00a0eb647b7c21e41afeeb57a3c46d9db56e89d6",
+      "size_bytes": 11298
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage08_outputs.py",
+      "sha256": "bfd540c8f88544b6b6d5df61ab74a68b6a95602656b1f371d40e3d84670a2f3a",
+      "size_bytes": 4699
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage09_outputs.py",
+      "sha256": "80f5218e3e0a33ae69dae9b475110b9d6af003113073ca9f7f1f151ce3c9f53d",
+      "size_bytes": 4088
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage10_outputs.py",
+      "sha256": "ea43f28fa06bf598c94e1584530466fe4b6bfe70694d7af1721164f86a3df058",
+      "size_bytes": 8336
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage11_outputs.py",
+      "sha256": "df843a393546814d8465ded0ce70fdf68047190bb9b94328ba6085f9eebb252e",
+      "size_bytes": 12367
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage12_outputs.py",
+      "sha256": "8a9266312b67df594d516654c969d850d5790dbf4250a3a019afcc44618e1051",
+      "size_bytes": 9351
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage13_final.py",
+      "sha256": "ebaa31ca9df22724ec843cadf4ebcda61b2da1ad1ab3cd81d9e97c25758a0729",
+      "size_bytes": 4764
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage13_manuscript.py",
+      "sha256": "7ca8702aee503ce80c68668b8ff3a1fff0d5ed8b579d337b9698d2318d939485",
+      "size_bytes": 5147
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage13_manuscript_assets.py",
+      "sha256": "a8bd73c0e0f47079b720426109d7a2a828934e46f19687172f1b5f02d6693bd0",
+      "size_bytes": 5141
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage14_extensions.py",
+      "sha256": "2e6d18dd2635b9fa2b5a30e1239a89054856ba9ff2e3e4e6d508145b2cd58f19",
+      "size_bytes": 5844
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage14d_rank1_confirmation.py",
+      "sha256": "8723e025ac3b4482248386e0181f2ae6b4071138422ddf41213f08127320dff8",
+      "size_bytes": 7349
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage15.py",
+      "sha256": "18b0423d6335b482958e6a18397c1098016acee7c23c1cb8f711d1ca1b406d77",
+      "size_bytes": 6551
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage16_independent.py",
+      "sha256": "16bae640d804b18b8c0deac7c12c20fad40eff7ec91338fae09d7f3ec1aa905e",
+      "size_bytes": 10307
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage17_independent.py",
+      "sha256": "71a12a7a878c26a81d6ce874aecafa8e6fc5e9e0eb1e32a19f51ad5696df2e7f",
+      "size_bytes": 12515
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage18_independent.py",
+      "sha256": "cfd1a5552813f3204448694d33bea50a8a7b8ceefccba7f8a3d001d595724e3b",
+      "size_bytes": 7459
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage19_independent.py",
+      "sha256": "9fa87dde8b40a0f39bf8a316424192861fe70ae999d36ea82f5fe9dba2041212",
+      "size_bytes": 8582
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage20_gamma_independent.py",
+      "sha256": "94f5c5335430bd83aa6aeca36bd848e43e36c30d60dd655dc89316e42f6f4ef8",
+      "size_bytes": 9360
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage21_state_count.py",
+      "sha256": "16a0bd523768e70918e3e10febff27be3ad8960cf423cdff436d2756200368d6",
+      "size_bytes": 4363
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage22_independent.py",
+      "sha256": "8237e2126543813c7af6e3aff0a074ccc57bc8c29988c56846a7725d811e982f",
+      "size_bytes": 5781
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage23_independent.py",
+      "sha256": "69afa27972c061295b9592d74e01684d3c102d61fe05f3af8df6e7e96200e73f",
+      "size_bytes": 7698
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage24_independent.py",
+      "sha256": "1cb9fdda9ab586de1edd2e051fa76d17d39a48fd1b883ebb934bfcdb48994d2e",
+      "size_bytes": 6965
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage25_independent.py",
+      "sha256": "84ff9aae4c373d4caa5e510caab50119bdd246188f7608f7464569ff806b48af",
+      "size_bytes": 9959
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage26_crossed_generalization.py",
+      "sha256": "aed5918e85a0ff5c34a7a803ad3db6758232548e0fcc82e8fbe847d0ab43d609",
+      "size_bytes": 6610
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage27_patient_temporal.py",
+      "sha256": "789cb43f5cb8e610e0c2fe112840c214eb1731fff167e8050ef9f9e4b79351a1",
+      "size_bytes": 4798
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage29_observed_outcome_r2.py",
+      "sha256": "aac77b72246f02c54e1c25ef87a5064050e22797c4db2339de65c3cdff084e01",
+      "size_bytes": 9776
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage31_baseline_benchmark.py",
+      "sha256": "376c3bfc7339351ec97ef82ea59bc2ccbcae2d7d391419ae83ef8ab4420af5a4",
+      "size_bytes": 10179
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage32_equilibrium_baseline.py",
+      "sha256": "96194c89e57bc568babb4deda3fb82715b2ac62c2cbec575d05605900c0c59e0",
+      "size_bytes": 11686
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage33_independent.py",
+      "sha256": "5e2f9ace51361e8b46626135a02872489b7e0687f48332e2afe550e3862af912",
+      "size_bytes": 7243
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage34_independent.py",
+      "sha256": "f7fcaf7de1caf7676c83d5bf522965318b5e4c0ae710770c92623d1848ce80e4",
+      "size_bytes": 5074
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage34_manuscript.py",
+      "sha256": "e3e4222ae144fe482ba60c6cd278abc4c346c3e8e7e19145fb81aa884c2ea7ad",
+      "size_bytes": 7517
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage35_manuscripts.py",
+      "sha256": "0714d277c66e31832db32d27522d6a1113868e19c00e3ff12c6f52453a2f56d9",
+      "size_bytes": 5854
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage35_representativeness.py",
+      "sha256": "2f4d548f5eb0f83d235387fb70293f7684e0ebf2804afe0cdc9eb6cf910185f1",
+      "size_bytes": 5662
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage36_independent.py",
+      "sha256": "4dc7426e51b96b2dc63e4358ce3e795eed3bd76844e3ff6ea9ad7d086d0e7fdc",
+      "size_bytes": 6406
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage36_manuscripts.py",
+      "sha256": "0298bca791a3b7a7213b0f77424f7cd6a6c12f92cb3e7bab98c3e6b2bf761441",
+      "size_bytes": 4595
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage37_initialization.py",
+      "sha256": "fb6780207fd1988a63a7fc80db96c25d3e265584da4c515197602293285fb0ed",
+      "size_bytes": 7270
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage38_independent.py",
+      "sha256": "583c3ed827bda0b5e606ab05041a05387bd9c25beed701bcd61b3116629ec5eb",
+      "size_bytes": 7232
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/src/validate_stage38_manuscript.py",
+      "sha256": "f3eeeee0095d045b7c139ee89d6bfe31e14d02c6b7c30caec6c5e3d2146e3aa9",
+      "size_bytes": 8084
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_adaptive_ssm_core.py",
+      "sha256": "be228832290de9eea7f736eed655815a225faabd0a2b197bcc284e2f92c4651b",
+      "size_bytes": 9754
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_hierarchical_full_core.py",
+      "sha256": "340b5e117eca55d7e0d194439c556dca7628ebc4cb50251c8ba653b968ee3261",
+      "size_bytes": 3723
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_hierarchical_pilot_core.py",
+      "sha256": "a88c1771c1aa97bfb0a000de68ce3bd3f4b965098f9f737527815a88de471e92",
+      "size_bytes": 2971
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage04_exponent_audit.py",
+      "sha256": "9e2d5d55950c99820a76286badc8ae1f7a9753e2d4f8e06806cfc80cead2f06d",
+      "size_bytes": 3110
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage07_sensitivities.py",
+      "sha256": "de634b80e453bde8ed40e4bde5b5bab209a27f7d63b14a428b91702c12e52c97",
+      "size_bytes": 4714
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage08_findings.py",
+      "sha256": "bcd28e33ac2d102eff8c6dc8e830ace2b48912ca5c44c1601640ff6fc1c4128a",
+      "size_bytes": 2591
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage09_state_core.py",
+      "sha256": "6189e85b800131da0ad10fa377a3012783e804cf0d06b9cee4e4f3b6da78b57b",
+      "size_bytes": 2588
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage10_final_package.py",
+      "sha256": "4a82924240f79ead80c35e35586a234fcae2f28d22e27761c01e7861a516e9cd",
+      "size_bytes": 2356
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage11_manuscript_robustness.py",
+      "sha256": "6997e8c490ad53e82577a8526daa00bc3f925ba0a56e2eb077d37cbadddafe77",
+      "size_bytes": 3809
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage12_predictive_calibration.py",
+      "sha256": "a87725fc5ca480863dd4cae63cf7f095c29558b6a10b215b4cfa3230379ce1ff",
+      "size_bytes": 2648
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage13_final_package.py",
+      "sha256": "7ba9ed93e9ce193c5eb36cb68a65bc837cdcedbdb4c7a3723348c5bd771f0c02",
+      "size_bytes": 2519
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage13_manuscript_assets.py",
+      "sha256": "d9aaaa26e25dac8555187b3104291ea1f189bb1d34b0061e67b3ca32514e3c49",
+      "size_bytes": 3193
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage14_extensions.py",
+      "sha256": "33671c48390e78f65249e28133bfccc3378d5a9b76bdf967e6e5bd2fd761c047",
+      "size_bytes": 3667
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage14d_rank1_confirmation.py",
+      "sha256": "5ed982077c04dd23810c2ee6cf29e2d25ea5ad21bc2afed2b990d1b868f67083",
+      "size_bytes": 2723
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage16_model_core.py",
+      "sha256": "771931e0692cab7d98bb9bb7bd7e59dc00631e609eea86f3dacdee0897c81df3",
+      "size_bytes": 5202
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage17_observation_core.py",
+      "sha256": "5e6c88b6be0ecbc12a896d4eeaaa890fe87fd649822539d9e759f7ebcbed8413",
+      "size_bytes": 10691
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage18_ideal_core.py",
+      "sha256": "c0fcdbde8ce6d3bb526579845a05fecfdbfbb650881be5f2a39001dfaa7de303",
+      "size_bytes": 2803
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage19_core.py",
+      "sha256": "7d1a74c592d477c575a91fd55477af2848266d056ba386ff75f80cc64eadae9f",
+      "size_bytes": 7568
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage20_gamma_core.py",
+      "sha256": "b6a58aa25bafe5a1af5708908563768a7c14a5db8f18e2a8916d4d9961092c2b",
+      "size_bytes": 1619
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage21_state_count.py",
+      "sha256": "0bc6a753aeb76f96270473527ff8392c44db11c9721a01a4e1786cfd12f30364",
+      "size_bytes": 2191
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage22_effective_state.py",
+      "sha256": "2976a7e42c240f1b632ce5854c8aa600371b983d027b526cf2455c250b35fcb8",
+      "size_bytes": 1470
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage25_atlas.py",
+      "sha256": "9eb7d265cd52dfc13450c5e664d396e58a59f16d5545013cbb9fe88824a19c49",
+      "size_bytes": 2840
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage26_crossed_generalization.py",
+      "sha256": "945040a1a7f201164fcb5f132c60af4521d86e2db45e826b2be8e68d79e63cbe",
+      "size_bytes": 2071
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage27_patient_temporal.py",
+      "sha256": "c4345b093552637502388ba8b58575537cafa40b88f136889e393ac8032d9f14",
+      "size_bytes": 1384
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage29_r2.py",
+      "sha256": "678148765773f5c3069fd3b4ad18996418b14eb0171731a2ae7198b2c619b540",
+      "size_bytes": 1524
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage31_baseline_core.py",
+      "sha256": "79afeeb94a98282213d2c99814a2dbc472ffd08fcb3c58ccecff64faa5350d4e",
+      "size_bytes": 1933
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage32_equilibrium_core.py",
+      "sha256": "6df59f44abdd1d4bfacb2c7439d37a9510d891f76df1e5fb302a872a8ee79f03",
+      "size_bytes": 3051
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage33_analysis.py",
+      "sha256": "a3de3e83ae81c0c5b5b0880f9e8115cf99e7834749e21a330072c6519309538d",
+      "size_bytes": 1889
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage33_equilibrium_core.py",
+      "sha256": "f3351371a21cc8605cdcc7fd82c814e9fdf6c06c49c8294dd18205a6db80b3a3",
+      "size_bytes": 4083
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage33_persistence_core.py",
+      "sha256": "cc36b4775f074a92a8a9ec8038d84c912a66437ecabb9da737bdc65d0c279e28",
+      "size_bytes": 952
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage33_state_core.py",
+      "sha256": "4cc92d0450b80973ca0726a6e415c1835681afe3d50782101a982d315c5741c1",
+      "size_bytes": 986
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage34_neural_core.py",
+      "sha256": "bac9cedfd672fdbe274225edae2f71105bf721255c8febb33f527e350c39ce60",
+      "size_bytes": 1268
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage35_representativeness.py",
+      "sha256": "1a097d48e559adc32a9b63b4994dd8234cf53e17d231b8287467c94dbb1fb9a3",
+      "size_bytes": 1560
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage36_parameter_necessity.py",
+      "sha256": "46dddea683590ac3bab41c25f829477d6a4ddddd8c94f16d644a53f7c5487148",
+      "size_bytes": 2940
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage37_initialization_core.py",
+      "sha256": "295641eef842d8279ceb728a11ea98277220af277cae496fffd45e318e94425b",
+      "size_bytes": 4393
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/tests/test_stage38_classical_core.py",
+      "sha256": "52eeef4d29aba64ea830f326aa6f9ebd3fce42595d1514968a04b14748408517",
+      "size_bytes": 2919
+    },
+    {
+      "path": "reference/supplemental_manuscript_20260911/Journal_Focused_Equilibrium_Hierarchical_Learning_Manuscript_EN.docx",
+      "sha256": "19d3444d69a30c4c1511188a4b761165c80f1cbdfc25dd9092a1f0cb3d35f36e",
+      "size_bytes": 1658593
+    },
+    {
+      "path": "reference/supplemental_manuscript_20260911/Journal_Focused_Equilibrium_Hierarchical_Learning_Manuscript_ZH.docx",
+      "sha256": "99519ec9bad5b9dcffcec72fa75e5d7a9f7d7f57598c38730833c04b49c33348",
+      "size_bytes": 29479515
+    },
+    {
+      "path": "reference/supplemental_manuscript_20260911/MANIFEST.json",
+      "sha256": "56deb27c4466f78bf52f197edb4e395f97085cd2eac687d49f256536359bc07c",
+      "size_bytes": 971
+    },
+    {
+      "path": "reference/supplemental_stage33_34/MANIFEST.json",
+      "sha256": "5ecf81bf98df1a7992163d3a313530c20fd10a5ba81f0e6e54d7ebbfcc4e4c52",
+      "size_bytes": 934
+    },
+    {
+      "path": "reference/supplemental_stage33_34/patient_task_parameter_by_seed.csv",
+      "sha256": "8cf76e21c6007737f19aed3e56c09c9eef760504603c23e2f051055264726221",
+      "size_bytes": 6443759
+    },
+    {
+      "path": "reference/supplemental_stage33_34/stage34_observations.parquet",
+      "sha256": "dd7e303e2bc85131ecda576585c88396bc9bfe88af4372626da834a58c3cf556",
+      "size_bytes": 6279375
+    }
+  ],
+  "parent_revision": "1e82e3dfe2dac41267d2103f3ac7d88bad0d1907",
+  "peak_python_rss_mib": 127.9375,
+  "remote_revision": null,
+  "repo_id": "ywen0511/adaptive-rehab-inputs",
+  "repo_type": "dataset",
+  "semantic_claim": "byte-preserving delivery, not validation of all historical studies",
+  "source_manifest_sha256": "148a67ce6678036c562f14cdbe079564adffe12ab80b016ec2ae48276d37aa0c",
+  "status": "commit_pending_or_uncertain",
+  "total_bytes": 1005687089,
+  "validated_free_storage_bytes_before_batch": 100000000000
+}

@@ -1,0 +1,6 @@
+Preparation acceptance note: while the first corrected full-test command was still
+running, an attempted `inputs --seconds 60` command was rejected by the exclusive
+resource.lock with BlockingIOError (Errno 35). No second compute child started and
+no extra ledger reservation was made. The input check was deferred until tests ended.
+This is a retained operator sequencing failure and evidence of the guard, not an input
+integrity failure. Do not interpret it as a completed source verification.

@@ -1,0 +1,304 @@
+{
+  "status": "authorized_local_goal_complete_not_entire_research_complete",
+  "recommendation": "pause_large_llm_gpu_evaluation_pending_owner_scope_decision",
+  "sources_and_versions": {
+    "git": {
+      "commit": "UNCOMMITTED_NO_GIT",
+      "dirty": true
+    },
+    "source_files": [
+      {
+        "path": "src/rehab_benchmark/__init__.py",
+        "sha256": "5d07decb67cf9f86055acad0bf1fc01734a3000a6403fd4508728ca639528e57"
+      },
+      {
+        "path": "src/rehab_benchmark/__main__.py",
+        "sha256": "449a1bb2f040fee3e8fb4885cdd9f8f2c6715e7001ba626d44eda65d2c4af2f9"
+      },
+      {
+        "path": "src/rehab_benchmark/analytic_headroom.py",
+        "sha256": "f186757d90ea7d2fb736fad6df80606d9a435fecaec741549713559a6fc8d549"
+      },
+      {
+        "path": "src/rehab_benchmark/artifacts.py",
+        "sha256": "61e5def3e12b15bc2973e171bca50b3d537c4c4ead86fe6415a50deebc6209bb"
+      },
+      {
+        "path": "src/rehab_benchmark/cli.py",
+        "sha256": "80c3eee9eaa411c829f30f91644eccbfaa8a746ce88b5f0ee7977fff54ec9744"
+      },
+      {
+        "path": "src/rehab_benchmark/data.py",
+        "sha256": "9392bd274a2432a0d6089b3e0a73f043232670b4f7c13f5e54bbddeecb20b752"
+      },
+      {
+        "path": "src/rehab_benchmark/environment.py",
+        "sha256": "44f24cf0e65c74bb1ce28a1b5d2cc80764bbfe481a912f43fa3755af2d039af6"
+      },
+      {
+        "path": "src/rehab_benchmark/evaluation.py",
+        "sha256": "ce12483f117fbce2fd30ad712bdf6aebf9a754b0ce6b65e0cf6fcfaa0bb57094"
+      },
+      {
+        "path": "src/rehab_benchmark/feasibility.py",
+        "sha256": "f83f781d221a0c59f4150eeafbddb8f38c9a04e09b66891461d012d508d24fc3"
+      },
+      {
+        "path": "src/rehab_benchmark/feasibility_analysis.py",
+        "sha256": "c5e60cc2807e1b02da2004393d711177b84e43ad309fe7a8fcb8fe1e58098caf"
+      },
+      {
+        "path": "src/rehab_benchmark/language_variants.py",
+        "sha256": "bdc06cf06a3f23a6d78ec1e24121b8c6d9c821184f88cee6321b8c84884d6f8e"
+      },
+      {
+        "path": "src/rehab_benchmark/metric_audit.py",
+        "sha256": "604515ae5e67fc4dec455bfc210cafd485d77fd14ee8f5f288570f3d639344a5"
+      },
+      {
+        "path": "src/rehab_benchmark/model.py",
+        "sha256": "75d4cd3ea91191a942d951cd0497524e3285a0e215c7300feebff8d440f6081c"
+      },
+      {
+        "path": "src/rehab_benchmark/night_acceptance.py",
+        "sha256": "3bc3c5ca94f943106577f07bbefa554b53d59b1d71ac193e51c0186fb9ad1097"
+      },
+      {
+        "path": "src/rehab_benchmark/night_atlas.py",
+        "sha256": "d5022b91dcc6c63e3b3b50ad7de91a1b219e2a529d0eaa29f28f3b90b009c7f2"
+      },
+      {
+        "path": "src/rehab_benchmark/night_decomposition.py",
+        "sha256": "3291d5cecf88f4396b4647970e9bc1ba7e8f67c71303026852cf50021fd02c52"
+      },
+      {
+        "path": "src/rehab_benchmark/night_language.py",
+        "sha256": "0a6760529ae8dc33b8d2f3e234f165ecfb6498d59488abc64cf43c0e205734d9"
+      },
+      {
+        "path": "src/rehab_benchmark/night_portability.py",
+        "sha256": "f8959383f8b5f3a3cd18fd911b87850b203ec8805bb68c614a2f9abd52dc6faa"
+      },
+      {
+        "path": "src/rehab_benchmark/night_priors.py",
+        "sha256": "673fab125c457806b6e94b230db74a9c29750452cc6f457ace8f2c09c68997d4"
+      },
+      {
+        "path": "src/rehab_benchmark/night_replay.py",
+        "sha256": "4193abb7b42e10bce4989c6ea313d759f007d66719668a1f7e17177badb0eedc"
+      },
+      {
+        "path": "src/rehab_benchmark/night_resources.py",
+        "sha256": "a9b138f581c5209bc0559ae1292f2926120c669b0017617da4da60848509e679"
+      },
+      {
+        "path": "src/rehab_benchmark/night_summary.py",
+        "sha256": "36a77f5d0c6ff04d7c7e3fdc621033c9c540e70154b0d054910a19295052ee7a"
+      },
+      {
+        "path": "src/rehab_benchmark/planning.py",
+        "sha256": "2eb9ddd59a7136d1bc0c7bb68c74d0cb5347709a1068b8b3dde58298cb0b68f6"
+      },
+      {
+        "path": "src/rehab_benchmark/policies.py",
+        "sha256": "eba5945274dde9b082f264c16cd95459484181e9c37149f68527d7a3dd33d2c9"
+      },
+      {
+        "path": "src/rehab_benchmark/representations.py",
+        "sha256": "3319339597a574cc8cc55090f9bf0b52d6827414cee9015a9ec830b60936c88e"
+      },
+      {
+        "path": "scripts/build_bundle_manifest.py",
+        "sha256": "5dcce1b79747e28dffbc582253a966d239202e970ea0416ec0bb8ed9cf16ffef"
+      },
+      {
+        "path": "scripts/fetch_inputs.py",
+        "sha256": "746382afa6c23fc09d706dbf2c922d542b48b58a7cfeb30b6d01c4130d44bbf4"
+      },
+      {
+        "path": "scripts/night_cpu.py",
+        "sha256": "2e47f6d9a84b828cf2ec161c8ac92c4851c186f2472cbab0be3ae5eed6edffdb"
+      },
+      {
+        "path": "scripts/publish_run.py",
+        "sha256": "f2066c75e975b4ba8f9a1f73bbd1c13ea469cd170998b7ddcb0ffc806d6e7db0"
+      },
+      {
+        "path": "scripts/validate_run.py",
+        "sha256": "724841f4941ad498f9f781d2d20e47db50fdf66ce313c95fc9cd56eb9f93e0f8"
+      },
+      {
+        "path": "scripts/verify_bundle.py",
+        "sha256": "5d99e6738462bb179a51c1913f19f8e9c266fd907759133ff4ed65d87a1793c8"
+      },
+      {
+        "path": "schemas/action.schema.json",
+        "sha256": "5ef36d3548771a871e0974f40dad9c9408d89c142bc7794936af1693eec904ef"
+      },
+      {
+        "path": "schemas/language_observation.schema.json",
+        "sha256": "dcc4f0c272e5389516272118c2e38b051eae6714a6adac286c4dbfcddf78ba68"
+      },
+      {
+        "path": "schemas/metrics.schema.json",
+        "sha256": "0e3f704d9a536def3e40b561aa5cd3a07a674e07fafc1b3d5fd8c19819939368"
+      },
+      {
+        "path": "schemas/run_manifest.schema.json",
+        "sha256": "7a45c89c1c7addc107fa923e7300f14554e4ac6b8e43c8c50a43ae631d1e3a92"
+      },
+      {
+        "path": "schemas/vector_observation.schema.json",
+        "sha256": "a363ec89ebe7e2f76740da42bf0c486bc18c5d0a62601a0d8b7ac63ae92d67f2"
+      }
+    ],
+    "source_tree_sha256": "88848fd9121921ecfc3bc4222da2faa23a0ef753249a1569ab73d5feb3ccc0e2",
+    "python": "3.11.16",
+    "platform": "macOS-14.8.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "device": "cpu",
+    "gpu_used": false,
+    "llm_api_calls": 0,
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "pyarrow": "23.0.1",
+      "pyyaml": "6.0.3",
+      "jsonschema": "4.26.0"
+    },
+    "uv_lock_sha256": "a30227621ee46892f7b70c954efe59d454748cf88519d1217119eab513fb13e9"
+  },
+  "final_acceptance": {
+    "path": "reports/night_20260911/acceptance_8bffe2d1a933.json",
+    "sha256": "b221b8f0089b9b11db5ebaeda304ea8e6d4a151febc8f8f7958de334f000314f",
+    "tests_passed": 109,
+    "atlas_replayed": 6480,
+    "prior_transitions_replayed": 24192,
+    "language_materials_replayed": 384,
+    "decomposition_cases_replayed": 6480,
+    "historical_transitions_replayed": [
+      46080,
+      24192
+    ]
+  },
+  "final_portability": {
+    "path": "reports/night_20260911/portability_5fa74816d6e0.json",
+    "sha256": "516fe950bce18cb8e4281029763b9984aa6164519ddff06701fb4bed2597049a",
+    "checks_passed": 22,
+    "code_only_tests_passed": 101,
+    "code_only_tests_skipped": 8,
+    "all_four_core_output_files_bitwise_identical": true,
+    "source_matches_final_tree": true,
+    "scope": "same_macOS_machine_copied_checkout_fresh_venv_existing_interpreter_copied_public_cache_not_Linux_or_remote"
+  },
+  "resources": {
+    "supervised_commands": 15,
+    "cumulative_seconds": 284.7644289560849,
+    "authorized_seconds": 3600,
+    "individual_limit_seconds": 600,
+    "max_recorded_rss_mib": 1011.734375,
+    "memory_limit_mib": 2048,
+    "initial_failed_launch_rss_unavailable": true,
+    "ledger_path": "reports/night_20260911/resource_ledger.json",
+    "single_compute_process": true,
+    "numerical_threads": 1
+  },
+  "scientific_runs": {
+    "atlas": "outputs/runs/20260911T081602Z_night_atlas_1426ff02",
+    "priors": "outputs/runs/20260911T081855Z_night_priors_6a05942f",
+    "language": "outputs/runs/20260911T082058Z_night_language_028d8b74",
+    "decomposition": "outputs/runs/20260911T082351Z_night_decomposition_d7eb972e"
+  },
+  "derived_evidence": "reports/night_20260911/evidence_f9e62f9144f3",
+  "limitations": [
+    "all-data fitted atlas, not held-out patient/clinical validation",
+    "equal-task coverage sample, not probability-weighted patient prevalence",
+    "synthetic one-dimensional finite prior with known model form/baseline/noise distribution remains optimistic",
+    "masked language conditions are materials, not an implemented clinical-language agent evaluation",
+    "no real LLM/RL/GPU evaluation",
+    "no remote upload, Git commit, credentials or private-access changes",
+    "immutable HF input revision remains null",
+    "private remote download, Linux and independent hardware checks unfinished",
+    "cooperative resource/information guards are not hostile-process or cryptographic-origin authentication"
+  ],
+  "owner_decisions": [
+    "retain controlled representation robustness scope versus new evidence-supported decision task",
+    "approve independent model-fitting/policy evaluation split if needed",
+    "approve any new clinical language/data use or reward/mechanism change",
+    "authorize separately any LLM/GPU/cost/remote publication"
+  ],
+  "destinations": {
+    "github": "ywen0511/adaptive-rehab-agent-benchmark",
+    "hf_inputs": "ywen0511/adaptive-rehab-inputs",
+    "hf_runs": "ywen0511/adaptive-rehab-runs",
+    "hf_models": "ywen0511/adaptive-rehab-models",
+    "uploaded_this_goal": false
+  },
+  "handoff_file_hashes": [
+    {
+      "path": "README.md",
+      "sha256": "acdcc4831e57bd01ffce13868014971c194747617516b4c439bfe1b1a3779e17",
+      "size_bytes": 25993
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "6884a8a0ab670ab05a9699703e35e04a009ececb5624d342dd471737eecd8029",
+      "size_bytes": 5071
+    },
+    {
+      "path": "docs/NIGHT_PROTOCOL.md",
+      "sha256": "4d9bc5a89069b66abd107c451134654ac4e38aeb47d76aa5448478e7ecbb13ad",
+      "size_bytes": 7529
+    },
+    {
+      "path": "docs/NIGHT_HANDOFF.md",
+      "sha256": "0f5188301dd2dc9c0ad5bc621d7a685634c1b33fe98395c911d224059fc55f30",
+      "size_bytes": 9589
+    },
+    {
+      "path": "reports/night_20260911/PLAN.md",
+      "sha256": "ebf498daaf0ef4cc9cb1b6a6f09fd93282f0c62124e51f02e8504d77e9c10603",
+      "size_bytes": 7585
+    },
+    {
+      "path": "reports/night_20260911/AMENDMENT_01.md",
+      "sha256": "cf68503b567372c4ad2252b298bfcb333a91de6c3b38e92a09c3c75b451be74e",
+      "size_bytes": 1767
+    },
+    {
+      "path": "reports/night_20260911/AMENDMENT_02.md",
+      "sha256": "41e0bcb1b50ce07dede3049523043a1ae03451b96d725978fdbc80f125f7d8d5",
+      "size_bytes": 1080
+    },
+    {
+      "path": "reports/night_20260911/CHANGELOG.md",
+      "sha256": "7b5b1f0f732da453cf7e5a54776127b802342bd52182e81334acaa122bcb923e",
+      "size_bytes": 3307
+    },
+    {
+      "path": "reports/night_20260911/FINAL_REPORT.md",
+      "sha256": "067523d9d40ebf0920db68dae07e2dd2a874a687142aa6fa9136e1486e77baee",
+      "size_bytes": 14059
+    },
+    {
+      "path": "reports/night_20260911/resource_ledger.json",
+      "sha256": "8b65497c18dcf3022573820830ba6580696ae87e192ead3f4a4a996a3e732b26",
+      "size_bytes": 5418
+    },
+    {
+      "path": "reference/adaptive_visit_ssm/BUNDLE_MANIFEST.json",
+      "sha256": "96e728e2e1c213ec831f143f4f018f254441c575199868870effe0607c51419b",
+      "size_bytes": 153984
+    },
+    {
+      "path": "reference/supplemental_stage33_34/MANIFEST.json",
+      "sha256": "5ecf81bf98df1a7992163d3a313530c20fd10a5ba81f0e6e54d7ebbfcc4e4c52",
+      "size_bytes": 934
+    },
+    {
+      "path": "reference/supplemental_manuscript_20260911/MANIFEST.json",
+      "sha256": "56deb27c4466f78bf52f197edb4e395f97085cd2eac687d49f256536359bc07c",
+      "size_bytes": 971
+    }
+  ]
+}

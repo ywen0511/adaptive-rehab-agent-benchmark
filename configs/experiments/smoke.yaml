@@ -1,0 +1,13 @@
+experiment:
+  status: superseded_by_cpu_smoke_json
+  execution_enabled: false
+  id: smoke
+  tier: smoke
+  fixture: synthetic
+  max_runtime_minutes: 5
+  representations: [vector, language_track_a]
+  policies: [random_feasible, uniform_budget, last_outcome_heuristic]
+  seeds: [101]
+  episodes: 12
+  allow_network: false
+  publish: false

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "5fd2bd8fc2de45a0b71b0e4f02cbe50a",
+    "kind": "tests",
+    "reserved_seconds": 120,
+    "status": "passed",
+    "child_rss_limit_mib": 1280,
+    "elapsed_seconds": 43.275598166976124,
+    "returncode": 0,
+    "peak_child_rss_mib": 976.046875,
+    "log": "reports/runtime_20260911/tests_5fd2bd8fc2de45a0b71b0e4f02cbe50a.log"
+  },
+  {
+    "id": "0e4df8244ebe433396608774c78b0733",
+    "kind": "tests",
+    "reserved_seconds": 120,
+    "status": "passed",
+    "child_rss_limit_mib": 1280,
+    "elapsed_seconds": 43.22184141690377,
+    "returncode": 0,
+    "peak_child_rss_mib": 970.5,
+    "log": "reports/runtime_20260911/tests_0e4df8244ebe433396608774c78b0733.log"
+  },
+  {
+    "id": "ff09cad2c90b4ca9aa5d1c8528b3cbb7",
+    "kind": "runtime-demo",
+    "reserved_seconds": 60,
+    "status": "passed",
+    "child_rss_limit_mib": 1280,
+    "elapsed_seconds": 0.4010699999053031,
+    "returncode": 0,
+    "peak_child_rss_mib": 101.0625,
+    "log": "reports/runtime_20260911/runtime-demo_ff09cad2c90b4ca9aa5d1c8528b3cbb7.log"
+  },
+  {
+    "id": "7ffecf901bb1490081dd91279aeaa0fa",
+    "kind": "tests",
+    "reserved_seconds": 120,
+    "status": "passed",
+    "child_rss_limit_mib": 1280,
+    "elapsed_seconds": 42.80865062493831,
+    "returncode": 0,
+    "peak_child_rss_mib": 945.671875,
+    "log": "reports/runtime_20260911/tests_7ffecf901bb1490081dd91279aeaa0fa.log"
+  },
+  {
+    "id": "2c2f4adb1c8f4ce1a4fdbe950c88d71b",
+    "kind": "inputs",
+    "reserved_seconds": 60,
+    "status": "passed",
+    "child_rss_limit_mib": 1280,
+    "elapsed_seconds": 0.9489490420091897,
+    "returncode": 0,
+    "peak_child_rss_mib": 101.609375,
+    "log": "reports/runtime_20260911/inputs_2c2f4adb1c8f4ce1a4fdbe950c88d71b.log"
+  },
+  {
+    "id": "6877efe4d74c43f4a8893dacb2530b8e",
+    "kind": "build",
+    "reserved_seconds": 120,
+    "status": "passed",
+    "child_rss_limit_mib": 1280,
+    "elapsed_seconds": 5.120057083084248,
+    "returncode": 0,
+    "peak_child_rss_mib": 114.0625,
+    "log": "reports/runtime_20260911/build_6877efe4d74c43f4a8893dacb2530b8e.log"
+  },
+  {
+    "id": "48bf17afaf6246e5bad3a5846cf858cb",
+    "kind": "portable",
+    "reserved_seconds": 120,
+    "status": "passed",
+    "child_rss_limit_mib": 1280,
+    "elapsed_seconds": 11.250669625005685,
+    "returncode": 0,
+    "peak_child_rss_mib": 297.421875,
+    "log": "reports/runtime_20260911/portable_48bf17afaf6246e5bad3a5846cf858cb.log"
+  },
+  {
+    "id": "b25b094598a349cbbff8f56dd3424c72",
+    "kind": "verify",
+    "reserved_seconds": 60,
+    "status": "passed",
+    "child_rss_limit_mib": 1280,
+    "elapsed_seconds": 1.555166958947666,
+    "returncode": 0,
+    "peak_child_rss_mib": 115.671875,
+    "log": "reports/runtime_20260911/verify_b25b094598a349cbbff8f56dd3424c72.log"
+  },
+  {
+    "id": "a5e97f3d729d4a61b4a3dd71ab2b4d23",
+    "kind": "tests",
+    "reserved_seconds": 120,
+    "status": "passed",
+    "child_rss_limit_mib": 1280,
+    "elapsed_seconds": 40.35619833297096,
+    "returncode": 0,
+    "peak_child_rss_mib": 963.734375,
+    "log": "reports/runtime_20260911/tests_a5e97f3d729d4a61b4a3dd71ab2b4d23.log"
+  }
+]

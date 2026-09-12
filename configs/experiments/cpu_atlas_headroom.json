@@ -1,0 +1,66 @@
+{
+  "experiment_id": "cpu_atlas_headroom_v1",
+  "mode": "feasibility",
+  "device": "cpu",
+  "allow_network": false,
+  "publish": false,
+  "max_runtime_seconds": 600,
+  "episodes": 36,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "representations": [
+    "vector",
+    "language_track_a"
+  ],
+  "policies": [
+    "random_feasible",
+    "minimum_dose",
+    "uniform_budget",
+    "front_loaded",
+    "back_loaded",
+    "last_outcome_heuristic",
+    "privileged_oracle"
+  ],
+  "history_length": 16,
+  "initialization": "deterministic",
+  "invalid_action_mode": "fallback",
+  "heuristic_threshold": 0.8,
+  "normalization_tolerance": 1e-10,
+  "bootstrap_draws": 200,
+  "study": {
+    "kind": "atlas_headroom",
+    "horizon": 16,
+    "memory_limit_mib": 1536,
+    "base_episodes": 12,
+    "atlas": {
+      "fit_seed": 101,
+      "horizon": 16,
+      "dose_unit": 0.05,
+      "quantiles": [
+        0.1,
+        0.25,
+        0.5,
+        0.75,
+        0.9
+      ],
+      "budget_multiplier": 1
+    },
+    "conditions": [
+      {
+        "label": "budget_0_6",
+        "budget_multiplier": 0.6
+      },
+      {
+        "label": "budget_1_0",
+        "budget_multiplier": 1
+      },
+      {
+        "label": "budget_1_4",
+        "budget_multiplier": 1.4
+      }
+    ]
+  }
+}

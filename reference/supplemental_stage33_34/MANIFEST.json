@@ -1,0 +1,21 @@
+{
+  "bundle_version": "supplemental_stage33_34_v1",
+  "purpose": "Missing immutable patient-wide observations and coherent per-seed atlas parameters required by the CPU handoff",
+  "access": "restricted_pending_review",
+  "source_project": "adaptive_visit_ssm_20260902",
+  "files": [
+    {
+      "path": "stage34_observations.parquet",
+      "source_relative_path": "results/stage34_neural_benchmark/stage34_observations.parquet",
+      "size_bytes": 6279375,
+      "sha256": "dd7e303e2bc85131ecda576585c88396bc9bfe88af4372626da834a58c3cf556",
+      "independent_evidence": "Matches frozen Stage-34 data_manifest.json output_sha256"
+    },
+    {
+      "path": "patient_task_parameter_by_seed.csv",
+      "source_relative_path": "results/stage33_equilibrium_model_migration/patient_task_parameter_by_seed.csv",
+      "size_bytes": 6443759,
+      "sha256": "8cf76e21c6007737f19aed3e56c09c9eef760504603c23e2f051055264726221"
+    }
+  ]
+}

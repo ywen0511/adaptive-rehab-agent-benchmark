@@ -1,0 +1,18 @@
+{
+  "status": "verified_local_not_uploaded",
+  "payloads": {
+    "github": {
+      "files": 180,
+      "bytes": 1253752
+    },
+    "huggingface_inputs": {
+      "files": 632,
+      "bytes": 1005687089
+    },
+    "huggingface_runs": {
+      "files": 257,
+      "bytes": 285350523
+    }
+  },
+  "manifest_sha256": "6147288db32292f4673e1d1dd034ea2a03da4ab91a619202dcdd47981ebe420a"
+}

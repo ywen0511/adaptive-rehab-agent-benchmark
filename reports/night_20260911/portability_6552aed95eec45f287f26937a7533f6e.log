@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/src/rehab_benchmark/night_portability.py", line 276, in <module>
+    run()
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/src/rehab_benchmark/night_portability.py", line 246, in run
+    raise ValueError(f"Independent-directory output differs: {kind}/{artifact}")
+ValueError: Independent-directory output differs: atlas/results.json

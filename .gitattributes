@@ -1,0 +1,10 @@
+# Large copied scientific artifacts must use Git LFS if committed to GitHub.
+reference/adaptive_visit_ssm/**/*.csv filter=lfs diff=lfs merge=lfs -text
+reference/adaptive_visit_ssm/**/*.parquet filter=lfs diff=lfs merge=lfs -text
+reference/adaptive_visit_ssm/**/*.pt filter=lfs diff=lfs merge=lfs -text
+reference/adaptive_visit_ssm/**/*.joblib filter=lfs diff=lfs merge=lfs -text
+reference/adaptive_visit_ssm/**/*.docx filter=lfs diff=lfs merge=lfs -text
+*.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+reference/supplemental_stage33_34/*.csv filter=lfs diff=lfs merge=lfs -text
+reference/supplemental_stage33_34/*.parquet filter=lfs diff=lfs merge=lfs -text
+reference/supplemental_manuscript_20260911/*.docx filter=lfs diff=lfs merge=lfs -text

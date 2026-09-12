@@ -1,0 +1,19 @@
+{
+  "version": "zero_incremental_cost_handoff_v1",
+  "incremental_cost_limit_usd": 0,
+  "mode": "offline_preparation_only",
+  "allowed_backends": ["offline_fake", "saved_response_replay"],
+  "live_model_calls": false,
+  "gpu_execution": false,
+  "uploads": false,
+  "credential_access": false,
+  "paid_api_fallback": false,
+  "automatic_model_switching": false,
+  "automatic_credit_purchase": false,
+  "hosted_ci": false,
+  "on_uncertain_billing_or_quota": "stop",
+  "future_backends": {
+    "local_gpu": "implemented_offline_tested_not_released",
+    "subscription_cli": "implemented_offline_tested_not_released"
+  }
+}

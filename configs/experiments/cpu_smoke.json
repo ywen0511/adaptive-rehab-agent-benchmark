@@ -1,0 +1,29 @@
+{
+  "experiment_id": "cpu_smoke_v1",
+  "mode": "synthetic",
+  "device": "cpu",
+  "allow_network": false,
+  "publish": false,
+  "max_runtime_seconds": 120,
+  "episodes": 4,
+  "seeds": [101, 202],
+  "representations": ["vector", "language_track_a"],
+  "policies": ["random_feasible", "minimum_dose", "uniform_budget", "front_loaded", "back_loaded", "last_outcome_heuristic", "privileged_oracle"],
+  "history_length": 8,
+  "initialization": "deterministic",
+  "invalid_action_mode": "fallback",
+  "heuristic_threshold": 0.8,
+  "normalization_tolerance": 1e-10,
+  "bootstrap_draws": 100,
+  "synthetic": {
+    "gaps_days": [0, 1, 2, 7, 1, 14, 3, 2],
+    "action_units": [0, 1, 2, 4],
+    "dose_unit": 0.25,
+    "budget_units": 12,
+    "zero_research_action": true,
+    "parameter_profiles": [
+      {"b": 0.55, "D": 0.4, "kappa": 0.08, "tau": 30, "sigma": 0.1, "q": 0.001},
+      {"b": 0.8, "D": 0.2, "kappa": 0.15, "tau": 5, "sigma": 0.2, "q": 0.002}
+    ]
+  }
+}

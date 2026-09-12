@@ -1,0 +1,21 @@
+........................................................................ [ 40%]
+........................................................................ [ 80%]
+...................F..............                                       [100%]
+=================================== FAILURES ===================================
+_________________________ test_network_guard_is_active _________________________
+
+    def test_network_guard_is_active():
+        import sys
+    
+        if os.environ.get("REHAB_PILOT_OFFLINE_SUPERVISED") != "offline_v1":
+            pytest.skip("Network audit is installed by scripts/pilot_offline.py")
+    
+>       with pytest.raises(RuntimeError, match="network access forbidden"):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'network access forbidden'
+E         Actual message: 'Zero-cost preparation: network forbidden'
+
+tests/test_pilot_offline.py:391: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pilot_offline.py::test_network_guard_is_active - AssertionE...
+1 failed, 177 passed in 41.79s

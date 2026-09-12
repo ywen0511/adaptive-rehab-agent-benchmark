@@ -1,0 +1,20 @@
+{
+  "bundle_version": "supplemental_manuscript_20260911_v1",
+  "access": "restricted_pending_review",
+  "purpose": "Read-only latest manuscript provenance; does not replace frozen model/split evidence",
+  "source_project": "adaptive_visit_ssm_20260902",
+  "files": [
+    {
+      "path": "Journal_Focused_Equilibrium_Hierarchical_Learning_Manuscript_EN.docx",
+      "source_relative_path": "manuscript_journal_focused_20260909/Journal_Focused_Equilibrium_Hierarchical_Learning_Manuscript_EN.docx",
+      "size_bytes": 1658593,
+      "sha256": "19d3444d69a30c4c1511188a4b761165c80f1cbdfc25dd9092a1f0cb3d35f36e"
+    },
+    {
+      "path": "Journal_Focused_Equilibrium_Hierarchical_Learning_Manuscript_ZH.docx",
+      "source_relative_path": "manuscript_journal_focused_20260909/Journal_Focused_Equilibrium_Hierarchical_Learning_Manuscript_ZH.docx",
+      "size_bytes": 29479515,
+      "sha256": "99519ec9bad5b9dcffcec72fa75e5d7a9f7d7f57598c38730833c04b49c33348"
+    }
+  ]
+}

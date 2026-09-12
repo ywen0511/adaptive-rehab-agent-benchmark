@@ -1,0 +1,551 @@
+{
+  "experiment_id": "cpu_information_feasibility_v1",
+  "mode": "feasibility",
+  "device": "cpu",
+  "allow_network": false,
+  "publish": false,
+  "max_runtime_seconds": 600,
+  "episodes": 48,
+  "seeds": [
+    101,
+    202,
+    303,
+    404
+  ],
+  "representations": [
+    "vector",
+    "language_track_a"
+  ],
+  "policies": [
+    "uniform_budget",
+    "front_loaded",
+    "back_loaded",
+    "last_outcome_heuristic",
+    "privileged_oracle",
+    "prior_unknown_schedule",
+    "posterior_unknown_schedule",
+    "prior_known_schedule",
+    "posterior_known_schedule",
+    "known_parameters_unknown_schedule"
+  ],
+  "history_length": 12,
+  "initialization": "deterministic",
+  "invalid_action_mode": "fallback",
+  "heuristic_threshold": 0.8,
+  "normalization_tolerance": 1e-10,
+  "bootstrap_draws": 200,
+  "study": {
+    "kind": "synthetic_information",
+    "horizon": 12,
+    "parameter_profiles": [
+      {
+        "b": 0.6,
+        "D": 0.65,
+        "kappa": 0.025,
+        "tau": 8,
+        "sigma": 0.15,
+        "q": 0.0005
+      },
+      {
+        "b": 0.6,
+        "D": 0.15,
+        "kappa": 0.25,
+        "tau": 40,
+        "sigma": 0.15,
+        "q": 0.0005
+      }
+    ],
+    "schedule_seed": 9157,
+    "action_units": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "dose_unit": 0.25,
+    "zero_research_action": true,
+    "memory_limit_mib": 1536,
+    "conditions": [
+      {
+        "label": "h0_b12_g1_n0.25",
+        "heterogeneity": 0,
+        "budget_units": 12,
+        "gap_values": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 0.25,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h0_b12_g1_n2",
+        "heterogeneity": 0,
+        "budget_units": 12,
+        "gap_values": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 2,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h0_b12_g4_n0.25",
+        "heterogeneity": 0,
+        "budget_units": 12,
+        "gap_values": [
+          4,
+          8,
+          28,
+          56
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 0.25,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h0_b12_g4_n2",
+        "heterogeneity": 0,
+        "budget_units": 12,
+        "gap_values": [
+          4,
+          8,
+          28,
+          56
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 2,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h0_b24_g1_n0.25",
+        "heterogeneity": 0,
+        "budget_units": 24,
+        "gap_values": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 0.25,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h0_b24_g1_n2",
+        "heterogeneity": 0,
+        "budget_units": 24,
+        "gap_values": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 2,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h0_b24_g4_n0.25",
+        "heterogeneity": 0,
+        "budget_units": 24,
+        "gap_values": [
+          4,
+          8,
+          28,
+          56
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 0.25,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h0_b24_g4_n2",
+        "heterogeneity": 0,
+        "budget_units": 24,
+        "gap_values": [
+          4,
+          8,
+          28,
+          56
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 2,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b12_g1_n0.25",
+        "heterogeneity": 1,
+        "budget_units": 12,
+        "gap_values": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 0.25,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b12_g1_n2",
+        "heterogeneity": 1,
+        "budget_units": 12,
+        "gap_values": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 2,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b12_g4_n0.25",
+        "heterogeneity": 1,
+        "budget_units": 12,
+        "gap_values": [
+          4,
+          8,
+          28,
+          56
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 0.25,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b12_g4_n2",
+        "heterogeneity": 1,
+        "budget_units": 12,
+        "gap_values": [
+          4,
+          8,
+          28,
+          56
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 2,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b24_g1_n0.25",
+        "heterogeneity": 1,
+        "budget_units": 24,
+        "gap_values": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 0.25,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b24_g1_n2",
+        "heterogeneity": 1,
+        "budget_units": 24,
+        "gap_values": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 2,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b24_g4_n0.25",
+        "heterogeneity": 1,
+        "budget_units": 24,
+        "gap_values": [
+          4,
+          8,
+          28,
+          56
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 0.25,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b24_g4_n2",
+        "heterogeneity": 1,
+        "budget_units": 24,
+        "gap_values": [
+          4,
+          8,
+          28,
+          56
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 2,
+        "initialization": "deterministic",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b12_g1_n0.25_stationary",
+        "heterogeneity": 1,
+        "budget_units": 12,
+        "gap_values": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 0.25,
+        "initialization": "stationary_ou",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b12_g1_n0.25_misspecified",
+        "heterogeneity": 1,
+        "budget_units": 12,
+        "gap_values": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 0.25,
+        "initialization": "deterministic",
+        "prior_misspecified": true
+      },
+      {
+        "label": "h1_b12_g1_n2_stationary",
+        "heterogeneity": 1,
+        "budget_units": 12,
+        "gap_values": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 2,
+        "initialization": "stationary_ou",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b12_g1_n2_misspecified",
+        "heterogeneity": 1,
+        "budget_units": 12,
+        "gap_values": [
+          1,
+          2,
+          7,
+          14
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 2,
+        "initialization": "deterministic",
+        "prior_misspecified": true
+      },
+      {
+        "label": "h1_b12_g4_n0.25_stationary",
+        "heterogeneity": 1,
+        "budget_units": 12,
+        "gap_values": [
+          4,
+          8,
+          28,
+          56
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 0.25,
+        "initialization": "stationary_ou",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b12_g4_n0.25_misspecified",
+        "heterogeneity": 1,
+        "budget_units": 12,
+        "gap_values": [
+          4,
+          8,
+          28,
+          56
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 0.25,
+        "initialization": "deterministic",
+        "prior_misspecified": true
+      },
+      {
+        "label": "h1_b12_g4_n2_stationary",
+        "heterogeneity": 1,
+        "budget_units": 12,
+        "gap_values": [
+          4,
+          8,
+          28,
+          56
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 2,
+        "initialization": "stationary_ou",
+        "prior_misspecified": false
+      },
+      {
+        "label": "h1_b12_g4_n2_misspecified",
+        "heterogeneity": 1,
+        "budget_units": 12,
+        "gap_values": [
+          4,
+          8,
+          28,
+          56
+        ],
+        "gap_probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "noise_scale": 2,
+        "initialization": "deterministic",
+        "prior_misspecified": true
+      }
+    ]
+  }
+}

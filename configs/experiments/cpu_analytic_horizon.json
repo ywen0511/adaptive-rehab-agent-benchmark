@@ -1,0 +1,10 @@
+{
+  "authorization": "posthoc_cpu_analytic_horizon_sensitivity",
+  "budget_rule": "round_base_then_scale_then_round_and_clip_matching_rollout",
+  "base_episodes": 12,
+  "horizons": [8, 16, 32, 64],
+  "budget_multipliers": [0.6, 1.0, 1.4],
+  "max_runtime_seconds": 120,
+  "memory_limit_mib": 1536,
+  "atlas": {"fit_seed": 101, "dose_unit": 0.05, "quantiles": [0.1, 0.25, 0.5, 0.75, 0.9], "budget_multiplier": 1.0}
+}

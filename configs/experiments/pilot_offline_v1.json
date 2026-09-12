@@ -1,0 +1,33 @@
+{
+  "version": "pilot_offline_v1",
+  "mode": "offline_fake_only",
+  "source": "synthetic_affine_family_v1",
+  "study_seed": 2026091101,
+  "seed_namespace": "pilot_offline_engineering_v1_not_scientific_test",
+  "horizon": 12,
+  "history_length": 12,
+  "action_units": [0, 1, 2, 4],
+  "dose_unit": 0.25,
+  "budget_units": 12,
+  "gap_values": [1.0, 2.0, 7.0, 14.0],
+  "gap_probabilities": [0.25, 0.25, 0.25, 0.25],
+  "noise_scales": [0.25, 2.0],
+  "initializations": ["deterministic", "stationary_ou"],
+  "replicates": 2,
+  "cells": [
+    {"name": "in_support", "truth": 0.5, "support": "full_support", "weights": "uniform"},
+    {"name": "off_grid", "truth": 0.5625, "support": "full_support", "weights": "skewed"},
+    {"name": "out_of_support", "truth": 0.9375, "support": "narrow_support", "weights": "skewed"}
+  ],
+  "probe_visits": [3, 9],
+  "arms": ["J0", "L0", "L-label", "L-order", "L-number", "J-round", "L-round", "J-missing", "L-missing"],
+  "closed_loop_arms": ["J0", "L0"],
+  "closed_loop_fixtures": ["uniform", "mixed_failures"],
+  "max_fixture_attempts": 2000,
+  "max_fixture_request_bytes": 32768,
+  "live_provider": null,
+  "live_model_revision": null,
+  "live_cost_cap": null,
+  "live_export_approval": null,
+  "tie_tolerance": 1e-10
+}
