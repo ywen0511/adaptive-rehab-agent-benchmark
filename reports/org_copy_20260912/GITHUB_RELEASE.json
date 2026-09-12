@@ -1,0 +1,12 @@
+{
+  "status": "verified_remote_code",
+  "repo_id": "ywen0511/adaptive-rehab-agent-benchmark",
+  "code_revision": "3ebc93f08061027037f00af8ff03902913d60b6e",
+  "files_verified": 249,
+  "total_bytes": 2521577,
+  "inventory_sha256": "1a9df413db1dbd199cf3bbb372f1532294f902467a40ec2e6c9a597bb85b11a5",
+  "actions_runs_after_push": 0,
+  "method": "fast-forward pull into existing clean verification clone, then every tracked file size/SHA-256 checked",
+  "limitations": "same Mac; setup/download/replay acceptance is separately recorded in acceptance.json",
+  "later_followup_scope": "documentation and this receipt only"
+}

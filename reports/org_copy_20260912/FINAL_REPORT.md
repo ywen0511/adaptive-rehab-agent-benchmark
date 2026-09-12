@@ -65,7 +65,12 @@ downloaded and hashed; four saved calls replayed with **zero new model calls**.
 Code-only files in the acceptance checkout stayed unchanged. Later additions change only
 docs, registry status and receipts, not the tested implementation or input/run revisions.
 Acceptance elapsed 164.462 seconds, peak child RSS 862.906 MiB, parent 102.500 MiB.
-GitHub follow-up publication is pending until the reviewed code-only commit is pushed.
+GitHub code/config/docs publication **passed** at
+`3ebc93f08061027037f00af8ff03902913d60b6e`. The actual remote revision was retrieved into
+the existing clean verification clone; all 249 tracked files (2,521,577 bytes) matched
+the reviewed size/SHA-256 inventory. Receipt: `GITHUB_RELEASE.json`. GitHub Actions run
+count remained zero. The subsequent follow-up changes only this publication statement
+and its receipt, not implementation, tests, configuration or scientific evidence.
 
 ## Cost, resources and limits
 
