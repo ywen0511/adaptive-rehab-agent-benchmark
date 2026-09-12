@@ -1,0 +1,16 @@
+{
+  "repository": "ywen0511/adaptive-rehab-agent-benchmark",
+  "private_verified": true,
+  "initial_code_commit": "6e03662400507f9252e520d6a0b466b84cea9b45",
+  "initial_files_downloaded_and_verified": 212,
+  "clean_clone_acceptance_receipt": "reports/upload_20260912/remote_clone_acceptance.json",
+  "followup_scope": "documentation_registry_status_and_acceptance_receipts_only",
+  "implementation_changed_after_acceptance": false,
+  "actions_runs_observed_after_initial_push": 0,
+  "github_credential_store": "system_keyring",
+  "credentials_in_payload": false,
+  "paid_api_calls": 0,
+  "gpu_jobs": 0,
+  "new_model_calls": 0,
+  "limitations": "same Mac, not another-machine or Linux/GPU acceptance"
+}

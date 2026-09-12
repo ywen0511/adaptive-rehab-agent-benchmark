@@ -12,7 +12,10 @@ buy services, make repositories public, or publish new results automatically.
 under `reports/upload_20260912/` distinguish `started`, `commit_pending_or_uncertain`,
 `uploaded_verification_pending` and `verified_remote`. Only the last establishes byte
 verification. A failed initial attempt is retained, not erased or relabeled successful.
-The FINAL_REPORT in that directory records completion when acceptance is finished.
+The FINAL_REPORT in that directory records completed private delivery and same-Mac
+clean-clone acceptance. `remote_clone_acceptance.json` identifies the tested code commit.
+Only documentation, registry status and acceptance receipts are added afterward; the
+accepted implementation and fixed HF revisions are unchanged.
 
 Verified HF input revision: `8a8e9a650f1ff0293b2e6247193b62ee9a8b7a7e` (632 files).
 Verified HF run revision: `1d039e188531e896f3eb6880fd4cdcae3479ceb2` (308 files).

@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "github_commit": "6e03662400507f9252e520d6a0b466b84cea9b45",
+  "checks": [
+    {
+      "name": "isolated_import",
+      "returncode": 0,
+      "log": "reports/upload_20260912/accept_isolated_import.log"
+    },
+    {
+      "name": "status",
+      "returncode": 0,
+      "log": "reports/upload_20260912/accept_status.log"
+    },
+    {
+      "name": "preflight",
+      "returncode": 0,
+      "log": "reports/upload_20260912/accept_preflight.log"
+    },
+    {
+      "name": "fetch_inputs",
+      "returncode": 0,
+      "log": "reports/upload_20260912/accept_fetch_inputs.log"
+    },
+    {
+      "name": "verify_inputs",
+      "returncode": 0,
+      "log": "reports/upload_20260912/accept_verify_inputs.log"
+    },
+    {
+      "name": "runtime_replay",
+      "returncode": 0,
+      "log": "reports/upload_20260912/accept_runtime_replay.log"
+    }
+  ],
+  "limitations": "same Mac; public package cache and owner-approved authentication; no Linux/GPU/LLM acceptance",
+  "runtime_files_verified": 6,
+  "input_revision": "8a8e9a650f1ff0293b2e6247193b62ee9a8b7a7e",
+  "run_revision": "1d039e188531e896f3eb6880fd4cdcae3479ceb2",
+  "new_model_calls": 0,
+  "elapsed_seconds": 235.6974332499085,
+  "peak_parent_rss_mib": 40.8125,
+  "peak_child_rss_mib": 847.0625
+}

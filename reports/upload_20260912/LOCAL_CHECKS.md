@@ -3,6 +3,8 @@
 - Official authentication completed for `ywen0511` on both platforms. Token values were
   never printed, copied to the project, or embedded in Git URLs. Official tools manage
   their own login files/keychain outside the project.
+  Subsequent GitHub check confirmed `tokenSource=keyring`; Actions run count was zero
+  after the initial code push.
 - Authenticated API preflight: both HF datasets private, each with only its original
   `.gitattributes`; GitHub private, empty, owner push permission, zero existing workflows.
 - Source frozen input verification passed before transfer. The independently retained

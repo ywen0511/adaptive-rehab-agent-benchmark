@@ -39,11 +39,23 @@ with zero new model calls. No model, reward, data split or clinical mechanism ch
 
 ## GitHub and clean-clone acceptance
 
-At this initial report snapshot, GitHub push and authenticated clean-clone acceptance
-are the next gates. Do not infer they passed from the HF receipts. Completion will be
-recorded in `remote_clone_acceptance.json` and a receipt-only follow-up commit. The
-source implementation is frozen before acceptance; any later semantic code change
-would require a new check. The current input/run revisions are already verified.
+GitHub publication and authenticated clean-clone acceptance **passed** for code commit
+`6e03662400507f9252e520d6a0b466b84cea9b45`. All 212 initial code files matched the
+selected local inventory after remote clone. A new venv explicitly used managed Python
+3.11.16 with locked dependencies; commands ran from outside the checkout.
+
+The clone successfully authenticated, fetched all three input bundles (628 payloads
+plus three trusted manifests), verified them, downloaded all six files of the published
+runtime fixture and reconstructed its four saved requests with zero new model calls.
+All six acceptance checks passed. Receipt: `remote_clone_acceptance.json`, with the
+actual command logs beside it. Acceptance took 235.697 seconds; peak child RSS was
+847.063 MiB, parent 40.813 MiB. Hydration left tracked Git files unchanged.
+
+Final follow-up publication adds only documentation, registry status and acceptance
+receipts; no accepted implementation/test/scientific configuration is changed. Its
+commit is available through Git history and the owner's local final release index.
+Any subsequent semantic code change requires new acceptance. GitHub Actions run count
+was zero after the code push; the checked-in workflow is manual-only/self-hosted-gated.
 
 Clean-clone acceptance is performed on the SAME Mac with a new checkout/isolated venv,
 public package cache and owner-approved official login. It is not another-machine,

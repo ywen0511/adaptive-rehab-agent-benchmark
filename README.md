@@ -3,6 +3,10 @@
 **START HERE — private publication and receiving instructions:** [Private release](docs/PRIVATE_RELEASE.md).
 The owner authorized initial private upload and official authentication only. Consult
 the immutable-revision receipts for actual transfer status; historical reports are preserved.
+**Initial private delivery is complete:** 632 input files and 308 run files were remotely
+verified, code was pushed, and same-Mac clean-clone installation/download/replay passed.
+Read the [publication report](reports/upload_20260912/FINAL_REPORT.md). This does not
+establish another-machine/GPU acceptance or permission to start a live-model study.
 The owner requires **zero additional monetary charges**. Real model calls, GPU jobs and
 remote research runs remain unapproved. [Zero-cost handoff](docs/ZERO_COST_HANDOFF.md)
 still defines model-execution restrictions; file publication is not study authorization.
@@ -85,8 +89,9 @@ results, local run directories and remaining scientific decision.
 
 The scientific environment is based on the frozen **Stage-33 equilibrium-baseline
 hierarchical state-space model (M1)** and its Stage 35–38 validation artifacts. The old
-Motor Activity Log (MAL) simulator is not an active dependency. It is retained only as
-historical material under `legacy/mal_prototype_2026/`.
+Motor Activity Log (MAL) simulator is not an active dependency. It is retained only in
+the preparing workspace's `legacy/mal_prototype_2026/`, excluded from this code-only
+GitHub release and not required for installation, input verification or execution.
 
 ### Project destinations and upload status
 

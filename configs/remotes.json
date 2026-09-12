@@ -35,5 +35,6 @@
       "path_template": "runs/{run_id}/checkpoints"
     }
   },
-  "handoff_status": "hf_payloads_uploaded_and_verified_github_acceptance_pending"
+  "handoff_status": "private_release_uploaded_verified_same_mac_clean_clone_passed",
+  "handoff_verification_receipt": "reports/upload_20260912/remote_clone_acceptance.json"
 }

@@ -1,0 +1,30 @@
+{
+  "status": "not_released",
+  "pending": {
+    "status": "pending_owner_and_remote_acceptance",
+    "incremental_cost_limit_usd": 0,
+    "backend": null,
+    "model_id": null,
+    "model_revision": null,
+    "runtime_versions": null,
+    "input_manifest_sha256": null,
+    "approved_request_plan_sha256": null,
+    "approved_max_attempts": null,
+    "approved_token_or_cli_byte_limits": null,
+    "approved_wall_seconds": null,
+    "synthetic_export_permission": null,
+    "subscription_no_overage_verified": null,
+    "gpu_no_incremental_charge_verified": null,
+    "isolated_agent_permissions_verified": null,
+    "free_private_storage_verified": null,
+    "remote_acceptance_receipt": null,
+    "owner_release_record": null
+  },
+  "implemented": [
+    "local_transformers",
+    "subscription_cli",
+    "durable_resume",
+    "hf_verify_upload"
+  ],
+  "live_acceptance": "not_performed"
+}
