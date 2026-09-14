@@ -1,0 +1,640 @@
+{
+  "created_utc": "2026-09-12T22:14:07Z",
+  "episode_plan_sha256": "42d0abe1b7f2286bb88a9b0305329afd588e2848c96e294517b1310677473f44",
+  "eval_split_counts": {
+    "None": 5351,
+    "known_patient_task": 1000,
+    "new_patient": 1713,
+    "new_patient_new_task": 369,
+    "new_task": 1270
+  },
+  "headroom_oracle_minus_balanced_front": {
+    "0.5": 1.1102230246251565e-16,
+    "0.9": 0.0020630198226741846,
+    "0.99": 0.003460371014470995
+  },
+  "headroom_oracle_minus_uniform": {
+    "0.5": 0.0004978258665651047,
+    "0.9": 0.002529781012182886,
+    "0.99": 0.004642416931550218
+  },
+  "horizon_counts": {
+    "16": 9703
+  },
+  "inputs": {
+    "base": {
+      "budget_multiplier": 1.0,
+      "dose_unit": 0.05,
+      "fit_seed": 101,
+      "history_length": 16,
+      "horizon": 16,
+      "initialization": "deterministic",
+      "quantiles": [
+        0.1,
+        0.25,
+        0.5,
+        0.75,
+        0.9
+      ]
+    },
+    "fit_scope": "descriptive_all",
+    "fit_seed": 101,
+    "global_q": 0.0018645432031997233,
+    "global_sigma": 0.18166349159528553,
+    "grids": [
+      {
+        "action_units": [
+          2,
+          3,
+          5,
+          9,
+          14
+        ],
+        "median_units": 5.384615384615384,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 14.134615384615385,
+        "support_min": 0.004807692307692308,
+        "task_code": 0,
+        "training_dose_sha256": "5ec86a638e4110d4d238a7a8cd059757ee3db0ff787c0e3b0bb508a870c5a7db",
+        "training_rows": 23447,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          1,
+          3,
+          6,
+          10,
+          14
+        ],
+        "median_units": 5.857142857142857,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 16.857142857142858,
+        "support_min": 0.002380952380952381,
+        "task_code": 1,
+        "training_dose_sha256": "33d33e879c0a3f34f01e0959fa33f3d32756c65803cee33fe9dd32a48dfc3178",
+        "training_rows": 30595,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          1,
+          2,
+          4,
+          6,
+          12
+        ],
+        "median_units": 3.7509104151493076,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 10.94501092498179,
+        "support_min": 0.0018208302986161687,
+        "task_code": 2,
+        "training_dose_sha256": "93754c8e18a0ed8d379dbdd832eb085c1157fc1141a60faf050b97bac56e4dd3",
+        "training_rows": 15253,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          1,
+          2,
+          4,
+          9,
+          13
+        ],
+        "median_units": 3.7931034482758617,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 8.126436781609195,
+        "support_min": 0.005747126436781609,
+        "task_code": 3,
+        "training_dose_sha256": "6a6777a052fe06a52d075f40ee20a33010a5520ecb6f0030a28281e33c556609",
+        "training_rows": 13119,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          1,
+          4,
+          8,
+          14
+        ],
+        "median_units": 3.5999999999999996,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 7.513333333333334,
+        "support_min": 0.0033333333333333335,
+        "task_code": 4,
+        "training_dose_sha256": "f09e4317a7037af6795080a85ac512506a121a0c80a0a779aa2c61506accd098",
+        "training_rows": 20177,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          1,
+          3,
+          5,
+          9,
+          15
+        ],
+        "median_units": 5.333333333333333,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 9.946666666666667,
+        "support_min": 0.0044444444444444444,
+        "task_code": 5,
+        "training_dose_sha256": "7da76c9f7663f4350097800791625e0c9c0eee9e5bc0c8e3e33867d5081bdbdd",
+        "training_rows": 13443,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          2,
+          3,
+          5,
+          9,
+          13
+        ],
+        "median_units": 5.277302711947227,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 6.054238944539457,
+        "support_min": 0.004886391399951136,
+        "task_code": 6,
+        "training_dose_sha256": "92a2c14d19e9fbb1268d7bf7655f003e8aa2a85117eaa47ed9339a7d4c61bdd8",
+        "training_rows": 40734,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          2,
+          3,
+          6,
+          9,
+          13
+        ],
+        "median_units": 5.649717514124293,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 7.15819209039548,
+        "support_min": 0.005649717514124294,
+        "task_code": 7,
+        "training_dose_sha256": "9f6789adb0267179187216a91ff0ad073c6fffd6edcc7cb126a7ff9e1fcad343",
+        "training_rows": 29578,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          2,
+          4,
+          6,
+          10,
+          15
+        ],
+        "median_units": 6.344827586206897,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 8.724137931034482,
+        "support_min": 0.006896551724137931,
+        "task_code": 8,
+        "training_dose_sha256": "ad47c7dcf212d4c932a4504cb66810b94d55de5151dde8bc462228d85426b9d8",
+        "training_rows": 23805,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          2,
+          3,
+          6,
+          10,
+          16
+        ],
+        "median_units": 6.086956521739131,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 12.460869565217392,
+        "support_min": 0.004347826086956522,
+        "task_code": 9,
+        "training_dose_sha256": "dbf9272f626e815f3f49dd5a6ffbc28d4394e3e6b622773940fbe5d41cca4bf0",
+        "training_rows": 16256,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          1,
+          3,
+          6,
+          10,
+          15
+        ],
+        "median_units": 5.652173913043478,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 6.442028985507246,
+        "support_min": 0.007246376811594203,
+        "task_code": 10,
+        "training_dose_sha256": "bdbd106c75a1835b737a2390a75a1b49b7b6d8afe5fd9d28294773d696b71167",
+        "training_rows": 19369,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          2,
+          3,
+          5,
+          9,
+          14
+        ],
+        "median_units": 5.016039661708953,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 20.985710119568388,
+        "support_min": 0.0058326042578011085,
+        "task_code": 11,
+        "training_dose_sha256": "fbb8399efeee2367877ae92ec66071a7bf34ab69b1f50da1f8f87f4382fd6a08",
+        "training_rows": 25352,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          2,
+          3,
+          5,
+          8,
+          13
+        ],
+        "median_units": 4.545454545454545,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 23.61111111111111,
+        "support_min": 0.005050505050505051,
+        "task_code": 12,
+        "training_dose_sha256": "1c23b0215a5475c251df3ab76f2defdf73ecb92405ad39ffa6f70c00c5e01f15",
+        "training_rows": 30837,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          2,
+          3,
+          5,
+          8,
+          14
+        ],
+        "median_units": 5.079365079365079,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 7.417989417989418,
+        "support_min": 0.005291005291005291,
+        "task_code": 13,
+        "training_dose_sha256": "b8feac3b8447b8914203c50748679a42ba3a7945fec4a6732e0786c29a2633f0",
+        "training_rows": 22862,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          1,
+          2,
+          5,
+          8,
+          13
+        ],
+        "median_units": 4.8517520215633425,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 11.61455525606469,
+        "support_min": 0.0026954177897574125,
+        "task_code": 14,
+        "training_dose_sha256": "db7925cf795d2f78da7adfcf048eb45ac360afcb12bfef72953bce4e0b31f447",
+        "training_rows": 13204,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          1,
+          2,
+          4,
+          7,
+          13
+        ],
+        "median_units": 3.5135135135135136,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 22.138996138996138,
+        "support_min": 0.0019305019305019305,
+        "task_code": 15,
+        "training_dose_sha256": "cdc1a24c0dbd09b4f2cf223f30b622e6066bf494c60cfb7474f2237fa62cb03b",
+        "training_rows": 44687,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          1,
+          2,
+          5,
+          9,
+          14
+        ],
+        "median_units": 5.017182130584192,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 8.47766323024055,
+        "support_min": 0.003436426116838488,
+        "task_code": 16,
+        "training_dose_sha256": "d98e267a8754a635c0337624f56ef8ef9d6a44d2618bb2ccffc44eba1a33e921",
+        "training_rows": 19010,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          2,
+          3,
+          5,
+          7,
+          13
+        ],
+        "median_units": 4.730077120822622,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 35.36246786632391,
+        "support_min": 0.002570694087403599,
+        "task_code": 17,
+        "training_dose_sha256": "4bedb6d5b82545e27e8929ba879afb89c22db2ef8f5770d3d0f27deea4cf3ffd",
+        "training_rows": 31794,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          1,
+          3,
+          5,
+          8,
+          14
+        ],
+        "median_units": 5.342960288808665,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 8.057761732851986,
+        "support_min": 0.0036101083032490976,
+        "task_code": 18,
+        "training_dose_sha256": "847e2e455f3b107cf90124ceacf0b0b20c27d11b90de925b4165188a9b37c1bb",
+        "training_rows": 32507,
+        "zero_action": false
+      },
+      {
+        "action_units": [
+          2,
+          3,
+          7,
+          10,
+          15
+        ],
+        "median_units": 6.580645161290322,
+        "quantile_method": "linear",
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9
+        ],
+        "quantum": 0.05,
+        "rounding": "nearest_even_integer_lattice_then_training_support_bounds",
+        "source": "patientwide_training_dose_covariates_only",
+        "support_max": 13.283870967741935,
+        "support_min": 0.0064516129032258064,
+        "task_code": 19,
+        "training_dose_sha256": "7d11a5e5cb91feae6bd0b3d3dfb8a28d2bc8383397dde9969994e7970430e430",
+        "training_rows": 23490,
+        "zero_action": false
+      }
+    ],
+    "kind": "gm_fullstudy_atlas_all_episodes",
+    "model_spec_sha256": "cf1fc1c8dfe48d52a6f2007f26afbfc92fdcd8aa29f439d72d0ce83e599db510",
+    "registry_sha256": "424fec744434e2435140d87cec9553ac969c02bd26e619801b817ff1dc203e69",
+    "source_outcomes_loaded": false,
+    "source_split_counts": {
+      "test": 172701,
+      "train": 489519,
+      "validation": 178054
+    },
+    "supplement_manifest_sha256": "5ecf81bf98df1a7992163d3a313530c20fd10a5ba81f0e6e54d7ebbfcc4e4c52",
+    "supplement_version": "supplemental_stage33_34_v1",
+    "tasks": [
+      "Bicep Curls",
+      "Clapping",
+      "Finger Tapping",
+      "Flipping",
+      "Gripping",
+      "Key Pinch",
+      "Reach to Target #1",
+      "Reach to Target #2",
+      "Reach to Target #3",
+      "Rolling",
+      "Rotation",
+      "Shoulder Abduction",
+      "Shoulder Flexion",
+      "Shoulder Rotation",
+      "Thumb Opposition",
+      "Touches",
+      "Twisting",
+      "Wrist Deviation",
+      "Wrist Flexion",
+      "Wrist Supination"
+    ]
+  },
+  "n_episodes": 9703,
+  "owner_equivalence_checked_episodes": 12,
+  "patients_by_pool": {
+    "new_patient": 248,
+    "new_patient_new_task": 162,
+    "new_task": 593,
+    "train": 942
+  },
+  "pool_counts": {
+    "new_patient": 1713,
+    "new_patient_new_task": 369,
+    "new_task": 1270,
+    "train": 6351
+  },
+  "test_tasks": [
+    "Reach to Target #3",
+    "Thumb Opposition",
+    "Twisting",
+    "Wrist Supination"
+  ],
+  "validation_episodes": 581
+}

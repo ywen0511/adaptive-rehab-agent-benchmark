@@ -1,0 +1,26 @@
+{
+  "artifact_type": "gm_atlas_build_v1",
+  "files": [
+    {
+      "path": "episode_meta.parquet",
+      "sha256": "d31a923c45cf10c52df87277f847667d8edb0c91bd383282b3ac380d41eef933",
+      "size_bytes": 1192272
+    },
+    {
+      "path": "episodes.privileged.json",
+      "sha256": "ef00b1a7fd82aa73f6416163bb10f3ef9e41319ec36cab418d391dba8c7d2a8f",
+      "size_bytes": 8371758
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "ea4d06ba38f825144c3dd14e73166ca9451ca959c1306b65155f19c4e264d289",
+      "size_bytes": 1644
+    },
+    {
+      "path": "summary.json",
+      "sha256": "41575f0553d13a02be80a465d2883760147dbd28affb96addb781aa7d28a7252",
+      "size_bytes": 17574
+    }
+  ],
+  "status": "complete"
+}

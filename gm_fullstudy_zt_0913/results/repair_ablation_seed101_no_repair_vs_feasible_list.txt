@@ -1,0 +1,35 @@
+Repair-protocol ablation (Qwen3-8B, seed 101, all 4,352 held-out test episodes x 16 visits)
+Generated 2026-09-14 on gc211 (CPU) with fullstudy.metrics_full.episode_table + paper_build.paired_diff.
+Regret x1e-3 reps/s (lower is better); 1st-invalid = first-attempt invalid action rate;
+fallback = rate of executed uniform-budget fallback. lang-vec = paired language - JSON regret difference,
+mean over episodes, 95% patient-cluster bootstrap CI (2,000 draws). Cross-protocol noise pairing max spread 1.3e-15.
+
+== feasible_list repair (primary protocol; main run eval_v1_primary_llm restricted to seed 101): rollouts 34816
+llm_direct     vector   regret   27.574  1st-invalid 0.825  fallback 0.000
+llm_direct     language regret   45.095  1st-invalid 0.510  fallback 0.000
+llm_direct     lang-vec +17.521 [+16.507, +18.473]
+llm_pure_icl   vector   regret   19.086  1st-invalid 0.891  fallback 0.000
+llm_pure_icl   language regret   44.319  1st-invalid 0.415  fallback 0.000
+llm_pure_icl   lang-vec +25.233 [+24.171, +26.299]
+llm_retrieval  vector   regret   14.351  1st-invalid 0.248  fallback 0.001
+llm_retrieval  language regret   19.526  1st-invalid 0.267  fallback 0.000
+llm_retrieval  lang-vec +5.174 [+4.530, +5.754]
+llm_tool       vector   regret    0.044  1st-invalid 0.000  fallback 0.000
+llm_tool       language regret    3.671  1st-invalid 0.128  fallback 0.000
+llm_tool       lang-vec +3.628 [+3.447, +3.807]
+
+== no repair (eval_v2_abl_repair_none; invalid first attempt -> uniform-budget fallback): rollouts 34816
+llm_direct     vector   regret    6.778  1st-invalid 0.787  fallback 0.787
+llm_direct     language regret   29.404  1st-invalid 0.583  fallback 0.583
+llm_direct     lang-vec +22.626 [+21.483, +23.734]
+llm_pure_icl   vector   regret    2.418  1st-invalid 0.844  fallback 0.844
+llm_pure_icl   language regret   28.822  1st-invalid 0.560  fallback 0.560
+llm_pure_icl   lang-vec +26.404 [+25.521, +27.351]
+llm_retrieval  vector   regret    9.780  1st-invalid 0.199  fallback 0.199
+llm_retrieval  language regret   19.349  1st-invalid 0.281  fallback 0.281
+llm_retrieval  lang-vec +9.570 [+8.965, +10.198]
+llm_tool       vector   regret    0.044  1st-invalid 0.000  fallback 0.000
+llm_tool       language regret    0.054  1st-invalid 0.079  fallback 0.079
+llm_tool       lang-vec +0.011 [+0.006, +0.016]
+
+References (seed 101): uniform 0.921, M1-MPC 0.044 (x1e-3).

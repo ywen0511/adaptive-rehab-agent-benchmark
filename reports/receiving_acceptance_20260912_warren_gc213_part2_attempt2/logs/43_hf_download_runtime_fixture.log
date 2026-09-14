@@ -1,0 +1,9 @@
+$ .venv/bin/hf download adaptive-rehab-research/adaptive-rehab-runs --repo-type dataset --revision 01850577ba60388cd5e76da8428129dd69b2bb4b --include runs/20260911_runtime_workflow_demo_v1/* --local-dir outputs
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g --claude` to teach your AI agents how to use the `hf` CLI.[0m
+Still waiting to acquire lock on /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/outputs/.cache/huggingface/.gitignore.lock (elapsed: 3.0 seconds)
+Still waiting to acquire lock on /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/outputs/.cache/huggingface/.gitignore.lock (elapsed: 3.0 seconds)
+Still waiting to acquire lock on /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/outputs/.cache/huggingface/.gitignore.lock (elapsed: 3.0 seconds)
+Still waiting to acquire lock on /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/outputs/.cache/huggingface/.gitignore.lock (elapsed: 3.0 seconds)
+Still waiting to acquire lock on /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/outputs/.cache/huggingface/.gitignore.lock (elapsed: 3.0 seconds)
+[32m✓ Downloaded[0m
+  path: /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/outputs

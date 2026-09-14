@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Backbone generality (seed 101, all test episodes): regret ($\times10^{-3}$) for JSON (J) and language (L) inputs. References: uniform 0.921, M1-MPC 0.044.}
+\label{tab:backbones_regret}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Backbone & Direct J & Direct L & In-context M1 J & In-context M1 L & Retrieval J & Retrieval L & M1 tool J & M1 tool L \\
+\midrule
+Qwen3-1.7B & pending & pending & pending & pending & pending & pending & pending & pending \\
+Qwen3-4B & pending & pending & pending & pending & pending & pending & pending & pending \\
+Qwen3-8B & 27.574 & 45.095 & 19.086 & 44.319 & 14.351 & 19.526 & 0.044 & 3.671 \\
+Qwen3-14B & pending & pending & pending & pending & pending & pending & pending & pending \\
+Qwen3-30B-A3B & pending & pending & pending & pending & pending & pending & pending & pending \\
+Llama-3.1-8B & pending & pending & pending & pending & pending & pending & pending & pending \\
+Gemma-3-12B & pending & pending & pending & pending & pending & pending & pending & pending \\
+phi-4 (14B) & pending & pending & pending & pending & pending & pending & pending & pending \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,13 @@
+{
+  "algo": "ppo",
+  "best_checkpoint": "ppo_round01350.pt",
+  "best_validation_regret": 0.0007718804260971931,
+  "completed_utc": "2026-09-12T22:52:37Z",
+  "envs_per_round": 4096,
+  "norm": [
+    0.7606453119540586,
+    0.41034206702055764
+  ],
+  "rounds": 2000,
+  "uniform_validation_regret": 0.0009994657775695029
+}

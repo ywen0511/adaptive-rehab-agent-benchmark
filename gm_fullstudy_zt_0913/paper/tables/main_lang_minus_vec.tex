@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Paired language$-$JSON difference in oracle regret ($\times10^{-3}$; positive = language worse), mean over seeds within episode, 95\% patient-cluster bootstrap CI (2{,}000 draws).}
+\label{tab:main_lang_minus_vec}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Agent & KPT & NP & NT & NPNT & All \\
+\midrule
+Direct & +16.715 [+14.854, +18.421] & +16.645 [+15.422, +17.845] & +19.094 [+17.397, +20.804] & +20.015 [+17.065, +23.004] & +17.661 [+16.698, +18.560] \\
+In-context M1 & +21.065 [+19.405, +22.699] & +18.800 [+17.856, +19.730] & +34.946 [+32.920, +37.074] & +34.724 [+30.863, +38.581] & +25.382 [+24.399, +26.310] \\
+Retrieval & +9.083 [+7.579, +10.596] & +9.270 [+8.444, +10.086] & -1.788 [-2.271, -1.318] & -1.641 [-2.436, -0.814] & +5.075 [+4.513, +5.649] \\
+M1 tool & +2.631 [+2.308, +2.955] & +3.194 [+2.951, +3.435] & +4.875 [+4.598, +5.161] & +4.517 [+4.003, +4.994] & +3.667 [+3.513, +3.828] \\
+\bottomrule
+\end{tabular}}
+\end{table}

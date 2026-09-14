@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-09-12T22:59:13Z",
+  "elapsed_seconds": 608.0314744609641,
+  "episodes": 9703,
+  "feature_mean": [
+    0.34356692453830534,
+    0.37044534940243,
+    0.9009200487952106
+  ],
+  "feature_sd": [
+    1.6138879971271793,
+    0.5359020281134942,
+    0.6867264771795288
+  ],
+  "note": "Prediction track only; M1 predictions are not re-fit here (owner golden NumPy agreement tests passed on hydrated inputs).",
+  "reference_files": [
+    "reference_metrics.csv",
+    "main_model_comparison_summary.csv"
+  ]
+}

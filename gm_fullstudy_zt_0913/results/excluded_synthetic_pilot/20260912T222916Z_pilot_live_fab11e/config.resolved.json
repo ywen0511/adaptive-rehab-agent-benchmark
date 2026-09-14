@@ -1,0 +1,234 @@
+{
+  "dev_prepare": {
+    "action_units": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "budget_units": 12,
+    "cells": [
+      {
+        "name": "in_support",
+        "support": "full_support",
+        "truth": 0.5,
+        "weights": "uniform"
+      },
+      {
+        "name": "off_grid",
+        "support": "full_support",
+        "truth": 0.5625,
+        "weights": "skewed"
+      },
+      {
+        "name": "out_of_support",
+        "support": "narrow_support",
+        "truth": 0.9375,
+        "weights": "skewed"
+      }
+    ],
+    "dose_unit": 0.25,
+    "gap_probabilities": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "gap_values": [
+      1.0,
+      2.0,
+      7.0,
+      14.0
+    ],
+    "history_length": 12,
+    "horizon": 12,
+    "initializations": [
+      "deterministic",
+      "stationary_ou"
+    ],
+    "noise_scales": [
+      0.25,
+      2.0
+    ],
+    "replicates": 2,
+    "seed_namespace": "gm_pilot_live_v1_dev",
+    "study_seed": 2026091201
+  },
+  "eval_prepare": {
+    "action_units": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "budget_units": 12,
+    "cells": [
+      {
+        "name": "in_support",
+        "support": "full_support",
+        "truth": 0.5,
+        "weights": "uniform"
+      },
+      {
+        "name": "off_grid",
+        "support": "full_support",
+        "truth": 0.5625,
+        "weights": "skewed"
+      },
+      {
+        "name": "out_of_support",
+        "support": "narrow_support",
+        "truth": 0.9375,
+        "weights": "skewed"
+      }
+    ],
+    "dose_unit": 0.25,
+    "gap_probabilities": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "gap_values": [
+      1.0,
+      2.0,
+      7.0,
+      14.0
+    ],
+    "history_length": 12,
+    "horizon": 12,
+    "initializations": [
+      "deterministic",
+      "stationary_ou"
+    ],
+    "noise_scales": [
+      0.25,
+      2.0
+    ],
+    "replicates": 2,
+    "seed_namespace": "gm_pilot_live_v1_eval",
+    "study_seed": 2026091201
+  },
+  "pilot": {
+    "action_units": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "attempt_caps": {
+      "closed": 576,
+      "dev": 8,
+      "information_loss": 192,
+      "p_primary": 240,
+      "p_repeat": 96,
+      "total": 1112
+    },
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 2026091202,
+    "budget_units": 12,
+    "cells": [
+      {
+        "name": "in_support",
+        "support": "full_support",
+        "truth": 0.5,
+        "weights": "uniform"
+      },
+      {
+        "name": "off_grid",
+        "support": "full_support",
+        "truth": 0.5625,
+        "weights": "skewed"
+      },
+      {
+        "name": "out_of_support",
+        "support": "narrow_support",
+        "truth": 0.9375,
+        "weights": "skewed"
+      }
+    ],
+    "closed_loop_arms": [
+      "J0",
+      "L0"
+    ],
+    "dev": {
+      "arms": [
+        "J0",
+        "L0"
+      ],
+      "visit": 3,
+      "worlds": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "dev_namespace": "gm_pilot_live_v1_dev",
+    "dose_unit": 0.25,
+    "eval_namespace": "gm_pilot_live_v1_eval",
+    "fallback": "environment_minimum_feasible",
+    "family_path": "configs/experiments/night_parameter_family.json",
+    "family_sha256_json": "9dffd17c8b875075c81789fed86fa49560d7a9dec3227ba7a4bbc5dc05fe8e07",
+    "gap_probabilities": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "gap_values": [
+      1.0,
+      2.0,
+      7.0,
+      14.0
+    ],
+    "history_length": 12,
+    "horizon": 12,
+    "information_loss_arms": [
+      "J-round",
+      "L-round",
+      "J-missing",
+      "L-missing"
+    ],
+    "initializations": [
+      "deterministic",
+      "stationary_ou"
+    ],
+    "max_input_tokens": 4096,
+    "max_new_tokens": 512,
+    "noise_scales": [
+      0.25,
+      2.0
+    ],
+    "owner_engineering_namespace": "pilot_offline_engineering_v1_not_scientific_test",
+    "p_primary_arms": [
+      "J0",
+      "L0",
+      "L-label",
+      "L-order",
+      "L-number"
+    ],
+    "p_repeat_arms": [
+      "J0",
+      "L0"
+    ],
+    "probe_visits": [
+      3,
+      9
+    ],
+    "prompt_path": "configs/prompts/pilot_task_v1.txt",
+    "prompt_sha256": "9f65bfabaf875095445a2ee619abaece1fb11a12280ad56e02e7cd8635206082",
+    "repair_calls": 0,
+    "replicates": 2,
+    "screening_tolerances": {
+      "failure_rate_pp": 5,
+      "headroom_p90": 0.005,
+      "utility": 0.005
+    },
+    "source_protocol": "docs/REPRESENTATION_PILOT_PROTOCOL.md (representation_pilot_draft_v1)",
+    "study_seed": 2026091201,
+    "tie_tolerance": 1e-10,
+    "transport_failure_stop_streak": 5,
+    "version": "gm_pilot_live_v1"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "artifact_type": "gm_predictive_classical_v1",
+  "files": [
+    {
+      "path": "histories.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "size_bytes": 3
+    },
+    {
+      "path": "metrics.csv",
+      "sha256": "f24cb31ec11a5c2abe69310c07912e20a1b7b9de952961fc0503788164f9408f",
+      "size_bytes": 2620
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "080cd219be224a26a311904fe46d69549d697078015afb067598f2f10cdd5004",
+      "size_bytes": 13286
+    },
+    {
+      "path": "reference_main_model_comparison_summary.copy.csv",
+      "sha256": "7caee269e8a6dad50abb7ae16c3af541288f2ce5575a6d6c7b3c40e3346aa890",
+      "size_bytes": 4305
+    },
+    {
+      "path": "reference_metrics.copy.csv",
+      "sha256": "b0f67487da8f2caa46ca56785bba7f396de7ae66e7a1fc3f86f0386fcfdb6ef9",
+      "size_bytes": 3830
+    },
+    {
+      "path": "summary.json",
+      "sha256": "c3c227e81275cd6ee4339081b53275283a003c6dce394fc69869503400f01000",
+      "size_bytes": 526
+    }
+  ],
+  "status": "complete"
+}

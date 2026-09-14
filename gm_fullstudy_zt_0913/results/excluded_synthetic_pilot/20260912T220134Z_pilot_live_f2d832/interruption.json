@@ -1,0 +1,9 @@
+{
+  "status": "interrupted_node_reboot",
+  "lsf_job": "7174613",
+  "host": "dcwipphhgc213",
+  "cause": "planned OS reboot of gc213 (kernel 6.8.0-137 -> 6.8.0-139) at ~22:02-22:09 UTC; job processes killed",
+  "raw_events_recorded": 8,
+  "note": "only the 8 reused development events were written; no evaluation call was recorded",
+  "recorded_utc": "2026-09-12T22:13:01Z"
+}

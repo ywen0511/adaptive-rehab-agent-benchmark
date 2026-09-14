@@ -1,0 +1,47 @@
+{
+  "cuda_visible_devices": "1",
+  "host": "dcwipphhgc174.edc.nam.gm.com",
+  "lsf_job": "7184180",
+  "numpy": "2.3.5",
+  "owner_repo": {
+    "commit": "1beeeff791f9fdaa758a57c74555476de1550055",
+    "dirty": true,
+    "path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark"
+  },
+  "pandas": "2.3.3",
+  "platform": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+  "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]",
+  "study_code": {
+    "commit": "",
+    "dirty": false,
+    "files": {
+      "command.txt": "bd5c226350e19765a07bdcdedb40c9244f8c5975f4b6a25217c1d0c58e6088b1",
+      "configs/pilot_live_v1.json": "ca9892cfa3c13eeb7cdac7e7133f05db1eec094072110a745f0f4f4e6886123b",
+      "configs/prompts/fullstudy_core_v1.txt": "96b8d532487d3372b6ff4dcd18aa3f4f567443affb3d0f4b5066e04c6fa285cf",
+      "configs/prompts/fullstudy_m1_v1.txt": "a34bdb1c75d218c1e2f602649fb99ccb388a77d168b158e86c7d6120308c0f95",
+      "fullstudy/__init__.py": "c3ac6ea1a83f65b04128a88ab9d79c66ffdfd8a1f48dde249f31291be0e7e616",
+      "fullstudy/agents.py": "f84c9202495a979b3d2bc6768cd20ac38e27ef7a3a32d25dc4a71e47f732b6ae",
+      "fullstudy/atlas_build.py": "cb46cc3a7d87a24b98290e6f81e0b895fea6553feb90e78fcac4bee48450dbe7",
+      "fullstudy/common.py": "b2f79791ba742f5edce3a946cd104ff7a4b1d2b726fba5856e7196e190ba31d9",
+      "fullstudy/context_build.py": "4f9123f5f69653ae99bcc41c547ca8ee1b8d212b22f160035c4c0fe4d3317b89",
+      "fullstudy/download_models.py": "c81849f4ca50456fe37a540457d7932f392e4594caf8a2a959c7f66d3cb31ab2",
+      "fullstudy/llm_vllm.py": "56a681ceb3bfff76e021eaa4fcfa29a8dc88e49ba0503cb2f074733b006d463d",
+      "fullstudy/metrics_full.py": "64c34bcaf337853a908db709e429f592696af2ebfecad222bac6859afd38d706",
+      "fullstudy/paper_build.py": "8257b861c3502b441bef8ca227e42f66600b707879210ab8f8988819bab77063",
+      "fullstudy/pilot_analysis.py": "5a3e3cf5616746856b2152c79531677462e3f1d8011e7fd1851279dbb7b3048d",
+      "fullstudy/pilot_live.py": "8a97f28070a6b274b61069f211dd70518c8b474c6af967632885fc62dd889377",
+      "fullstudy/predictive.py": "17ed48209854f052beb74bbf523bbd4b12d9aaf9cba646d2924bc26a8dacfb91",
+      "fullstudy/priors.py": "bc4b65cfe866b67d183cebed31b943420db79ce2755ad3e3450b479d1fb95bda",
+      "fullstudy/report.py": "88f8b396332a3c73f55e227f5fe352a37dfc2bb4fb6f435a587b3d39de717d6a",
+      "fullstudy/rl.py": "4f92281ada673a44eb6e74b2959bdd487fa384159253bd4e5bd8b03a9c07a3c6",
+      "fullstudy/runner.py": "cd7c5d97c29753d4d452024f4c5800664f33e4bcaff50e83d18cf3f71bd72a25",
+      "fullstudy/sim_vec.py": "ce49e98f1b2073d802ec2f30a8cd41357f79c3bfc82e7332a16b44ea680b38fe",
+      "job.sh": "8bb0ec73861c264bbbb2e2091dfc6efb604b3b67454051b0a6dc14a5da7dfbbf"
+    },
+    "path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/jobs/20260913T205832Z_abl_constrained_s3"
+  },
+  "torch": "2.13.0+cu130",
+  "transformers": "5.17.0",
+  "utc": "2026-09-13T20:58:40Z",
+  "vllm": "0.29.0"
+}

@@ -1,0 +1,153 @@
+{
+  "atlas_run": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/20260912T221315Z_atlas_build_1f070f",
+  "corpus_behavior_policies": {
+    "back_loaded": 6351,
+    "balanced_front": 6351,
+    "front_loaded": 6351,
+    "random_feasible": 6351,
+    "uniform_budget": 6351
+  },
+  "corpus_cases": 31755,
+  "created_utc": "2026-09-12T22:19:58Z",
+  "eval_context_kinds": {
+    "global": 1639,
+    "task": 1713,
+    "task31+own": 1000
+  },
+  "heuristic_threshold": 0.105302495361752,
+  "heuristic_threshold_source": "median training-pool b (parameter-only, outcome-blind)",
+  "priors": {
+    "global": {
+      "k": 32,
+      "pool_size": 6351
+    },
+    "task/0": {
+      "k": 32,
+      "pool_size": 365
+    },
+    "task/1": {
+      "k": 32,
+      "pool_size": 474
+    },
+    "task/10": {
+      "k": 32,
+      "pool_size": 339
+    },
+    "task/11": {
+      "k": 32,
+      "pool_size": 368
+    },
+    "task/12": {
+      "k": 32,
+      "pool_size": 454
+    },
+    "task/13": {
+      "k": 32,
+      "pool_size": 325
+    },
+    "task/15": {
+      "k": 32,
+      "pool_size": 706
+    },
+    "task/17": {
+      "k": 32,
+      "pool_size": 469
+    },
+    "task/18": {
+      "k": 32,
+      "pool_size": 514
+    },
+    "task/2": {
+      "k": 32,
+      "pool_size": 256
+    },
+    "task/3": {
+      "k": 32,
+      "pool_size": 189
+    },
+    "task/4": {
+      "k": 32,
+      "pool_size": 315
+    },
+    "task/5": {
+      "k": 32,
+      "pool_size": 228
+    },
+    "task/6": {
+      "k": 32,
+      "pool_size": 656
+    },
+    "task/7": {
+      "k": 32,
+      "pool_size": 467
+    },
+    "task/9": {
+      "k": 32,
+      "pool_size": 226
+    },
+    "task31/0": {
+      "k": 31,
+      "pool_size": 365
+    },
+    "task31/1": {
+      "k": 31,
+      "pool_size": 474
+    },
+    "task31/10": {
+      "k": 31,
+      "pool_size": 339
+    },
+    "task31/11": {
+      "k": 31,
+      "pool_size": 368
+    },
+    "task31/12": {
+      "k": 31,
+      "pool_size": 454
+    },
+    "task31/13": {
+      "k": 31,
+      "pool_size": 325
+    },
+    "task31/15": {
+      "k": 31,
+      "pool_size": 706
+    },
+    "task31/17": {
+      "k": 31,
+      "pool_size": 469
+    },
+    "task31/18": {
+      "k": 31,
+      "pool_size": 514
+    },
+    "task31/2": {
+      "k": 31,
+      "pool_size": 256
+    },
+    "task31/3": {
+      "k": 31,
+      "pool_size": 189
+    },
+    "task31/4": {
+      "k": 31,
+      "pool_size": 315
+    },
+    "task31/5": {
+      "k": 31,
+      "pool_size": 228
+    },
+    "task31/6": {
+      "k": 31,
+      "pool_size": 656
+    },
+    "task31/7": {
+      "k": 31,
+      "pool_size": 467
+    },
+    "task31/9": {
+      "k": 31,
+      "pool_size": 226
+    }
+  }
+}

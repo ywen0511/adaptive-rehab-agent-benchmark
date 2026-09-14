@@ -1,0 +1,255 @@
+{
+  "best": [
+    0.012655891513977804,
+    "dqn_round00650.pt"
+  ],
+  "history": [
+    {
+      "elapsed_s": 1.2360349379014224,
+      "epsilon": 1.0,
+      "round": 0,
+      "validation_regret": 0.1627136929151381
+    },
+    {
+      "elapsed_s": 16.547688470920548,
+      "epsilon": 0.9375,
+      "round": 50,
+      "validation_regret": 0.07173129607665683
+    },
+    {
+      "elapsed_s": 31.41927151591517,
+      "epsilon": 0.875,
+      "round": 100,
+      "validation_regret": 0.04471678157866918
+    },
+    {
+      "elapsed_s": 45.764360714005306,
+      "epsilon": 0.8125,
+      "round": 150,
+      "validation_regret": 0.030652307050383385
+    },
+    {
+      "elapsed_s": 60.23205219197553,
+      "epsilon": 0.75,
+      "round": 200,
+      "validation_regret": 0.017846574776674673
+    },
+    {
+      "elapsed_s": 75.33588588796556,
+      "epsilon": 0.6875,
+      "round": 250,
+      "validation_regret": 0.0260536922364635
+    },
+    {
+      "elapsed_s": 90.29388960590586,
+      "epsilon": 0.625,
+      "round": 300,
+      "validation_regret": 0.02046833249999686
+    },
+    {
+      "elapsed_s": 104.69767014996614,
+      "epsilon": 0.5625,
+      "round": 350,
+      "validation_regret": 0.019585171715942915
+    },
+    {
+      "elapsed_s": 119.16401358996518,
+      "epsilon": 0.5,
+      "round": 400,
+      "validation_regret": 0.017277722438961387
+    },
+    {
+      "elapsed_s": 133.31587017595302,
+      "epsilon": 0.4375,
+      "round": 450,
+      "validation_regret": 0.014627398104039523
+    },
+    {
+      "elapsed_s": 148.0562576180091,
+      "epsilon": 0.375,
+      "round": 500,
+      "validation_regret": 0.015647295221114077
+    },
+    {
+      "elapsed_s": 162.53841477795504,
+      "epsilon": 0.3125,
+      "round": 550,
+      "validation_regret": 0.013993704485139575
+    },
+    {
+      "elapsed_s": 177.20920324791223,
+      "epsilon": 0.25,
+      "round": 600,
+      "validation_regret": 0.013902478145476951
+    },
+    {
+      "elapsed_s": 191.45783698698506,
+      "epsilon": 0.1875,
+      "round": 650,
+      "validation_regret": 0.012655891513977804
+    },
+    {
+      "elapsed_s": 204.01462937600445,
+      "epsilon": 0.125,
+      "round": 700,
+      "validation_regret": 0.014229460813096664
+    },
+    {
+      "elapsed_s": 217.48801035399083,
+      "epsilon": 0.0625,
+      "round": 750,
+      "validation_regret": 0.012701778037628592
+    },
+    {
+      "elapsed_s": 230.13685909099877,
+      "epsilon": 0.02,
+      "round": 800,
+      "validation_regret": 0.013850305658606218
+    },
+    {
+      "elapsed_s": 242.73691276693717,
+      "epsilon": 0.02,
+      "round": 850,
+      "validation_regret": 0.014466713786492408
+    },
+    {
+      "elapsed_s": 255.28059609699994,
+      "epsilon": 0.02,
+      "round": 900,
+      "validation_regret": 0.017184385979349747
+    },
+    {
+      "elapsed_s": 267.69091873790603,
+      "epsilon": 0.02,
+      "round": 950,
+      "validation_regret": 0.014748698472554621
+    },
+    {
+      "elapsed_s": 280.0598315479001,
+      "epsilon": 0.02,
+      "round": 1000,
+      "validation_regret": 0.01453701214629121
+    },
+    {
+      "elapsed_s": 293.6196322669275,
+      "epsilon": 0.02,
+      "round": 1050,
+      "validation_regret": 0.01589110818690412
+    },
+    {
+      "elapsed_s": 306.43864449090324,
+      "epsilon": 0.02,
+      "round": 1100,
+      "validation_regret": 0.017263266625895744
+    },
+    {
+      "elapsed_s": 319.89692073094193,
+      "epsilon": 0.02,
+      "round": 1150,
+      "validation_regret": 0.015283878594681123
+    },
+    {
+      "elapsed_s": 333.92249521100894,
+      "epsilon": 0.02,
+      "round": 1200,
+      "validation_regret": 0.01366162372769272
+    },
+    {
+      "elapsed_s": 346.3989030829398,
+      "epsilon": 0.02,
+      "round": 1250,
+      "validation_regret": 0.015085678765773467
+    },
+    {
+      "elapsed_s": 358.8004281509202,
+      "epsilon": 0.02,
+      "round": 1300,
+      "validation_regret": 0.014837001536355112
+    },
+    {
+      "elapsed_s": 371.07365443592425,
+      "epsilon": 0.02,
+      "round": 1350,
+      "validation_regret": 0.014257095516894497
+    },
+    {
+      "elapsed_s": 383.2421444579959,
+      "epsilon": 0.02,
+      "round": 1400,
+      "validation_regret": 0.017084752573545935
+    },
+    {
+      "elapsed_s": 395.0095774210058,
+      "epsilon": 0.02,
+      "round": 1450,
+      "validation_regret": 0.014667617766296574
+    },
+    {
+      "elapsed_s": 407.3838770799339,
+      "epsilon": 0.02,
+      "round": 1500,
+      "validation_regret": 0.016282399252112733
+    },
+    {
+      "elapsed_s": 419.5996492229169,
+      "epsilon": 0.02,
+      "round": 1550,
+      "validation_regret": 0.015070241089132335
+    },
+    {
+      "elapsed_s": 432.25713320390787,
+      "epsilon": 0.02,
+      "round": 1600,
+      "validation_regret": 0.016111544294227398
+    },
+    {
+      "elapsed_s": 444.6440935739083,
+      "epsilon": 0.02,
+      "round": 1650,
+      "validation_regret": 0.014627340628436498
+    },
+    {
+      "elapsed_s": 458.5854943989543,
+      "epsilon": 0.02,
+      "round": 1700,
+      "validation_regret": 0.014518957985144361
+    },
+    {
+      "elapsed_s": 490.66101050097495,
+      "epsilon": 0.02,
+      "round": 1750,
+      "validation_regret": 0.01609646388661893
+    },
+    {
+      "elapsed_s": 513.5226746149128,
+      "epsilon": 0.02,
+      "round": 1800,
+      "validation_regret": 0.015438344063701016
+    },
+    {
+      "elapsed_s": 539.9370579369133,
+      "epsilon": 0.02,
+      "round": 1850,
+      "validation_regret": 0.015278603095932732
+    },
+    {
+      "elapsed_s": 566.3455063619185,
+      "epsilon": 0.02,
+      "round": 1900,
+      "validation_regret": 0.01394089588889253
+    },
+    {
+      "elapsed_s": 592.2161303909961,
+      "epsilon": 0.02,
+      "round": 1950,
+      "validation_regret": 0.01497075656170053
+    },
+    {
+      "elapsed_s": 617.8027355659287,
+      "epsilon": 0.02,
+      "round": 1999,
+      "validation_regret": 0.012747533669230978
+    }
+  ],
+  "uniform_validation_regret": 0.0009994657775695029
+}

@@ -1,0 +1,78 @@
+== date (UTC)
+2026-09-12T19:14:11Z
+== host
+dcwipphhgc213.edc.nam.gm.com
+== os
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+Linux dcwipphhgc213.edc.nam.gm.com 6.8.0-137-generic #137-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul 17 20:28:23 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+== cpu
+CPU(s):                                  128
+Model name:                              AMD EPYC 7543 32-Core Processor
+Thread(s) per core:                      2
+Socket(s):                               2
+NUMA node(s):                            8
+== memory
+               total        used        free      shared  buff/cache   available
+Mem:            1007         101         946           0          40         906
+Swap:              7           0           7
+== gpus present (listed only; NOT used, no CUDA context created)
+GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-abf55af8-0fab-e162-cb8f-32bea8d63f11)
+GPU 1: NVIDIA A100-SXM4-80GB (UUID: GPU-772dd911-71b6-6486-5974-9bd79288627e)
+GPU 2: NVIDIA A100-SXM4-80GB (UUID: GPU-83652e0f-318f-5a10-d5dd-c16ca71224ce)
+GPU 3: NVIDIA A100-SXM4-80GB (UUID: GPU-388d64d5-a4f9-973d-f4ff-1bba459c9473)
+== disk
+Filesystem                          Size  Used Avail Use% Mounted on
+10.206.128.62:/gmscr02/data/rtxw01  936T   81T  856T   9% /data/rtxw01
+/dev/md10                           5.9T  115G  5.8T   2% /tmp
+10.192.80.12:/gmhpc4/home/          500T  302T  199T  61% /home
+== ulimit
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 4126229
+max locked memory           (kbytes, -l) unlimited
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 16384
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 4126229
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+== cgroup
+13:hugetlb:/
+12:pids:/system.slice/ssh.service
+11:perf_event:/
+10:cpu,cpuacct:/system.slice/ssh.service
+9:misc:/
+8:devices:/system.slice/ssh.service
+7:memory:/system.slice/ssh.service
+6:rdma:/
+5:freezer:/
+4:net_cls,net_prio:/
+3:cpuset:/
+2:blkio:/
+1:name=systemd:/system.slice/ssh.service
+0::/system.slice/ssh.service
+== scheduler context
+LSB_JOBID=<none: direct ssh, no LSF job, no GPU reservation>
+== system python
+Python 3.12.3
+== git
+git version 2.43.0

@@ -1,0 +1,23 @@
+{
+  "selected_algo": "ppo",
+  "checkpoint_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/20260912T224116Z_rl_ppo_be1363/checkpoints/ppo_round01350.pt",
+  "selection_metric": "validation oracle regret (581 validation episodes x seeds 10001-10003)",
+  "candidates": [
+    {
+      "algo": "dqn",
+      "best_validation_regret": 0.012655891513977804,
+      "best_checkpoint": "dqn_round00650.pt",
+      "uniform_validation_regret": 0.0009994657775695029,
+      "run_dir": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/20260912T224116Z_rl_dqn_a488d5"
+    },
+    {
+      "algo": "ppo",
+      "best_validation_regret": 0.0007718804260971931,
+      "best_checkpoint": "ppo_round01350.pt",
+      "uniform_validation_regret": 0.0009994657775695029,
+      "run_dir": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/20260912T224116Z_rl_ppo_be1363"
+    }
+  ],
+  "selected_utc": "2026-09-12T22:53:02Z",
+  "test_outcomes_used": false
+}

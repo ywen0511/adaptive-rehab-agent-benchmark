@@ -1,0 +1,38 @@
+{
+  "artifact_type": "gm_pilot_live_v1",
+  "backend": {
+    "backend": "vllm_local_open_weight",
+    "chat_template": "tokenizer.apply_chat_template(enable_thinking=False)",
+    "decoding": {
+      "n": 1,
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0
+    },
+    "dtype": "bfloat16",
+    "max_input_tokens": 4096,
+    "max_model_len": 8192,
+    "max_new_tokens": 512,
+    "model_id": "Qwen/Qwen3-8B",
+    "model_manifest_sha256": "ea4ee48c3f995296234cd4fa2ae3f9e70b0ff8d2e8766a0adbcda6ec7e66111c",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "prefix_caching": true,
+    "torch": "2.13.0+cu130",
+    "transformers": "5.17.0",
+    "vllm": "0.29.0"
+  },
+  "config_sha256": "c8fccfb902625824cb2da099cdf5b2eb7075328cc5bbd95d847941ace0753620",
+  "created_utc": "2026-09-12T22:15:07Z",
+  "dev_reused_from_run": "20260912T215318Z_pilot_live_0f5ea4",
+  "gates": {
+    "dev_formatting": {
+      "attempted": 8,
+      "definition": "response parsed to the strict action schema with finish_reason=stop; off-grid/infeasible well-formed actions are decision outcomes",
+      "passed": true,
+      "valid_actions": 7,
+      "well_formatted": 8
+    }
+  },
+  "operator_authorization": "operator approved live execution on GM hardware 2026-09-12; owner execution-policy guard not used; no upload",
+  "status": "interrupted"
+}

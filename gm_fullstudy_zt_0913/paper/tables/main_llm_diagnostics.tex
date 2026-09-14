@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\small
+\caption{LLM action diagnostics (Qwen3-8B, all splits and seeds): first-attempt invalid rate, repair success rate, uniform-fallback rate, mean input/output tokens per call, and mean normalized score (0 = uniform, 1 = oracle).}
+\label{tab:main_llm_diagnostics}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Agent & 1st invalid & Repair ok & Fallback & Tokens in & Tokens out & Norm. score \\
+\midrule
+Direct (JSON) & 0.825 & 0.825 & 0.0000 & 1397 & 12.6 & -99.5 \\
+Direct (language) & 0.509 & 0.509 & 0.0000 & 1111 & 11.6 & -132.5 \\
+In-context M1 (JSON) & 0.891 & 0.891 & 0.0001 & 7043 & 11.8 & -91.0 \\
+In-context M1 (language) & 0.415 & 0.415 & 0.0000 & 6743 & 11.5 & -127.6 \\
+Retrieval (JSON) & 0.249 & 0.248 & 0.0008 & 3564 & 14.3 & -51.6 \\
+Retrieval (language) & 0.267 & 0.267 & 0.0002 & 3286 & 11.7 & -39.7 \\
+M1 tool (JSON) & 0.000 & 0.000 & 0.0000 & 7211 & 14.4 & 1.0 \\
+M1 tool (language) & 0.129 & 0.129 & 0.0000 & 6937 & 11.9 & -2.7 \\
+\bottomrule
+\end{tabular}}
+\end{table}

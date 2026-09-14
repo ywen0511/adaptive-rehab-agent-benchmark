@@ -1,0 +1,34 @@
+{
+  "complete": [
+    "main",
+    "stationary_nonllm",
+    "sens_budget_0_6",
+    "sens_budget_1_4",
+    "sens_grid_coarse",
+    "sens_grid_fine",
+    "sens_horizon_32",
+    "sens_no_direct_effect",
+    "sens_population_only"
+  ],
+  "generated_utc": "2026-09-13T17:33:46Z",
+  "n_rollouts": 1514496,
+  "pending": [
+    "abl_repair_none",
+    "abl_repair_generic",
+    "abl_constrained",
+    "bb_qwen3_1p7b",
+    "bb_qwen3_4b",
+    "bb_qwen3_14b",
+    "bb_qwen3_30b_a3b",
+    "bb_llama31_8b",
+    "bb_gemma3_12b",
+    "bb_phi4",
+    "hh_budget_1_4",
+    "hh_budget_0_6",
+    "think_qwen3_8b",
+    "rob_stationary",
+    "rob_tb_reworded",
+    "rob_tb_distractor",
+    "rob_tb_rounded"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "artifact_type": "gm_pilot_live_v1",
+  "attempts": {
+    "closed": 0,
+    "dev": 8,
+    "information_loss": 0,
+    "p_primary": 0,
+    "p_repeat": 0
+  },
+  "backend": {
+    "backend": "vllm_local_open_weight",
+    "chat_template": "tokenizer.apply_chat_template(enable_thinking=False)",
+    "decoding": {
+      "n": 1,
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0
+    },
+    "dtype": "bfloat16",
+    "max_input_tokens": 4096,
+    "max_model_len": 8192,
+    "max_new_tokens": 512,
+    "model_id": "Qwen/Qwen3-8B",
+    "model_manifest_sha256": "c664236a5c0dbaf2ebcf8aebcecf28951a282eed4ab5b8473863503d3dfc645f",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "prefix_caching": true,
+    "torch": "2.13.0+cu130",
+    "transformers": "5.17.0",
+    "vllm": "0.29.0"
+  },
+  "completed_utc": "2026-09-12T21:53:19Z",
+  "config_sha256": "c8fccfb902625824cb2da099cdf5b2eb7075328cc5bbd95d847941ace0753620",
+  "created_utc": "2026-09-12T21:53:18Z",
+  "elapsed_seconds": 0.6017094566486776,
+  "failure": "Development formatting gate failed; protocol requires revision",
+  "failure_type": "RuntimeError",
+  "files": [
+    {
+      "path": "config.resolved.json",
+      "sha256": "0cd3d02dc13141952fe8b6a8d04146d2b3361a9b059fbcb9de8f6b8e98dc7449",
+      "size_bytes": 4592
+    },
+    {
+      "path": "executions.jsonl",
+      "sha256": "46d082fe8111b0205434f22592fd2e478909fcd6973c17c692746185b01838b6",
+      "size_bytes": 11766
+    },
+    {
+      "path": "prompt.snapshot.txt",
+      "sha256": "9f65bfabaf875095445a2ee619abaece1fb11a12280ad56e02e7cd8635206082",
+      "size_bytes": 2578
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "2952089ec8f32d26821b7f29876f6f510a10df116b57c35cb0e408e781c8034a",
+      "size_bytes": 1353
+    },
+    {
+      "path": "raw_events.jsonl",
+      "sha256": "f411532abf79fd2781795406d9630ff652ad248a2b308170d9c7074d55790dcf",
+      "size_bytes": 54794
+    },
+    {
+      "path": "request_plan.json",
+      "sha256": "c3648d85f636dfb1d8077277e728cb95c9cf1fbdf32a9dfe06f121175ce02dbb",
+      "size_bytes": 26599
+    },
+    {
+      "path": "worlds.privileged.json",
+      "sha256": "29fa33f13bc7cfa86e8341f71800f628295ffa382fc96adf72f4693a1c5b1d7b",
+      "size_bytes": 241286
+    }
+  ],
+  "gates": {
+    "dev_formatting": {
+      "attempted": 8,
+      "passed": false,
+      "valid": 7
+    }
+  },
+  "operator_authorization": "operator approved live execution on GM hardware 2026-09-12; owner execution-policy guard not used; no upload",
+  "status": "failed"
+}

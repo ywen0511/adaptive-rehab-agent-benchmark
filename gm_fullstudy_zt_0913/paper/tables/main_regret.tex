@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Mean oracle regret ($\times10^{-3}$ reps/s, lower is better) on the four held-out generalization splits (Qwen3-8B, seeds 101/202/303; 4{,}352 test episodes, 16 visits each). Non-LLM policies decode both representations to identical actions.}
+\label{tab:main_regret}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & KPT & NP & NT & NPNT & All \\
+\midrule
+Oracle (privileged) & -0.000 & -0.000 & 0.000 & 0.000 & -0.000 \\
+M1-MPC & 0.057 & 0.054 & 0.025 & 0.023 & 0.044 \\
+Balanced-front & 0.583 & 0.563 & 0.655 & 0.639 & 0.601 \\
+Vector RL (PPO) & 0.717 & 0.714 & 1.355 & 1.320 & 0.953 \\
+Uniform & 0.980 & 0.973 & 0.834 & 0.820 & 0.921 \\
+Random feasible & 47.177 & 47.643 & 47.144 & 47.114 & 47.345 \\
+Front-loaded & 70.624 & 69.722 & 65.852 & 65.493 & 68.441 \\
+Back-loaded & 86.768 & 85.903 & 80.783 & 80.149 & 84.120 \\
+Last-outcome heuristic & 91.566 & 92.428 & 89.106 & 88.814 & 90.954 \\
+Minimum dose & 214.937 & 212.065 & 218.705 & 217.171 & 215.095 \\
+\midrule
+Direct (JSON) & 27.909 & 27.680 & 27.198 & 26.150 & 27.462 \\
+Direct (language) & 44.623 & 44.325 & 46.292 & 46.165 & 45.124 \\
+In-context M1 (JSON) & 23.653 & 23.080 & 11.748 & 11.988 & 18.964 \\
+In-context M1 (language) & 44.718 & 41.880 & 46.694 & 46.712 & 44.347 \\
+Retrieval (JSON) & 11.830 & 11.965 & 18.662 & 18.255 & 14.422 \\
+Retrieval (language) & 20.912 & 21.235 & 16.874 & 16.614 & 19.497 \\
+M1 tool (JSON) & 0.057 & 0.054 & 0.025 & 0.023 & 0.044 \\
+M1 tool (language) & 2.688 & 3.248 & 4.900 & 4.540 & 3.711 \\
+\bottomrule
+\end{tabular}}
+\end{table}

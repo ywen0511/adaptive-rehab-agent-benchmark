@@ -1,0 +1,46 @@
+{
+  "artifact_type": "gm_fullstudy_analysis_v1",
+  "files": [
+    {
+      "path": "analysis_meta.json",
+      "sha256": "24f55261c3d12b50d07f5fc2014322301e5660a1310137631daabe0b5b16c4a6",
+      "size_bytes": 799
+    },
+    {
+      "path": "contrasts.csv",
+      "sha256": "6d6a697b1b28ff3262b5e53000a28b91acb51549d2be16e6843ad6e1b9224885",
+      "size_bytes": 53276
+    },
+    {
+      "path": "cross_condition.csv",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size_bytes": 1
+    },
+    {
+      "path": "episode_metrics.parquet",
+      "sha256": "39244d1b7ca2c6049571914782a89ef8842b879ada9de4fe504c9846475ffdc0",
+      "size_bytes": 9821943
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "47fe84040fe955571b171e176b50c4721a793a74e26c62a9dbefe28f3cbb917f",
+      "size_bytes": 2772
+    },
+    {
+      "path": "strata_gap.csv",
+      "sha256": "e104028d58a3b245cb5a82fac2b4faf08b05633350810d2fb30a21c9b140af07",
+      "size_bytes": 5215
+    },
+    {
+      "path": "strata_task.csv",
+      "sha256": "e7f0e20941b919314ab79ba992e6795cd85d72b3d12dd01b4885274d1ce3f134",
+      "size_bytes": 29800
+    },
+    {
+      "path": "summary_cells.csv",
+      "sha256": "621d50372c7e0fb0ca09c28bddccc23fd8dbebc5b851b09aa03cec01669b43c7",
+      "size_bytes": 83190
+    }
+  ],
+  "status": "complete"
+}

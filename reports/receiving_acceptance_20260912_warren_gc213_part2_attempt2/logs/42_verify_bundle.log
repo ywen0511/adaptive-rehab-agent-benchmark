@@ -1,0 +1,2 @@
+$ /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/.venv/bin/python -I scripts/verify_bundle.py
+BUNDLE VERIFICATION PASS version=adaptive_rehab_handoff_20260910_v5 files=624 bytes=961668502

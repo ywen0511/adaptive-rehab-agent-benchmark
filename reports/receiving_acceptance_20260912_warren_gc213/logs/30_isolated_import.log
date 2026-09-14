@@ -1,0 +1,4 @@
+$ /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/.venv/bin/python -I -c import sys; from pathlib import Path; from rehab_benchmark.data import ROOT; assert ROOT==Path(sys.argv[1]).resolve(), (ROOT, sys.argv[1]); assert Path(sys.prefix)==ROOT/'.venv', sys.prefix; print(sys.version); print(ROOT); print(sys.prefix) /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark
+3.11.16 (main, Sep  1 2026, 14:18:37) [Clang 22.1.3 ]
+/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark
+/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/.venv

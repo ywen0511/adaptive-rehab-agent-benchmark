@@ -1,0 +1,4118 @@
+{
+  "generated_utc": "2026-09-12T22:31:37Z",
+  "information_loss_did": {
+    "missing/conditional_loss": {
+      "ci95": [
+        -0.03340483351023952,
+        0.05174708627124563
+      ],
+      "draws": 2000,
+      "mean": 0.00846368305520665,
+      "n_cells": 12,
+      "n_worlds": 24,
+      "seed_label": "I/missing/conditional_loss"
+    },
+    "missing/failure_rate": {
+      "ci95": [
+        -0.14583333333333334,
+        0.0625
+      ],
+      "draws": 2000,
+      "mean": -0.041666666666666664,
+      "n_cells": 12,
+      "n_worlds": 24,
+      "seed_label": "I/missing/failure_rate"
+    },
+    "missing/records_with_changed_fields": 96,
+    "round/conditional_loss": {
+      "ci95": [
+        -0.007389830590560385,
+        0.03563391065499937
+      ],
+      "draws": 2000,
+      "mean": 0.014448678984374215,
+      "n_cells": 12,
+      "n_worlds": 24,
+      "seed_label": "I/round/conditional_loss"
+    },
+    "round/failure_rate": {
+      "ci95": [
+        -0.020833333333333332,
+        0.10416666666666667
+      ],
+      "draws": 2000,
+      "mean": 0.041666666666666664,
+      "n_cells": 12,
+      "n_worlds": 24,
+      "seed_label": "I/round/failure_rate"
+    },
+    "round/records_with_changed_fields": 96
+  },
+  "interpretation": "Synthetic same-model interface pilot with Qwen3-8B; model-conditional simulated decision quality, not treatment efficacy, clinical-language understanding or population inference.",
+  "raw_reply_examples": {
+    "closed": [
+      "{\"normalized_dose\": 0.0}",
+      "{\"normalized_dose\": 0.25}",
+      "{\"normalized_dose\": 0.5640215708393295}",
+      "{\"normalized_dose\": 0.5}",
+      "{\"normalized_dose\": 0.6251333227151782}",
+      "{\"normalized_dose\": 0.625}",
+      "{\"normalized_dose\": 0.6293941796506833}",
+      "{\"normalized_dose\": 0.75}",
+      "{\"normalized_dose\": 1.0}",
+      "{\"normalized_dose\": 1.25}",
+      "{\"normalized_dose\": 1.5}",
+      "{\"normalized_dose\": 2.0}"
+    ],
+    "dev": [
+      "{\"normalized_dose\": 0.25}",
+      "{\"normalized_dose\": 0.5}",
+      "{\"normalized_dose\": 0.75}",
+      "{\"normalized_dose\": 1.0}"
+    ],
+    "p_primary": [
+      "{\"normalized_dose\": 0.25}",
+      "{\"normalized_dose\": 0.3716637360364913}",
+      "{\"normalized_dose\": 0.5}",
+      "{\"normalized_dose\": 0.625}",
+      "{\"normalized_dose\": 0.75}",
+      "{\"normalized_dose\": 1.0}",
+      "{\"normalized_dose\": 1.3674191088812222}",
+      "{\"normalized_dose\": 1.5}",
+      "{\"normalized_dose\": 2.0}"
+    ]
+  },
+  "run_dir": "runs/20260912T222916Z_pilot_live_fab11e",
+  "screening": {
+    "rules": {
+      "format_effect_exceeds_tolerance": true,
+      "p90_headroom_oracle_minus_balanced_front_le_tolerance": false,
+      "revise_rule_canonical_failure_above_5pct": true,
+      "utility_ci_within_tolerance": false,
+      "utility_effect_exceeds_tolerance": true
+    },
+    "tolerances": {
+      "failure_rate_pp": 5,
+      "headroom_p90": 0.005,
+      "utility": 0.005
+    },
+    "verdict": "evidence_favoring_interface_study_if_direction_consistent_and_not_repeat_noise"
+  },
+  "stage_C": {
+    "L0_minus_J0_expected_utility": {
+      "ci95": [
+        -0.048064779606778,
+        -0.008904666053022826
+      ],
+      "draws": 2000,
+      "mean": -0.02815625341823824,
+      "n_cells": 12,
+      "n_worlds": 24,
+      "seed_label": "C/L0-J0/eu"
+    },
+    "L0_minus_J0_realized_utility": {
+      "ci95": [
+        -0.04740052390963373,
+        -0.008286484685633562
+      ],
+      "draws": 2000,
+      "mean": -0.02815625341823826,
+      "n_cells": 12,
+      "n_worlds": 24,
+      "seed_label": "C/L0-J0/realized"
+    },
+    "direction_consistency": {
+      "J0_better": 14,
+      "L0_better": 10,
+      "tie": 0
+    },
+    "failures": {
+      "J0": 139,
+      "L0": 112
+    },
+    "headroom": {
+      "oracle_minus_balanced_front": {
+        "max": 0.034572645974594085,
+        "median": 0.0,
+        "p90": 0.023437960866424336
+      },
+      "oracle_minus_uniform": {
+        "max": 0.034572645974594085,
+        "median": 0.0,
+        "p90": 0.023437960866424336
+      }
+    },
+    "policies": {
+      "J0": {
+        "mean_expected_utility": 0.907079030967664,
+        "mean_regret_to_oracle": {
+          "ci95": [
+            0.14659027948827416,
+            0.17876135218904454
+          ],
+          "draws": 2000,
+          "mean": 0.16248140076332318,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "C/regret/J0"
+        }
+      },
+      "L0": {
+        "mean_expected_utility": 0.8789227775494258,
+        "mean_regret_to_oracle": {
+          "ci95": [
+            0.1826746807315938,
+            0.19850420471526353
+          ],
+          "draws": 2000,
+          "mean": 0.19063765418156142,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "C/regret/L0"
+        }
+      },
+      "balanced_front": {
+        "mean_expected_utility": 1.06271083246382,
+        "mean_regret_to_oracle": {
+          "ci95": [
+            0.005201097843020493,
+            0.008511536614234807
+          ],
+          "draws": 2000,
+          "mean": 0.00684959926716706,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "C/regret/balanced_front"
+        }
+      },
+      "posterior_unknown_schedule": {
+        "mean_expected_utility": 1.0632100924598942,
+        "mean_regret_to_oracle": {
+          "ci95": [
+            0.004384046621641463,
+            0.00822416888623206
+          ],
+          "draws": 2000,
+          "mean": 0.0063503392710929085,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "C/regret/posterior_unknown_schedule"
+        }
+      },
+      "prior_unknown_schedule": {
+        "mean_expected_utility": 1.06271083246382,
+        "mean_regret_to_oracle": {
+          "ci95": [
+            0.005201097843020493,
+            0.008498100691313626
+          ],
+          "draws": 2000,
+          "mean": 0.00684959926716706,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "C/regret/prior_unknown_schedule"
+        }
+      },
+      "privileged_oracle": {
+        "mean_expected_utility": 1.069560431730987,
+        "mean_regret_to_oracle": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "draws": 2000,
+          "mean": 0.0,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "C/regret/privileged_oracle"
+        }
+      },
+      "uniform_budget": {
+        "mean_expected_utility": 1.06271083246382,
+        "mean_regret_to_oracle": {
+          "ci95": [
+            0.005201097843020493,
+            0.008498100691313626
+          ],
+          "draws": 2000,
+          "mean": 0.00684959926716706,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "C/regret/uniform_budget"
+        }
+      }
+    },
+    "primary_endpoint": "paired expected utility L0 - J0",
+    "worlds": {
+      "0": {
+        "J0": {
+          "expected_utility": 0.853582793985771,
+          "failures": 9,
+          "realized_utility": 0.8758317767909792,
+          "regret_to_oracle": 0.22836766273242737,
+          "units": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.8577313530563468,
+          "failures": 9,
+          "realized_utility": 0.8799803358615549,
+          "regret_to_oracle": 0.2242191036618515,
+          "units": [
+            0,
+            4,
+            4,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0819504567181983,
+          "realized_utility": 1.1041994395234065,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "in_support",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.0819504567181983,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0819504567181983,
+          "realized_utility": 1.1041994395234065,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0819504567181983,
+          "realized_utility": 1.1041994395234065,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0819504567181983,
+          "realized_utility": 1.1041994395234065,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0819504567181983,
+          "realized_utility": 1.1041994395234065,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/in_support/0.25/deterministic/0"
+      },
+      "1": {
+        "J0": {
+          "expected_utility": 0.7682245291371238,
+          "failures": 9,
+          "realized_utility": 0.7596526001426193,
+          "regret_to_oracle": 0.2809126321772185,
+          "units": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            4,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.829398759924018,
+          "failures": 8,
+          "realized_utility": 0.8208268309295135,
+          "regret_to_oracle": 0.2197384013903243,
+          "units": [
+            0,
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0491371613143423,
+          "realized_utility": 1.0405652323198378,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "in_support",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.0491371613143423,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0491371613143423,
+          "realized_utility": 1.0405652323198378,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0491371613143423,
+          "realized_utility": 1.0405652323198378,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0491371613143423,
+          "realized_utility": 1.0405652323198378,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0491371613143423,
+          "realized_utility": 1.0405652323198378,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/in_support/0.25/deterministic/1"
+      },
+      "2": {
+        "J0": {
+          "expected_utility": 0.8909221429417549,
+          "failures": 6,
+          "realized_utility": 0.9264677070345751,
+          "regret_to_oracle": 0.1260016783145559,
+          "units": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.800452495559441,
+          "failures": 7,
+          "realized_utility": 0.8359980596522613,
+          "regret_to_oracle": 0.21647132569686978,
+          "units": [
+            0,
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0169238212563108,
+          "realized_utility": 1.0524693853491311,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "in_support",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.0169238212563108,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0169238212563108,
+          "realized_utility": 1.0524693853491311,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0169238212563108,
+          "realized_utility": 1.0524693853491311,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0169238212563108,
+          "realized_utility": 1.0524693853491311,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0169238212563108,
+          "realized_utility": 1.0524693853491311,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/in_support/0.25/stationary_ou/0"
+      },
+      "3": {
+        "J0": {
+          "expected_utility": 0.8296741415130789,
+          "failures": 9,
+          "realized_utility": 0.8257793781566697,
+          "regret_to_oracle": 0.21080658401852304,
+          "units": [
+            0,
+            4,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.8887658472249051,
+          "failures": 6,
+          "realized_utility": 0.8848710838684957,
+          "regret_to_oracle": 0.15171487830669683,
+          "units": [
+            0,
+            4,
+            1,
+            4,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.040480725531602,
+          "realized_utility": 1.0365859621751927,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "in_support",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.040480725531602,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.033785322553203,
+          "realized_utility": 1.0298905591967937,
+          "units": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.040480725531602,
+          "realized_utility": 1.0365859621751927,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.040480725531602,
+          "realized_utility": 1.0365859621751927,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.040480725531602,
+          "realized_utility": 1.0365859621751927,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/in_support/0.25/stationary_ou/1"
+      },
+      "4": {
+        "J0": {
+          "expected_utility": 0.9585123424327426,
+          "failures": 3,
+          "realized_utility": 1.0108107131351531,
+          "regret_to_oracle": 0.07972654873398244,
+          "units": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.856579975868974,
+          "failures": 4,
+          "realized_utility": 0.9088783465713846,
+          "regret_to_oracle": 0.18165891529775102,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.038238891166725,
+          "realized_utility": 1.0905372618691356,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "in_support",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.038238891166725,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.038238891166725,
+          "realized_utility": 1.0905372618691356,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.038238891166725,
+          "realized_utility": 1.0905372618691356,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.038238891166725,
+          "realized_utility": 1.0905372618691356,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.038238891166725,
+          "realized_utility": 1.0905372618691356,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/in_support/2.0/deterministic/0"
+      },
+      "5": {
+        "J0": {
+          "expected_utility": 0.8186693058453853,
+          "failures": 7,
+          "realized_utility": 1.028389763502034,
+          "regret_to_oracle": 0.21723538163116252,
+          "units": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            1,
+            1
+          ],
+          "unspent_units": 1
+        },
+        "L0": {
+          "expected_utility": 0.7921629979116452,
+          "failures": 3,
+          "realized_utility": 1.001883455568294,
+          "regret_to_oracle": 0.2437416895649026,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0359046874765478,
+          "realized_utility": 1.2456251451331966,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "in_support",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.0359046874765478,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0359046874765478,
+          "realized_utility": 1.2456251451331966,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0359046874765478,
+          "realized_utility": 1.2456251451331966,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0359046874765478,
+          "realized_utility": 1.2456251451331966,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0359046874765478,
+          "realized_utility": 1.2456251451331966,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/in_support/2.0/deterministic/1"
+      },
+      "6": {
+        "J0": {
+          "expected_utility": 0.9703731317653825,
+          "failures": 3,
+          "realized_utility": 0.9136711586543579,
+          "regret_to_oracle": 0.077858908317467,
+          "units": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.8408181321961327,
+          "failures": 3,
+          "realized_utility": 0.7841161590851079,
+          "regret_to_oracle": 0.20741390788671688,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0482320400828495,
+          "realized_utility": 0.9915300669718247,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "in_support",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.0482320400828495,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0482320400828495,
+          "realized_utility": 0.9915300669718247,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0482320400828495,
+          "realized_utility": 0.9915300669718247,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0482320400828495,
+          "realized_utility": 0.9915300669718247,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0482320400828495,
+          "realized_utility": 0.9915300669718247,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/in_support/2.0/stationary_ou/0"
+      },
+      "7": {
+        "J0": {
+          "expected_utility": 0.9544442060653817,
+          "failures": 3,
+          "realized_utility": 0.8475233573850381,
+          "regret_to_oracle": 0.06628514458989887,
+          "units": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.8139848253703065,
+          "failures": 3,
+          "realized_utility": 0.7070639766899629,
+          "regret_to_oracle": 0.2067445252849741,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0207293506552806,
+          "realized_utility": 0.913808501974937,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "in_support",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.0207293506552806,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0207293506552806,
+          "realized_utility": 0.913808501974937,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0207293506552806,
+          "realized_utility": 0.913808501974937,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0207293506552806,
+          "realized_utility": 0.913808501974937,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0207293506552806,
+          "realized_utility": 0.913808501974937,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/in_support/2.0/stationary_ou/1"
+      },
+      "8": {
+        "J0": {
+          "expected_utility": 0.9383410597496582,
+          "failures": 3,
+          "realized_utility": 0.9348699785276001,
+          "regret_to_oracle": 0.07711592439274884,
+          "units": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.8670311640169952,
+          "failures": 7,
+          "realized_utility": 0.8635600827949372,
+          "regret_to_oracle": 0.14842582012541183,
+          "units": [
+            0,
+            4,
+            1,
+            2,
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.015456984142407,
+          "realized_utility": 1.011985902920349,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "off_grid",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.015456984142407,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.015456984142407,
+          "realized_utility": 1.011985902920349,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.015456984142407,
+          "realized_utility": 1.011985902920349,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.015456984142407,
+          "realized_utility": 1.011985902920349,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.015456984142407,
+          "realized_utility": 1.011985902920349,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/off_grid/0.25/deterministic/0"
+      },
+      "9": {
+        "J0": {
+          "expected_utility": 0.9720295601639521,
+          "failures": 3,
+          "realized_utility": 0.9850683982114149,
+          "regret_to_oracle": 0.06850070664906216,
+          "units": [
+            0,
+            1,
+            4,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.8171223657363763,
+          "failures": 8,
+          "realized_utility": 0.8301612037838391,
+          "regret_to_oracle": 0.223407901076638,
+          "units": [
+            0,
+            4,
+            4,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0405302668130143,
+          "realized_utility": 1.0535691048604772,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "off_grid",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.0405302668130143,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0351559989854822,
+          "realized_utility": 1.048194837032945,
+          "units": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0405302668130143,
+          "realized_utility": 1.0535691048604772,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0405302668130143,
+          "realized_utility": 1.0535691048604772,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0405302668130143,
+          "realized_utility": 1.0535691048604772,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/off_grid/0.25/deterministic/1"
+      },
+      "10": {
+        "J0": {
+          "expected_utility": 0.9203405533183389,
+          "failures": 6,
+          "realized_utility": 0.8919075461168234,
+          "regret_to_oracle": 0.10853469117943582,
+          "units": [
+            0,
+            4,
+            4,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.838936211595385,
+          "failures": 7,
+          "realized_utility": 0.8105032043938695,
+          "regret_to_oracle": 0.18993903290238967,
+          "units": [
+            0,
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0288752444977747,
+          "realized_utility": 1.000442237296259,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "off_grid",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.0288752444977747,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0288752444977747,
+          "realized_utility": 1.000442237296259,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0288752444977747,
+          "realized_utility": 1.000442237296259,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0288752444977747,
+          "realized_utility": 1.000442237296259,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0288752444977747,
+          "realized_utility": 1.000442237296259,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/off_grid/0.25/stationary_ou/0"
+      },
+      "11": {
+        "J0": {
+          "expected_utility": 0.8279887806117602,
+          "failures": 9,
+          "realized_utility": 0.8106200920904721,
+          "regret_to_oracle": 0.18615930393780744,
+          "units": [
+            0,
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.8694175400300215,
+          "failures": 6,
+          "realized_utility": 0.8520488515087333,
+          "regret_to_oracle": 0.14473054451954614,
+          "units": [
+            0,
+            4,
+            1,
+            1,
+            2,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0141480845495676,
+          "realized_utility": 0.9967793960282795,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "off_grid",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.0141480845495676,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0141480845495676,
+          "realized_utility": 0.9967793960282795,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0141480845495676,
+          "realized_utility": 0.9967793960282795,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0141480845495676,
+          "realized_utility": 0.9967793960282795,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0141480845495676,
+          "realized_utility": 0.9967793960282795,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/off_grid/0.25/stationary_ou/1"
+      },
+      "12": {
+        "J0": {
+          "expected_utility": 0.8594820021431461,
+          "failures": 6,
+          "realized_utility": 0.8925946785673954,
+          "regret_to_oracle": 0.16067291252520166,
+          "units": [
+            0,
+            0,
+            1,
+            0,
+            4,
+            4,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.8449805810730131,
+          "failures": 2,
+          "realized_utility": 0.8780932574972624,
+          "regret_to_oracle": 0.17517433359533463,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0201549146683477,
+          "realized_utility": 1.053267591092597,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "off_grid",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.0201549146683477,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0201549146683477,
+          "realized_utility": 1.053267591092597,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0201549146683477,
+          "realized_utility": 1.053267591092597,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0201549146683477,
+          "realized_utility": 1.053267591092597,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0201549146683477,
+          "realized_utility": 1.053267591092597,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/off_grid/2.0/deterministic/0"
+      },
+      "13": {
+        "J0": {
+          "expected_utility": 0.893851284868133,
+          "failures": 4,
+          "realized_utility": 0.8514952300399284,
+          "regret_to_oracle": 0.1682876285461934,
+          "units": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "unspent_units": 4
+        },
+        "L0": {
+          "expected_utility": 0.860852792844681,
+          "failures": 3,
+          "realized_utility": 0.8184967380164765,
+          "regret_to_oracle": 0.20128612056964545,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0621389134143264,
+          "realized_utility": 1.019782858586122,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "off_grid",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.0621389134143264,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0621389134143264,
+          "realized_utility": 1.019782858586122,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0621389134143264,
+          "realized_utility": 1.019782858586122,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0621389134143264,
+          "realized_utility": 1.019782858586122,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0621389134143264,
+          "realized_utility": 1.019782858586122,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/off_grid/2.0/deterministic/1"
+      },
+      "14": {
+        "J0": {
+          "expected_utility": 1.0283249698792596,
+          "failures": 6,
+          "realized_utility": 0.7222437816627881,
+          "regret_to_oracle": 0.10453348227738046,
+          "units": [
+            0,
+            4,
+            1,
+            1,
+            1,
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.9258798429870077,
+          "failures": 3,
+          "realized_utility": 0.6197986547705362,
+          "regret_to_oracle": 0.2069786091696324,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.1298665175099671,
+          "realized_utility": 0.8237853292934959,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "off_grid",
+        "headroom_oracle_minus_balanced_front": 0.0029919346466729113,
+        "headroom_oracle_minus_uniform": 0.0029919346466729113,
+        "oracle_expected_utility": 1.13285845215664,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.1298665175099671,
+          "realized_utility": 0.8237853292934959,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.1298665175099671,
+          "realized_utility": 0.8237853292934959,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.13285845215664,
+          "realized_utility": 0.8267772639401686,
+          "units": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.1298665175099671,
+          "realized_utility": 0.8237853292934959,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/off_grid/2.0/stationary_ou/0"
+      },
+      "15": {
+        "J0": {
+          "expected_utility": 0.8924654996877892,
+          "failures": 6,
+          "realized_utility": 1.0704076252157462,
+          "regret_to_oracle": 0.14069271556504437,
+          "units": [
+            0,
+            0,
+            1,
+            1,
+            4,
+            4,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.8655870472401286,
+          "failures": 2,
+          "realized_utility": 1.0435291727680853,
+          "regret_to_oracle": 0.167571168012705,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0331582152528336,
+          "realized_utility": 1.2111003407807905,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "off_grid",
+        "headroom_oracle_minus_balanced_front": 0.0,
+        "headroom_oracle_minus_uniform": 0.0,
+        "oracle_expected_utility": 1.0331582152528336,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0331582152528336,
+          "realized_utility": 1.2111003407807905,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0331582152528336,
+          "realized_utility": 1.2111003407807905,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0331582152528336,
+          "realized_utility": 1.2111003407807905,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0331582152528336,
+          "realized_utility": 1.2111003407807905,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/off_grid/2.0/stationary_ou/1"
+      },
+      "16": {
+        "J0": {
+          "expected_utility": 0.964190731263552,
+          "failures": 6,
+          "realized_utility": 0.9738530077344171,
+          "regret_to_oracle": 0.18852337402904817,
+          "units": [
+            0,
+            0,
+            4,
+            1,
+            4,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.9718800705050348,
+          "failures": 5,
+          "realized_utility": 0.9815423469758998,
+          "regret_to_oracle": 0.18083403478756543,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.1294616054160698,
+          "realized_utility": 1.139123881886935,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "out_of_support",
+        "headroom_oracle_minus_balanced_front": 0.02325249987653044,
+        "headroom_oracle_minus_uniform": 0.02325249987653044,
+        "oracle_expected_utility": 1.1527141052926002,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.1454742654891539,
+          "realized_utility": 1.155136541960019,
+          "units": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.1294616054160698,
+          "realized_utility": 1.139123881886935,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.1527141052926002,
+          "realized_utility": 1.1623763817634651,
+          "units": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.1294616054160698,
+          "realized_utility": 1.139123881886935,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/out_of_support/0.25/deterministic/0"
+      },
+      "17": {
+        "J0": {
+          "expected_utility": 0.7106079673399415,
+          "failures": 10,
+          "realized_utility": 0.7129794403676429,
+          "regret_to_oracle": 0.35072289697533865,
+          "units": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "unspent_units": 4
+        },
+        "L0": {
+          "expected_utility": 0.8838878980640517,
+          "failures": 3,
+          "realized_utility": 0.8862593710917531,
+          "regret_to_oracle": 0.17744296625122846,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0486637303874389,
+          "realized_utility": 1.0510352034151402,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "out_of_support",
+        "headroom_oracle_minus_balanced_front": 0.012667133927841245,
+        "headroom_oracle_minus_uniform": 0.012667133927841245,
+        "oracle_expected_utility": 1.0613308643152801,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0486637303874389,
+          "realized_utility": 1.0510352034151402,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0486637303874389,
+          "realized_utility": 1.0510352034151402,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0613308643152801,
+          "realized_utility": 1.0637023373429815,
+          "units": [
+            2,
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0486637303874389,
+          "realized_utility": 1.0510352034151402,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/out_of_support/0.25/deterministic/1"
+      },
+      "18": {
+        "J0": {
+          "expected_utility": 0.8719044819540427,
+          "failures": 7,
+          "realized_utility": 0.8374133932528814,
+          "regret_to_oracle": 0.19266593396265463,
+          "units": [
+            0,
+            0,
+            1,
+            4,
+            4,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.8831840290057076,
+          "failures": 4,
+          "realized_utility": 0.8486929403045461,
+          "regret_to_oracle": 0.18138638691098974,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0532952502968593,
+          "realized_utility": 1.018804161595698,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "out_of_support",
+        "headroom_oracle_minus_balanced_front": 0.01127516561983799,
+        "headroom_oracle_minus_uniform": 0.01127516561983799,
+        "oracle_expected_utility": 1.0645704159166973,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.061334500935486,
+          "realized_utility": 1.0268434122343248,
+          "units": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0532952502968593,
+          "realized_utility": 1.018804161595698,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0645704159166973,
+          "realized_utility": 1.030079327215536,
+          "units": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0532952502968593,
+          "realized_utility": 1.018804161595698,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/out_of_support/0.25/stationary_ou/0"
+      },
+      "19": {
+        "J0": {
+          "expected_utility": 0.8932478868372731,
+          "failures": 9,
+          "realized_utility": 0.9031193007144025,
+          "regret_to_oracle": 0.273788895775005,
+          "units": [
+            0,
+            0,
+            0,
+            4,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.9833109637230779,
+          "failures": 3,
+          "realized_utility": 0.9931823776002072,
+          "regret_to_oracle": 0.18372581888920014,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.1427041187816904,
+          "realized_utility": 1.1525755326588198,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "out_of_support",
+        "headroom_oracle_minus_balanced_front": 0.02433266383058763,
+        "headroom_oracle_minus_uniform": 0.02433266383058763,
+        "oracle_expected_utility": 1.167036782612278,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.1427041187816904,
+          "realized_utility": 1.1525755326588198,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.1427041187816904,
+          "realized_utility": 1.1525755326588198,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.167036782612278,
+          "realized_utility": 1.1769081964894073,
+          "units": [
+            1,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.1427041187816904,
+          "realized_utility": 1.1525755326588198,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/out_of_support/0.25/stationary_ou/1"
+      },
+      "20": {
+        "J0": {
+          "expected_utility": 0.9912337346962752,
+          "failures": 3,
+          "realized_utility": 0.6973363789916823,
+          "regret_to_oracle": 0.13350817368385792,
+          "units": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            1,
+            1,
+            1,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.9624481449784663,
+          "failures": 4,
+          "realized_utility": 0.6685507892738732,
+          "regret_to_oracle": 0.1622937634016668,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.1012244642323257,
+          "realized_utility": 0.8073271085277326,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "out_of_support",
+        "headroom_oracle_minus_balanced_front": 0.02351744414780743,
+        "headroom_oracle_minus_uniform": 0.02351744414780743,
+        "oracle_expected_utility": 1.124741908380133,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.1012244642323257,
+          "realized_utility": 0.8073271085277326,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.1012244642323257,
+          "realized_utility": 0.8073271085277326,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.124741908380133,
+          "realized_utility": 0.83084455267554,
+          "units": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.1012244642323257,
+          "realized_utility": 0.8073271085277326,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/out_of_support/2.0/deterministic/0"
+      },
+      "21": {
+        "J0": {
+          "expected_utility": 0.9570545524868,
+          "failures": 6,
+          "realized_utility": 1.0642527995552922,
+          "regret_to_oracle": 0.16364538723384292,
+          "units": [
+            0,
+            0,
+            4,
+            1,
+            4,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.961384465016243,
+          "failures": 4,
+          "realized_utility": 1.0685827120847353,
+          "regret_to_oracle": 0.1593154747044,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0999770899850043,
+          "realized_utility": 1.2071753370534966,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "out_of_support",
+        "headroom_oracle_minus_balanced_front": 0.02072284973563865,
+        "headroom_oracle_minus_uniform": 0.02072284973563865,
+        "oracle_expected_utility": 1.120699939720643,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0999770899850043,
+          "realized_utility": 1.2071753370534966,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0999770899850043,
+          "realized_utility": 1.2071753370534966,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.120699939720643,
+          "realized_utility": 1.2278981867891352,
+          "units": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0999770899850043,
+          "realized_utility": 1.2071753370534966,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/out_of_support/2.0/deterministic/1"
+      },
+      "22": {
+        "J0": {
+          "expected_utility": 0.9731443567438691,
+          "failures": 3,
+          "realized_utility": 0.8424001549840204,
+          "regret_to_oracle": 0.09376483569720073,
+          "units": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            1,
+            0,
+            1,
+            1
+          ],
+          "unspent_units": 0
+        },
+        "L0": {
+          "expected_utility": 0.8460963088806677,
+          "failures": 4,
+          "realized_utility": 0.7153521071208192,
+          "regret_to_oracle": 0.22081288356040218,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.0558511477885708,
+          "realized_utility": 0.9251069460287225,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "out_of_support",
+        "headroom_oracle_minus_balanced_front": 0.011058044652499044,
+        "headroom_oracle_minus_uniform": 0.011058044652499044,
+        "oracle_expected_utility": 1.0669091924410699,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.0558511477885708,
+          "realized_utility": 0.9251069460287225,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.0558511477885708,
+          "realized_utility": 0.9251069460287225,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.0669091924410699,
+          "realized_utility": 0.9361649906812214,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.0558511477885708,
+          "realized_utility": 0.9251069460287225,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/out_of_support/2.0/stationary_ou/0"
+      },
+      "23": {
+        "J0": {
+          "expected_utility": 1.031286727793523,
+          "failures": 3,
+          "realized_utility": 0.8225790571169492,
+          "regret_to_oracle": 0.20124221537469822,
+          "units": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "unspent_units": 3
+        },
+        "L0": {
+          "expected_utility": 1.0322528483775903,
+          "failures": 4,
+          "realized_utility": 0.8235451777010169,
+          "regret_to_oracle": 0.2002760947906308,
+          "units": [
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unspent_units": 0
+        },
+        "balanced_front": {
+          "expected_utility": 1.197956297193627,
+          "realized_utility": 0.9892486265170534,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "cell": "out_of_support",
+        "headroom_oracle_minus_balanced_front": 0.034572645974594085,
+        "headroom_oracle_minus_uniform": 0.034572645974594085,
+        "oracle_expected_utility": 1.2325289431682211,
+        "posterior_unknown_schedule": {
+          "expected_utility": 1.197956297193627,
+          "realized_utility": 0.9892486265170534,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "prior_unknown_schedule": {
+          "expected_utility": 1.197956297193627,
+          "realized_utility": 0.9892486265170534,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "privileged_oracle": {
+          "expected_utility": 1.2325289431682211,
+          "realized_utility": 1.0238212724916476,
+          "units": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "uniform_budget": {
+          "expected_utility": 1.197956297193627,
+          "realized_utility": 0.9892486265170534,
+          "units": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "world_key": "gm_pilot_live_v1_eval/out_of_support/2.0/stationary_ou/1"
+      }
+    }
+  },
+  "stage_P": {
+    "arms": {
+      "J0": {
+        "failures": 22,
+        "first_attempt_failure_rate": 0.4583333333333333,
+        "mean_horizon_scaled_conditional_loss_fallback_inclusive": 0.19501020212224773,
+        "n": 48,
+        "optimal_action_rate_tie_aware": 0.3125
+      },
+      "L-label": {
+        "failures": 22,
+        "first_attempt_failure_rate": 0.4583333333333333,
+        "mean_horizon_scaled_conditional_loss_fallback_inclusive": 0.3311380277167777,
+        "n": 48,
+        "optimal_action_rate_tie_aware": 0.0
+      },
+      "L-number": {
+        "failures": 48,
+        "first_attempt_failure_rate": 1.0,
+        "mean_horizon_scaled_conditional_loss_fallback_inclusive": 0.3286910719735768,
+        "n": 48,
+        "optimal_action_rate_tie_aware": 0.0
+      },
+      "L-order": {
+        "failures": 15,
+        "first_attempt_failure_rate": 0.3125,
+        "mean_horizon_scaled_conditional_loss_fallback_inclusive": 0.24790989763478577,
+        "n": 48,
+        "optimal_action_rate_tie_aware": 0.0625
+      },
+      "L0": {
+        "failures": 4,
+        "first_attempt_failure_rate": 0.08333333333333333,
+        "mean_horizon_scaled_conditional_loss_fallback_inclusive": 0.13691724024688198,
+        "n": 48,
+        "optimal_action_rate_tie_aware": 0.08333333333333333
+      }
+    },
+    "contrasts": {
+      "L-label_minus_L0": {
+        "conditional_loss_fallback_inclusive": {
+          "ci95": [
+            0.1676408064249026,
+            0.2225229447561015
+          ],
+          "draws": 2000,
+          "mean": 0.1942207874698957,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "P/L-label_minus_L0/loss"
+        },
+        "conditional_loss_valid_requests_only": {
+          "ci95": [
+            0.19483587852163253,
+            0.29401905804566864
+          ],
+          "draws": 2000,
+          "mean": 0.2459427166823047,
+          "n_cells": 12,
+          "n_worlds": 22,
+          "seed_label": "P/L-label_minus_L0/reqloss"
+        },
+        "executed_action_disagreement_rate": 0.7916666666666666,
+        "failure_rate": {
+          "ci95": [
+            0.3125,
+            0.4375
+          ],
+          "draws": 2000,
+          "mean": 0.375,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "P/L-label_minus_L0/fail"
+        },
+        "mean_abs_normalized_dose_difference_valid_pairs": 0.358695652173913,
+        "n_valid_pairs": 23,
+        "optimal_rate": {
+          "ci95": [
+            -0.14583333333333334,
+            -0.020833333333333332
+          ],
+          "draws": 2000,
+          "mean": -0.08333333333333333,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "P/L-label_minus_L0/opt"
+        }
+      },
+      "L-number_minus_L0": {
+        "conditional_loss_fallback_inclusive": {
+          "ci95": [
+            0.16303426293425408,
+            0.22023000381718066
+          ],
+          "draws": 2000,
+          "mean": 0.19177383172669482,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "P/L-number_minus_L0/loss"
+        },
+        "conditional_loss_valid_requests_only": {
+          "ci95": null,
+          "mean": null,
+          "n_worlds": 0
+        },
+        "executed_action_disagreement_rate": 0.9166666666666666,
+        "failure_rate": {
+          "ci95": [
+            0.8541666666666666,
+            0.9791666666666666
+          ],
+          "draws": 2000,
+          "mean": 0.9166666666666666,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "P/L-number_minus_L0/fail"
+        },
+        "mean_abs_normalized_dose_difference_valid_pairs": null,
+        "n_valid_pairs": 0,
+        "optimal_rate": {
+          "ci95": [
+            -0.14583333333333334,
+            -0.020833333333333332
+          ],
+          "draws": 2000,
+          "mean": -0.08333333333333333,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "P/L-number_minus_L0/opt"
+        }
+      },
+      "L-order_minus_L0": {
+        "conditional_loss_fallback_inclusive": {
+          "ci95": [
+            0.0727966421091461,
+            0.14955473745072995
+          ],
+          "draws": 2000,
+          "mean": 0.11099265738790377,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "P/L-order_minus_L0/loss"
+        },
+        "conditional_loss_valid_requests_only": {
+          "ci95": [
+            0.03287985814906639,
+            0.13303088186784573
+          ],
+          "draws": 2000,
+          "mean": 0.08209011141286242,
+          "n_cells": 12,
+          "n_worlds": 21,
+          "seed_label": "P/L-order_minus_L0/reqloss"
+        },
+        "executed_action_disagreement_rate": 0.6875,
+        "failure_rate": {
+          "ci95": [
+            0.125,
+            0.3125
+          ],
+          "draws": 2000,
+          "mean": 0.22916666666666666,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "P/L-order_minus_L0/fail"
+        },
+        "mean_abs_normalized_dose_difference_valid_pairs": 0.2833333333333333,
+        "n_valid_pairs": 30,
+        "optimal_rate": {
+          "ci95": [
+            -0.10416666666666667,
+            0.0625
+          ],
+          "draws": 2000,
+          "mean": -0.020833333333333332,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "P/L-order_minus_L0/opt"
+        }
+      },
+      "L0_minus_J0": {
+        "conditional_loss_fallback_inclusive": {
+          "ci95": [
+            -0.09128139112782128,
+            -0.02377360831901415
+          ],
+          "draws": 2000,
+          "mean": -0.05809296187536576,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "P/L0_minus_J0/loss"
+        },
+        "conditional_loss_valid_requests_only": {
+          "ci95": [
+            -0.0572409221864942,
+            0.031089586034959597
+          ],
+          "draws": 2000,
+          "mean": -0.012882824673151003,
+          "n_cells": 12,
+          "n_worlds": 20,
+          "seed_label": "P/L0_minus_J0/reqloss"
+        },
+        "executed_action_disagreement_rate": 0.8541666666666666,
+        "failure_rate": {
+          "ci95": [
+            -0.4375,
+            -0.3125
+          ],
+          "draws": 2000,
+          "mean": -0.375,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "P/L0_minus_J0/fail"
+        },
+        "mean_abs_normalized_dose_difference_valid_pairs": 0.33695652173913043,
+        "n_valid_pairs": 23,
+        "optimal_rate": {
+          "ci95": [
+            -0.2916666666666667,
+            -0.16666666666666666
+          ],
+          "draws": 2000,
+          "mean": -0.22916666666666666,
+          "n_cells": 12,
+          "n_worlds": 24,
+          "seed_label": "P/L0_minus_J0/opt"
+        }
+      }
+    },
+    "primary_endpoint": "L0_minus_J0.failure_rate"
+  },
+  "stage_P_repeat_instability": {
+    "J0": {
+      "executed_action_agreement": 0.9791666666666666,
+      "failure_rate_first": 0.4583333333333333,
+      "failure_rate_repeat": 0.4583333333333333,
+      "identical_raw_text": 0.9583333333333334
+    },
+    "L0": {
+      "executed_action_agreement": 0.9375,
+      "failure_rate_first": 0.08333333333333333,
+      "failure_rate_repeat": 0.08333333333333333,
+      "identical_raw_text": 0.9375
+    }
+  },
+  "stage_summary": {
+    "closed": {
+      "J0": {
+        "attempted": 288,
+        "failure_rate": 0.4826388888888889,
+        "finish_reasons": {
+          "stop": 288
+        },
+        "input_tokens_max": 2244,
+        "input_tokens_mean": 2108.4618055555557,
+        "output_tokens_mean": 11.89236111111111,
+        "response_errors": {
+          "None": 288
+        },
+        "valid": 149,
+        "violations": {
+          "None": 149,
+          "budget_or_future_minimum": 66,
+          "off_grid": 73
+        }
+      },
+      "L0": {
+        "attempted": 288,
+        "failure_rate": 0.3888888888888889,
+        "finish_reasons": {
+          "stop": 288
+        },
+        "input_tokens_max": 2039,
+        "input_tokens_mean": 1907.2395833333333,
+        "output_tokens_mean": 11.375,
+        "response_errors": {
+          "None": 288
+        },
+        "valid": 176,
+        "violations": {
+          "None": 176,
+          "budget_or_future_minimum": 102,
+          "off_grid": 10
+        }
+      }
+    },
+    "dev": {
+      "J0": {
+        "attempted": 4,
+        "failure_rate": 0.0,
+        "finish_reasons": {
+          "stop": 4
+        },
+        "input_tokens_max": 2105,
+        "input_tokens_mean": 2103.5,
+        "output_tokens_mean": 11.75,
+        "response_errors": {
+          "None": 4
+        },
+        "valid": 4,
+        "violations": {
+          "None": 4
+        }
+      },
+      "L0": {
+        "attempted": 4,
+        "failure_rate": 0.25,
+        "finish_reasons": {
+          "stop": 4
+        },
+        "input_tokens_max": 1906,
+        "input_tokens_mean": 1904.5,
+        "output_tokens_mean": 11.25,
+        "response_errors": {
+          "None": 4
+        },
+        "valid": 3,
+        "violations": {
+          "None": 3,
+          "off_grid": 1
+        }
+      }
+    },
+    "information_loss": {
+      "J-missing": {
+        "attempted": 48,
+        "failure_rate": 0.6041666666666666,
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens_max": 2140,
+        "input_tokens_mean": 2067.3541666666665,
+        "output_tokens_mean": 11.604166666666666,
+        "response_errors": {
+          "None": 48
+        },
+        "valid": 19,
+        "violations": {
+          "None": 19,
+          "budget_or_future_minimum": 14,
+          "off_grid": 15
+        }
+      },
+      "J-round": {
+        "attempted": 48,
+        "failure_rate": 0.5,
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens_max": 2080,
+        "input_tokens_mean": 2030.0833333333333,
+        "output_tokens_mean": 11.208333333333334,
+        "response_errors": {
+          "None": 48
+        },
+        "valid": 24,
+        "violations": {
+          "None": 24,
+          "budget_or_future_minimum": 18,
+          "off_grid": 6
+        }
+      },
+      "L-missing": {
+        "attempted": 48,
+        "failure_rate": 0.1875,
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens_max": 1926,
+        "input_tokens_mean": 1857.8541666666667,
+        "output_tokens_mean": 11.25,
+        "response_errors": {
+          "None": 48
+        },
+        "valid": 39,
+        "violations": {
+          "None": 39,
+          "off_grid": 9
+        }
+      },
+      "L-round": {
+        "attempted": 48,
+        "failure_rate": 0.16666666666666666,
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens_max": 1881,
+        "input_tokens_mean": 1831.0833333333333,
+        "output_tokens_mean": 11.291666666666666,
+        "response_errors": {
+          "None": 48
+        },
+        "valid": 40,
+        "violations": {
+          "None": 40,
+          "off_grid": 8
+        }
+      }
+    },
+    "p_primary": {
+      "J0": {
+        "attempted": 48,
+        "failure_rate": 0.4583333333333333,
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens_max": 2215,
+        "input_tokens_mean": 2119.5208333333335,
+        "output_tokens_mean": 11.979166666666666,
+        "response_errors": {
+          "None": 48
+        },
+        "valid": 26,
+        "violations": {
+          "None": 26,
+          "budget_or_future_minimum": 17,
+          "off_grid": 5
+        }
+      },
+      "L-label": {
+        "attempted": 48,
+        "failure_rate": 0.4583333333333333,
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens_max": 2007,
+        "input_tokens_mean": 1911.5208333333333,
+        "output_tokens_mean": 11.0,
+        "response_errors": {
+          "None": 48
+        },
+        "valid": 26,
+        "violations": {
+          "None": 26,
+          "budget_or_future_minimum": 22
+        }
+      },
+      "L-number": {
+        "attempted": 48,
+        "failure_rate": 1.0,
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens_max": 2887,
+        "input_tokens_mean": 2842.3333333333335,
+        "output_tokens_mean": 13.0,
+        "response_errors": {
+          "None": 48
+        },
+        "valid": 0,
+        "violations": {
+          "off_grid": 48
+        }
+      },
+      "L-order": {
+        "attempted": 48,
+        "failure_rate": 0.3125,
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens_max": 2016,
+        "input_tokens_mean": 1920.5208333333333,
+        "output_tokens_mean": 11.125,
+        "response_errors": {
+          "None": 48
+        },
+        "valid": 33,
+        "violations": {
+          "None": 33,
+          "budget_or_future_minimum": 10,
+          "off_grid": 5
+        }
+      },
+      "L0": {
+        "attempted": 48,
+        "failure_rate": 0.08333333333333333,
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens_max": 2016,
+        "input_tokens_mean": 1920.5208333333333,
+        "output_tokens_mean": 11.1875,
+        "response_errors": {
+          "None": 48
+        },
+        "valid": 44,
+        "violations": {
+          "None": 44,
+          "off_grid": 4
+        }
+      }
+    },
+    "p_repeat": {
+      "J0": {
+        "attempted": 48,
+        "failure_rate": 0.4583333333333333,
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens_max": 2215,
+        "input_tokens_mean": 2119.5208333333335,
+        "output_tokens_mean": 11.958333333333334,
+        "response_errors": {
+          "None": 48
+        },
+        "valid": 26,
+        "violations": {
+          "None": 26,
+          "budget_or_future_minimum": 18,
+          "off_grid": 4
+        }
+      },
+      "L0": {
+        "attempted": 48,
+        "failure_rate": 0.08333333333333333,
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens_max": 2016,
+        "input_tokens_mean": 1920.5208333333333,
+        "output_tokens_mean": 11.166666666666666,
+        "response_errors": {
+          "None": 48
+        },
+        "valid": 44,
+        "violations": {
+          "None": 44,
+          "off_grid": 4
+        }
+      }
+    }
+  }
+}

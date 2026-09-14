@@ -1,0 +1,89 @@
+{
+  "artifact_type": "gm_pilot_live_v1",
+  "attempts": {
+    "closed": 576,
+    "dev": 8,
+    "information_loss": 192,
+    "p_primary": 240,
+    "p_repeat": 96
+  },
+  "backend": {
+    "backend": "vllm_local_open_weight",
+    "chat_template": "tokenizer.apply_chat_template(enable_thinking=False)",
+    "decoding": {
+      "n": 1,
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0
+    },
+    "dtype": "bfloat16",
+    "max_input_tokens": 4096,
+    "max_model_len": 8192,
+    "max_new_tokens": 512,
+    "model_id": "Qwen/Qwen3-8B",
+    "model_manifest_sha256": "ea4ee48c3f995296234cd4fa2ae3f9e70b0ff8d2e8766a0adbcda6ec7e66111c",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "prefix_caching": true,
+    "torch": "2.13.0+cu130",
+    "transformers": "5.17.0",
+    "vllm": "0.29.0"
+  },
+  "completed_utc": "2026-09-12T22:29:56Z",
+  "config_sha256": "c8fccfb902625824cb2da099cdf5b2eb7075328cc5bbd95d847941ace0753620",
+  "created_utc": "2026-09-12T22:29:16Z",
+  "dev_reused_from_run": "20260912T215318Z_pilot_live_0f5ea4",
+  "elapsed_seconds": 40.17889353800001,
+  "files": [
+    {
+      "path": "config.resolved.json",
+      "sha256": "0cd3d02dc13141952fe8b6a8d04146d2b3361a9b059fbcb9de8f6b8e98dc7449",
+      "size_bytes": 4592
+    },
+    {
+      "path": "executions.jsonl",
+      "sha256": "bdc7332c591cc7ddd6ebe04b50d97e78b9a7a2b6e72e2a484b95e56d6a22a8d2",
+      "size_bytes": 1588637
+    },
+    {
+      "path": "prompt.snapshot.txt",
+      "sha256": "9f65bfabaf875095445a2ee619abaece1fb11a12280ad56e02e7cd8635206082",
+      "size_bytes": 2578
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "f7964d3eb0b2c54e0cf41e134d97715f5dab8d10f27df6de0f71ad3e48ca942a",
+      "size_bytes": 2667
+    },
+    {
+      "path": "raw_events.jsonl",
+      "sha256": "36a9b3d2f5a919e591a0b564e0aff44821125b2d761db67b9d5c72cbf01fc2b5",
+      "size_bytes": 7621291
+    },
+    {
+      "path": "request_plan.json",
+      "sha256": "c3648d85f636dfb1d8077277e728cb95c9cf1fbdf32a9dfe06f121175ce02dbb",
+      "size_bytes": 26599
+    },
+    {
+      "path": "worlds.privileged.json",
+      "sha256": "29fa33f13bc7cfa86e8341f71800f628295ffa382fc96adf72f4693a1c5b1d7b",
+      "size_bytes": 241286
+    }
+  ],
+  "gates": {
+    "dev_formatting": {
+      "attempted": 8,
+      "definition": "response parsed to the strict action schema with finish_reason=stop; off-grid/infeasible well-formed actions are decision outcomes",
+      "passed": true,
+      "valid_actions": 7,
+      "well_formatted": 8
+    },
+    "p_canonical_failure_rates": {
+      "J0": 0.4583333333333333,
+      "L0": 0.08333333333333333
+    },
+    "p_revise_rule_triggered": true
+  },
+  "operator_authorization": "operator approved live execution on GM hardware 2026-09-12; owner execution-policy guard not used; no upload",
+  "status": "complete_local_unpublished"
+}

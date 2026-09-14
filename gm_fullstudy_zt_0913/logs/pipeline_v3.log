@@ -1,0 +1,13 @@
+[2026-09-13T16:50:38Z] pipeline v3 start with 53 jobs
+[2026-09-13T16:50:38Z] submit abl_repair_none_s0 attempt=1 host=dcwipphhgc175 ngpu=1 :: Job <7182883> is submitted to queue <gpu_large_shared>.
+[2026-09-13T16:51:02Z] submit abl_repair_none_s1 attempt=1 host=dcwipphhgc175 ngpu=1 :: Job <7182891> is submitted to queue <gpu_large_shared>.
+[2026-09-13T16:51:29Z] submit abl_repair_none_s2 attempt=1 host=dcwipphhgc174 ngpu=1 :: Job <7182895> is submitted to queue <gpu_large_shared>.
+[2026-09-13T16:51:49Z] submit abl_repair_none_s3 attempt=1 host=dcwipphhgc174 ngpu=1 :: Job <7182896> is submitted to queue <gpu_large_shared>.
+[2026-09-13T20:36:24Z] submit abl_constrained_s0 attempt=1 host=dcwipphhgc175 ngpu=1 :: Job <7184088> is submitted to queue <gpu_large_shared>.
+[2026-09-13T20:51:51Z] submit abl_constrained_s1 attempt=1 host=dcwipphhgc174 ngpu=1 :: Job <7184148> is submitted to queue <gpu_large_shared>.
+[2026-09-13T20:54:12Z] submit abl_constrained_s2 attempt=1 host=dcwipphhgc175 ngpu=1 :: Job <7184166> is submitted to queue <gpu_large_shared>.
+[2026-09-13T20:58:32Z] submit abl_constrained_s3 attempt=1 host=dcwipphhgc174 ngpu=1 :: Job <7184180> is submitted to queue <gpu_large_shared>.
+[2026-09-13T23:36:51Z] pipeline v3 start with 53 jobs
+[2026-09-13T23:46:52Z] evict abl_constrained_s1 (UNKWN on dcwipphhgc174); will resume on a healthy node
+[2026-09-13T23:46:53Z] evict abl_constrained_s3 (UNKWN on dcwipphhgc174); will resume on a healthy node
+[2026-09-14T00:45:58Z] submit abl_constrained_s1_retry attempt=2 host=dcwipphhgc175 ngpu=1 :: Job <7185216> is submitted to queue <gpu_large_shared>.

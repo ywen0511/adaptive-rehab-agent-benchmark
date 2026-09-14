@@ -1,0 +1,7 @@
+$ /data/rtxw01/nbak/robot_intel/kztrgg/envs/rehab_bench/bin/python -m pip install --no-input uv==0.12.13
+Collecting uv==0.12.13
+  Downloading uv-0.12.13-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Downloading uv-0.12.13-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (20.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.0/20.0 MB 132.6 MB/s  0:00:00
+Installing collected packages: uv
+Successfully installed uv-0.12.13

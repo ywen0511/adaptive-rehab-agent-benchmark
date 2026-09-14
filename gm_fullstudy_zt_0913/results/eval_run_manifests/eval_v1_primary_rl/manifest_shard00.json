@@ -1,0 +1,47 @@
+{
+  "args": {
+    "atlas_run": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/20260912T221315Z_atlas_build_1f070f",
+    "backend": "none",
+    "condition": "primary",
+    "context_run": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/20260912T222236Z_context_build_0be287",
+    "max_episodes_per_split": 0,
+    "num_shards": 1,
+    "policies": [
+      "vector_rl"
+    ],
+    "representations": [
+      "vector",
+      "language"
+    ],
+    "rl_selection": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/rl_selection_v1.json",
+    "run_dir": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/eval_v1_primary_rl",
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "shard": 0,
+    "splits": [
+      "known_patient_task",
+      "new_patient",
+      "new_task",
+      "new_patient_new_task"
+    ],
+    "workers": 2
+  },
+  "artifact_type": "gm_fullstudy_eval_shard_v1",
+  "backend": null,
+  "completed_utc": "2026-09-12T22:55:49Z",
+  "elapsed_seconds": 95.62223761004861,
+  "episodes": 4352,
+  "items": 26112,
+  "resumed_from_step": 0,
+  "rl": {
+    "algo": "ppo",
+    "checkpoint": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/20260912T224116Z_rl_ppo_be1363/checkpoints/ppo_round01350.pt",
+    "round": 1350,
+    "validation_regret": 0.0007718804260971931
+  },
+  "started_utc": "2026-09-12T22:54:04Z",
+  "status": "complete_local_unpublished"
+}

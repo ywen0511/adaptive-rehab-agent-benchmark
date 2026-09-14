@@ -1,0 +1,12 @@
+10_conda_create rc=0 elapsed=34.206594454s
+11_bootstrap_uv rc=0 elapsed=1.566911854s
+12_uv_python_install rc=0 elapsed=20.908866964s
+13_uv_sync rc=0 elapsed=14.117249233s
+30_isolated_import rc=0 elapsed=2.919120226s
+31_status rc=0 elapsed=.501051371s
+32_preflight rc=0 elapsed=.971941254s
+33_verify_bundle_prefetch_expected_stop rc=1 elapsed=.048290785s
+34_fetch_inputs_no_token_expected_stop rc=1 elapsed=.044738983s
+35_pytest_code_only rc=1 elapsed=9.730815050s
+36_ruff_check rc=0 elapsed=.149074508s
+37_pytest_code_only_rerun rc=0 elapsed=8.442896707s

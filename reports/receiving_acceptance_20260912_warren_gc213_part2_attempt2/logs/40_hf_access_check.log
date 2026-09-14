@@ -1,0 +1,6 @@
+$ /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/.venv/bin/python -I /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/ops/hf_access_check.py
+account: zhengtaoyao | type: user
+orgs: ['USC', 'adaptive-rehab-research']
+token role: read
+adaptive-rehab-research/adaptive-rehab-inputs@ba9e1b0b9551f31f19f8ca5a54a3a675bc06a9bd: ACCESS OK private=True sha_match=True
+adaptive-rehab-research/adaptive-rehab-runs@01850577ba60388cd5e76da8428129dd69b2bb4b: ACCESS OK private=True sha_match=True

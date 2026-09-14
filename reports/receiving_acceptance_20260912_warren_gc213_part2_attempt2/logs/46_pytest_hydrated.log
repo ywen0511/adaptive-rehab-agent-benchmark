@@ -1,0 +1,12 @@
+$ /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/.venv/bin/python -I -m pytest -q -p no:cacheprovider -rs
+........................................................................ [ 31%]
+...............................................................ssss..... [ 62%]
+.........................sssssss.s.s.................................... [ 93%]
+...............                                                          [100%]
+=========================== short test summary info ============================
+SKIPPED [4] tests/test_night_extension.py:234: Night evidence not present in code-only checkout
+SKIPPED [1] tests/test_pilot_offline.py:284: Run scripts/pilot_offline.py tests for budget-supervised integration fixtures
+SKIPPED [6] tests/test_pilot_offline.py:296: Run scripts/pilot_offline.py tests for budget-supervised integration fixtures
+SKIPPED [1] tests/test_pilot_offline.py:359: Run scripts/pilot_offline.py tests for budget-supervised integration fixtures
+SKIPPED [1] tests/test_pilot_offline.py:389: Network audit is installed by scripts/pilot_offline.py
+218 passed, 13 skipped in 8.09s

@@ -1,0 +1,25 @@
+{
+ "retries": {
+  "abl_repair_none_s0": 1,
+  "abl_repair_none_s1": 1,
+  "abl_repair_none_s2": 1,
+  "abl_repair_none_s3": 1,
+  "abl_constrained_s0": 1,
+  "abl_constrained_s1": 2,
+  "abl_constrained_s2": 1,
+  "abl_constrained_s3": 1
+ },
+ "hosts": {
+  "abl_repair_none_s0": "dcwipphhgc175",
+  "abl_repair_none_s1": "dcwipphhgc175",
+  "abl_repair_none_s2": "dcwipphhgc174",
+  "abl_repair_none_s3": "dcwipphhgc174",
+  "abl_constrained_s0": "dcwipphhgc175",
+  "abl_constrained_s1": "dcwipphhgc175",
+  "abl_constrained_s2": "dcwipphhgc175",
+  "abl_constrained_s3": "dcwipphhgc174"
+ },
+ "finished": {},
+ "failed": [],
+ "stuck_since": {}
+}

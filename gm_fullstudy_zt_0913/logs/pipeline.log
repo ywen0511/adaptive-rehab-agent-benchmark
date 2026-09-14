@@ -1,0 +1,11 @@
+[2026-09-12T23:17:51Z] STAGE primary_llm start
+[2026-09-13T00:02:55Z] submit llm_primary_r_s0 (attempt 1) cond=primary shard=0/4 host=dcwipphhgc175
+snapshot: /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/jobs/20260913T000255Z_llm_primary_r_s0
+[2026-09-13T00:04:25Z] submit llm_primary_r_s1 (attempt 1) cond=primary shard=1/4 host=dcwipphhgc175
+snapshot: /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/jobs/20260913T000425Z_llm_primary_r_s1
+[2026-09-13T00:06:56Z] submit llm_primary_r_s2 (attempt 1) cond=primary shard=2/4 host=dcwipphhgc174
+snapshot: /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/jobs/20260913T000656Z_llm_primary_r_s2
+[2026-09-13T00:08:27Z] submit llm_primary_r_s3 (attempt 1) cond=primary shard=3/4 host=dcwipphhgc174
+snapshot: /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/jobs/20260913T000827Z_llm_primary_r_s3
+[2026-09-13T14:48:03Z] STAGE primary_llm complete
+[2026-09-13T14:48:03Z] STAGE stationary_llm start

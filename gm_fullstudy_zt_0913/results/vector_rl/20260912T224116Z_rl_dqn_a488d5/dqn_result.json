@@ -1,0 +1,13 @@
+{
+  "algo": "dqn",
+  "best_checkpoint": "dqn_round00650.pt",
+  "best_validation_regret": 0.012655891513977804,
+  "completed_utc": "2026-09-12T22:51:49Z",
+  "envs_per_round": 4096,
+  "norm": [
+    0.7606453119540586,
+    0.41034206702055764
+  ],
+  "rounds": 2000,
+  "uniform_validation_regret": 0.0009994657775695029
+}

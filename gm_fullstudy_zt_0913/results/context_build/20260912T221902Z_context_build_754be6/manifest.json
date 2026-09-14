@@ -1,0 +1,26 @@
+{
+  "artifact_type": "gm_context_build_v1",
+  "files": [
+    {
+      "path": "corpus.jsonl.gz",
+      "sha256": "48e9c1c36677dc3579221a11bf416efc9dff77a43442762a2736d82b4db030a5",
+      "size_bytes": 5468914
+    },
+    {
+      "path": "priors.json",
+      "sha256": "d98c6a0e687a3cfd6161dc6bf1045fab63359656935f254b0da4b23e6d0544f8",
+      "size_bytes": 297743
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "f210cc3245e5fc3786864ee3ed0524db0331860a528dcd2e4509de6cff9bdfa5",
+      "size_bytes": 9147
+    },
+    {
+      "path": "summary.json",
+      "sha256": "8dc954eedf736c58710748fa683a7d3af8aed5af00cf4e2e671d1e4fe8f64f5e",
+      "size_bytes": 2668
+    }
+  ],
+  "status": "complete"
+}

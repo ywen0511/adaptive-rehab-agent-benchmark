@@ -1,0 +1,71 @@
+{
+  "artifact_type": "gm_vector_rl_v1",
+  "files": [
+    {
+      "path": "checkpoints/dqn_round00000.pt",
+      "sha256": "3e8e52bdd618b0ebe49cacd6d5f7f6344b263fbf90181ae8b467a11867384e0e",
+      "size_bytes": 361769
+    },
+    {
+      "path": "checkpoints/dqn_round00050.pt",
+      "sha256": "216485cb21678c40dfc9f4e5fc35b920b51ca17a9bcffe392ccf84f1ddf460ca",
+      "size_bytes": 361769
+    },
+    {
+      "path": "checkpoints/dqn_round00100.pt",
+      "sha256": "561bc3a9e8f595402cee0e0cdd5f087438395af83f231191f53840cf0cbc9f45",
+      "size_bytes": 361769
+    },
+    {
+      "path": "checkpoints/dqn_round00150.pt",
+      "sha256": "131c6e95cce9e6c626f5d7575bfbca632c36a4b5a3b07fb8651dbf8be8d5f064",
+      "size_bytes": 361769
+    },
+    {
+      "path": "checkpoints/dqn_round00200.pt",
+      "sha256": "0b20b9c35cb779a5781c8f0c9dfb394b922423ba6b2ceff5a56aa11d7878a6b9",
+      "size_bytes": 361769
+    },
+    {
+      "path": "checkpoints/dqn_round00400.pt",
+      "sha256": "52fe2f6afbe24f74d1f3a535d201a531b368af128e7fc7902adf5caaedc9e3ef",
+      "size_bytes": 361769
+    },
+    {
+      "path": "checkpoints/dqn_round00450.pt",
+      "sha256": "7193a6ee5129f983ac643a5d81a87ece25c5edf99eec264199617e5a37a41c3b",
+      "size_bytes": 361769
+    },
+    {
+      "path": "checkpoints/dqn_round00550.pt",
+      "sha256": "adf973bdff7a231155c3d162607bfd6353ae082069fbb572aec68b269f248df2",
+      "size_bytes": 361769
+    },
+    {
+      "path": "checkpoints/dqn_round00600.pt",
+      "sha256": "c2cf7a515df976ef152c9004b49b8a1336cb52ac6f20603f50d3ba358d2c56be",
+      "size_bytes": 361769
+    },
+    {
+      "path": "checkpoints/dqn_round00650.pt",
+      "sha256": "7dc3504c434f2990f438fa4641829bfd7dd6d4cc78763e5126fb5c65963a4dcd",
+      "size_bytes": 361769
+    },
+    {
+      "path": "dqn_history.json",
+      "sha256": "d026aa917757ad8c110868b9a20dc014d610d77baa0781c8893a979c8f390cfc",
+      "size_bytes": 6009
+    },
+    {
+      "path": "dqn_result.json",
+      "sha256": "392c16779aa047e358e426e9cebf89e6ddc33a51731a320e60312ea823fd9bcb",
+      "size_bytes": 318
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "66dac1485f0d423841379d1523388d143a4a36edd1772e4b216d3bffe309764b",
+      "size_bytes": 2658
+    }
+  ],
+  "status": "complete"
+}

@@ -1,0 +1,13 @@
+
+Simulator model M1 (shared task knowledge):
+phi=exp(-gap/tau); process variance=q*tau/2*(1-phi^2).
+z_prior=phi*z_previous_post+process_noise.
+y=b+z_prior+D*dose^0.3+observation_noise, observation variance=sigma^2.
+z_post=z_prior+kappa*dose^0.5. Zero raised to either power is zero.
+The dose affects the current outcome directly (D term) and later outcomes through the
+learning impulse (kappa term), which decays with elapsed time (tau).
+The candidate prior below is a finite set of plausible parameter vectors with prior weights,
+built from OTHER simulated training episodes. No candidate is identified as true; this
+episode's parameters may differ from every candidate. Future gaps are independently
+distributed according to the supplied empirical gap distribution. Past outcomes in the
+history are legitimate feedback about this episode.

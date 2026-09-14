@@ -1,0 +1,271 @@
+condition,split,contrast,metric,mean,ci95,n_clusters,n_units,draws,label,n_pairs
+primary,known_patient_task,back_loaded: language - vector,expected_utility,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/back_loaded/language-vector/expected_utility,3000
+primary,known_patient_task,back_loaded: language - vector,regret,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/back_loaded/language-vector/regret,3000
+primary,known_patient_task,back_loaded[language] - uniform_budget,expected_utility,-0.0857873744577838,"[-0.08877760299215302, -0.08256582162778008]",557,1000,2000,primary/known_patient_task/back_loaded/language-uniform,3000
+primary,known_patient_task,back_loaded[vector] - uniform_budget,expected_utility,-0.0857873744577838,"[-0.08886589823737943, -0.08253842655654375]",557,1000,2000,primary/known_patient_task/back_loaded/vector-uniform,3000
+primary,known_patient_task,balanced_front: language - vector,expected_utility,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/balanced_front/language-vector/expected_utility,3000
+primary,known_patient_task,balanced_front: language - vector,regret,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/balanced_front/language-vector/regret,3000
+primary,known_patient_task,balanced_front[language] - uniform_budget,expected_utility,0.00039707423314151453,"[0.0003696042025211277, 0.0004258887364858169]",557,1000,2000,primary/known_patient_task/balanced_front/language-uniform,3000
+primary,known_patient_task,balanced_front[vector] - uniform_budget,expected_utility,0.00039707423314151453,"[0.0003675102788454262, 0.0004241167520586212]",557,1000,2000,primary/known_patient_task/balanced_front/vector-uniform,3000
+primary,known_patient_task,front_loaded: language - vector,expected_utility,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/front_loaded/language-vector/expected_utility,3000
+primary,known_patient_task,front_loaded: language - vector,regret,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/front_loaded/language-vector/regret,3000
+primary,known_patient_task,front_loaded[language] - uniform_budget,expected_utility,-0.06964369506847581,"[-0.07240356225578999, -0.06706679039725766]",557,1000,2000,primary/known_patient_task/front_loaded/language-uniform,3000
+primary,known_patient_task,front_loaded[vector] - uniform_budget,expected_utility,-0.06964369506847581,"[-0.07233799324706107, -0.06707243629904543]",557,1000,2000,primary/known_patient_task/front_loaded/vector-uniform,3000
+primary,known_patient_task,last_outcome_heuristic: language - vector,expected_utility,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/last_outcome_heuristic/language-vector/expected_utility,3000
+primary,known_patient_task,last_outcome_heuristic: language - vector,regret,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/last_outcome_heuristic/language-vector/regret,3000
+primary,known_patient_task,last_outcome_heuristic[language] - uniform_budget,expected_utility,-0.09058578875402193,"[-0.09708402149573778, -0.08441062943871615]",557,1000,2000,primary/known_patient_task/last_outcome_heuristic/language-uniform,3000
+primary,known_patient_task,last_outcome_heuristic[vector] - uniform_budget,expected_utility,-0.09058578875402193,"[-0.09711971856320939, -0.08453542495499397]",557,1000,2000,primary/known_patient_task/last_outcome_heuristic/vector-uniform,3000
+primary,known_patient_task,llm_direct: language - vector,expected_utility,-0.01671479658127719,"[-0.018527418647449827, -0.014992671204390583]",557,1000,2000,primary/known_patient_task/llm_direct/language-vector/expected_utility,3000
+primary,known_patient_task,llm_direct: language - vector,regret,0.01671479658127719,"[0.0149713885987035, 0.018500521741986683]",557,1000,2000,primary/known_patient_task/llm_direct/language-vector/regret,3000
+primary,known_patient_task,llm_direct[language] - uniform_budget,expected_utility,-0.04364309640082041,"[-0.04589672311414841, -0.04157402493299951]",557,1000,2000,primary/known_patient_task/llm_direct/language-uniform,3000
+primary,known_patient_task,llm_direct[vector] - uniform_budget,expected_utility,-0.026928299819543217,"[-0.028620106709170503, -0.025199187956214807]",557,1000,2000,primary/known_patient_task/llm_direct/vector-uniform,3000
+primary,known_patient_task,llm_pure_icl: language - vector,expected_utility,-0.021064744314238312,"[-0.02276909053249457, -0.019370307858131236]",557,1000,2000,primary/known_patient_task/llm_pure_icl/language-vector/expected_utility,3000
+primary,known_patient_task,llm_pure_icl: language - vector,regret,0.021064744314238312,"[0.019262920405701968, 0.02271081015344131]",557,1000,2000,primary/known_patient_task/llm_pure_icl/language-vector/regret,3000
+primary,known_patient_task,llm_pure_icl[language] - uniform_budget,expected_utility,-0.04373747492474812,"[-0.045852463049979815, -0.0416640689356601]",557,1000,2000,primary/known_patient_task/llm_pure_icl/language-uniform,3000
+primary,known_patient_task,llm_pure_icl[vector] - uniform_budget,expected_utility,-0.0226727306105098,"[-0.024119133513458273, -0.02124725935132639]",557,1000,2000,primary/known_patient_task/llm_pure_icl/vector-uniform,3000
+primary,known_patient_task,llm_retrieval: language - vector,expected_utility,-0.009082566388383971,"[-0.010517113328286788, -0.007529410763616279]",557,1000,2000,primary/known_patient_task/llm_retrieval/language-vector/expected_utility,3000
+primary,known_patient_task,llm_retrieval: language - vector,regret,0.009082566388383971,"[0.007556815787435168, 0.01061788820618388]",557,1000,2000,primary/known_patient_task/llm_retrieval/language-vector/regret,3000
+primary,known_patient_task,llm_retrieval[language] - uniform_budget,expected_utility,-0.019932062162774555,"[-0.021127546802491477, -0.018704607655938225]",557,1000,2000,primary/known_patient_task/llm_retrieval/language-uniform,3000
+primary,known_patient_task,llm_retrieval[vector] - uniform_budget,expected_utility,-0.010849495774390584,"[-0.011921816230759122, -0.009800884147554546]",557,1000,2000,primary/known_patient_task/llm_retrieval/vector-uniform,3000
+primary,known_patient_task,llm_tool: language - vector,expected_utility,-0.0026305238002139984,"[-0.002971676356603306, -0.0023056256675295203]",557,1000,2000,primary/known_patient_task/llm_tool/language-vector/expected_utility,3000
+primary,known_patient_task,llm_tool: language - vector,regret,0.0026305238002139984,"[0.002311613337281274, 0.002947962823051036]",557,1000,2000,primary/known_patient_task/llm_tool/language-vector/regret,3000
+primary,known_patient_task,llm_tool[language] - uniform_budget,expected_utility,-0.0017075652160102326,"[-0.0020410755115201538, -0.0013818056552252302]",557,1000,2000,primary/known_patient_task/llm_tool/language-uniform,3000
+primary,known_patient_task,llm_tool[vector] - uniform_budget,expected_utility,0.0009229585842037657,"[0.0008564499083934676, 0.0009926895317606392]",557,1000,2000,primary/known_patient_task/llm_tool/vector-uniform,3000
+primary,known_patient_task,m1_mpc: language - vector,expected_utility,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/m1_mpc/language-vector/expected_utility,3000
+primary,known_patient_task,m1_mpc: language - vector,regret,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/m1_mpc/language-vector/regret,3000
+primary,known_patient_task,m1_mpc[language] - uniform_budget,expected_utility,0.0009229585842037657,"[0.000854465286439458, 0.0009906245582802537]",557,1000,2000,primary/known_patient_task/m1_mpc/language-uniform,3000
+primary,known_patient_task,m1_mpc[vector] - uniform_budget,expected_utility,0.0009229585842037657,"[0.0008557755996143239, 0.000991001979529966]",557,1000,2000,primary/known_patient_task/m1_mpc/vector-uniform,3000
+primary,known_patient_task,minimum_dose: language - vector,expected_utility,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/minimum_dose/language-vector/expected_utility,3000
+primary,known_patient_task,minimum_dose: language - vector,regret,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/minimum_dose/language-vector/regret,3000
+primary,known_patient_task,minimum_dose[language] - uniform_budget,expected_utility,-0.2139567833724226,"[-0.22148500635221013, -0.206697971717539]",557,1000,2000,primary/known_patient_task/minimum_dose/language-uniform,3000
+primary,known_patient_task,minimum_dose[vector] - uniform_budget,expected_utility,-0.2139567833724226,"[-0.22096789770638117, -0.20647934739652715]",557,1000,2000,primary/known_patient_task/minimum_dose/vector-uniform,3000
+primary,known_patient_task,privileged_oracle: language - vector,expected_utility,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/privileged_oracle/language-vector/expected_utility,3000
+primary,known_patient_task,privileged_oracle: language - vector,regret,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/privileged_oracle/language-vector/regret,3000
+primary,known_patient_task,privileged_oracle[language] - uniform_budget,expected_utility,0.0009802724698700573,"[0.000913415014576352, 0.001049398496063874]",557,1000,2000,primary/known_patient_task/privileged_oracle/language-uniform,3000
+primary,known_patient_task,privileged_oracle[vector] - uniform_budget,expected_utility,0.0009802724698700573,"[0.0009135237219535178, 0.0010544592143674001]",557,1000,2000,primary/known_patient_task/privileged_oracle/vector-uniform,3000
+primary,known_patient_task,random_feasible: language - vector,expected_utility,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/random_feasible/language-vector/expected_utility,3000
+primary,known_patient_task,random_feasible: language - vector,regret,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/random_feasible/language-vector/regret,3000
+primary,known_patient_task,random_feasible[language] - uniform_budget,expected_utility,-0.046196300915257296,"[-0.04787848467987151, -0.0445096281046151]",557,1000,2000,primary/known_patient_task/random_feasible/language-uniform,3000
+primary,known_patient_task,random_feasible[vector] - uniform_budget,expected_utility,-0.046196300915257296,"[-0.04803630505494952, -0.04455789178452259]",557,1000,2000,primary/known_patient_task/random_feasible/vector-uniform,3000
+primary,known_patient_task,uniform_budget: language - vector,expected_utility,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/uniform_budget/language-vector/expected_utility,3000
+primary,known_patient_task,uniform_budget: language - vector,regret,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/uniform_budget/language-vector/regret,3000
+primary,known_patient_task,vector_rl: language - vector,expected_utility,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/vector_rl/language-vector/expected_utility,3000
+primary,known_patient_task,vector_rl: language - vector,regret,0.0,"[0.0, 0.0]",557,1000,2000,primary/known_patient_task/vector_rl/language-vector/regret,3000
+primary,known_patient_task,vector_rl[language] - uniform_budget,expected_utility,0.00026345863497352233,"[0.00022631002670222766, 0.0003024824886503602]",557,1000,2000,primary/known_patient_task/vector_rl/language-uniform,3000
+primary,known_patient_task,vector_rl[vector] - uniform_budget,expected_utility,0.00026345863497352233,"[0.0002264359853119934, 0.0003007243308063326]",557,1000,2000,primary/known_patient_task/vector_rl/vector-uniform,3000
+primary,new_patient,back_loaded: language - vector,expected_utility,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/back_loaded/language-vector/expected_utility,5139
+primary,new_patient,back_loaded: language - vector,regret,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/back_loaded/language-vector/regret,5139
+primary,new_patient,back_loaded[language] - uniform_budget,expected_utility,-0.08492937430561473,"[-0.08840665365081278, -0.0815228613876758]",248,1713,2000,primary/new_patient/back_loaded/language-uniform,5139
+primary,new_patient,back_loaded[vector] - uniform_budget,expected_utility,-0.08492937430561473,"[-0.08819417434358036, -0.08151566628638872]",248,1713,2000,primary/new_patient/back_loaded/vector-uniform,5139
+primary,new_patient,balanced_front: language - vector,expected_utility,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/balanced_front/language-vector/expected_utility,5139
+primary,new_patient,balanced_front: language - vector,regret,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/balanced_front/language-vector/regret,5139
+primary,new_patient,balanced_front[language] - uniform_budget,expected_utility,0.0004101241645589601,"[0.00037996038280940737, 0.0004404666847922509]",248,1713,2000,primary/new_patient/balanced_front/language-uniform,5139
+primary,new_patient,balanced_front[vector] - uniform_budget,expected_utility,0.0004101241645589601,"[0.0003805837539318862, 0.0004421118582540588]",248,1713,2000,primary/new_patient/balanced_front/vector-uniform,5139
+primary,new_patient,front_loaded: language - vector,expected_utility,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/front_loaded/language-vector/expected_utility,5139
+primary,new_patient,front_loaded: language - vector,regret,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/front_loaded/language-vector/regret,5139
+primary,new_patient,front_loaded[language] - uniform_budget,expected_utility,-0.06874834708856106,"[-0.07168072430595637, -0.06573887833909456]",248,1713,2000,primary/new_patient/front_loaded/language-uniform,5139
+primary,new_patient,front_loaded[vector] - uniform_budget,expected_utility,-0.06874834708856106,"[-0.0717140078822403, -0.06579022301551972]",248,1713,2000,primary/new_patient/front_loaded/vector-uniform,5139
+primary,new_patient,last_outcome_heuristic: language - vector,expected_utility,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/last_outcome_heuristic/language-vector/expected_utility,5139
+primary,new_patient,last_outcome_heuristic: language - vector,regret,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/last_outcome_heuristic/language-vector/regret,5139
+primary,new_patient,last_outcome_heuristic[language] - uniform_budget,expected_utility,-0.09145448530707956,"[-0.09909208209982621, -0.08426595457531665]",248,1713,2000,primary/new_patient/last_outcome_heuristic/language-uniform,5139
+primary,new_patient,last_outcome_heuristic[vector] - uniform_budget,expected_utility,-0.09145448530707956,"[-0.09935327049336787, -0.08404519431573988]",248,1713,2000,primary/new_patient/last_outcome_heuristic/vector-uniform,5139
+primary,new_patient,llm_direct: language - vector,expected_utility,-0.016644928076464647,"[-0.01782694153026192, -0.015438050575579176]",248,1713,2000,primary/new_patient/llm_direct/language-vector/expected_utility,5139
+primary,new_patient,llm_direct: language - vector,regret,0.016644928076464647,"[0.01538384079156564, 0.017872431216982232]",248,1713,2000,primary/new_patient/llm_direct/language-vector/regret,5139
+primary,new_patient,llm_direct[language] - uniform_budget,expected_utility,-0.0433519379907001,"[-0.04520058890734992, -0.04146172574647406]",248,1713,2000,primary/new_patient/llm_direct/language-uniform,5139
+primary,new_patient,llm_direct[vector] - uniform_budget,expected_utility,-0.026707009914235448,"[-0.02807724534291546, -0.02542659138933869]",248,1713,2000,primary/new_patient/llm_direct/vector-uniform,5139
+primary,new_patient,llm_pure_icl: language - vector,expected_utility,-0.018799518473095946,"[-0.01973500291333197, -0.017859141459140884]",248,1713,2000,primary/new_patient/llm_pure_icl/language-vector/expected_utility,5139
+primary,new_patient,llm_pure_icl: language - vector,regret,0.018799518473095946,"[0.017903774918312194, 0.019742909603326638]",248,1713,2000,primary/new_patient/llm_pure_icl/language-vector/regret,5139
+primary,new_patient,llm_pure_icl[language] - uniform_budget,expected_utility,-0.04090622669519553,"[-0.04265318580621862, -0.039207191205103714]",248,1713,2000,primary/new_patient/llm_pure_icl/language-uniform,5139
+primary,new_patient,llm_pure_icl[vector] - uniform_budget,expected_utility,-0.022106708222099595,"[-0.023343647388582946, -0.020852764763071505]",248,1713,2000,primary/new_patient/llm_pure_icl/vector-uniform,5139
+primary,new_patient,llm_retrieval: language - vector,expected_utility,-0.009269808163607186,"[-0.010132945080850175, -0.008447973070392344]",248,1713,2000,primary/new_patient/llm_retrieval/language-vector/expected_utility,5139
+primary,new_patient,llm_retrieval: language - vector,regret,0.009269808163607186,"[0.00846400447439093, 0.010115283444863782]",248,1713,2000,primary/new_patient/llm_retrieval/language-vector/regret,5139
+primary,new_patient,llm_retrieval[language] - uniform_budget,expected_utility,-0.020261704105904155,"[-0.021281313567595554, -0.019302057270817588]",248,1713,2000,primary/new_patient/llm_retrieval/language-uniform,5139
+primary,new_patient,llm_retrieval[vector] - uniform_budget,expected_utility,-0.010991895942296971,"[-0.01163951441796377, -0.010337130173960644]",248,1713,2000,primary/new_patient/llm_retrieval/vector-uniform,5139
+primary,new_patient,llm_tool: language - vector,expected_utility,-0.003194158611421875,"[-0.0034374699709278154, -0.002961106576376596]",248,1713,2000,primary/new_patient/llm_tool/language-vector/expected_utility,5139
+primary,new_patient,llm_tool: language - vector,regret,0.003194158611421875,"[0.0029521781837968893, 0.0034302646121292736]",248,1713,2000,primary/new_patient/llm_tool/language-vector/regret,5139
+primary,new_patient,llm_tool[language] - uniform_budget,expected_utility,-0.0022746026819864657,"[-0.0025151636112102863, -0.0020471670858395043]",248,1713,2000,primary/new_patient/llm_tool/language-uniform,5139
+primary,new_patient,llm_tool[vector] - uniform_budget,expected_utility,0.0009195559294354091,"[0.0008618758701907063, 0.0009803929288228505]",248,1713,2000,primary/new_patient/llm_tool/vector-uniform,5139
+primary,new_patient,m1_mpc: language - vector,expected_utility,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/m1_mpc/language-vector/expected_utility,5139
+primary,new_patient,m1_mpc: language - vector,regret,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/m1_mpc/language-vector/regret,5139
+primary,new_patient,m1_mpc[language] - uniform_budget,expected_utility,0.0009195559294354091,"[0.0008590842872460949, 0.0009809758031902043]",248,1713,2000,primary/new_patient/m1_mpc/language-uniform,5139
+primary,new_patient,m1_mpc[vector] - uniform_budget,expected_utility,0.0009195559294354091,"[0.0008628790736222193, 0.000977492672159471]",248,1713,2000,primary/new_patient/m1_mpc/vector-uniform,5139
+primary,new_patient,minimum_dose: language - vector,expected_utility,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/minimum_dose/language-vector/expected_utility,5139
+primary,new_patient,minimum_dose: language - vector,regret,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/minimum_dose/language-vector/regret,5139
+primary,new_patient,minimum_dose[language] - uniform_budget,expected_utility,-0.21109103977621024,"[-0.21972487310533884, -0.20300975584287068]",248,1713,2000,primary/new_patient/minimum_dose/language-uniform,5139
+primary,new_patient,minimum_dose[vector] - uniform_budget,expected_utility,-0.21109103977621024,"[-0.21942223100713543, -0.20288682892783802]",248,1713,2000,primary/new_patient/minimum_dose/vector-uniform,5139
+primary,new_patient,privileged_oracle: language - vector,expected_utility,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/privileged_oracle/language-vector/expected_utility,5139
+primary,new_patient,privileged_oracle: language - vector,regret,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/privileged_oracle/language-vector/regret,5139
+primary,new_patient,privileged_oracle[language] - uniform_budget,expected_utility,0.0009734891125856042,"[0.0009181238593526493, 0.0010285392806078264]",248,1713,2000,primary/new_patient/privileged_oracle/language-uniform,5139
+primary,new_patient,privileged_oracle[vector] - uniform_budget,expected_utility,0.0009734891125856042,"[0.0009193447502143469, 0.001029765719191408]",248,1713,2000,primary/new_patient/privileged_oracle/vector-uniform,5139
+primary,new_patient,random_feasible: language - vector,expected_utility,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/random_feasible/language-vector/expected_utility,5139
+primary,new_patient,random_feasible: language - vector,regret,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/random_feasible/language-vector/regret,5139
+primary,new_patient,random_feasible[language] - uniform_budget,expected_utility,-0.04666916609454262,"[-0.04856720086335001, -0.0447759734833999]",248,1713,2000,primary/new_patient/random_feasible/language-uniform,5139
+primary,new_patient,random_feasible[vector] - uniform_budget,expected_utility,-0.04666916609454262,"[-0.04867095508951727, -0.044718766118463094]",248,1713,2000,primary/new_patient/random_feasible/vector-uniform,5139
+primary,new_patient,uniform_budget: language - vector,expected_utility,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/uniform_budget/language-vector/expected_utility,5139
+primary,new_patient,uniform_budget: language - vector,regret,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/uniform_budget/language-vector/regret,5139
+primary,new_patient,vector_rl: language - vector,expected_utility,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/vector_rl/language-vector/expected_utility,5139
+primary,new_patient,vector_rl: language - vector,regret,0.0,"[0.0, 0.0]",248,1713,2000,primary/new_patient/vector_rl/language-vector/regret,5139
+primary,new_patient,vector_rl[language] - uniform_budget,expected_utility,0.00025933117906436475,"[0.00023270255533183355, 0.00028490064892969447]",248,1713,2000,primary/new_patient/vector_rl/language-uniform,5139
+primary,new_patient,vector_rl[vector] - uniform_budget,expected_utility,0.00025933117906436475,"[0.00023274792197225397, 0.00028452612499210516]",248,1713,2000,primary/new_patient/vector_rl/vector-uniform,5139
+primary,new_patient_new_task,back_loaded: language - vector,expected_utility,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/back_loaded/language-vector/expected_utility,1107
+primary,new_patient_new_task,back_loaded: language - vector,regret,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/back_loaded/language-vector/regret,1107
+primary,new_patient_new_task,back_loaded[language] - uniform_budget,expected_utility,-0.07932924883224352,"[-0.08445336689221489, -0.07431649630648729]",162,369,2000,primary/new_patient_new_task/back_loaded/language-uniform,1107
+primary,new_patient_new_task,back_loaded[vector] - uniform_budget,expected_utility,-0.07932924883224352,"[-0.084261007087341, -0.07425938114319985]",162,369,2000,primary/new_patient_new_task/back_loaded/vector-uniform,1107
+primary,new_patient_new_task,balanced_front: language - vector,expected_utility,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/balanced_front/language-vector/expected_utility,1107
+primary,new_patient_new_task,balanced_front: language - vector,regret,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/balanced_front/language-vector/regret,1107
+primary,new_patient_new_task,balanced_front[language] - uniform_budget,expected_utility,0.00018036593114233233,"[0.00015518826268638185, 0.00020851947372880567]",162,369,2000,primary/new_patient_new_task/balanced_front/language-uniform,1107
+primary,new_patient_new_task,balanced_front[vector] - uniform_budget,expected_utility,0.00018036593114233233,"[0.00015448118262718262, 0.00020641312080261337]",162,369,2000,primary/new_patient_new_task/balanced_front/vector-uniform,1107
+primary,new_patient_new_task,front_loaded: language - vector,expected_utility,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/front_loaded/language-vector/expected_utility,1107
+primary,new_patient_new_task,front_loaded: language - vector,regret,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/front_loaded/language-vector/regret,1107
+primary,new_patient_new_task,front_loaded[language] - uniform_budget,expected_utility,-0.06467298001444692,"[-0.06883215670261983, -0.060474827851622545]",162,369,2000,primary/new_patient_new_task/front_loaded/language-uniform,1107
+primary,new_patient_new_task,front_loaded[vector] - uniform_budget,expected_utility,-0.06467298001444692,"[-0.06888913137487877, -0.060313451729014866]",162,369,2000,primary/new_patient_new_task/front_loaded/vector-uniform,1107
+primary,new_patient_new_task,last_outcome_heuristic: language - vector,expected_utility,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/last_outcome_heuristic/language-vector/expected_utility,1107
+primary,new_patient_new_task,last_outcome_heuristic: language - vector,regret,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/last_outcome_heuristic/language-vector/regret,1107
+primary,new_patient_new_task,last_outcome_heuristic[language] - uniform_budget,expected_utility,-0.08799470486733466,"[-0.09820052451275275, -0.07751108683882162]",162,369,2000,primary/new_patient_new_task/last_outcome_heuristic/language-uniform,1107
+primary,new_patient_new_task,last_outcome_heuristic[vector] - uniform_budget,expected_utility,-0.08799470486733466,"[-0.09906143387403893, -0.07755874755379893]",162,369,2000,primary/new_patient_new_task/last_outcome_heuristic/vector-uniform,1107
+primary,new_patient_new_task,llm_direct: language - vector,expected_utility,-0.02001520805975951,"[-0.0230111349008862, -0.016871317715105957]",162,369,2000,primary/new_patient_new_task/llm_direct/language-vector/expected_utility,1107
+primary,new_patient_new_task,llm_direct: language - vector,regret,0.02001520805975951,"[0.01698996731341684, 0.022914961957675593]",162,369,2000,primary/new_patient_new_task/llm_direct/language-vector/regret,1107
+primary,new_patient_new_task,llm_direct[language] - uniform_budget,expected_utility,-0.045345782224851784,"[-0.0490868402899776, -0.04143608594438927]",162,369,2000,primary/new_patient_new_task/llm_direct/language-uniform,1107
+primary,new_patient_new_task,llm_direct[vector] - uniform_budget,expected_utility,-0.02533057416509228,"[-0.02749803447068237, -0.023264350973003303]",162,369,2000,primary/new_patient_new_task/llm_direct/vector-uniform,1107
+primary,new_patient_new_task,llm_pure_icl: language - vector,expected_utility,-0.03472447786302995,"[-0.0386149149726392, -0.03082682072165969]",162,369,2000,primary/new_patient_new_task/llm_pure_icl/language-vector/expected_utility,1107
+primary,new_patient_new_task,llm_pure_icl: language - vector,regret,0.03472447786302995,"[0.030806170581460138, 0.038717815073763866]",162,369,2000,primary/new_patient_new_task/llm_pure_icl/language-vector/regret,1107
+primary,new_patient_new_task,llm_pure_icl[language] - uniform_budget,expected_utility,-0.045892663931480046,"[-0.04960249429710307, -0.042041193860565235]",162,369,2000,primary/new_patient_new_task/llm_pure_icl/language-uniform,1107
+primary,new_patient_new_task,llm_pure_icl[vector] - uniform_budget,expected_utility,-0.011168186068450103,"[-0.012458517164571694, -0.01001191204637013]",162,369,2000,primary/new_patient_new_task/llm_pure_icl/vector-uniform,1107
+primary,new_patient_new_task,llm_retrieval: language - vector,expected_utility,0.001640770433326954,"[0.000845171054487114, 0.002478219997136842]",162,369,2000,primary/new_patient_new_task/llm_retrieval/language-vector/expected_utility,1107
+primary,new_patient_new_task,llm_retrieval: language - vector,regret,-0.001640770433326954,"[-0.0025077626917464433, -0.0008270974553673189]",162,369,2000,primary/new_patient_new_task/llm_retrieval/language-vector/regret,1107
+primary,new_patient_new_task,llm_retrieval[language] - uniform_budget,expected_utility,-0.01579456615706657,"[-0.017518143520193843, -0.013958752796860447]",162,369,2000,primary/new_patient_new_task/llm_retrieval/language-uniform,1107
+primary,new_patient_new_task,llm_retrieval[vector] - uniform_budget,expected_utility,-0.017435336590393525,"[-0.018941047497596453, -0.015894797152939514]",162,369,2000,primary/new_patient_new_task/llm_retrieval/vector-uniform,1107
+primary,new_patient_new_task,llm_tool: language - vector,expected_utility,-0.004516961911833725,"[-0.005010372540552582, -0.00403662960070537]",162,369,2000,primary/new_patient_new_task/llm_tool/language-vector/expected_utility,1107
+primary,new_patient_new_task,llm_tool: language - vector,regret,0.004516961911833725,"[0.004020010357958772, 0.005008841745383626]",162,369,2000,primary/new_patient_new_task/llm_tool/language-vector/regret,1107
+primary,new_patient_new_task,llm_tool[language] - uniform_budget,expected_utility,-0.003720909263555173,"[-0.004212868910100831, -0.0032337178061098253]",162,369,2000,primary/new_patient_new_task/llm_tool/language-uniform,1107
+primary,new_patient_new_task,llm_tool[vector] - uniform_budget,expected_utility,0.0007960526482785506,"[0.0007138452620429752, 0.0008830092190466695]",162,369,2000,primary/new_patient_new_task/llm_tool/vector-uniform,1107
+primary,new_patient_new_task,m1_mpc: language - vector,expected_utility,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/m1_mpc/language-vector/expected_utility,1107
+primary,new_patient_new_task,m1_mpc: language - vector,regret,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/m1_mpc/language-vector/regret,1107
+primary,new_patient_new_task,m1_mpc[language] - uniform_budget,expected_utility,0.0007960526482785506,"[0.0007138752761819239, 0.0008832426773525674]",162,369,2000,primary/new_patient_new_task/m1_mpc/language-uniform,1107
+primary,new_patient_new_task,m1_mpc[vector] - uniform_budget,expected_utility,0.0007960526482785506,"[0.0007174976730723008, 0.000885069339823713]",162,369,2000,primary/new_patient_new_task/m1_mpc/vector-uniform,1107
+primary,new_patient_new_task,minimum_dose: language - vector,expected_utility,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/minimum_dose/language-vector/expected_utility,1107
+primary,new_patient_new_task,minimum_dose: language - vector,regret,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/minimum_dose/language-vector/regret,1107
+primary,new_patient_new_task,minimum_dose[language] - uniform_budget,expected_utility,-0.21635124664952263,"[-0.22943602516531514, -0.2036920002384532]",162,369,2000,primary/new_patient_new_task/minimum_dose/language-uniform,1107
+primary,new_patient_new_task,minimum_dose[vector] - uniform_budget,expected_utility,-0.21635124664952263,"[-0.22840640955600117, -0.2036200610429017]",162,369,2000,primary/new_patient_new_task/minimum_dose/vector-uniform,1107
+primary,new_patient_new_task,privileged_oracle: language - vector,expected_utility,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/privileged_oracle/language-vector/expected_utility,1107
+primary,new_patient_new_task,privileged_oracle: language - vector,regret,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/privileged_oracle/language-vector/regret,1107
+primary,new_patient_new_task,privileged_oracle[language] - uniform_budget,expected_utility,0.000819524737530657,"[0.0007383080119752623, 0.0009029481650231756]",162,369,2000,primary/new_patient_new_task/privileged_oracle/language-uniform,1107
+primary,new_patient_new_task,privileged_oracle[vector] - uniform_budget,expected_utility,0.000819524737530657,"[0.000737737414951009, 0.000902831752259062]",162,369,2000,primary/new_patient_new_task/privileged_oracle/vector-uniform,1107
+primary,new_patient_new_task,random_feasible: language - vector,expected_utility,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/random_feasible/language-vector/expected_utility,1107
+primary,new_patient_new_task,random_feasible: language - vector,regret,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/random_feasible/language-vector/regret,1107
+primary,new_patient_new_task,random_feasible[language] - uniform_budget,expected_utility,-0.046294581235356555,"[-0.049574008323789255, -0.043065152138188866]",162,369,2000,primary/new_patient_new_task/random_feasible/language-uniform,1107
+primary,new_patient_new_task,random_feasible[vector] - uniform_budget,expected_utility,-0.046294581235356555,"[-0.049494912391826566, -0.04308299790148098]",162,369,2000,primary/new_patient_new_task/random_feasible/vector-uniform,1107
+primary,new_patient_new_task,uniform_budget: language - vector,expected_utility,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/uniform_budget/language-vector/expected_utility,1107
+primary,new_patient_new_task,uniform_budget: language - vector,regret,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/uniform_budget/language-vector/regret,1107
+primary,new_patient_new_task,vector_rl: language - vector,expected_utility,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/vector_rl/language-vector/expected_utility,1107
+primary,new_patient_new_task,vector_rl: language - vector,regret,0.0,"[0.0, 0.0]",162,369,2000,primary/new_patient_new_task/vector_rl/language-vector/regret,1107
+primary,new_patient_new_task,vector_rl[language] - uniform_budget,expected_utility,-0.00050063874615275,"[-0.0006694239964986661, -0.00034114887775561244]",162,369,2000,primary/new_patient_new_task/vector_rl/language-uniform,1107
+primary,new_patient_new_task,vector_rl[vector] - uniform_budget,expected_utility,-0.00050063874615275,"[-0.0006680910292276844, -0.0003372551775762047]",162,369,2000,primary/new_patient_new_task/vector_rl/vector-uniform,1107
+primary,new_task,back_loaded: language - vector,expected_utility,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/back_loaded/language-vector/expected_utility,3810
+primary,new_task,back_loaded: language - vector,regret,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/back_loaded/language-vector/regret,3810
+primary,new_task,back_loaded[language] - uniform_budget,expected_utility,-0.07994913446885603,"[-0.08248694986400502, -0.0772263938166539]",593,1270,2000,primary/new_task/back_loaded/language-uniform,3810
+primary,new_task,back_loaded[vector] - uniform_budget,expected_utility,-0.07994913446885603,"[-0.08248586920540422, -0.07726803860908421]",593,1270,2000,primary/new_task/back_loaded/vector-uniform,3810
+primary,new_task,balanced_front: language - vector,expected_utility,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/balanced_front/language-vector/expected_utility,3810
+primary,new_task,balanced_front: language - vector,regret,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/balanced_front/language-vector/regret,3810
+primary,new_task,balanced_front[language] - uniform_budget,expected_utility,0.0001782690588128698,"[0.00016503042208416722, 0.00019162086200284718]",593,1270,2000,primary/new_task/balanced_front/language-uniform,3810
+primary,new_task,balanced_front[vector] - uniform_budget,expected_utility,0.0001782690588128698,"[0.00016548636263618368, 0.00019215354326219237]",593,1270,2000,primary/new_task/balanced_front/vector-uniform,3810
+primary,new_task,front_loaded: language - vector,expected_utility,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/front_loaded/language-vector/expected_utility,3810
+primary,new_task,front_loaded: language - vector,regret,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/front_loaded/language-vector/regret,3810
+primary,new_task,front_loaded[language] - uniform_budget,expected_utility,-0.06501832161026497,"[-0.0671457876991646, -0.06286962992191482]",593,1270,2000,primary/new_task/front_loaded/language-uniform,3810
+primary,new_task,front_loaded[vector] - uniform_budget,expected_utility,-0.06501832161026497,"[-0.06721588501855194, -0.06291602872875963]",593,1270,2000,primary/new_task/front_loaded/vector-uniform,3810
+primary,new_task,last_outcome_heuristic: language - vector,expected_utility,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/last_outcome_heuristic/language-vector/expected_utility,3810
+primary,new_task,last_outcome_heuristic: language - vector,regret,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/last_outcome_heuristic/language-vector/regret,3810
+primary,new_task,last_outcome_heuristic[language] - uniform_budget,expected_utility,-0.08827242623009035,"[-0.0934957932090045, -0.08322822930529943]",593,1270,2000,primary/new_task/last_outcome_heuristic/language-uniform,3810
+primary,new_task,last_outcome_heuristic[vector] - uniform_budget,expected_utility,-0.08827242623009035,"[-0.09372977514333332, -0.08304261534390765]",593,1270,2000,primary/new_task/last_outcome_heuristic/vector-uniform,3810
+primary,new_task,llm_direct: language - vector,expected_utility,-0.019093594708587368,"[-0.020713996762586378, -0.01744973574417376]",593,1270,2000,primary/new_task/llm_direct/language-vector/expected_utility,3810
+primary,new_task,llm_direct: language - vector,regret,0.019093594708587368,"[0.01739374491338548, 0.020953234467465883]",593,1270,2000,primary/new_task/llm_direct/language-vector/regret,3810
+primary,new_task,llm_direct[language] - uniform_budget,expected_utility,-0.04545800762182066,"[-0.04755698013364322, -0.043397088950225725]",593,1270,2000,primary/new_task/llm_direct/language-uniform,3810
+primary,new_task,llm_direct[vector] - uniform_budget,expected_utility,-0.026364412913233288,"[-0.02746380809957322, -0.025251288511279626]",593,1270,2000,primary/new_task/llm_direct/vector-uniform,3810
+primary,new_task,llm_pure_icl: language - vector,expected_utility,-0.03494620069746535,"[-0.037025046331338185, -0.03289294013339237]",593,1270,2000,primary/new_task/llm_pure_icl/language-vector/expected_utility,3810
+primary,new_task,llm_pure_icl: language - vector,regret,0.03494620069746535,"[0.03290370431644116, 0.03707056354988061]",593,1270,2000,primary/new_task/llm_pure_icl/language-vector/regret,3810
+primary,new_task,llm_pure_icl[language] - uniform_budget,expected_utility,-0.045860666471580214,"[-0.04787943814465111, -0.043923235333708815]",593,1270,2000,primary/new_task/llm_pure_icl/language-uniform,3810
+primary,new_task,llm_pure_icl[vector] - uniform_budget,expected_utility,-0.010914465774114854,"[-0.011756746179019572, -0.010138315717392972]",593,1270,2000,primary/new_task/llm_pure_icl/vector-uniform,3810
+primary,new_task,llm_retrieval: language - vector,expected_utility,0.0017878396432303733,"[0.0012968422035186257, 0.0022500374898666046]",593,1270,2000,primary/new_task/llm_retrieval/language-vector/expected_utility,3810
+primary,new_task,llm_retrieval: language - vector,regret,-0.0017878396432303733,"[-0.0022338899995629777, -0.0012978901604524067]",593,1270,2000,primary/new_task/llm_retrieval/language-vector/regret,3810
+primary,new_task,llm_retrieval[language] - uniform_budget,expected_utility,-0.016040482158248003,"[-0.017048967772110034, -0.01502042449002059]",593,1270,2000,primary/new_task/llm_retrieval/language-uniform,3810
+primary,new_task,llm_retrieval[vector] - uniform_budget,expected_utility,-0.017828321801478374,"[-0.01865824188280102, -0.017023846159208267]",593,1270,2000,primary/new_task/llm_retrieval/vector-uniform,3810
+primary,new_task,llm_tool: language - vector,expected_utility,-0.0048754948401145345,"[-0.005154580923379513, -0.004585086122965063]",593,1270,2000,primary/new_task/llm_tool/language-vector/expected_utility,3810
+primary,new_task,llm_tool: language - vector,regret,0.0048754948401145345,"[0.004592325601932041, 0.005155225629794735]",593,1270,2000,primary/new_task/llm_tool/language-vector/regret,3810
+primary,new_task,llm_tool[language] - uniform_budget,expected_utility,-0.004066602376281155,"[-0.0043562420022485145, -0.0037626237018355286]",593,1270,2000,primary/new_task/llm_tool/language-uniform,3810
+primary,new_task,llm_tool[vector] - uniform_budget,expected_utility,0.000808892463833379,"[0.00076274351512811, 0.0008561276810396672]",593,1270,2000,primary/new_task/llm_tool/vector-uniform,3810
+primary,new_task,m1_mpc: language - vector,expected_utility,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/m1_mpc/language-vector/expected_utility,3810
+primary,new_task,m1_mpc: language - vector,regret,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/m1_mpc/language-vector/regret,3810
+primary,new_task,m1_mpc[language] - uniform_budget,expected_utility,0.000808892463833379,"[0.0007632002937307117, 0.0008565874844792583]",593,1270,2000,primary/new_task/m1_mpc/language-uniform,3810
+primary,new_task,m1_mpc[vector] - uniform_budget,expected_utility,0.000808892463833379,"[0.0007622335672024277, 0.000851642437099915]",593,1270,2000,primary/new_task/m1_mpc/vector-uniform,3810
+primary,new_task,minimum_dose: language - vector,expected_utility,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/minimum_dose/language-vector/expected_utility,3810
+primary,new_task,minimum_dose: language - vector,regret,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/minimum_dose/language-vector/regret,3810
+primary,new_task,minimum_dose[language] - uniform_budget,expected_utility,-0.21787108300029978,"[-0.22415991206092367, -0.21143638480974755]",593,1270,2000,primary/new_task/minimum_dose/language-uniform,3810
+primary,new_task,minimum_dose[vector] - uniform_budget,expected_utility,-0.21787108300029978,"[-0.22437955476672075, -0.2114225579784075]",593,1270,2000,primary/new_task/minimum_dose/vector-uniform,3810
+primary,new_task,privileged_oracle: language - vector,expected_utility,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/privileged_oracle/language-vector/expected_utility,3810
+primary,new_task,privileged_oracle: language - vector,regret,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/privileged_oracle/language-vector/regret,3810
+primary,new_task,privileged_oracle[language] - uniform_budget,expected_utility,0.0008337337829371967,"[0.0007878748161938192, 0.0008830736838695857]",593,1270,2000,primary/new_task/privileged_oracle/language-uniform,3810
+primary,new_task,privileged_oracle[vector] - uniform_budget,expected_utility,0.0008337337829371967,"[0.0007873695889720941, 0.0008822909663606048]",593,1270,2000,primary/new_task/privileged_oracle/vector-uniform,3810
+primary,new_task,random_feasible: language - vector,expected_utility,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/random_feasible/language-vector/expected_utility,3810
+primary,new_task,random_feasible: language - vector,regret,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/random_feasible/language-vector/regret,3810
+primary,new_task,random_feasible[language] - uniform_budget,expected_utility,-0.04631044264434587,"[-0.04793183270947734, -0.044763349662275395]",593,1270,2000,primary/new_task/random_feasible/language-uniform,3810
+primary,new_task,random_feasible[vector] - uniform_budget,expected_utility,-0.04631044264434587,"[-0.04803172751732566, -0.044676547627688905]",593,1270,2000,primary/new_task/random_feasible/vector-uniform,3810
+primary,new_task,uniform_budget: language - vector,expected_utility,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/uniform_budget/language-vector/expected_utility,3810
+primary,new_task,uniform_budget: language - vector,regret,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/uniform_budget/language-vector/regret,3810
+primary,new_task,vector_rl: language - vector,expected_utility,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/vector_rl/language-vector/expected_utility,3810
+primary,new_task,vector_rl: language - vector,regret,0.0,"[0.0, 0.0]",593,1270,2000,primary/new_task/vector_rl/language-vector/regret,3810
+primary,new_task,vector_rl[language] - uniform_budget,expected_utility,-0.0005208601437614259,"[-0.0006232013857743669, -0.0004249305347964914]",593,1270,2000,primary/new_task/vector_rl/language-uniform,3810
+primary,new_task,vector_rl[vector] - uniform_budget,expected_utility,-0.0005208601437614259,"[-0.000620858860474866, -0.00042557430464774905]",593,1270,2000,primary/new_task/vector_rl/vector-uniform,3810
+primary,all,back_loaded: language - vector,expected_utility,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/back_loaded/language-vector/expected_utility,13056
+primary,all,back_loaded: language - vector,regret,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/back_loaded/language-vector/regret,13056
+primary,all,back_loaded[language] - uniform_budget,expected_utility,-0.08319836540391702,"[-0.08527345534180399, -0.08105943769828378]",990,4352,2000,primary/all/back_loaded/language-uniform,13056
+primary,all,back_loaded[vector] - uniform_budget,expected_utility,-0.08319836540391702,"[-0.08529702514336769, -0.08119800587915986]",990,4352,2000,primary/all/back_loaded/vector-uniform,13056
+primary,all,balanced_front: language - vector,expected_utility,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/balanced_front/language-vector/expected_utility,13056
+primary,all,balanced_front: language - vector,regret,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/balanced_front/language-vector/regret,13056
+primary,all,balanced_front[language] - uniform_budget,expected_utility,0.0003199847565061761,"[0.0003050147461522324, 0.0003363780834953367]",990,4352,2000,primary/all/balanced_front/language-uniform,13056
+primary,all,balanced_front[vector] - uniform_budget,expected_utility,0.0003199847565061761,"[0.00030398153204295363, 0.0003356400507963744]",990,4352,2000,primary/all/balanced_front/vector-uniform,13056
+primary,all,front_loaded: language - vector,expected_utility,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/front_loaded/language-vector/expected_utility,13056
+primary,all,front_loaded: language - vector,regret,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/front_loaded/language-vector/regret,13056
+primary,all,front_loaded[language] - uniform_budget,expected_utility,-0.06752003945348077,"[-0.06933193979345209, -0.06582381991399679]",990,4352,2000,primary/all/front_loaded/language-uniform,13056
+primary,all,front_loaded[vector] - uniform_budget,expected_utility,-0.06752003945348077,"[-0.06928727180308092, -0.06583805625631461]",990,4352,2000,primary/all/front_loaded/vector-uniform,13056
+primary,all,last_outcome_heuristic: language - vector,expected_utility,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/last_outcome_heuristic/language-vector/expected_utility,13056
+primary,all,last_outcome_heuristic: language - vector,regret,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/last_outcome_heuristic/language-vector/regret,13056
+primary,all,last_outcome_heuristic[language] - uniform_budget,expected_utility,-0.09003293876224963,"[-0.094940215563698, -0.08553548938803664]",990,4352,2000,primary/all/last_outcome_heuristic/language-uniform,13056
+primary,all,last_outcome_heuristic[vector] - uniform_budget,expected_utility,-0.09003293876224963,"[-0.09483725710125905, -0.08554026825869575]",990,4352,2000,primary/all/last_outcome_heuristic/vector-uniform,13056
+primary,all,llm_direct: language - vector,expected_utility,-0.017661313288193557,"[-0.018563714288577948, -0.016768943316477145]",990,4352,2000,primary/all/llm_direct/language-vector/expected_utility,13056
+primary,all,llm_direct: language - vector,regret,0.017661313288193557,"[0.01674584324012624, 0.018556112799980196]",990,4352,2000,primary/all/llm_direct/language-vector/regret,13056
+primary,all,llm_direct[language] - uniform_budget,expected_utility,-0.044202488396041406,"[-0.04550896928583357, -0.04288253633435439]",990,4352,2000,primary/all/llm_direct/language-uniform,13056
+primary,all,llm_direct[vector] - uniform_budget,expected_utility,-0.026541175107847856,"[-0.027367527072744785, -0.025714899855553596]",990,4352,2000,primary/all/llm_direct/vector-uniform,13056
+primary,all,llm_pure_icl: language - vector,expected_utility,-0.025382198225158713,"[-0.026424623082184656, -0.024387774187707517]",990,4352,2000,primary/all/llm_pure_icl/language-vector/expected_utility,13056
+primary,all,llm_pure_icl: language - vector,regret,0.025382198225158713,"[0.02438092995998743, 0.026364030074920247]",990,4352,2000,primary/all/llm_pure_icl/language-vector/regret,13056
+primary,all,llm_pure_icl[language] - uniform_budget,expected_utility,-0.0434253861818109,"[-0.04472342619069211, -0.042141235654109405]",990,4352,2000,primary/all/llm_pure_icl/language-uniform,13056
+primary,all,llm_pure_icl[vector] - uniform_budget,expected_utility,-0.018043187956652194,"[-0.018731871288051392, -0.017351367664683887]",990,4352,2000,primary/all/llm_pure_icl/vector-uniform,13056
+primary,all,llm_retrieval: language - vector,expected_utility,-0.005074849985258009,"[-0.0056541224123957765, -0.004536180241195814]",990,4352,2000,primary/all/llm_retrieval/language-vector/expected_utility,13056
+primary,all,llm_retrieval: language - vector,regret,0.005074849985258009,"[0.004514442025408999, 0.005644394553883413]",990,4352,2000,primary/all/llm_retrieval/language-vector/regret,13056
+primary,all,llm_retrieval[language] - uniform_budget,expected_utility,-0.018575360420294323,"[-0.019259066828432633, -0.017913415273292023]",990,4352,2000,primary/all/llm_retrieval/language-uniform,13056
+primary,all,llm_retrieval[vector] - uniform_budget,expected_utility,-0.013500510435036316,"[-0.013998442799903163, -0.013034437078108103]",990,4352,2000,primary/all/llm_retrieval/vector-uniform,13056
+primary,all,llm_tool: language - vector,expected_utility,-0.0036674528708620807,"[-0.003824940229546086, -0.0035023410802120123]",990,4352,2000,primary/all/llm_tool/language-vector/expected_utility,13056
+primary,all,llm_tool: language - vector,regret,0.0036674528708620807,"[0.0034984457375980154, 0.0038328334138540694]",990,4352,2000,primary/all/llm_tool/language-vector/regret,13056
+primary,all,llm_tool[language] - uniform_budget,expected_utility,-0.0027898805483414467,"[-0.0029549708975596545, -0.002624801478830189]",990,4352,2000,primary/all/llm_tool/language-uniform,13056
+primary,all,llm_tool[vector] - uniform_budget,expected_utility,0.0008775723225206338,"[0.0008415652607327253, 0.0009130507708664091]",990,4352,2000,primary/all/llm_tool/vector-uniform,13056
+primary,all,m1_mpc: language - vector,expected_utility,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/m1_mpc/language-vector/expected_utility,13056
+primary,all,m1_mpc: language - vector,regret,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/m1_mpc/language-vector/regret,13056
+primary,all,m1_mpc[language] - uniform_budget,expected_utility,0.0008775723225206338,"[0.000845827689297632, 0.0009128833847683777]",990,4352,2000,primary/all/m1_mpc/language-uniform,13056
+primary,all,m1_mpc[vector] - uniform_budget,expected_utility,0.0008775723225206338,"[0.0008430154265067582, 0.0009129901653882271]",990,4352,2000,primary/all/m1_mpc/vector-uniform,13056
+primary,all,minimum_dose: language - vector,expected_utility,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/minimum_dose/language-vector/expected_utility,13056
+primary,all,minimum_dose: language - vector,regret,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/minimum_dose/language-vector/regret,13056
+primary,all,minimum_dose[language] - uniform_budget,expected_utility,-0.21417408546257477,"[-0.21944997331192273, -0.20887072737663148]",990,4352,2000,primary/all/minimum_dose/language-uniform,13056
+primary,all,minimum_dose[vector] - uniform_budget,expected_utility,-0.21417408546257477,"[-0.21930744277182698, -0.20897011344243682]",990,4352,2000,primary/all/minimum_dose/vector-uniform,13056
+primary,all,privileged_oracle: language - vector,expected_utility,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/privileged_oracle/language-vector/expected_utility,13056
+primary,all,privileged_oracle: language - vector,regret,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/privileged_oracle/language-vector/regret,13056
+primary,all,privileged_oracle[language] - uniform_budget,expected_utility,0.0009212099844228513,"[0.0008872360775479322, 0.0009560881926477633]",990,4352,2000,primary/all/privileged_oracle/language-uniform,13056
+primary,all,privileged_oracle[vector] - uniform_budget,expected_utility,0.0009212099844228513,"[0.0008877640830728687, 0.000956073321286213]",990,4352,2000,primary/all/privileged_oracle/vector-uniform,13056
+primary,all,random_feasible: language - vector,expected_utility,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/random_feasible/language-vector/expected_utility,13056
+primary,all,random_feasible: language - vector,regret,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/random_feasible/language-vector/regret,13056
+primary,all,random_feasible[language] - uniform_budget,expected_utility,-0.04642406826042616,"[-0.04760965065314103, -0.045198347990090135]",990,4352,2000,primary/all/random_feasible/language-uniform,13056
+primary,all,random_feasible[vector] - uniform_budget,expected_utility,-0.04642406826042616,"[-0.04760875130958633, -0.04518082162348196]",990,4352,2000,primary/all/random_feasible/vector-uniform,13056
+primary,all,uniform_budget: language - vector,expected_utility,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/uniform_budget/language-vector/expected_utility,13056
+primary,all,uniform_budget: language - vector,regret,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/uniform_budget/language-vector/regret,13056
+primary,all,vector_rl: language - vector,expected_utility,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/vector_rl/language-vector/expected_utility,13056
+primary,all,vector_rl: language - vector,regret,0.0,"[0.0, 0.0]",990,4352,2000,primary/all/vector_rl/language-vector/regret,13056
+primary,all,vector_rl[language] - uniform_budget,expected_utility,-3.183252187421797e-05,"[-7.040313772713377e-05, 6.429223426011788e-06]",990,4352,2000,primary/all/vector_rl/language-uniform,13056
+primary,all,vector_rl[vector] - uniform_budget,expected_utility,-3.183252187421797e-05,"[-6.993281122667749e-05, 4.713250022539965e-06]",990,4352,2000,primary/all/vector_rl/vector-uniform,13056

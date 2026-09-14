@@ -1,0 +1,131 @@
+{
+  "artifact_type": "gm_vector_rl_v1",
+  "files": [
+    {
+      "path": "checkpoints/ppo_round00000.pt",
+      "sha256": "d2e3fac492b9ae0899c42d4c46d0c90b7d61f903bb3d883fc02f4ca74d934917",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00050.pt",
+      "sha256": "d5d6fcb0f5d0760157c228cb011c7d01331699c7b5328344de2b76ea9747c805",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00100.pt",
+      "sha256": "ab9d420e34f9d4e3e71f24f13472376d09552a1c9e15f5bc9e36e4ab004c97cc",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00150.pt",
+      "sha256": "1383442c0120ce25060ca512ac7db84072255d1a4478551873c64af64568872e",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00200.pt",
+      "sha256": "af73cee8b4f1989793aa1e04f0aa9a0a3ef3df8e242894b58da99b5fbf5183dc",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00250.pt",
+      "sha256": "59bf06e20a64f07000ab9b54077283f915dd7572ec5078560a883fa113714357",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00300.pt",
+      "sha256": "69a4fe4407b17c87b7271722683ca5ba28f952aff2945c9122a95a97104cc559",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00400.pt",
+      "sha256": "8a1f70a043a7c499acf9fd096fb8c90e455ea30ec411ed705e13f50b15e86cc1",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00450.pt",
+      "sha256": "e854d54fd15635550d1a5225f1a30686ab55b99d8d6ef6418b80125abcaf7e90",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00500.pt",
+      "sha256": "0edf437b22e21d3630654c3c3a5bd35b8e035fcfb7a37377693bc7a1cb25ca7e",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00600.pt",
+      "sha256": "4a9fdc21724847c4b85d882b10730c903c3247e09fdd9c138630d4ca42c8009d",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00650.pt",
+      "sha256": "d82a4b49865e5d9996c3a6d4aa427a84afc690e6e84415cf67830637fb5dbd98",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00800.pt",
+      "sha256": "df66daf38e25a4192ecbc8be89164af406170d3d82b33408c380e2b86768234c",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00850.pt",
+      "sha256": "f457211b95e928c677aee2daff00ca3a41e6c1ce79ce79cc8fee6bd5136ab823",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00900.pt",
+      "sha256": "fbb84d4462e013f6f97b3a344fa689f4f39fc730eacab74364c4bf6f3ba774f7",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round00950.pt",
+      "sha256": "51aa640debc0ebd3afb5b047115540c1c487914911d84d91092824d2bd5765d4",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round01000.pt",
+      "sha256": "495632fab653ad3bfbd9566347dee8e3878599ffe951e26e7dfc718397a11747",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round01050.pt",
+      "sha256": "d144276f66e5b48943ae442bf2080976d624cb0f83644b66892d35a9a1a823c4",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round01150.pt",
+      "sha256": "9fbf581d47f5fde06755da05e511ca72b7994008ebe608f0ef6454106963a8c1",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round01250.pt",
+      "sha256": "0e6c62535a02b187ab87884de8a59302dbafe7aed62e28ed8b20202a93fe2150",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round01300.pt",
+      "sha256": "f50bf3c4e6bef70744c274f4ed0e066ac1355a789efbc9adb41d5de1a14d479a",
+      "size_bytes": 363375
+    },
+    {
+      "path": "checkpoints/ppo_round01350.pt",
+      "sha256": "64544789fe68023cf96138341a86f3dbed8e13da533f7fbf1b486b232f410c40",
+      "size_bytes": 363375
+    },
+    {
+      "path": "ppo_history.json",
+      "sha256": "8f460dff69f6f3b1c76052df0732678e76032a984409a43498e3524cea19cc7c",
+      "size_bytes": 5985
+    },
+    {
+      "path": "ppo_result.json",
+      "sha256": "6f81c6759a587afb9d79135269879b6243efe657bf30b66507cc6b722a2714d0",
+      "size_bytes": 319
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "bcd74870c43b9dc09c6c86d2e947f9b797d6b1d802b1827bbafc05774b8986cc",
+      "size_bytes": 2658
+    }
+  ],
+  "status": "complete"
+}

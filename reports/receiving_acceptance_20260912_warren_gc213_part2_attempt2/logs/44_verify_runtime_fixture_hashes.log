@@ -1,0 +1,9 @@
+$ /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/.venv/bin/python -I /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/ops/verify_runtime_fixture.py
+OK  runs/20260911_runtime_workflow_demo_v1/config.json 5344 2d48152ee401e867
+OK  runs/20260911_runtime_workflow_demo_v1/environment.json 7309 98fc8f4047872f0f
+OK  runs/20260911_runtime_workflow_demo_v1/events.jsonl 24258 9fc254d90161c481
+OK  runs/20260911_runtime_workflow_demo_v1/manifest.json 1055 9914bc6d3de04a3c
+OK  runs/20260911_runtime_workflow_demo_v1/responses.sqlite 45056 f439d3d502dcc979
+OK  runs/20260911_runtime_workflow_demo_v1/result.json 4563 b12adf8785b7717b
+files on disk: 6
+RUNTIME FIXTURE VERIFIED 6/6 against reports/org_copy_20260912/runs_upload_receipt.json

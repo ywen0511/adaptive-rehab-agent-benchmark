@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Non-LLM sensitivity analyses (seeds 101/202/303, all test episodes): regret ($\times10^{-3}$).}
+\label{tab:sensitivities}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Policy & Primary & Stationary & Budget$\times$0.6 & Budget$\times$1.4 & Coarse grid & Fine grid & 32 visits & No direct effect & Population-only \\
+\midrule
+Uniform & 0.921 & 0.921 & 2.122 & 2.244 & 0.602 & 0.735 & 1.292 & 3.289 & 1.004 \\
+Balanced-front & 0.601 & 0.601 & 0.735 & 0.925 & 0.545 & 0.303 & 0.790 & 2.970 & 0.670 \\
+M1-MPC & 0.044 & 0.044 & 0.059 & 0.079 & 0.027 & 0.036 & 0.103 & 2.293 & 0.031 \\
+Vector RL (PPO) & 0.953 & 1.151 & 8.619 & 48.990 & 43.927 & -- & -- & 3.089 & 1.118 \\
+Random feasible & 47.345 & 47.345 & 32.161 & 72.832 & 53.387 & 38.638 & 46.457 & 3.722 & 40.646 \\
+\bottomrule
+\end{tabular}}
+\end{table}

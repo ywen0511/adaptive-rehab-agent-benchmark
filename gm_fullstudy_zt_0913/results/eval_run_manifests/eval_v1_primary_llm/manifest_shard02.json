@@ -1,0 +1,67 @@
+{
+  "args": {
+    "atlas_run": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/20260912T221315Z_atlas_build_1f070f",
+    "backend": "vllm",
+    "condition": "primary",
+    "context_run": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/20260912T222236Z_context_build_0be287",
+    "max_episodes_per_split": 0,
+    "max_input_tokens": 12000,
+    "max_model_len": 12288,
+    "num_shards": 4,
+    "policies": [
+      "llm_direct",
+      "llm_pure_icl",
+      "llm_tool",
+      "llm_retrieval"
+    ],
+    "representations": [
+      "vector",
+      "language"
+    ],
+    "rl_selection": "None",
+    "run_dir": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/eval_v1_primary_llm",
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "shard": 2,
+    "splits": [
+      "known_patient_task",
+      "new_patient",
+      "new_task",
+      "new_patient_new_task"
+    ],
+    "workers": 10
+  },
+  "artifact_type": "gm_fullstudy_eval_shard_v1",
+  "backend": {
+    "backend": "vllm_local_open_weight",
+    "chat_template": "tokenizer.apply_chat_template(enable_thinking=False)",
+    "decoding": {
+      "n": 1,
+      "seed": 0,
+      "temperature": 0.0,
+      "top_p": 1.0
+    },
+    "dtype": "bfloat16",
+    "max_input_tokens": 12000,
+    "max_model_len": 12288,
+    "max_new_tokens": 256,
+    "model_id": "Qwen/Qwen3-8B",
+    "model_manifest_sha256": "ea4ee48c3f995296234cd4fa2ae3f9e70b0ff8d2e8766a0adbcda6ec7e66111c",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "prefix_caching": true,
+    "torch": "2.13.0+cu130",
+    "transformers": "5.17.0",
+    "vllm": "0.29.0"
+  },
+  "completed_utc": "2026-09-13T14:31:05Z",
+  "elapsed_seconds": 51825.11869444989,
+  "episodes": 1132,
+  "items": 27168,
+  "resumed_from_step": 2,
+  "rl": null,
+  "started_utc": "2026-09-13T00:07:07Z",
+  "status": "complete_local_unpublished"
+}

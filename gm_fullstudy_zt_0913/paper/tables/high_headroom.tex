@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{High-headroom regimes (real atlas episodes): mean oracle$-$uniform headroom and regret ($\times10^{-3}$). Budget conditions use seed 101; the top-decile row selects the 10\% of primary test episodes with the largest headroom (threshold 2.629; seeds 101/202/303).}
+\label{tab:high_headroom}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+Condition & Headroom & Uniform & Bal.-front & M1-MPC & RL & Direct J & Direct L & In-context M1 J & In-context M1 L & Retrieval J & Retrieval L & M1 tool J & M1 tool L \\
+\midrule
+primary & 0.921 & 0.921 & 0.601 & 0.044 & 0.941 & 27.574 & 45.095 & 19.086 & 44.319 & 14.351 & 19.526 & 0.044 & 3.671 \\
+budget\_0\_6 & 2.122 & 2.122 & 0.735 & 0.059 & 8.660 & pending & pending & pending & pending & pending & pending & pending & pending \\
+budget\_1\_4 & 2.244 & 2.244 & 0.925 & 0.079 & 49.003 & pending & pending & pending & pending & pending & pending & pending & pending \\
+primary top-decile & 3.536 & 3.536 & 2.712 & 0.076 & 3.088 & 21.891 & 24.340 & 14.970 & 24.956 & 17.095 & 11.807 & 0.076 & 7.196 \\
+\bottomrule
+\end{tabular}}
+\end{table}

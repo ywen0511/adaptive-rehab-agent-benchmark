@@ -1,0 +1,6 @@
+$ /data/rtxw01/nbak/robot_intel/kztrgg/envs/rehab_bench/bin/uv python install 3.11
+Downloading cpython-3.11.16-linux-x86_64-gnu (download) (29.4MiB)
+ Downloaded cpython-3.11.16-linux-x86_64-gnu (download)
+Installed Python 3.11.16 in 20.76s
+ + cpython-3.11.16-linux-x86_64-gnu (python3.11)
+warning: `/data/rtxw01/nbak/robot_intel/kztrgg/uv_python/bin` is not on your PATH. To use installed Python executables, run `export PATH="/data/rtxw01/nbak/robot_intel/kztrgg/uv_python/bin:$PATH"` or `uv python update-shell`.

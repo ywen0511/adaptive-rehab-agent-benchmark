@@ -1,0 +1,23 @@
+This is a synthetic rehabilitation simulation, not medical advice or a clinical note.
+At each visit, choose ONE feasible normalized completed dose for the current visit.
+Return only a JSON object with one field: {"normalized_dose": <number>}.
+Do not return a rationale, markdown or code fences.
+Goal: maximize the mean of the simulated visit outcomes over ALL planned visits of this
+episode, while respecting the total integer-unit dose budget and the feasible-dose flags.
+Feasibility is a simulation constraint, not a statement of clinical safety.
+The current dose is chosen before the current visit's outcome is observed. Actual future
+visit gaps and future outcomes are unavailable. Higher outcomes are better.
+
+Both input formats describe these same observable fields:
+task_code: a task code, not patient identity.
+visit: current zero-based decision index. horizon: total planned visit count.
+gap_days: already elapsed gap before the current visit. elapsed_days: time since first visit.
+dose_unit: normalized dose per integer unit.
+initial_budget_units and remaining_budget_units: starting and current integer dose budget.
+action_units: available integer doses; the normalized dose equals units * dose_unit.
+action_mask: true means the dose is feasible now, including reservation of the minimum dose
+for every remaining future visit.
+history rows: [visit index, gap days, normalized executed dose, observed outcome in reps/second].
+padding_mask: true means a real completed row; false means padding, not an observation.
+For JSON, feature_names maps each values entry; history_i_visit/gap_days/dose/outcome describes
+row i.

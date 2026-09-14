@@ -1,0 +1,120 @@
+GM full study - publication results (generated 2026-09-13T17:33:46Z)
+All numbers: real backbones on the full held-out atlas evaluation set; regrets x1e-3 reps/s.
+Completed experiment groups: main, stationary_nonllm, sens_budget_0_6, sens_budget_1_4, sens_grid_coarse, sens_grid_fine, sens_horizon_32, sens_no_direct_effect, sens_population_only
+Pending experiment groups: abl_repair_none, abl_repair_generic, abl_constrained, bb_qwen3_1p7b, bb_qwen3_4b, bb_qwen3_14b, bb_qwen3_30b_a3b, bb_llama31_8b, bb_gemma3_12b, bb_phi4, hh_budget_1_4, hh_budget_0_6, think_qwen3_8b, rob_stationary, rob_tb_reworded, rob_tb_distractor, rob_tb_rounded
+Episode-level rollouts analysed: 1514496; cross-experiment noise pairing check: passed; oracle bound: passed.
+[main_regret] Mean oracle regret ($\times10^{-3}$ reps/s, lower is better) on the four held-out generalization splits (Qwen3-8B, seeds 101/202/303; 4{,}352 test episodes, 16 visits each). Non-LLM policies decode both representations to identical actions.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Policy                    KPT      NP       NT       NPNT     All    
+Oracle (privileged)       -0.000   -0.000   0.000    0.000    -0.000 
+M1-MPC                    0.057    0.054    0.025    0.023    0.044  
+Balanced-front            0.583    0.563    0.655    0.639    0.601  
+Vector RL (PPO)           0.717    0.714    1.355    1.320    0.953  
+Uniform                   0.980    0.973    0.834    0.820    0.921  
+Random feasible           47.177   47.643   47.144   47.114   47.345 
+Front-loaded              70.624   69.722   65.852   65.493   68.441 
+Back-loaded               86.768   85.903   80.783   80.149   84.120 
+Last-outcome heuristic    91.566   92.428   89.106   88.814   90.954 
+Minimum dose              214.937  212.065  218.705  217.171  215.095
+-----------------------------------------------------------------------
+Direct (JSON)             27.909   27.680   27.198   26.150   27.462 
+Direct (language)         44.623   44.325   46.292   46.165   45.124 
+In-context M1 (JSON)      23.653   23.080   11.748   11.988   18.964 
+In-context M1 (language)  44.718   41.880   46.694   46.712   44.347 
+Retrieval (JSON)          11.830   11.965   18.662   18.255   14.422 
+Retrieval (language)      20.912   21.235   16.874   16.614   19.497 
+M1 tool (JSON)            0.057    0.054    0.025    0.023    0.044  
+M1 tool (language)        2.688    3.248    4.900    4.540    3.711  
+
+[main_llm_diagnostics] LLM action diagnostics (Qwen3-8B, all splits and seeds): first-attempt invalid rate, repair success rate, uniform-fallback rate, mean input/output tokens per call, and mean normalized score (0 = uniform, 1 = oracle).
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Agent                     1st invalid  Repair ok  Fallback  Tokens in  Tokens out  Norm. score
+Direct (JSON)             0.825        0.825      0.0000    1397       12.6        -99.5      
+Direct (language)         0.509        0.509      0.0000    1111       11.6        -132.5     
+In-context M1 (JSON)      0.891        0.891      0.0001    7043       11.8        -91.0      
+In-context M1 (language)  0.415        0.415      0.0000    6743       11.5        -127.6     
+Retrieval (JSON)          0.249        0.248      0.0008    3564       14.3        -51.6      
+Retrieval (language)      0.267        0.267      0.0002    3286       11.7        -39.7      
+M1 tool (JSON)            0.000        0.000      0.0000    7211       14.4        1.0        
+M1 tool (language)        0.129        0.129      0.0000    6937       11.9        -2.7       
+
+[main_lang_minus_vec] Paired language$-$JSON difference in oracle regret ($\times10^{-3}$; positive = language worse), mean over seeds within episode, 95\% patient-cluster bootstrap CI (2{,}000 draws).
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Agent          KPT                         NP                          NT                          NPNT                        All                       
+Direct         +16.715 [+14.854, +18.421]  +16.645 [+15.422, +17.845]  +19.094 [+17.397, +20.804]  +20.015 [+17.065, +23.004]  +17.661 [+16.698, +18.560]
+In-context M1  +21.065 [+19.405, +22.699]  +18.800 [+17.856, +19.730]  +34.946 [+32.920, +37.074]  +34.724 [+30.863, +38.581]  +25.382 [+24.399, +26.310]
+Retrieval      +9.083 [+7.579, +10.596]    +9.270 [+8.444, +10.086]    -1.788 [-2.271, -1.318]     -1.641 [-2.436, -0.814]     +5.075 [+4.513, +5.649]   
+M1 tool        +2.631 [+2.308, +2.955]     +3.194 [+2.951, +3.435]     +4.875 [+4.598, +5.161]     +4.517 [+4.003, +4.994]     +3.667 [+3.513, +3.828]   
+
+[backbones_regret] Backbone generality (seed 101, all test episodes): regret ($\times10^{-3}$) for JSON (J) and language (L) inputs. References: uniform 0.921, M1-MPC 0.044.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Backbone       Direct J  Direct L  In-context M1 J  In-context M1 L  Retrieval J  Retrieval L  M1 tool J  M1 tool L
+Qwen3-1.7B     pending   pending   pending          pending          pending      pending      pending    pending  
+Qwen3-4B       pending   pending   pending          pending          pending      pending      pending    pending  
+Qwen3-8B       27.574    45.095    19.086           44.319           14.351       19.526       0.044      3.671    
+Qwen3-14B      pending   pending   pending          pending          pending      pending      pending    pending  
+Qwen3-30B-A3B  pending   pending   pending          pending          pending      pending      pending    pending  
+Llama-3.1-8B   pending   pending   pending          pending          pending      pending      pending    pending  
+Gemma-3-12B    pending   pending   pending          pending          pending      pending      pending    pending  
+phi-4 (14B)    pending   pending   pending          pending          pending      pending      pending    pending  
+
+[backbones_lang_minus_vec] Backbone generality: paired language$-$JSON regret difference ($\times10^{-3}$, 95\% patient-cluster CI), seed 101.
+----------------------------------------------------------------------------------------------------------------------------------------------
+Backbone       Direct                      In-context M1               Retrieval                M1 tool                
+Qwen3-1.7B     pending                     pending                     pending                  pending                
+Qwen3-4B       pending                     pending                     pending                  pending                
+Qwen3-8B       +17.521 [+16.506, +18.541]  +25.233 [+24.214, +26.243]  +5.174 [+4.553, +5.784]  +3.628 [+3.446, +3.821]
+Qwen3-14B      pending                     pending                     pending                  pending                
+Qwen3-30B-A3B  pending                     pending                     pending                  pending                
+Llama-3.1-8B   pending                     pending                     pending                  pending                
+Gemma-3-12B    pending                     pending                     pending                  pending                
+phi-4 (14B)    pending                     pending                     pending                  pending                
+
+[high_headroom] High-headroom regimes (real atlas episodes): mean oracle$-$uniform headroom and regret ($\times10^{-3}$). Budget conditions use seed 101; the top-decile row selects the 10\% of primary test episodes with the largest headroom (threshold 2.629; seeds 101/202/303).
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Condition           Headroom  Uniform  Bal.-front  M1-MPC  RL      Direct J  Direct L  In-context M1 J  In-context M1 L  Retrieval J  Retrieval L  M1 tool J  M1 tool L
+primary             0.921     0.921    0.601       0.044   0.941   27.574    45.095    19.086           44.319           14.351       19.526       0.044      3.671    
+budget_0_6          2.122     2.122    0.735       0.059   8.660   pending   pending   pending          pending          pending      pending      pending    pending  
+budget_1_4          2.244     2.244    0.925       0.079   49.003  pending   pending   pending          pending          pending      pending      pending    pending  
+primary top-decile  3.536     3.536    2.712       0.076   3.088   21.891    24.340    14.970           24.956           17.095       11.807       0.076      7.196    
+
+[robustness] Robustness (Qwen3-8B, seed 101): paired change in regret ($\times10^{-3}$) relative to the primary condition for stationary-OU initialization and Track-B presentation stress (reworded labels, distractor sentences, 1-dp rounded outcomes).
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Condition              Direct   In-context M1  Retrieval  M1 tool
+stationary (JSON)      pending  pending        pending    pending
+stationary (lang.)     pending  pending        pending    pending
+tb_reworded (lang.)    pending  pending        pending    pending
+tb_distractor (lang.)  pending  pending        pending    pending
+tb_rounded (JSON)      pending  pending        pending    pending
+tb_rounded (lang.)     pending  pending        pending    pending
+
+[sensitivities] Non-LLM sensitivity analyses (seeds 101/202/303, all test episodes): regret ($\times10^{-3}$).
+--------------------------------------------------------------------------------------------------------------
+Policy           Primary  Stationary  Budget$times$0.6  Budget$times$1.4  Coarse grid  Fine grid  32 visits  No direct effect  Population-only
+Uniform          0.921    0.921       2.122             2.244             0.602        0.735      1.292      3.289             1.004          
+Balanced-front   0.601    0.601       0.735             0.925             0.545        0.303      0.790      2.970             0.670          
+M1-MPC           0.044    0.044       0.059             0.079             0.027        0.036      0.103      2.293             0.031          
+Vector RL (PPO)  0.953    1.151       8.619             48.990            43.927       --         --         3.089             1.118          
+Random feasible  47.345   47.345      32.161            72.832            53.387       38.638     46.457     3.722             40.646         
+
+[prediction] Next-visit outcome prediction on the frozen chronological test split (172{,}701 observations): median over seeds. Reference rows are the copied Stage-34 results; the last-observed-outcome baseline reproduces them exactly.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Model                                     Mode     RMSE    MAE     Cov.95
+Last observed outcome                     teacher  0.3151  0.1798  0.946 
+Last observed outcome                     block    0.4195  0.2565  0.925 
+Penalized mixed-effects AR                teacher  0.2767  0.1753  0.949 
+Penalized mixed-effects AR                block    0.3461  0.2186  0.931 
+Histogram gradient boosting               teacher  0.2703  0.1632  0.935 
+Histogram gradient boosting               block    0.3133  0.1917  0.924 
+(neural pending)                          --       --      --      --    
+---------------------------------------------------------------------------
+Equilibrium hierarchical SSM (reference)  block    0.3588  0.2430  0.971 
+Transformer (reference)                   block    0.3496  0.2178  0.913 
+LSTM (reference)                          block    0.3787  0.2345  0.916 
+GRU (reference)                           block    0.3761  0.2327  0.914 
+Last observed outcome (reference)         block    0.4195  0.2565  0.925 
+Equilibrium hierarchical SSM (reference)  teacher  0.2210  0.1305  0.962 
+Transformer (reference)                   teacher  0.2370  0.1520  0.947 
+LSTM (reference)                          teacher  0.2053  0.1216  0.948 
+GRU (reference)                           teacher  0.2026  0.1213  0.948 
+Last observed outcome (reference)         teacher  0.3151  0.1798  0.946 

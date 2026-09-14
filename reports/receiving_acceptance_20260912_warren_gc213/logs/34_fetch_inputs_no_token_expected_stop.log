@@ -1,0 +1,2 @@
+$ /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/.venv/bin/python -I scripts/fetch_inputs.py
+HF_TOKEN must be provided by the execution environment's secret manager

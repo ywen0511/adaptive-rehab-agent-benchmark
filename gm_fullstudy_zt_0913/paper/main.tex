@@ -1,0 +1,115 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{caption}
+\input{macros.tex}
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Same Information, Different Decisions:\\Representation and Action-Interface Effects on LLM Agents\\in a Calibrated Sequential Rehabilitation-Dosing Simulator}
+\author{Anonymous submission\\\todo{authors; owner co-authorship \& data-use permission}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large language model (LLM) agents are increasingly proposed for sequential decisions that were traditionally made with
+structured state vectors. We ask a controlled question: when the latent patient, visit schedule, budget, action grid and
+every random draw are held fixed, how much does an LLM agent's decision quality change when the \emph{same} observable
+history is presented as a structured JSON vector versus a lossless language visit note? We build a paired benchmark on a
+frozen hierarchical state-space model of rehabilitation performance fitted to 9{,}703 patient--task episodes (1{,}207 patients,
+20 tasks), with patient-, task- and patient-and-task-level generalization splits and a privileged exact oracle. Across
+\NRollouts{} evaluated rollouts, a belief-state planner (M1-MPC) nearly closes the gap to the oracle, a PPO agent matches a
+uniform schedule, and LLM agents without an explicit planning tool are one to two orders of magnitude worse than the
+uniform schedule. Presenting identical information as language instead of JSON increases regret for every agent family
+(e.g.\ direct prompting: \LangVecDirect{}$\times10^{-3}$), yet first-attempt action validity shows the opposite ordering,
+revealing a strong interaction with the action-repair interface. \pending{repair-protocol ablation, backbone generality
+(8 open-weight models, 4 families), thinking mode, high-headroom regimes and robustness conclusions.}
+\end{abstract}
+
+\section{Introduction}
+Structured-vs-language interfaces are usually compared across different systems, confounding representation with model,
+tools and computation. We isolate representation with a paired design: one episode plan, one counter-based noise tape,
+identical decision-relevant fields, and an identical frozen model, prompt skeleton and decoding for both views.
+Our contributions are: (i) a paired, leakage-audited benchmark built on a frozen, externally fitted rehabilitation
+state-space model with four generalization splits and a privileged exact oracle; (ii) a large-scale evaluation of
+classical, reinforcement-learning and LLM agents with patient-cluster paired inference; (iii) evidence that the action
+interface (validation, repair and constrained decoding) interacts with representation and can reverse conclusions drawn
+from first-attempt validity alone; and (iv) predictive-versus-decision comparisons showing that predictive accuracy does
+not translate into decision quality. \pending{final framing after all experiments complete.}
+
+\section{Related work}
+\textbf{LLM agents and tools.} Reasoning--acting agents~\citep{yao2023react} and tool-use training~\citep{schick2023toolformer}
+motivate our tool-augmented condition. \textbf{Structured inputs and output formats.} LLM sensitivity to table and field
+serialization~\citep{sui2024table} and to output-format restrictions~\citep{tam2024speakfreely} motivates the representation
+and constrained-decoding conditions; grammar-constrained generation uses XGrammar-style structured decoding~\citep{dong2024xgrammar}.
+\textbf{Sequential decision baselines.} We compare with DQN~\citep{mnih2015dqn,vanhasselt2016ddqn} and PPO~\citep{schulman2017ppo}
+agents and a Kalman-filter~\citep{kalman1960} belief-state planner. \todo{clinical dosing / rehabilitation modelling citations;
+cite the source hierarchical state-space model manuscript of the benchmark owner.}
+
+\section{Benchmark}
+\textbf{Simulator.} Each patient--task episode follows the frozen one-state model M1:
+$z^-_t=\phi_t z^+_{t-1}+\eta_t$, $y_t=b+z^-_t+D\,u_t^{0.3}+\epsilon_t$, $z^+_t=z^-_t+\kappa\,u_t^{0.5}$, with
+$\phi_t=\exp(-\Delta_t/\tau)$ and Gaussian process/observation noise; episode parameters $(b,D,\kappa,\tau)$ come from the
+all-data atlas fit (seed 101) with global $\sigma,q$. Horizons use the first 16 real visit gaps; action grids and budgets are
+derived from training-split doses only. Headroom is small in absolute terms: mean oracle$-$uniform utility is
+\HeadroomMean{}$\times10^{-3}$ (median \HeadroomMedian{}$\times10^{-3}$).
+\textbf{Splits.} 20\% of patients and 4 of 20 tasks are held out by hashing; evaluation sets are known patient--task (KPT,
+1{,}000 episodes with fresh noise seeds), new patient (NP, 1{,}713), new task (NT, 1{,}270) and new patient and task (NPNT, 369).
+\textbf{Representations.} Track-A views carry exactly the same fields (verified by exact inverse parsing): a JSON vector with
+feature names and masks, or a deterministic language note.
+\textbf{Agents.} Sanity baselines, a privileged exact oracle, M1-MPC (finite-prior posterior planning with split-specific
+training priors), vector RL (DQN/PPO, selected on validation regret), and four LLM agents: direct, in-context M1 (model and
+prior in context), M1 tool (planner output provided), and retrieval (four training-pool trajectories).
+All LLMs are open-weight checkpoints served locally with vLLM~\citep{kwon2023vllm} (bfloat16, greedy decoding).
+\textbf{Metrics and inference.} Action-dependent expected utility (the additive noise term is verified identical across all
+policies and models for each episode and seed), oracle regret, normalized score, invalid/repair/fallback rates; paired
+differences use patient-cluster bootstrap (2{,}000 draws).
+
+\section{Results}
+\input{tables/main_regret.tex}
+\input{tables/main_llm_diagnostics.tex}
+\input{tables/main_lang_minus_vec.tex}
+\textbf{Main comparison.} M1-MPC attains regret \MPCRegretAll{}$\times10^{-3}$ versus \UniformRegretAll{}$\times10^{-3}$ for the
+uniform schedule (Table~\ref{tab:main_regret}). LLM agents without the planning tool are far worse than uniform; with the tool
+and JSON input the LLM reproduces the planner. Language input increases regret for all LLM agents
+(Table~\ref{tab:main_lang_minus_vec}), although JSON first attempts are more often invalid and are rescued by the repair turn
+(Table~\ref{tab:main_llm_diagnostics}).
+\begin{figure}[t]\centering\includegraphics[width=0.48\linewidth]{figures/main_regret.pdf}
+\caption{Regret of LLM agents by input representation (log scale) with uniform and M1-MPC references.}\end{figure}
+
+\textbf{Action interface.} \IfFileExists{tables/repair_ablation.tex}{\input{tables/repair_ablation.tex}}{\pending{repair-ablation table}} \pending{interpretation of repair / no-repair / constrained decoding.}
+
+\textbf{Backbone generality.} \input{tables/backbones_regret.tex}\input{tables/backbones_lang_minus_vec.tex}
+\IfFileExists{figures/backbone_lang_minus_vec.pdf}{\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/backbone_lang_minus_vec.pdf}
+\caption{Paired language$-$JSON regret difference by backbone and agent (95\% patient-cluster CI).}\end{figure}}{}
+\pending{interpretation across Qwen3 1.7B--30B-A3B, Llama-3.1-8B, Gemma-3-12B, phi-4.}
+
+\textbf{Thinking mode and high-headroom regimes.} \IfFileExists{tables/thinking.tex}{\input{tables/thinking.tex}}{\pending{thinking-mode table}}
+\input{tables/high_headroom.tex} \pending{interpretation.}
+
+\textbf{Robustness and sensitivities.} \input{tables/robustness.tex}\input{tables/sensitivities.tex}
+
+\textbf{Prediction is not decision.} \input{tables/prediction.tex}
+
+\section{Limitations and ethics}
+Results are model-conditional simulations on an all-data fitted simulator; they do not establish clinical efficacy, causal
+dose--response or safety, and must not be used to recommend treatment. Absolute utility differences are small; we therefore
+report raw regret with paired uncertainty rather than normalized scores alone. Language notes are controlled templates, not
+real clinical notes. All models are open-weight and run locally; no patient data are sent to external services.
+
+\section*{Reproducibility}
+Code, frozen configuration, per-step raw model requests/responses, episode plans and manifests with SHA-256 inventories are
+retained for every run; all numbers in this paper are generated by \texttt{fullstudy/paper\_build.py}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "status": "superseded_stopped_by_operator_reprioritization",
+  "stopped_utc": "2026-09-13T16:43:37Z",
+  "reason": "3-seed stationary LLM sensitivity stopped at step ~2 to prioritise repair ablations, backbones and high-headroom runs; rerun as seed 101 in eval_v2_*",
+  "partial_step_files": [
+    "rows_shard00_step00.jsonl.gz",
+    "rows_shard00_step01.jsonl.gz",
+    "rows_shard00_step02.jsonl.gz",
+    "rows_shard01_step00.jsonl.gz",
+    "rows_shard01_step01.jsonl.gz",
+    "rows_shard01_step02.jsonl.gz",
+    "rows_shard02_step00.jsonl.gz",
+    "rows_shard02_step01.jsonl.gz",
+    "rows_shard02_step02.jsonl.gz",
+    "rows_shard03_step00.jsonl.gz",
+    "rows_shard03_step01.jsonl.gz",
+    "rows_shard03_step02.jsonl.gz"
+  ]
+}

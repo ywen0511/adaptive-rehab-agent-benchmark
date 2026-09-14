@@ -1,0 +1,8 @@
+{
+  "status": "interrupted_node_reset",
+  "lsf_job": "7174693",
+  "gpu": "CUDA_VISIBLE_DEVICES=1",
+  "cause": "gc213 reset ~22:15-22:23 UTC with no clean shutdown record, seconds after the p_primary batch started on GPU 1 (second such event)",
+  "raw_events_recorded": 8,
+  "recorded_utc": "2026-09-12T22:27:07Z"
+}

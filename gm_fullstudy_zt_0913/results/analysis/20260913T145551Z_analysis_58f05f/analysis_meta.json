@@ -1,0 +1,16 @@
+{
+  "atlas_run": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/20260912T221315Z_atlas_build_1f070f",
+  "created_utc": "2026-09-13T14:59:19Z",
+  "eval_runs": [
+    "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/eval_v1_primary_nonllm",
+    "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/eval_v1_primary_rl",
+    "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/eval_v1_primary_llm"
+  ],
+  "integrity": {
+    "noise_pairing_check": "passed",
+    "oracle_bound_check": "passed"
+  },
+  "interpretation": "Model-conditional simulated decision quality on an all-data fitted simulator; not clinical efficacy, causal dose response or real-patient generalization.",
+  "n_rollouts": 365568,
+  "n_step_rows": 5849088
+}

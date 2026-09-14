@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "generated_utc": "2026-09-12T21:36:01Z",
+  "part1": "reports/receiving_acceptance_20260912_warren_gc213/acceptance.json",
+  "attempt1": "reports/receiving_acceptance_20260912_warren_gc213_part2/ (stopped: not an organization member)",
+  "git_commit": "1beeeff791f9fdaa758a57c74555476de1550055",
+  "input_repo": "adaptive-rehab-research/adaptive-rehab-inputs",
+  "input_revision": "ba9e1b0b9551f31f19f8ca5a54a3a675bc06a9bd",
+  "input_files_verified": 628,
+  "bundle_verification": "files=624 bytes=961668502",
+  "run_repo": "adaptive-rehab-research/adaptive-rehab-runs",
+  "run_revision": "01850577ba60388cd5e76da8428129dd69b2bb4b",
+  "runtime_files_verified": 6,
+  "runtime_replay": {"status": "semantic_replay_passed", "attempts": 4, "new_model_calls": 0},
+  "pytest_hydrated": "218 passed, 13 skipped",
+  "tracked_files_unchanged": true,
+  "gpu_used": false,
+  "uploads_commits_pushes": false
+}
