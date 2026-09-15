@@ -1,0 +1,11 @@
+model_id,contrast,mean,ci95_lo,ci95_hi,n_patients,n_episodes,missing_pairs
+Qwen/Qwen3-8B,direct: english_minus_json_regret,0.011117364027846351,0.006355421076167283,0.016657278374596463,32,32,0
+Qwen/Qwen3-8B,llm/direct/json minus cpu/uniform_budget regret,0.03400228546093437,0.02430485283272322,0.04543220820862043,32,32,0
+Qwen/Qwen3-8B,llm/direct/english minus cpu/uniform_budget regret,0.045119649488780715,0.034866298288299735,0.05618278230954181,32,32,0
+Qwen/Qwen3-8B,llm/direct/json minus cpu/m1_mpc_corrected_prior regret,0.034730820036895454,0.024859416336315193,0.045419362136549624,32,32,0
+Qwen/Qwen3-8B,llm/direct/english minus cpu/m1_mpc_corrected_prior regret,0.045848184064741795,0.035401300332123506,0.05704199669337122,32,32,0
+Qwen/Qwen3-8B,m1_tool: english_minus_json_regret,0.0002881956153242375,0.0,0.0008645868459727125,32,32,0
+Qwen/Qwen3-8B,llm/m1_tool/json minus cpu/uniform_budget regret,-0.0007285345759610855,-0.001048734212103565,-0.00045566548786270516,32,32,0
+Qwen/Qwen3-8B,llm/m1_tool/english minus cpu/uniform_budget regret,-0.00044033896063684803,-0.0010066916090543969,0.00031994879494166563,32,32,0
+Qwen/Qwen3-8B,llm/m1_tool/json minus cpu/m1_mpc_corrected_prior regret,0.0,0.0,0.0,32,32,0
+Qwen/Qwen3-8B,llm/m1_tool/english minus cpu/m1_mpc_corrected_prior regret,0.0002881956153242375,0.0,0.0008645868459727125,32,32,0

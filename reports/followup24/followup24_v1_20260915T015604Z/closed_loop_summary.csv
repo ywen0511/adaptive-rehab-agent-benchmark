@@ -1,0 +1,17 @@
+model_id,system,episodes,patients,mean_regret,ci95_lo,ci95_hi,mean_expected_utility,fallback_step_share,tool_copy_step_share,input_tokens,output_tokens,information_and_compute_privileges
+cpu,cpu/balanced_front,32,32,0.0005710383704840786,0.000301802681674888,0.0008893420979725345,0.729515316369179,0.0,nan,0,0,budget/grid/horizon only
+cpu,cpu/m1_mpc_corrected_prior,32,32,5.529876684908473e-05,1.8704267379791515e-06,0.00014658884702705541,0.730031055972814,0.0,nan,0,0,M1 equations + corrected population prior + gap distribution + exact DP compute
+cpu,cpu/privileged_oracle,32,32,3.469446951953614e-18,-4.163336342344337e-17,4.5102810375396984e-17,0.730086354739663,0.0,nan,0,0,PRIVILEGED true parameters and full future schedule
+cpu,cpu/uniform_budget,32,32,0.0007838333428101703,0.00046641077941444445,0.0011518166799798623,0.7293025213968529,0.0,nan,0,0,budget/grid/horizon only
+Qwen/Qwen3-8B,llm/direct/english,32,32,0.04590348283159089,0.035649748937642806,0.05688542741219405,0.6841828719080723,0.0,nan,602748,13224,observation + feasible list
+Qwen/Qwen3-8B,llm/direct/json,32,32,0.034786118803744534,0.025185879456647187,0.04543802313257146,0.6953002359359186,0.0,nan,746010,13065,observation + feasible list
+Qwen/Qwen3-8B,llm/m1_tool/english,32,32,0.00034349438217332225,1.6802197476205317e-06,0.0009773632861917493,0.7297428603574898,0.0,0.99609375,3585736,9750,observation + feasible list + M1 equations + corrected prior + M1 planner output
+Qwen/Qwen3-8B,llm/m1_tool/json,32,32,5.529876684908473e-05,2.0592686922733806e-06,0.00014635040342846417,0.730031055972814,0.0,1.0,3727403,9782,observation + feasible list + M1 equations + corrected prior + M1 planner output
+cpu,cpu/balanced_front,32,32,0.0005710383704840786,0.0003109320046722003,0.0008936919228537299,0.729515316369179,0.0,nan,0,0,budget/grid/horizon only
+cpu,cpu/m1_mpc_corrected_prior,32,32,5.529876684908473e-05,1.8704267379962385e-06,0.00014986612272832367,0.730031055972814,0.0,nan,0,0,M1 equations + corrected population prior + gap distribution + exact DP compute
+cpu,cpu/privileged_oracle,32,32,3.469446951953614e-18,-4.163336342344337e-17,4.336808689942018e-17,0.730086354739663,0.0,nan,0,0,PRIVILEGED true parameters and full future schedule
+cpu,cpu/uniform_budget,32,32,0.0007838333428101703,0.0004788181168311755,0.0011343760870899525,0.7293025213968529,0.0,nan,0,0,budget/grid/horizon only
+meta-llama/Llama-3.1-8B-Instruct,llm/direct/english,32,32,0.029218024218838467,0.02290439804399201,0.03653312788517583,0.7008683305208245,0.0,nan,511982,7764,observation + feasible list
+meta-llama/Llama-3.1-8B-Instruct,llm/direct/json,32,32,0.04996885774947828,0.02553974446917719,0.07707254807064215,0.6801174969901848,0.0,nan,648080,7607,observation + feasible list
+meta-llama/Llama-3.1-8B-Instruct,llm/m1_tool/english,32,32,0.00947089292525059,0.003980821643718202,0.015385428577382149,0.7206154618144125,0.0,0.91796875,2078277,7735,observation + feasible list + M1 equations + corrected prior + M1 planner output
+meta-llama/Llama-3.1-8B-Instruct,llm/m1_tool/json,32,32,0.00014816386409321168,7.096891431594742e-06,0.0003745522736411824,0.7299381908755698,0.0,0.998046875,2207940,7077,observation + feasible list + M1 equations + corrected prior + M1 planner output

@@ -1,0 +1,13 @@
+{
+ "all_trajectories_complete": true,
+ "journal_sha256": "5d6f16f4edeabf758db875237673a42878b8f99907717444a205f7459fb21ec9",
+ "min_regret": -4.440892098500626e-16,
+ "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+ "noise_term_max_spread": 6.661338147750939e-16,
+ "planned": 2048,
+ "replay_passed": true,
+ "saved_replies": 2048,
+ "status": "passed",
+ "uncertain_dispatches": [],
+ "utc": "2026-09-15T04:18:30Z"
+}

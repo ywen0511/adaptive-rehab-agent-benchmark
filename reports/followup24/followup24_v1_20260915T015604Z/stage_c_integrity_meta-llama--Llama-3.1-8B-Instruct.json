@@ -1,0 +1,26 @@
+{
+ "coverage": {
+  "backend_stops": [],
+  "dev_attempts": 8,
+  "missing_total": 0,
+  "planned_first_attempts": 512,
+  "repeat_attempts": 8,
+  "repeat_identical_raw_rate": 1.0,
+  "required_repairs_missing": 0,
+  "saved_first_attempts": 512,
+  "total_attempts": 528,
+  "total_input_tokens": 1387997,
+  "total_output_tokens": 6912,
+  "uncertain_dispatches": []
+ },
+ "files": {
+  "interface_summary_meta-llama--Llama-3.1-8B-Instruct.csv": "270cc208acb0996e2d10f13d8664868da0bccdf7b0ef75ff10572facc40bb0f3",
+  "paired_contrasts_meta-llama--Llama-3.1-8B-Instruct.csv": "3ca76f8aa8bbd4c534aafb86dd7dab3987efbf726dcdd8396ec4016dd15ccdd7",
+  "scored_records_meta-llama--Llama-3.1-8B-Instruct.restricted.csv": "7cde7aa95d330eb055b1cc5c694870c3d0f82056a1307d040e0b6ff656008546"
+ },
+ "journal_sha256": "ccdd0cd9b3ebc5364175acf09eff407a6e3a070c43fc4bd4bf1ed0a7d4fa72c0",
+ "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+ "replay_passed": true,
+ "status": "passed",
+ "utc": "2026-09-15T04:13:01Z"
+}

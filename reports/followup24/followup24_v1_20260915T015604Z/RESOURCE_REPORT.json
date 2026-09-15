@@ -1,0 +1,286 @@
+{
+ "run_id": "followup24_v1_20260915T015604Z",
+ "generated_utc": "2026-09-15T04:19:56+00:00",
+ "gpu": {
+  "jobs": [
+   {
+    "job": "7199034",
+    "stage": "stage_c",
+    "model": "Qwen/Qwen3-8B",
+    "host": "dcwipphhgc214.edc.nam.gm.com",
+    "gpu": "1",
+    "start_utc": "2026-09-15T01:59:39Z",
+    "end_utc": "2026-09-15T02:02:04Z",
+    "seconds": 145,
+    "rc": 0
+   },
+   {
+    "job": "7199057",
+    "stage": "stage_d",
+    "model": "Qwen/Qwen3-8B",
+    "host": "dcwipphhgc214.edc.nam.gm.com",
+    "gpu": "1",
+    "start_utc": "2026-09-15T02:03:03Z",
+    "end_utc": "2026-09-15T02:07:12Z",
+    "seconds": 249,
+    "rc": 0
+   },
+   {
+    "job": "7200135",
+    "stage": "stage_c",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "host": "dcwipphhgc214.edc.nam.gm.com",
+    "gpu": "1",
+    "start_utc": "2026-09-15T04:10:07Z",
+    "end_utc": "2026-09-15T04:12:22Z",
+    "seconds": 135,
+    "rc": 0
+   },
+   {
+    "job": "7200137",
+    "stage": "stage_cx",
+    "model": "Qwen/Qwen3-8B",
+    "host": "dcwipphhgc214.edc.nam.gm.com",
+    "gpu": "0",
+    "start_utc": "2026-09-15T04:10:54Z",
+    "end_utc": "2026-09-15T04:12:30Z",
+    "seconds": 96,
+    "rc": 0
+   },
+   {
+    "job": "7200186",
+    "stage": "stage_d",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "host": "dcwipphhgc214.edc.nam.gm.com",
+    "gpu": "1",
+    "start_utc": "2026-09-15T04:14:39Z",
+    "end_utc": "2026-09-15T04:17:45Z",
+    "seconds": 186,
+    "rc": 0
+   },
+   {
+    "job": "7200189",
+    "stage": "stage_cx",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "host": "dcwipphhgc214.edc.nam.gm.com",
+    "gpu": "0",
+    "start_utc": "2026-09-15T04:14:39Z",
+    "end_utc": "2026-09-15T04:15:58Z",
+    "seconds": 79,
+    "rc": 0
+   }
+  ],
+  "allocated_gpu_hours": 0.2472,
+  "limit_gpu_hours": 6,
+  "max_concurrent_gpus": 2,
+  "operator_max_gpus": 4,
+  "job_peaks": {
+   "20260915T015922Z_stage_c": {
+    "peak_node_gpu_memory_mib_any_gpu": 64057,
+    "peak_user_rss_gib_on_node": 3.98
+   },
+   "20260915T020255Z_stage_d": {
+    "peak_node_gpu_memory_mib_any_gpu": 65693,
+    "peak_user_rss_gib_on_node": 4.01
+   },
+   "20260915T040940Z_stage_c_llama": {
+    "peak_node_gpu_memory_mib_any_gpu": 65813,
+    "peak_user_rss_gib_on_node": 7.98
+   },
+   "20260915T040941Z_stage_cx_qwen": {
+    "peak_node_gpu_memory_mib_any_gpu": 65815,
+    "peak_user_rss_gib_on_node": 6.8
+   },
+   "20260915T041314Z_stage_d_llama": {
+    "peak_node_gpu_memory_mib_any_gpu": 65857,
+    "peak_user_rss_gib_on_node": 8.02
+   },
+   "20260915T041332Z_stage_cx_llama": {
+    "peak_node_gpu_memory_mib_any_gpu": 65857,
+    "peak_user_rss_gib_on_node": 8.0
+   }
+  },
+  "device_memory_mib": 81920,
+  "vram_bound_deviation": "vLLM gpu_memory_utilization=0.80; nvidia-smi peaks of about 65.7-65.9 GiB (80.2-80.4 percent) exceed the plan 80 percent bound by <=321 MiB from CUDA context overhead"
+ },
+ "live_model": {
+  "attempts": 6210,
+  "attempts_limit": 7200,
+  "input_tokens": 20538495,
+  "output_tokens": 105005,
+  "total_tokens": 20643500,
+  "token_limit": 90000000,
+  "by_journal": {
+   "stage_c/journal_Qwen--Qwen3-8B.sqlite": {
+    "attempts": 528,
+    "states": {
+     "response_saved": 528
+    },
+    "input_tokens": 2192443,
+    "output_tokens": 9942
+   },
+   "stage_c/journal_meta-llama--Llama-3.1-8B-Instruct.sqlite": {
+    "attempts": 528,
+    "states": {
+     "response_saved": 528
+    },
+    "input_tokens": 1387997,
+    "output_tokens": 6912
+   },
+   "stage_cx/journal_Qwen--Qwen3-8B.sqlite": {
+    "attempts": 410,
+    "states": {
+     "response_saved": 410
+    },
+    "input_tokens": 1321614,
+    "output_tokens": 5224
+   },
+   "stage_cx/journal_meta-llama--Llama-3.1-8B-Instruct.sqlite": {
+    "attempts": 648,
+    "states": {
+     "response_saved": 648
+    },
+    "input_tokens": 1528265,
+    "output_tokens": 6923
+   },
+   "stage_d/journal_Qwen--Qwen3-8B.sqlite": {
+    "attempts": 2048,
+    "states": {
+     "response_saved": 2048
+    },
+    "input_tokens": 8661897,
+    "output_tokens": 45821
+   },
+   "stage_d/journal_meta-llama--Llama-3.1-8B-Instruct.sqlite": {
+    "attempts": 2048,
+    "states": {
+     "response_saved": 2048
+    },
+    "input_tokens": 5446279,
+    "output_tokens": 30183
+   }
+  }
+ },
+ "cpu": {
+  "commands": [
+   {
+    "ledger": "followup24_v1_20260915T015604Z",
+    "id": "0000_stage_c_score",
+    "seconds": 1.6,
+    "rc": 0,
+    "peak_rss_mib": 180.2
+   },
+   {
+    "ledger": "followup24_v1_20260915T015604Z",
+    "id": "0002_stage_d_cpu_baselines",
+    "seconds": 2.2,
+    "rc": 0,
+    "peak_rss_mib": 159.2
+   },
+   {
+    "ledger": "followup24_v1_20260915T015604Z",
+    "id": "0004_stage_d_score",
+    "seconds": 1.6,
+    "rc": 0,
+    "peak_rss_mib": 177.2
+   },
+   {
+    "ledger": "followup24_v1_20260915T015604Z",
+    "id": "0006_llama_license_verification",
+    "seconds": 29.8,
+    "rc": 0,
+    "peak_rss_mib": 81.8
+   },
+   {
+    "ledger": "followup24_v1_20260915T015604Z",
+    "id": "0008_amendment_01_freeze",
+    "seconds": 11.4,
+    "rc": 0,
+    "peak_rss_mib": 178.5
+   },
+   {
+    "ledger": "followup24_v1_20260915T015604Z",
+    "id": "0010_stage_c_score_llama",
+    "seconds": 1.6,
+    "rc": 0,
+    "peak_rss_mib": 180.2
+   },
+   {
+    "ledger": "followup24_v1_20260915T015604Z",
+    "id": "0012_stage_cx_score_qwen",
+    "seconds": 2.2,
+    "rc": 0,
+    "peak_rss_mib": 193.9
+   },
+   {
+    "ledger": "followup24_v1_20260915T015604Z",
+    "id": "0014_stage_d_score_llama",
+    "seconds": 1.6,
+    "rc": 0,
+    "peak_rss_mib": 177.5
+   },
+   {
+    "ledger": "followup24_v1_20260915T015604Z",
+    "id": "0016_stage_cx_score_llama",
+    "seconds": 2.2,
+    "rc": 0,
+    "peak_rss_mib": 193.3
+   },
+   {
+    "ledger": "followup24_cd_offline_dev",
+    "id": "0000_tests_cd_v1",
+    "seconds": 1.6,
+    "rc": 1,
+    "peak_rss_mib": 137.9
+   },
+   {
+    "ledger": "followup24_cd_offline_dev",
+    "id": "0002_tests_cd_v2",
+    "seconds": 14.6,
+    "rc": 0,
+    "peak_rss_mib": 173.9
+   },
+   {
+    "ledger": "followup24_cd_offline_dev",
+    "id": "0004_tests_all",
+    "seconds": 20.6,
+    "rc": 0,
+    "peak_rss_mib": 174.3
+   },
+   {
+    "ledger": "followup24_cd_offline_dev",
+    "id": "0006_tests_all_py312_gpuenv",
+    "seconds": 20.7,
+    "rc": 0,
+    "peak_rss_mib": 176.0
+   },
+   {
+    "ledger": "followup24_cd_offline_dev",
+    "id": "0008_freeze_stage_cd",
+    "seconds": 21.7,
+    "rc": 0,
+    "peak_rss_mib": 196.8
+   },
+   {
+    "ledger": "followup24_cd_offline_dev",
+    "id": "0010_tests_amend01_v1",
+    "seconds": 33.1,
+    "rc": 0,
+    "peak_rss_mib": 178.2
+   },
+   {
+    "ledger": "followup24_cd_offline_dev",
+    "id": "0012_tests_amend01_py312",
+    "seconds": 33.1,
+    "rc": 0,
+    "peak_rss_mib": 180.8
+   }
+  ],
+  "seconds": 199.6
+ },
+ "credentials": "existing HF login used once for Llama license/access/hash verification; credentials pasted in chat were not used or stored",
+ "monetary": {
+  "incremental_charges_usd": 0,
+  "basis": "existing on-prem GM LSF allocation (operator confirmation recorded); no Azure/API/cloud/purchase/upload"
+ }
+}

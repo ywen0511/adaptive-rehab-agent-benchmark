@@ -1,0 +1,52 @@
+{
+  "plan_version": "followup24_v1",
+  "run_id": "followup24_v1_20260914T041103Z",
+  "plan_path": "NEXT_STEP_PLAN.md",
+  "plan_sha256": "73f75ffd4feab5342cb0b45c29a7377eb01fc873c65ff702b2eef2039639330a",
+  "plan_commit": "b19b4fd83d554fbdc6a27213bcba030e0b51c181",
+  "reviewed_results_baseline": "1df6eecef20ea08f645d1f9b1620cc5281e50910",
+  "written_utc": "2026-09-14T22:47Z",
+  "note_on_timing": "Written at hour 18.7, after the 18-hour blocking-question delay (see CHANGELOG.md). Stage A audit code had already started running on historical evidence. The Stage B diagnostic settings below were frozen in code before that diagnostic ran.",
+  "deadlines_utc": {
+    "started": "2026-09-14T04:11:03Z",
+    "stop_waiting_for_queued_compute": "2026-09-14T20:11:03Z",
+    "new_dispatch_cutoff": "2026-09-15T00:11:03Z",
+    "deadline": "2026-09-15T04:11:03Z"
+  },
+  "authority": {
+    "owner_instruction": "Plan committed by the repository owner (commit b19b4fd) and relayed by the operator with the instruction to execute it faithfully.",
+    "operator_zero_incremental_charge_confirmation": "Recorded 2026-09-14T22:27:08Z in LEDGER.jsonl from the operator's answer to a structured question; not self-attested.",
+    "not_authorized": ["git commit/push", "HF upload", "PR", "public release", "paper submission", "training", "paid services", "ops/pipeline*"]
+  },
+  "resource_limits": {
+    "cpu_cumulative_seconds": 14400, "cpu_per_command_seconds": 1800, "cpu_processes": 1, "numerical_threads": 1,
+    "rss_gib": 2, "cpu_final_validation_reserve_seconds": 2700,
+    "gpu_allocated_hours": 6, "gpu_per_job_hours": 2, "gpus_at_once": 1,
+    "live_attempts": 7200, "reserved_tokens": 90000000, "per_call_input_tokens": 12000, "per_call_new_tokens": 128,
+    "enforcement": "followup24/supervise.py (cooperative) + CPU_LEDGER.jsonl; no GPU job was submitted"
+  },
+  "inputs": {
+    "input_dataset": "adaptive-rehab-research/adaptive-rehab-inputs@ba9e1b0b9551f31f19f8ca5a54a3a675bc06a9bd (hydrated and verified in the receiving acceptance of 2026-09-12)",
+    "historical_gm_study_root": "operator-supplied local path passed by CLI (--study-root); not hard-coded in followup24 code",
+    "atlas_run": "20260912T221315Z_atlas_build_1f070f",
+    "context_run": "20260912T222236Z_context_build_0be287",
+    "evaluated_evidence": ["eval_v1_primary_nonllm", "eval_v1_primary_rl", "eval_v1_primary_llm", "eval_v2_abl_repair_none", "eval_v2_abl_constrained (partial)"]
+  },
+  "stages": {
+    "A_evidence_audit": {
+      "status": "executed",
+      "scope": "Byte inventory of every file under runs/ (sha256; gzip CRC and line counts; JSON parse; .pt hashed only). Code-snapshot reconciliation for every LSF job. Full stream recomputation of every step row in the five primary-condition evaluation runs.",
+      "not_recomputed": "Sensitivity runs (budget/grid/horizon/D=0/population-only/stationary) are inventoried only."
+    },
+    "B_fixes_tests_cpu_diagnostic": {
+      "status": "executed",
+      "selection": "<=240 test-split episodes, 60 per original policy split, round-robin over tasks in SHA-256 hash order, one episode per patient; never by regret",
+      "seeds": "typed SHA-256 derivation from namespace followup24_v1, study seed 2026091301, episode key, seed index (2 seeds)",
+      "policies": ["uniform_budget", "balanced_front", "prior_unknown_schedule", "posterior_unknown_schedule", "privileged_oracle"],
+      "prior": "pool==train AND NOT validation AND patient not among selected patients; K=32 k-medoids; task-level for known tasks, global for new tasks; no own-fit; leakage guard asserted per episode",
+      "inference": "patient-level (one episode per patient) bootstrap, 2000 draws, typed seeds"
+    },
+    "C_fixed_history_gpu": {"status": "not_attempted", "reason": "past hour 16; hour-20 dispatch cutoff unreachable with mandatory A/B gates, narrow live release and fake-backend tests first"},
+    "D_closed_loop_gpu": {"status": "not_attempted", "reason": "requires Stage C integrity pass"}
+  }
+}

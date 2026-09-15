@@ -1,0 +1,16 @@
+{
+ "action_disagreement_posterior_vs_fixed_steps": 0,
+ "min_regret": 0.0,
+ "noise_term_max_spread": 4.440892098500626e-16,
+ "per_split": {
+  "known_patient_task": 60,
+  "new_patient": 60,
+  "new_patient_new_task": 60,
+  "new_task": 60
+ },
+ "prior_truth_guard": "passed for all selected episodes",
+ "selected_episodes": 240,
+ "selected_patients": 240,
+ "tasks": 20,
+ "total_planner_steps": 7680
+}

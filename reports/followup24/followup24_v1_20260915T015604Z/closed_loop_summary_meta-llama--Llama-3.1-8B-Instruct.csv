@@ -1,0 +1,9 @@
+model_id,system,episodes,patients,mean_regret,ci95_lo,ci95_hi,mean_expected_utility,fallback_step_share,tool_copy_step_share,input_tokens,output_tokens,information_and_compute_privileges
+cpu,cpu/balanced_front,32,32,0.0005710383704840786,0.0003109320046722003,0.0008936919228537299,0.729515316369179,0.0,nan,0,0,budget/grid/horizon only
+cpu,cpu/m1_mpc_corrected_prior,32,32,5.529876684908473e-05,1.8704267379962385e-06,0.00014986612272832367,0.730031055972814,0.0,nan,0,0,M1 equations + corrected population prior + gap distribution + exact DP compute
+cpu,cpu/privileged_oracle,32,32,3.469446951953614e-18,-4.163336342344337e-17,4.336808689942018e-17,0.730086354739663,0.0,nan,0,0,PRIVILEGED true parameters and full future schedule
+cpu,cpu/uniform_budget,32,32,0.0007838333428101703,0.0004788181168311755,0.0011343760870899525,0.7293025213968529,0.0,nan,0,0,budget/grid/horizon only
+meta-llama/Llama-3.1-8B-Instruct,llm/direct/english,32,32,0.029218024218838467,0.02290439804399201,0.03653312788517583,0.7008683305208245,0.0,nan,511982,7764,observation + feasible list
+meta-llama/Llama-3.1-8B-Instruct,llm/direct/json,32,32,0.04996885774947828,0.02553974446917719,0.07707254807064215,0.6801174969901848,0.0,nan,648080,7607,observation + feasible list
+meta-llama/Llama-3.1-8B-Instruct,llm/m1_tool/english,32,32,0.00947089292525059,0.003980821643718202,0.015385428577382149,0.7206154618144125,0.0,0.91796875,2078277,7735,observation + feasible list + M1 equations + corrected prior + M1 planner output
+meta-llama/Llama-3.1-8B-Instruct,llm/m1_tool/json,32,32,0.00014816386409321168,7.096891431594742e-06,0.0003745522736411824,0.7299381908755698,0.0,0.998046875,2207940,7077,observation + feasible list + M1 equations + corrected prior + M1 planner output

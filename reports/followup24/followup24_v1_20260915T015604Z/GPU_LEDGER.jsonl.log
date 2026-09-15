@@ -1,0 +1,12 @@
+{"event":"job_start","job":"7199034","host":"dcwipphhgc214.edc.nam.gm.com","gpus":1,"walltime_hours":1,"stage":"stage_c","epoch":1789437579,"utc":"2026-09-15T01:59:39Z","cuda_visible_devices":"1"}
+{"event":"job_end","job":"7199034","epoch":1789437724,"utc":"2026-09-15T02:02:04Z","rc":0}
+{"event":"job_start","job":"7199057","host":"dcwipphhgc214.edc.nam.gm.com","gpus":1,"walltime_hours":1.5,"stage":"stage_d","epoch":1789437783,"utc":"2026-09-15T02:03:03Z","cuda_visible_devices":"1"}
+{"event":"job_end","job":"7199057","epoch":1789438032,"utc":"2026-09-15T02:07:12Z","rc":0}
+{"event":"job_start","job":"7200135","host":"dcwipphhgc214.edc.nam.gm.com","gpus":1,"walltime_hours":1,"stage":"stage_c","model":"meta-llama/Llama-3.1-8B-Instruct","epoch":1789445407,"utc":"2026-09-15T04:10:07Z","cuda_visible_devices":"1"}
+{"event":"job_start","job":"7200137","host":"dcwipphhgc214.edc.nam.gm.com","gpus":1,"walltime_hours":1,"stage":"stage_cx","model":"Qwen/Qwen3-8B","epoch":1789445454,"utc":"2026-09-15T04:10:54Z","cuda_visible_devices":"0"}
+{"event":"job_end","job":"7200135","epoch":1789445542,"utc":"2026-09-15T04:12:22Z","rc":0}
+{"event":"job_end","job":"7200137","epoch":1789445550,"utc":"2026-09-15T04:12:30Z","rc":0}
+{"event":"job_start","job":"7200186","host":"dcwipphhgc214.edc.nam.gm.com","gpus":1,"walltime_hours":1.5,"stage":"stage_d","model":"meta-llama/Llama-3.1-8B-Instruct","epoch":1789445679,"utc":"2026-09-15T04:14:39Z","cuda_visible_devices":"1"}
+{"event":"job_start","job":"7200189","host":"dcwipphhgc214.edc.nam.gm.com","gpus":1,"walltime_hours":1,"stage":"stage_cx","model":"meta-llama/Llama-3.1-8B-Instruct","epoch":1789445679,"utc":"2026-09-15T04:14:39Z","cuda_visible_devices":"0"}
+{"event":"job_end","job":"7200189","epoch":1789445758,"utc":"2026-09-15T04:15:58Z","rc":0}
+{"event":"job_end","job":"7200186","epoch":1789445865,"utc":"2026-09-15T04:17:45Z","rc":0}

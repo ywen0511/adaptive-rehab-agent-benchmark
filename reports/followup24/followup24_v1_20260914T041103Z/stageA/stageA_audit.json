@@ -1,0 +1,688 @@
+{
+ "coverage_totals": {
+  "eval_v1_primary_llm": {
+   "complete_items": 104448,
+   "expected_items": 104448,
+   "incomplete_items": 0,
+   "not_attempted_items": 0
+  },
+  "eval_v1_primary_nonllm": {
+   "complete_items": 235008,
+   "expected_items": 235008,
+   "incomplete_items": 0,
+   "not_attempted_items": 0
+  },
+  "eval_v1_primary_rl": {
+   "complete_items": 26112,
+   "expected_items": 26112,
+   "incomplete_items": 0,
+   "not_attempted_items": 0
+  },
+  "eval_v2_abl_constrained": {
+   "complete_items": 8200,
+   "expected_items": 34816,
+   "incomplete_items": 17936,
+   "not_attempted_items": 8680
+  },
+  "eval_v2_abl_repair_none": {
+   "complete_items": 34816,
+   "expected_items": 34816,
+   "incomplete_items": 0,
+   "not_attempted_items": 0
+  }
+ },
+ "data_audit": {
+  "corpus": {
+   "cases": 31755,
+   "kpt_test_source_episodes": 1000,
+   "non_train_pool_sources": 0,
+   "source_episodes": 6351,
+   "validation_source_episodes": 581
+  },
+  "own_fit_injection": {
+   "affected_policies": [
+    "m1_mpc",
+    "llm_pure_icl",
+    "llm_tool"
+   ],
+   "known_patient_task_episodes_with_own_fit_candidate": 1000,
+   "note": "priors.context_for adds the episode's true simulator parameters as one of 32 candidates for every KPT episode"
+  },
+  "pool": {
+   "episodes": 6351,
+   "kpt_test_episodes_in_pool": 1000,
+   "validation_episodes": 581
+  },
+  "priors": {
+   "global": {
+    "candidates_from_kpt_patients": 23,
+    "candidates_from_new_task_test_patients": 25,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 2,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 6,
+    "k": 32,
+    "pool_size": 6351
+   },
+   "task/0": {
+    "candidates_from_kpt_patients": 26,
+    "candidates_from_new_task_test_patients": 31,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 7,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 2,
+    "k": 32,
+    "pool_size": 365
+   },
+   "task/1": {
+    "candidates_from_kpt_patients": 22,
+    "candidates_from_new_task_test_patients": 25,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 2,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 3,
+    "k": 32,
+    "pool_size": 474
+   },
+   "task/10": {
+    "candidates_from_kpt_patients": 25,
+    "candidates_from_new_task_test_patients": 28,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 4,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 4,
+    "k": 32,
+    "pool_size": 339
+   },
+   "task/11": {
+    "candidates_from_kpt_patients": 26,
+    "candidates_from_new_task_test_patients": 31,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 2,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 6,
+    "k": 32,
+    "pool_size": 368
+   },
+   "task/12": {
+    "candidates_from_kpt_patients": 27,
+    "candidates_from_new_task_test_patients": 23,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 4,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 4,
+    "k": 32,
+    "pool_size": 454
+   },
+   "task/13": {
+    "candidates_from_kpt_patients": 24,
+    "candidates_from_new_task_test_patients": 30,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 4,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 3,
+    "k": 32,
+    "pool_size": 325
+   },
+   "task/15": {
+    "candidates_from_kpt_patients": 23,
+    "candidates_from_new_task_test_patients": 25,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 0,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 4,
+    "k": 32,
+    "pool_size": 706
+   },
+   "task/17": {
+    "candidates_from_kpt_patients": 27,
+    "candidates_from_new_task_test_patients": 26,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 3,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 2,
+    "k": 32,
+    "pool_size": 469
+   },
+   "task/18": {
+    "candidates_from_kpt_patients": 24,
+    "candidates_from_new_task_test_patients": 27,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 3,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 8,
+    "k": 32,
+    "pool_size": 514
+   },
+   "task/2": {
+    "candidates_from_kpt_patients": 26,
+    "candidates_from_new_task_test_patients": 31,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 2,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 7,
+    "k": 32,
+    "pool_size": 256
+   },
+   "task/3": {
+    "candidates_from_kpt_patients": 24,
+    "candidates_from_new_task_test_patients": 31,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 5,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 7,
+    "k": 32,
+    "pool_size": 189
+   },
+   "task/4": {
+    "candidates_from_kpt_patients": 27,
+    "candidates_from_new_task_test_patients": 27,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 1,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 9,
+    "k": 32,
+    "pool_size": 315
+   },
+   "task/5": {
+    "candidates_from_kpt_patients": 26,
+    "candidates_from_new_task_test_patients": 32,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 6,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 8,
+    "k": 32,
+    "pool_size": 228
+   },
+   "task/6": {
+    "candidates_from_kpt_patients": 23,
+    "candidates_from_new_task_test_patients": 21,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 1,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 6,
+    "k": 32,
+    "pool_size": 656
+   },
+   "task/7": {
+    "candidates_from_kpt_patients": 28,
+    "candidates_from_new_task_test_patients": 31,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 4,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 3,
+    "k": 32,
+    "pool_size": 467
+   },
+   "task/9": {
+    "candidates_from_kpt_patients": 28,
+    "candidates_from_new_task_test_patients": 32,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 3,
+    "candidates_matched_to_episodes": 32,
+    "candidates_that_are_kpt_test_episodes": 7,
+    "k": 32,
+    "pool_size": 226
+   },
+   "task31/0": {
+    "candidates_from_kpt_patients": 22,
+    "candidates_from_new_task_test_patients": 28,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 6,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 1,
+    "k": 31,
+    "pool_size": 365
+   },
+   "task31/1": {
+    "candidates_from_kpt_patients": 27,
+    "candidates_from_new_task_test_patients": 26,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 4,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 2,
+    "k": 31,
+    "pool_size": 474
+   },
+   "task31/10": {
+    "candidates_from_kpt_patients": 25,
+    "candidates_from_new_task_test_patients": 27,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 2,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 7,
+    "k": 31,
+    "pool_size": 339
+   },
+   "task31/11": {
+    "candidates_from_kpt_patients": 23,
+    "candidates_from_new_task_test_patients": 26,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 1,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 3,
+    "k": 31,
+    "pool_size": 368
+   },
+   "task31/12": {
+    "candidates_from_kpt_patients": 25,
+    "candidates_from_new_task_test_patients": 26,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 1,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 3,
+    "k": 31,
+    "pool_size": 454
+   },
+   "task31/13": {
+    "candidates_from_kpt_patients": 25,
+    "candidates_from_new_task_test_patients": 25,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 3,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 2,
+    "k": 31,
+    "pool_size": 325
+   },
+   "task31/15": {
+    "candidates_from_kpt_patients": 23,
+    "candidates_from_new_task_test_patients": 23,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 1,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 6,
+    "k": 31,
+    "pool_size": 706
+   },
+   "task31/17": {
+    "candidates_from_kpt_patients": 22,
+    "candidates_from_new_task_test_patients": 26,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 1,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 3,
+    "k": 31,
+    "pool_size": 469
+   },
+   "task31/18": {
+    "candidates_from_kpt_patients": 23,
+    "candidates_from_new_task_test_patients": 26,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 0,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 9,
+    "k": 31,
+    "pool_size": 514
+   },
+   "task31/2": {
+    "candidates_from_kpt_patients": 28,
+    "candidates_from_new_task_test_patients": 31,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 0,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 10,
+    "k": 31,
+    "pool_size": 256
+   },
+   "task31/3": {
+    "candidates_from_kpt_patients": 25,
+    "candidates_from_new_task_test_patients": 30,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 2,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 6,
+    "k": 31,
+    "pool_size": 189
+   },
+   "task31/4": {
+    "candidates_from_kpt_patients": 24,
+    "candidates_from_new_task_test_patients": 28,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 0,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 4,
+    "k": 31,
+    "pool_size": 315
+   },
+   "task31/5": {
+    "candidates_from_kpt_patients": 27,
+    "candidates_from_new_task_test_patients": 31,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 8,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 5,
+    "k": 31,
+    "pool_size": 228
+   },
+   "task31/6": {
+    "candidates_from_kpt_patients": 24,
+    "candidates_from_new_task_test_patients": 21,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 2,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 6,
+    "k": 31,
+    "pool_size": 656
+   },
+   "task31/7": {
+    "candidates_from_kpt_patients": 26,
+    "candidates_from_new_task_test_patients": 29,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 2,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 9,
+    "k": 31,
+    "pool_size": 467
+   },
+   "task31/9": {
+    "candidates_from_kpt_patients": 23,
+    "candidates_from_new_task_test_patients": 31,
+    "candidates_from_non_train_pool": 0,
+    "candidates_from_validation_episodes": 3,
+    "candidates_matched_to_episodes": 31,
+    "candidates_that_are_kpt_test_episodes": 2,
+    "k": 31,
+    "pool_size": 226
+   }
+  }
+ },
+ "integrity": {
+  "min_regret": -6.661338147750939e-16,
+  "noise_pairs_checked": 13056,
+  "noise_term_max_spread_across_all_runs_policies_views": 1.5543122344752192e-15,
+  "oracle_bound_violations_below_minus_1e-9": 0,
+  "rollouts_checked": 408584
+ },
+ "published_comparison": {
+  "cells_both": 336,
+  "cells_only_published": 0,
+  "cells_only_recomputed": 0,
+  "max_abs_diff_expected_utility": 2.220446049250313e-16,
+  "max_abs_diff_fallback_rate": 9.709030454607692e-17,
+  "max_abs_diff_first_attempt_invalid_rate": 1.1102230246251565e-16,
+  "max_abs_diff_mean_input_tokens_first_call": 9.094947017729282e-13,
+  "max_abs_diff_n_rollouts": 0.0,
+  "max_abs_diff_realized_utility": 3.3306690738754696e-16,
+  "max_abs_diff_regret": 1.1102230246251565e-16
+ },
+ "recompute": {
+  "eval_v1_primary_llm": {
+   "discrepancies": {
+    "info_py311_naive_sum_elapsed_days_differs_by_ulp_rows": 135360
+   },
+   "first_and_repair_reasons": {
+    "llm_direct|language|first|budget_or_future_minimum": 71409,
+    "llm_direct|language|first|off_grid": 34928,
+    "llm_direct|language|first|valid": 102559,
+    "llm_direct|language|repair|off_grid": 10,
+    "llm_direct|language|repair|valid": 106327,
+    "llm_direct|vector|first|budget_or_future_minimum": 36725,
+    "llm_direct|vector|first|off_grid": 135579,
+    "llm_direct|vector|first|valid": 36592,
+    "llm_direct|vector|repair|valid": 172304,
+    "llm_pure_icl|language|first|budget_or_future_minimum": 62906,
+    "llm_pure_icl|language|first|off_grid": 23754,
+    "llm_pure_icl|language|first|valid": 122236,
+    "llm_pure_icl|language|repair|budget_or_future_minimum": 7,
+    "llm_pure_icl|language|repair|valid": 86653,
+    "llm_pure_icl|vector|first|budget_or_future_minimum": 23748,
+    "llm_pure_icl|vector|first|off_grid": 162338,
+    "llm_pure_icl|vector|first|valid": 22810,
+    "llm_pure_icl|vector|repair|off_grid": 19,
+    "llm_pure_icl|vector|repair|valid": 186067,
+    "llm_retrieval|language|first|budget_or_future_minimum": 32763,
+    "llm_retrieval|language|first|off_grid": 23035,
+    "llm_retrieval|language|first|valid": 153098,
+    "llm_retrieval|language|repair|budget_or_future_minimum": 18,
+    "llm_retrieval|language|repair|off_grid": 20,
+    "llm_retrieval|language|repair|valid": 55760,
+    "llm_retrieval|vector|first|budget_or_future_minimum": 40928,
+    "llm_retrieval|vector|first|off_grid": 11120,
+    "llm_retrieval|vector|first|valid": 156848,
+    "llm_retrieval|vector|repair|budget_or_future_minimum": 18,
+    "llm_retrieval|vector|repair|off_grid": 154,
+    "llm_retrieval|vector|repair|valid": 51876,
+    "llm_tool|language|first|budget_or_future_minimum": 110,
+    "llm_tool|language|first|off_grid": 26738,
+    "llm_tool|language|first|valid": 182048,
+    "llm_tool|language|repair|valid": 26848,
+    "llm_tool|vector|first|valid": 208896
+   },
+   "items": 104448,
+   "max_abs_diff": {
+    "outcome": 0.0,
+    "reward": 0.0
+   },
+   "oracle_subset_checked": 200,
+   "oracle_subset_max_abs_diff": 0.0,
+   "retrieval": {
+    "known_patient_task|cases": 384000,
+    "known_patient_task|queries": 96000,
+    "known_patient_task|queries_with_same_patient_other_episode": 0,
+    "known_patient_task|queries_with_self": 2457,
+    "known_patient_task|same_patient_other_episode_cases": 0,
+    "known_patient_task|self_cases": 2457,
+    "known_patient_task|unknown_case": 0,
+    "new_patient_new_task|cases": 141696,
+    "new_patient_new_task|queries": 35424,
+    "new_patient_new_task|queries_with_same_patient_other_episode": 0,
+    "new_patient_new_task|queries_with_self": 0,
+    "new_patient_new_task|same_patient_other_episode_cases": 0,
+    "new_patient_new_task|self_cases": 0,
+    "new_patient_new_task|unknown_case": 0,
+    "new_patient|cases": 657792,
+    "new_patient|queries": 164448,
+    "new_patient|queries_with_same_patient_other_episode": 0,
+    "new_patient|queries_with_self": 0,
+    "new_patient|same_patient_other_episode_cases": 0,
+    "new_patient|self_cases": 0,
+    "new_patient|unknown_case": 0,
+    "new_task|cases": 487680,
+    "new_task|queries": 121920,
+    "new_task|queries_with_same_patient_other_episode": 1530,
+    "new_task|queries_with_self": 0,
+    "new_task|same_patient_other_episode_cases": 1575,
+    "new_task|self_cases": 0,
+    "new_task|unknown_case": 0
+   },
+   "rows_checked": 1671168,
+   "run": "eval_v1_primary_llm",
+   "shards": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "eval_v1_primary_nonllm": {
+   "discrepancies": {
+    "info_py311_naive_sum_elapsed_days_differs_by_ulp_rows": 304560
+   },
+   "first_and_repair_reasons": {},
+   "items": 235008,
+   "max_abs_diff": {
+    "outcome": 0.0,
+    "reward": 0.0
+   },
+   "oracle_subset_checked": 200,
+   "oracle_subset_max_abs_diff": 0.0,
+   "parts": 3,
+   "policy_groups": [
+    [
+     "back_loaded",
+     "balanced_front",
+     "front_loaded"
+    ],
+    [
+     "last_outcome_heuristic",
+     "m1_mpc",
+     "minimum_dose"
+    ],
+    [
+     "privileged_oracle",
+     "random_feasible",
+     "uniform_budget"
+    ]
+   ],
+   "retrieval": {},
+   "rows_checked": 3760128,
+   "run": "eval_v1_primary_nonllm",
+   "shards": [
+    0
+   ]
+  },
+  "eval_v1_primary_rl": {
+   "discrepancies": {
+    "info_py311_naive_sum_elapsed_days_differs_by_ulp_rows": 33840
+   },
+   "first_and_repair_reasons": {},
+   "items": 26112,
+   "max_abs_diff": {
+    "outcome": 0.0,
+    "reward": 0.0
+   },
+   "oracle_subset_checked": 200,
+   "oracle_subset_max_abs_diff": 0.0,
+   "retrieval": {},
+   "rows_checked": 417792,
+   "run": "eval_v1_primary_rl",
+   "shards": [
+    0
+   ]
+  },
+  "eval_v2_abl_constrained": {
+   "discrepancies": {
+    "incomplete_item": 17936,
+    "info_py311_naive_sum_elapsed_days_differs_by_ulp_rows": 22304
+   },
+   "first_and_repair_reasons": {
+    "llm_direct|language|first|valid": 40040,
+    "llm_direct|vector|first|valid": 40040,
+    "llm_pure_icl|language|first|valid": 40040,
+    "llm_pure_icl|vector|first|valid": 40040,
+    "llm_retrieval|language|first|valid": 40040,
+    "llm_retrieval|vector|first|valid": 40040,
+    "llm_tool|language|first|valid": 40040,
+    "llm_tool|vector|first|valid": 40040
+   },
+   "items": 26136,
+   "max_abs_diff": {
+    "outcome": 0.0,
+    "reward": 0.0
+   },
+   "oracle_subset_checked": 200,
+   "oracle_subset_max_abs_diff": 0.0,
+   "retrieval": {
+    "known_patient_task|cases": 75056,
+    "known_patient_task|queries": 18764,
+    "known_patient_task|queries_with_same_patient_other_episode": 0,
+    "known_patient_task|queries_with_self": 462,
+    "known_patient_task|same_patient_other_episode_cases": 0,
+    "known_patient_task|self_cases": 462,
+    "known_patient_task|unknown_case": 0,
+    "new_patient_new_task|cases": 26984,
+    "new_patient_new_task|queries": 6746,
+    "new_patient_new_task|queries_with_same_patient_other_episode": 0,
+    "new_patient_new_task|queries_with_self": 0,
+    "new_patient_new_task|same_patient_other_episode_cases": 0,
+    "new_patient_new_task|self_cases": 0,
+    "new_patient_new_task|unknown_case": 0,
+    "new_patient|cases": 124072,
+    "new_patient|queries": 31018,
+    "new_patient|queries_with_same_patient_other_episode": 0,
+    "new_patient|queries_with_self": 0,
+    "new_patient|same_patient_other_episode_cases": 0,
+    "new_patient|self_cases": 0,
+    "new_patient|unknown_case": 0,
+    "new_task|cases": 94208,
+    "new_task|queries": 23552,
+    "new_task|queries_with_same_patient_other_episode": 363,
+    "new_task|queries_with_self": 0,
+    "new_task|same_patient_other_episode_cases": 371,
+    "new_task|self_cases": 0,
+    "new_task|unknown_case": 0
+   },
+   "rows_checked": 320320,
+   "run": "eval_v2_abl_constrained",
+   "shards": [
+    0,
+    1,
+    2
+   ]
+  },
+  "eval_v2_abl_repair_none": {
+   "discrepancies": {
+    "info_py311_naive_sum_elapsed_days_differs_by_ulp_rows": 45120
+   },
+   "first_and_repair_reasons": {
+    "llm_direct|language|first|budget_or_future_minimum": 16505,
+    "llm_direct|language|first|off_grid": 24120,
+    "llm_direct|language|first|valid": 29007,
+    "llm_direct|vector|first|budget_or_future_minimum": 711,
+    "llm_direct|vector|first|off_grid": 54109,
+    "llm_direct|vector|first|valid": 14812,
+    "llm_pure_icl|language|first|budget_or_future_minimum": 16803,
+    "llm_pure_icl|language|first|off_grid": 22160,
+    "llm_pure_icl|language|first|valid": 30669,
+    "llm_pure_icl|vector|first|budget_or_future_minimum": 267,
+    "llm_pure_icl|vector|first|off_grid": 58521,
+    "llm_pure_icl|vector|first|valid": 10844,
+    "llm_retrieval|language|first|budget_or_future_minimum": 10487,
+    "llm_retrieval|language|first|off_grid": 9078,
+    "llm_retrieval|language|first|valid": 50067,
+    "llm_retrieval|vector|first|budget_or_future_minimum": 10373,
+    "llm_retrieval|vector|first|off_grid": 3487,
+    "llm_retrieval|vector|first|valid": 55772,
+    "llm_tool|language|first|budget_or_future_minimum": 27,
+    "llm_tool|language|first|off_grid": 5462,
+    "llm_tool|language|first|valid": 64143,
+    "llm_tool|vector|first|valid": 69632
+   },
+   "items": 34816,
+   "max_abs_diff": {
+    "outcome": 0.0,
+    "reward": 0.0
+   },
+   "oracle_subset_checked": 200,
+   "oracle_subset_max_abs_diff": 0.0,
+   "retrieval": {
+    "known_patient_task|cases": 128000,
+    "known_patient_task|queries": 32000,
+    "known_patient_task|queries_with_same_patient_other_episode": 0,
+    "known_patient_task|queries_with_self": 846,
+    "known_patient_task|same_patient_other_episode_cases": 0,
+    "known_patient_task|self_cases": 846,
+    "known_patient_task|unknown_case": 0,
+    "new_patient_new_task|cases": 47232,
+    "new_patient_new_task|queries": 11808,
+    "new_patient_new_task|queries_with_same_patient_other_episode": 0,
+    "new_patient_new_task|queries_with_self": 0,
+    "new_patient_new_task|same_patient_other_episode_cases": 0,
+    "new_patient_new_task|self_cases": 0,
+    "new_patient_new_task|unknown_case": 0,
+    "new_patient|cases": 219264,
+    "new_patient|queries": 54816,
+    "new_patient|queries_with_same_patient_other_episode": 0,
+    "new_patient|queries_with_self": 0,
+    "new_patient|same_patient_other_episode_cases": 0,
+    "new_patient|self_cases": 0,
+    "new_patient|unknown_case": 0,
+    "new_task|cases": 162560,
+    "new_task|queries": 40640,
+    "new_task|queries_with_same_patient_other_episode": 557,
+    "new_task|queries_with_self": 0,
+    "new_task|same_patient_other_episode_cases": 569,
+    "new_task|self_cases": 0,
+    "new_task|unknown_case": 0
+   },
+   "rows_checked": 557056,
+   "run": "eval_v2_abl_repair_none",
+   "shards": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ }
+}

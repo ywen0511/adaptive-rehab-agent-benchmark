@@ -1,0 +1,26 @@
+{
+ "coverage": {
+  "backend_stops": [],
+  "dev_attempts": 8,
+  "missing_total": 0,
+  "planned_first_attempts": 512,
+  "repeat_attempts": 8,
+  "repeat_identical_raw_rate": 1.0,
+  "required_repairs_missing": 0,
+  "saved_first_attempts": 512,
+  "total_attempts": 528,
+  "total_input_tokens": 2192443,
+  "total_output_tokens": 9942,
+  "uncertain_dispatches": []
+ },
+ "files": {
+  "interface_summary_Qwen--Qwen3-8B.csv": "8ad477878a7035ab63b2301828fc5c59a79e15a059e8637c45c324d0e343d21f",
+  "paired_contrasts_Qwen--Qwen3-8B.csv": "7200cf1898030645ea55f5cb7c7f50c848a7882cb02150aefda8f564ad2ac8d2",
+  "scored_records_Qwen--Qwen3-8B.restricted.csv": "57ddfbe03d8b02f915d3ea0619585f7f7f4f9090a8be8e563ecec4638ba5db26"
+ },
+ "journal_sha256": "cdb65272bad6a03e8404225fe58af4bdfb7da917e86cc2201f6b8e821a456350",
+ "model_id": "Qwen/Qwen3-8B",
+ "replay_passed": true,
+ "status": "passed",
+ "utc": "2026-09-15T02:02:37Z"
+}

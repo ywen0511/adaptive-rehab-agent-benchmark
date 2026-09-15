@@ -1,0 +1,233 @@
+{
+ "cpu": {
+  "allowance_seconds": 14400,
+  "commands": [
+   {
+    "actual_seconds": 77.9,
+    "id": "0000_recompute_constrained",
+    "label": "recompute_constrained",
+    "peak_rss_mib": 387.5,
+    "reserved_seconds": 900,
+    "returncode": 0,
+    "start_utc": "2026-09-14T22:33:05Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 81.0,
+    "id": "0002_recompute_constrained_v2",
+    "label": "recompute_constrained_v2",
+    "peak_rss_mib": 387.8,
+    "reserved_seconds": 900,
+    "returncode": 0,
+    "start_utc": "2026-09-14T22:35:48Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 1.6,
+    "id": "0004_reconcile",
+    "label": "reconcile",
+    "peak_rss_mib": 34.4,
+    "reserved_seconds": 600,
+    "returncode": 0,
+    "start_utc": "2026-09-14T22:37:27Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 463.0,
+    "id": "0006_recompute_eval_v1_primary_llm",
+    "label": "recompute_eval_v1_primary_llm",
+    "peak_rss_mib": 873.5,
+    "reserved_seconds": 1800,
+    "returncode": 0,
+    "start_utc": "2026-09-14T22:37:29Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 135.1,
+    "id": "0008_recompute_eval_v2_abl_repair_none",
+    "label": "recompute_eval_v2_abl_repair_none",
+    "peak_rss_mib": 425.0,
+    "reserved_seconds": 1800,
+    "returncode": 0,
+    "start_utc": "2026-09-14T22:45:15Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 59.3,
+    "id": "0010_recompute_eval_v1_primary_rl",
+    "label": "recompute_eval_v1_primary_rl",
+    "peak_rss_mib": 388.1,
+    "reserved_seconds": 1800,
+    "returncode": 0,
+    "start_utc": "2026-09-14T22:47:30Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 631.5,
+    "id": "0012_recompute_eval_v1_primary_nonllm",
+    "label": "recompute_eval_v1_primary_nonllm",
+    "peak_rss_mib": 733.2,
+    "reserved_seconds": 1800,
+    "returncode": 0,
+    "start_utc": "2026-09-14T22:48:29Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 73.9,
+    "id": "0014_inventory",
+    "label": "inventory",
+    "peak_rss_mib": 101.2,
+    "reserved_seconds": 1800,
+    "returncode": 0,
+    "start_utc": "2026-09-14T22:59:04Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 9.8,
+    "id": "0016_audit_summary",
+    "label": "audit_summary",
+    "peak_rss_mib": 560.7,
+    "reserved_seconds": 1200,
+    "returncode": 1,
+    "start_utc": "2026-09-14T23:00:19Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 7.6,
+    "id": "0018_tests",
+    "label": "tests",
+    "peak_rss_mib": 140.2,
+    "reserved_seconds": 900,
+    "returncode": 0,
+    "start_utc": "2026-09-14T23:00:29Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 11.9,
+    "id": "0020_audit_summary_v2",
+    "label": "audit_summary_v2",
+    "peak_rss_mib": 667.8,
+    "reserved_seconds": 1200,
+    "returncode": 0,
+    "start_utc": "2026-09-14T23:00:57Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 1.1,
+    "id": "0022_cpu_feedback",
+    "label": "cpu_feedback",
+    "peak_rss_mib": 120.9,
+    "reserved_seconds": 1800,
+    "returncode": 1,
+    "start_utc": "2026-09-14T23:01:29Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 0.6,
+    "id": "0024_cpu_feedback_replay",
+    "label": "cpu_feedback_replay",
+    "peak_rss_mib": 23.1,
+    "reserved_seconds": 1800,
+    "returncode": 1,
+    "start_utc": "2026-09-14T23:01:30Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 28.7,
+    "id": "0026_cpu_feedback",
+    "label": "cpu_feedback",
+    "peak_rss_mib": 179.9,
+    "reserved_seconds": 1800,
+    "returncode": 0,
+    "start_utc": "2026-09-14T23:02:38Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 28.7,
+    "id": "0028_cpu_feedback_replay",
+    "label": "cpu_feedback_replay",
+    "peak_rss_mib": 173.9,
+    "reserved_seconds": 1800,
+    "returncode": 0,
+    "start_utc": "2026-09-14T23:03:07Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 0.5,
+    "id": "0030_posterior_sanity",
+    "label": "posterior_sanity",
+    "peak_rss_mib": 20.5,
+    "reserved_seconds": 300,
+    "returncode": 0,
+    "start_utc": "2026-09-14T23:04:04Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 1.1,
+    "id": "0032_report_tables",
+    "label": "report_tables",
+    "peak_rss_mib": 224.6,
+    "reserved_seconds": 600,
+    "returncode": 0,
+    "start_utc": "2026-09-14T23:04:24Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 7.1,
+    "id": "0034_final_tests",
+    "label": "final_tests",
+    "peak_rss_mib": 140.2,
+    "reserved_seconds": 900,
+    "returncode": 0,
+    "start_utc": "2026-09-14T23:07:04Z",
+    "status": "completed"
+   },
+   {
+    "actual_seconds": 0.5,
+    "id": "0036_source_snapshot",
+    "label": "source_snapshot",
+    "peak_rss_mib": 18.2,
+    "reserved_seconds": 300,
+    "returncode": 0,
+    "start_utc": "2026-09-14T23:07:20Z",
+    "status": "completed"
+   }
+  ],
+  "cumulative_actual_seconds": 1620.9,
+  "host": "dcwipphhgc211 (GM Warren login host), one process at a time, single numerical thread",
+  "max_command_seconds": 631.5,
+  "nonzero_exit_commands": [
+   "0016_audit_summary",
+   "0022_cpu_feedback",
+   "0024_cpu_feedback_replay"
+  ],
+  "peak_process_tree_rss_mib": 873.5,
+  "per_command_limit_seconds": 1800,
+  "rss_limit_mib": 2048,
+  "supervised_commands": 19,
+  "unsupervised_small_inspection_commands": "ls/cat/diff/json-head inspections over ssh, not counted as experiments"
+ },
+ "deadline_utc": "2026-09-15T04:11:03Z",
+ "elapsed_hours_since_start": 19.01,
+ "generated_utc": "2026-09-14T23:11:37Z",
+ "gpu": {
+  "allocated_gpu_hours": 0.0,
+  "lsf_jobs_submitted": 0,
+  "nodes_used": []
+ },
+ "live_model": {
+  "actual_input_tokens": 0,
+  "actual_output_tokens": 0,
+  "attempts": 0,
+  "reserved_tokens": 0
+ },
+ "monetary": {
+  "basis": "no cloud/API/purchase/upload; CPU on existing GM login host; operator zero-incremental-charge confirmation for GM LSF A100 allocation recorded in LEDGER.jsonl (not used)",
+  "incremental_charges_usd": 0
+ },
+ "run_id": "followup24_v1_20260914T041103Z",
+ "storage": {
+  "report_bytes": 287028,
+  "restricted_bundle_bytes": 16281612
+ }
+}

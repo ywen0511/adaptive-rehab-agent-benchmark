@@ -1,0 +1,9 @@
+policy_id,representation,contrast,mean,ci95_lo,ci95_hi,n_patients,n_episodes,noise_term_max_abs_diff
+llm_direct,language,no_repair_minus_feasible_list_repair_regret,-0.015691097870943537,-0.016323580333082916,-0.015090422032426385,990,4352,1.1102230246251565e-15
+llm_direct,vector,no_repair_minus_feasible_list_repair_regret,-0.020795823662635948,-0.021605158328266025,-0.020017355497202145,990,4352,6.661338147750939e-16
+llm_pure_icl,language,no_repair_minus_feasible_list_repair_regret,-0.015497097937093363,-0.016190871429272436,-0.014782883945484021,990,4352,1.1102230246251565e-15
+llm_pure_icl,vector,no_repair_minus_feasible_list_repair_regret,-0.01666860741817802,-0.017355228273919884,-0.015912216480856015,990,4352,1.1102230246251565e-15
+llm_retrieval,language,no_repair_minus_feasible_list_repair_regret,-0.00017613560090500735,-0.0003001184662077176,-4.8094478699254976e-05,990,4352,8.881784197001252e-16
+llm_retrieval,vector,no_repair_minus_feasible_list_repair_regret,-0.004571353167360926,-0.004892709867751104,-0.004277716153789662,990,4352,6.661338147750939e-16
+llm_tool,language,no_repair_minus_feasible_list_repair_regret,-0.0036170281845000402,-0.0038001690990199294,-0.0034369015094788615,990,4352,8.881784197001252e-16
+llm_tool,vector,no_repair_minus_feasible_list_repair_regret,0.0,0.0,0.0,990,4352,0.0

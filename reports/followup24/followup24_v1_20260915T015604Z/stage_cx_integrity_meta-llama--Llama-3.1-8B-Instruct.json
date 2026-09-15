@@ -1,0 +1,19 @@
+{
+ "coverage": {
+  "backend_stops": [],
+  "missing": [],
+  "planned_first_attempts": 256,
+  "repair_attempts": 392,
+  "saved_first_attempts": 256,
+  "total_attempts": 648,
+  "total_input_tokens": 1528265,
+  "total_output_tokens": 6923,
+  "uncertain_dispatches": []
+ },
+ "journal_sha256": "b87ee4546e2441f8e58c44ba694f5e4532999f04b6d0183f9b94a30c23a41d51",
+ "label": "exploratory_amendment_01",
+ "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+ "replay_passed": true,
+ "status": "passed",
+ "utc": "2026-09-15T04:18:32Z"
+}

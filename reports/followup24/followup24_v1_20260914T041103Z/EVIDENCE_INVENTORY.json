@@ -1,0 +1,409 @@
+{
+ "additional_artifacts": [
+  {
+   "artifact": "uploaded study_code agents.py/runner.py/llm_vllm.py as main-run provenance",
+   "classification": "mismatch_explained",
+   "detail": "uploaded files equal the v2 ablation job snapshots; main-run versions recovered from GM jobs/ snapshots"
+  },
+  {
+   "artifact": "model weights (Qwen3-8B) SHA-256 manifest",
+   "classification": "present_not_rehashed_this_run",
+   "detail": "manifest hash recorded in run manifests; weights were not re-read in this CPU-only follow-up"
+  },
+  {
+   "artifact": "v1 LLM repair conversations",
+   "classification": "partially_available",
+   "detail": "raw repair replies and token counts saved; full repair request text is reconstructible from the saved first request, saved raw first reply and the recorded repair template, but was not saved verbatim"
+  },
+  {
+   "artifact": "adaptive-rehab-runs@01850577 GM GPU results",
+   "classification": "unavailable_by_design",
+   "detail": "the HF runs dataset does not contain GM GPU results; nothing from this study was uploaded"
+  }
+ ],
+ "remote_revision": null,
+ "run_id": "followup24_v1_20260914T041103Z",
+ "runs": [
+  {
+   "bytes": 345503,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present": 3,
+    "verified_parse": 5
+   },
+   "files": 8,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260912T215318Z_pilot_live_0f5ea4"
+  },
+  {
+   "bytes": 345761,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present": 3,
+    "verified_parse": 6
+   },
+   "files": 9,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260912T220134Z_pilot_live_f2d832"
+  },
+  {
+   "bytes": 9583970,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present": 1,
+    "verified_parse": 4
+   },
+   "files": 5,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260912T221315Z_atlas_build_1f070f"
+  },
+  {
+   "bytes": 345804,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present": 3,
+    "verified_parse": 6
+   },
+   "files": 9,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260912T221507Z_pilot_live_0b04ae"
+  },
+  {
+   "bytes": 5779176,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "verified_parse": 5
+   },
+   "files": 5,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260912T221902Z_context_build_754be6"
+  },
+  {
+   "bytes": 5780678,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "verified_parse": 5
+   },
+   "files": 5,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260912T222236Z_context_build_0be287"
+  },
+  {
+   "bytes": 25626,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present": 3,
+    "verified_parse": 4
+   },
+   "files": 7,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260912T222506Z_predictive_classical_8e86c7"
+  },
+  {
+   "bytes": 9583952,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present": 3,
+    "verified_parse": 7
+   },
+   "files": 10,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260912T222916Z_pilot_live_fab11e"
+  },
+  {
+   "bytes": 3628932,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present_hash_only_not_deserialized": 10,
+    "verified_parse": 4
+   },
+   "files": 14,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260912T224116Z_rl_dqn_a488d5"
+  },
+  {
+   "bytes": 8007521,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present_hash_only_not_deserialized": 22,
+    "verified_parse": 4
+   },
+   "files": 26,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260912T224116Z_rl_ppo_be1363"
+  },
+  {
+   "bytes": 15009,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present": 3,
+    "verified_parse": 4
+   },
+   "files": 7,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260912T224905Z_predictive_classical_918164"
+  },
+  {
+   "bytes": 29255034,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present": 6,
+    "verified_parse": 3
+   },
+   "files": 9,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260912T232020Z_analysis_dc11c7"
+  },
+  {
+   "bytes": 9998343,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present": 6,
+    "verified_parse": 3
+   },
+   "files": 9,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "20260913T145551Z_analysis_58f05f"
+  },
+  {
+   "bytes": 563268305,
+   "classification": "verified",
+   "complete_rollouts": 104448,
+   "discrepancies_excluding_info": {},
+   "expected_rollouts": 104448,
+   "file_status_counts": {
+    "present": 4,
+    "verified_parse": 140
+   },
+   "files": 144,
+   "incomplete_rollouts": 0,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "manifest_status_by_shard": {
+    "0": "complete_local_unpublished",
+    "1": "complete_local_unpublished",
+    "2": "complete_local_unpublished",
+    "3": "complete_local_unpublished"
+   },
+   "missing_shards": [],
+   "not_attempted_rollouts": 0,
+   "recomputed_step_rows": 1671168,
+   "run": "eval_v1_primary_llm",
+   "shards_present": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "bytes": 224856411,
+   "classification": "verified",
+   "complete_rollouts": 235008,
+   "discrepancies_excluding_info": {},
+   "expected_rollouts": 235008,
+   "file_status_counts": {
+    "verified_parse": 18
+   },
+   "files": 18,
+   "incomplete_rollouts": 0,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "manifest_status_by_shard": {
+    "0": "complete_local_unpublished"
+   },
+   "missing_shards": [],
+   "not_attempted_rollouts": 0,
+   "recomputed_step_rows": 3760128,
+   "run": "eval_v1_primary_nonllm",
+   "shards_present": [
+    0
+   ]
+  },
+  {
+   "bytes": 19798104,
+   "classification": "verified",
+   "complete_rollouts": 26112,
+   "discrepancies_excluding_info": {},
+   "expected_rollouts": 26112,
+   "file_status_counts": {
+    "verified_parse": 18
+   },
+   "files": 18,
+   "incomplete_rollouts": 0,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "manifest_status_by_shard": {
+    "0": "complete_local_unpublished"
+   },
+   "missing_shards": [],
+   "not_attempted_rollouts": 0,
+   "recomputed_step_rows": 417792,
+   "run": "eval_v1_primary_rl",
+   "shards_present": [
+    0
+   ]
+  },
+  {
+   "bytes": 206906525,
+   "classification": "present_hash_and_gzip_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "verified_parse": 19
+   },
+   "files": 19,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "eval_v1_sens_budget_0_6"
+  },
+  {
+   "bytes": 220864044,
+   "classification": "present_hash_and_gzip_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "verified_parse": 19
+   },
+   "files": 19,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "eval_v1_sens_budget_1_4"
+  },
+  {
+   "bytes": 198755937,
+   "classification": "present_hash_and_gzip_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "verified_parse": 19
+   },
+   "files": 19,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "eval_v1_sens_grid_coarse"
+  },
+  {
+   "bytes": 200332399,
+   "classification": "present_hash_and_gzip_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "verified_parse": 19
+   },
+   "files": 19,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "eval_v1_sens_grid_fine"
+  },
+  {
+   "bytes": 395483774,
+   "classification": "present_hash_and_gzip_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "verified_parse": 35
+   },
+   "files": 35,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "eval_v1_sens_horizon_32"
+  },
+  {
+   "bytes": 214893911,
+   "classification": "present_hash_and_gzip_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "verified_parse": 19
+   },
+   "files": 19,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "eval_v1_sens_no_direct_effect"
+  },
+  {
+   "bytes": 199925454,
+   "classification": "present_hash_and_gzip_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "verified_parse": 19
+   },
+   "files": 19,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "eval_v1_sens_population_only"
+  },
+  {
+   "bytes": 80916677,
+   "classification": "present_hash_and_gzip_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present": 4,
+    "verified_parse": 37
+   },
+   "files": 41,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "eval_v1_stationary_llm"
+  },
+  {
+   "bytes": 231675075,
+   "classification": "present_hash_and_gzip_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "verified_parse": 19
+   },
+   "files": 19,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "eval_v1_stationary_nonllm"
+  },
+  {
+   "bytes": 123466262,
+   "classification": "verified_partial",
+   "complete_rollouts": 8200,
+   "discrepancies_excluding_info": {
+    "incomplete_item": 17936
+   },
+   "expected_rollouts": 34816,
+   "file_status_counts": {
+    "present": 3,
+    "verified_parse": 86
+   },
+   "files": 89,
+   "incomplete_rollouts": 17936,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "manifest_status_by_shard": {
+    "0": "complete_local_unpublished",
+    "1": "failed",
+    "2": "failed",
+    "3": "running"
+   },
+   "missing_shards": [],
+   "not_attempted_rollouts": 8680,
+   "recomputed_step_rows": 320320,
+   "run": "eval_v2_abl_constrained",
+   "shards_present": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "bytes": 209645932,
+   "classification": "verified",
+   "complete_rollouts": 34816,
+   "discrepancies_excluding_info": {},
+   "expected_rollouts": 34816,
+   "file_status_counts": {
+    "present": 4,
+    "verified_parse": 140
+   },
+   "files": 144,
+   "incomplete_rollouts": 0,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "manifest_status_by_shard": {
+    "0": "complete_local_unpublished",
+    "1": "complete_local_unpublished",
+    "2": "complete_local_unpublished",
+    "3": "complete_local_unpublished"
+   },
+   "missing_shards": [],
+   "not_attempted_rollouts": 0,
+   "recomputed_step_rows": 557056,
+   "run": "eval_v2_abl_repair_none",
+   "shards_present": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "bytes": 996,
+   "classification": "present_hash_verified_not_semantically_recomputed",
+   "file_status_counts": {
+    "present": 1
+   },
+   "files": 1,
+   "inventory_sha256_listing": "outputs/runs/<run_id>/audit/inventory_files.json",
+   "run": "rl_selection_v1.json"
+  }
+ ],
+ "study_root": "operator-supplied GM filer path (restricted)"
+}
