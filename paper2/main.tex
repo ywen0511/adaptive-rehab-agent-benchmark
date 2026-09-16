@@ -82,12 +82,6 @@ score at all (\S\ref{sec:results}).
 \section{Related work}
 \label{sec:related}
 
-\paragraph{Harness effects.} Recent work shows that agent scaffolds matter as much as models for coding and tool
-benchmarks \citep{harnessbench2026,discloseharness2026}, and that fixed scaffolds can own execution-critical
-decisions while scorers grade output shape rather than ground truth \citep{doublemeasurement2026}. These papers
-compare whole harnesses on end-task success. We isolate one mechanism---invalid-action substitution inside a
-sequential episode---and identify its contribution exactly rather than comparing bundles.
-
 \paragraph{What deployed harnesses actually do.} We read the invalid-action path in the source of
 \SurveyN{} widely used agent harnesses (Table~\ref{tab:survey}). Every one of them resolves an unparseable or
 inadmissible output into \emph{some} executed behaviour: \SurveyNoop{} execute a no-op, others substitute a
@@ -104,6 +98,12 @@ consequences are decided entirely by the harness. AgentBoard \citep{ma2024agentb
 as a first-class column: GPT-4 reaches $80.3\%$ on BabyAI, Claude~2 $61.6\%$ and Gemini~1.5~Flash $62.9\%$, so
 roughly one action in five to two in five is chosen by the harness even for frontier models. Our contribution is
 to show what that fraction does to the reported number.
+
+\paragraph{Harness effects.} A line of recent work argues that agent scaffolds matter as much as the models they
+wrap, and that comparisons which hold the model fixed while varying the harness can move end-task success
+substantially \citep{harnessbench2026,discloseharness2026,doublemeasurement2026}. That work compares whole
+harnesses against one another on end-task success. We isolate a single mechanism inside the episode---what is
+executed when the model's output cannot be---and identify its contribution exactly rather than comparing bundles.
 
 \paragraph{The two harnesses that do report a floor.} Both find it competitive with the models. GLAM
 \citep{carta2023grounding} includes a Random column: zero-shot Flan-T5 scores $0.11\pm0.03$ against a random floor
@@ -219,6 +219,13 @@ contrasts are exact.
 
 \section{Results}
 \label{sec:results}
+
+\paragraph{What the benchmark reports is mostly the harness.} Table~\ref{tab:closed_main} gives the headline
+number a benchmark would publish for each backbone, alongside the two quantities that make it interpretable: the
+share of steps the model itself chose, and the regret of those choices alone. In the no-list interface the valid
+rate runs from $0.0\%$ to $89.8\%$, so for most of these models the majority of executed actions are the harness's.
+Phi-4 is the limiting case: not one of its outputs parses, its measured regret of $\PhieNoListMeas$ is the default
+policy's score in full, and it has no model-attributable score at all.
 
 \input{tables/closed_loop_main}
 

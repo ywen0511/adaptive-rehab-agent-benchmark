@@ -178,7 +178,7 @@ def build(report: Path, out: Path):
         sv = rows(survey)
         yes = {"yes": "yes", "no": "--", "not applicable": "n/a", "unverified": "?",
                "computed but unpublished": "internal", "aggregated but unpublished": "internal"}
-        sbody = [[r["harness"].replace("&", "\\&"), r["fallback_class"],
+        sbody = [[r["harness"].replace("&", "\\&") + "~\\citep{" + r["citation"] + "}", r["fallback_class"],
                   yes.get(r["reports_invalid_rate"], r["reports_invalid_rate"]),
                   yes.get(r["reports_no_model_floor"], r["reports_no_model_floor"]),
                   r["verified"].replace("SOURCE+PAPER", "src+paper").replace("SOURCE (flag only)", "src (partial)")
@@ -198,7 +198,12 @@ def build(report: Path, out: Path):
                        "SurveyNoop": str(n_noop),
                        "SurveyNoFloor": str(len(sv) - n_floor)})
         txt += ["Table 0: harness survey (what happens on an invalid action)"] + \
-               ["  %-32s %-24s v=%-9s floor=%-9s [%s]" % tuple(r) for r in sbody] + \
+               ["  %-32s %-24s v=%-9s floor=%-9s [%s]" % tuple([r["harness"], r["fallback_class"],
+                                                               yes.get(r["reports_invalid_rate"],
+                                                                       r["reports_invalid_rate"]),
+                                                               yes.get(r["reports_no_model_floor"],
+                                                                       r["reports_no_model_floor"]),
+                                                               r["verified"]]) for r in sv] + \
                ["", "  %d harnesses surveyed; %d report an invalid-action rate; %d report a no-model floor; "
                 "%d execute a no-op." % (len(sv), n_inv, n_floor, n_noop), ""]
 

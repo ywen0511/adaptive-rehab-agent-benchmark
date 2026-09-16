@@ -6,6 +6,7 @@ import csv
 import hashlib
 import math
 import re
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -153,3 +154,49 @@ def test_nan_safe_float_formatting():
     assert fnum(math.nan) == "--"
     assert fnum(None) == "--"
     assert fnum("not a number") == "--"
+
+
+# --------------------------------------------------------------------------- paper integrity
+
+PAPER = Path(__file__).resolve().parents[2] / "paper2"
+REPORTS = Path(__file__).resolve().parents[2] / "reports" / "harness_attr"
+
+
+def _bib_keys():
+    return set(re.findall(r"^@\w+\{([^,]+),", (PAPER / "refs.bib").read_text(), re.M))
+
+
+@pytest.mark.skipif(not (PAPER / "refs.bib").exists(), reason="paper not built here")
+def test_every_cited_key_is_defined():
+    """A missing bib entry renders as [?] in the PDF and is easy to miss; fail the build instead."""
+    text = (PAPER / "main.tex").read_text()
+    cited = set()
+    for group in re.findall(r"\\cite[a-z]*\{([^}]*)\}", text):
+        cited.update(k.strip() for k in group.split(","))
+    for table in (PAPER / "tables").glob("*.tex"):
+        for group in re.findall(r"\\cite[a-z]*\{([^}]*)\}", table.read_text()):
+            cited.update(k.strip() for k in group.split(","))
+    assert cited, "no citations found"
+    assert cited <= _bib_keys(), f"cited but undefined: {sorted(cited - _bib_keys())}"
+
+
+@pytest.mark.skipif(not (PAPER / "refs.bib").exists(), reason="paper not built here")
+def test_no_placeholder_authors_in_bibliography():
+    """An 'Anonymous' author is a placeholder from drafting, not a real citation."""
+    bad = [line.strip() for line in (PAPER / "refs.bib").read_text().splitlines()
+           if "author" in line.lower() and "anonymous" in line.lower()]
+    assert not bad, f"placeholder authors remain: {bad}"
+
+
+@pytest.mark.skipif(not REPORTS.exists(), reason="reports not present here")
+def test_survey_citations_resolve():
+    """Every harness row in the survey must point at a bibliography entry."""
+    surveys = list(REPORTS.glob("*/harness_survey.csv"))
+    if not surveys:
+        pytest.skip("no survey recorded")
+    keys = _bib_keys()
+    with open(surveys[0]) as f:
+        rows = list(csv.DictReader(f))
+    assert rows
+    missing = sorted({r["citation"] for r in rows} - keys)
+    assert not missing, f"survey rows cite undefined keys: {missing}"
