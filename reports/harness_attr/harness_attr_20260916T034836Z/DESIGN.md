@@ -171,3 +171,36 @@ attributable ranking should not.
   Environment, which is not installed on this cluster, so all episodes errored and produced no data. We did not
   install it, because the shared `balrog` environment was in use by running jobs. The public-benchmark arm is
   therefore BabyAI only; this is stated as a limitation.
+
+### A7. Correction (2026-09-16): the expert default corrupted BabyAI's success verifier
+
+**What was wrong.** The first implementation of the `expert` default constructed `BabyAIBot` on the *live*
+environment and kept it synchronised by hooking `EnvWrapper.step`. `BabyAIBot._process_instr` stores references to
+the environment's own `ObjDesc` instances, and the bot's planning calls `ObjDesc.find_matching_objs(env,
+use_location=True)` on them. On the live environment that re-matches the instruction's target object set against
+the agent's *current* position, permanently altering the state the environment's own verifier uses to decide
+success. The harness then reported success for trajectories that had not achieved the mission, and the null-agent
+floor under the expert default read as a perfect 1.000.
+
+**How it was caught.** Llama-3.1-8B measured 0.400 under the benchmark default and 0.340 under the expert default
+while both runs recorded *zero* substitutions. With no substitutions the two runs execute identical actions and
+must be identical. Three replicate runs of one unchanged condition were bit-identical (0 of 50 episodes differed),
+which excluded server or batching nondeterminism and isolated the patch. Comparing trajectories showed the two runs
+diverging at step 1 from an identical step 0.
+
+**The fix.** `_expert_action` now deep-copies `env.unwrapped`, builds the bot on the copy, and reads one suggested
+action from it. Nothing the bot touches is shared with the live environment, and the bot is only invoked when a
+substitution is actually required, so enabling the policy cannot perturb a run in which it never fires. The
+`EnvWrapper.step` hook and the cross-step synchronisation it existed to support were removed. Because the bot is
+rebuilt from the current state, it is memoryless; it is given the visibility map it would already have
+(`vis_mask[:] = True`) so that it does not re-explore.
+
+**Effect on results.** The corrected null-agent floor under the expert default is **0.60**, not 1.00: the bot
+solves `goto`, `open` and `pickup` in full and scores 0 on `pick_up_seq_go_to` and `putnext`, which need progress
+carried across steps. The qualitative claim is unchanged and now rests on a credible number --- 0.60 still exceeds
+the best score achieved by any of the nine backbones on this benchmark (0.40). Because our expert default holds no
+plan across steps, 0.60 is a *lower* bound on what a stateful expert fallback would score.
+
+All expert-policy runs made before the fix are in `balrog_superseded/` and are not used in the paper. Runs under
+the `benchmark`, `random_valid` and `sticky` defaults never invoked this code path and are unaffected, as is all
+of E1.

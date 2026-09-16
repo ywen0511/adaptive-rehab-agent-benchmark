@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering
+\small
+\caption{What deployed agent harnesses do with an unparseable or invalid action, read from their source. \emph{Reports $v$} is whether the benchmark publishes an invalid-action rate; \emph{floor} is whether it publishes the score of its fallback alone, with no model. \emph{internal} means the quantity is computed in code but not reported in the paper.}
+\label{tab:survey}
+\begin{tabular}{lrrrr}
+\toprule
+Harness & On invalid action & Reports $v$ & Floor & Verified \\
+\midrule
+BALROG & substitute & -- & -- & src \\
+ALFWorld (TextWorld engine) & no-op & -- & -- & src \\
+ALFWorld (THOR embodied) & no-op & -- & -- & src \\
+ReAct ALFWorld loop & no-op & -- & -- & src \\
+AgentBench v0.2 & substitute / terminate & yes & -- & src \\
+AgentBoard & no-op & yes & -- & src \\
+AgentGym & no-op & ? & ? & src (partial) \\
+WebArena & no-op & -- & -- & src \\
+VisualWebArena & no-op & -- & -- & src \\
+BrowserGym core & no-op & -- & -- & src \\
+AgentLab GenericAgent & re-prompt / truncate & internal & -- & src \\
+MiniWoB++ (Farama) & cannot occur & n/a & n/a & src \\
+SWE-agent & re-prompt / autosubmit & yes & -- & src+paper \\
+SWE-bench harness & score as unresolved & yes & internal & src+paper \\
+tau-bench & no-op & -- & -- & src \\
+tau2-bench & no-op / terminate & internal & -- & src \\
+OSWorld & no-op & -- & -- & src \\
+SmartPlay (Crafter and MineDojo) & substitute & -- & -- & src \\
+NetPlay & re-prompt & -- & yes & src+paper \\
+GLAM / BabyAI-Text & cannot occur & n/a & yes & src+paper \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\\ \footnotesize Every row was read in the repository at a pinned commit; see \texttt{harness\_survey.csv} for file, function and commit.
+\end{table}

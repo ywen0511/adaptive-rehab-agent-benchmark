@@ -157,19 +157,50 @@ def build(report: Path, out: Path):
                 cells.append(fnum(v))
             else:
                 cells.append("--")
-        cells.append(fnum(max(vals) / min(vals), 1) + "$\\times$" if len(vals) == len(defaults) and min(vals) > 0
-                     else "--")
+        cells.append(fnum(max(vals) / min(vals), 1) if len(vals) == len(defaults) and min(vals) > 0 else "--")
         dbody.append(cells)
     tex_table(tables / "default_swap.tex",
               "One model, four harness defaults. Model, prompts, patients, seeds and decoding are identical across "
               "columns; only the action the harness substitutes for an invalid output changes. Measured regret in "
               "$10^{-3}$ reps/s; the last column is the ratio between the largest and smallest measured score.",
               "tab:default_swap",
-              ["Model", "Uniform", "Balanced", "Random", "Minimum", "Spread"], dbody,
+              ["Model", "Uniform", "Balanced", "Random", "Minimum", "Spread"],
+              [c[:-1] + [c[-1] + "$\\times$" if c[-1] != "--" else "--"] for c in dbody],
               note="A benchmark reporting any single column would present it as a property of the model.")
     txt += ["Table 5: measured regret under four harness defaults (closed loop, direct, JSON), x1e-3", ""]
     txt += ["  %-14s %9s %9s %9s %9s %9s" % ("model", "uniform", "balanced", "random", "minimum", "spread")]
-    txt += ["  %-14s %9s %9s %9s %9s %9s" % tuple(r) for r in dbody] + [""]
+    txt += ["  %-14s %9s %9s %9s %9s %9s" % tuple(r[:-1] + [r[-1] + "x" if r[-1] != "--" else "--"])
+            for r in dbody] + [""]
+
+    # Table 0: what deployed harnesses actually do, read from their source
+    survey = report / "harness_survey.csv"
+    if survey.exists():
+        sv = rows(survey)
+        yes = {"yes": "yes", "no": "--", "not applicable": "n/a", "unverified": "?",
+               "computed but unpublished": "internal", "aggregated but unpublished": "internal"}
+        sbody = [[r["harness"].replace("&", "\\&"), r["fallback_class"],
+                  yes.get(r["reports_invalid_rate"], r["reports_invalid_rate"]),
+                  yes.get(r["reports_no_model_floor"], r["reports_no_model_floor"]),
+                  r["verified"].replace("SOURCE+PAPER", "src+paper").replace("SOURCE (flag only)", "src (partial)")
+                  .replace("SOURCE", "src")] for r in sv]
+        tex_table(tables / "harness_survey.tex",
+                  "What deployed agent harnesses do with an unparseable or invalid action, read from their source. "
+                  "\\emph{Reports $v$} is whether the benchmark publishes an invalid-action rate; \\emph{floor} is "
+                  "whether it publishes the score of its fallback alone, with no model. \\emph{internal} means the "
+                  "quantity is computed in code but not reported in the paper.",
+                  "tab:survey", ["Harness", "On invalid action", "Reports $v$", "Floor", "Verified"], sbody,
+                  note="Every row was read in the repository at a pinned commit; see "
+                       "\\texttt{harness\\_survey.csv} for file, function and commit.")
+        n_inv = sum(1 for r in sv if r["reports_invalid_rate"] == "yes")
+        n_floor = sum(1 for r in sv if r["reports_no_model_floor"] == "yes")
+        n_noop = sum(1 for r in sv if r["fallback_class"].startswith("no-op"))
+        macros.update({"SurveyN": str(len(sv)), "SurveyInvalid": str(n_inv), "SurveyFloor": str(n_floor),
+                       "SurveyNoop": str(n_noop),
+                       "SurveyNoFloor": str(len(sv) - n_floor)})
+        txt += ["Table 0: harness survey (what happens on an invalid action)"] + \
+               ["  %-32s %-24s v=%-9s floor=%-9s [%s]" % tuple(r) for r in sbody] + \
+               ["", "  %d harnesses surveyed; %d report an invalid-action rate; %d report a no-model floor; "
+                "%d execute a no-op." % (len(sv), n_inv, n_floor, n_noop), ""]
 
     # Table 5b: parser leniency, recomputed from the same stored replies
     pshift = report / "parser_shift.csv"
@@ -192,6 +223,15 @@ def build(report: Path, out: Path):
                       "tab:parser",
                       ["Model", "Valid \\% strict", "Valid \\% tolerant", "Measured strict", "Measured tolerant"],
                       pbody)
+            worst = max(ps, key=lambda r: abs(float(r["valid_rate_delta"])))
+            macros.update({
+                "ParserModel": SHORT.get(worst["model_id"], worst["model_id"]),
+                "ParserStrictV": fnum(float(worst["valid_rate_strict"]) * 100, 1),
+                "ParserTolerantV": fnum(float(worst["valid_rate_tolerant"]) * 100, 1),
+                "ParserStrict": fnum(float(worst["measured_strict"]) * SCALE),
+                "ParserTolerant": fnum(float(worst["measured_tolerant"]) * SCALE),
+                "ParserUnaffected": str(sum(1 for r in ps if abs(float(r["valid_rate_delta"])) < 1e-9)),
+            })
             txt += ["Table 5b: parser leniency (no-list, direct agent, JSON view)"] + \
                    ["  %-14s %12s %14s %14s %16s" % tuple(r) for r in pbody] + [""]
 
@@ -236,7 +276,29 @@ def build(report: Path, out: Path):
                   "the default policy.", "tab:balrog_models",
                   ["Model", "Thinking", "Harness default", "Progress", "Invalid rate", "Episodes"], mbody)
         txt += ["Table 7: BALROG with real models"] + \
-               ["  %-14s %-9s %-14s %8s %8s %6s" % tuple(r) for r in mbody] + [""]
+               ["  %-26s %-9s %-14s %8s %8s %6s" % tuple(r) for r in mbody] + [""]
+
+        def one(model, policy, cp=0.0, think=0):
+            for r in b:
+                if (r["model_id"] == model and r["policy"] == policy
+                        and abs(float(r.get("forced_invalid_rate") or 0) - cp) < 1e-9
+                        and int(r.get("thinking") or 0) == think and not int(r.get("replicate") or 0)):
+                    return r
+            return None
+
+        for key, (model, policy, cp) in {
+                "FloorExpert": ("null-agent", "expert", 0.0),
+                "FloorBenchmark": ("null-agent", "benchmark", 0.0),
+                "PhiBench": ("microsoft/phi-4", "benchmark", 0.0),
+                "PhiExpert": ("microsoft/phi-4", "expert", 0.0),
+                "SweepBase": ("Qwen/Qwen3-8B", "expert", 0.0),
+                "SweepHalf": ("Qwen/Qwen3-8B", "expert", 0.5),
+                "SweepBenchBase": ("Qwen/Qwen3-8B", "benchmark", 0.0),
+                "SweepBenchHalf": ("Qwen/Qwen3-8B", "benchmark", 0.5)}.items():
+            r = one(model, policy, cp)
+            if r:
+                macros[key] = fnum(r["mean_progress"], 2)
+                macros[key + "V"] = fnum((1 - float(r["invalid_rate"])) * 100, 1)
 
         # 5c: compliance sweep (Proposition 2 in the wild)
         sweep = sel(lambda r: float(r.get("forced_invalid_rate") or 0) > 0 or
@@ -257,7 +319,7 @@ def build(report: Path, out: Path):
                       "\\emph{better} --- Proposition~2 on a public benchmark.", "tab:balrog_sweep",
                       ["Model", "Harness default", "Forced invalid", "Invalid rate", "Progress", "Episodes"], sbody)
             txt += ["Table 8: BALROG compliance sweep (forced invalid fraction)"] + \
-                   ["  %-14s %-14s %13s %12s %8s %6s" % tuple(r) for r in sbody] + [""]
+                   ["  %-26s %-14s %13s %12s %8s %6s" % tuple(r) for r in sbody] + [""]
 
     # Headline numbers used in the abstract and introduction, so prose can never drift from the data.
     def ratio_interface():

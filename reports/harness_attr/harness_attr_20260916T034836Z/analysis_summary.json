@@ -1,6 +1,6 @@
 {
- "closed_rows": 3584,
- "fixed_rows": 73728,
+ "closed_rows": 5760,
+ "fixed_rows": 82944,
  "integrity": {
   "HuggingFaceTB/SmolLM3-3B": {
    "closed": {
@@ -75,6 +75,21 @@
      "steps": 2048,
      "uncertain_dispatches": []
     },
+    "nolist_free_balanced": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_minimum": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_random": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
     "nolist_free_uniform": {
      "journal_rows": 2048,
      "steps": 2048,
@@ -89,6 +104,21 @@
   "Qwen/Qwen3-4B": {
    "closed": {
     "list_enum_uniform": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_balanced": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_minimum": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_random": {
      "journal_rows": 2048,
      "steps": 2048,
      "uncertain_dispatches": []
@@ -144,6 +174,21 @@
      "steps": 2048,
      "uncertain_dispatches": []
     },
+    "nolist_free_balanced": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_minimum": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_random": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
     "nolist_free_uniform": {
      "journal_rows": 2048,
      "steps": 2048,
@@ -158,6 +203,21 @@
   "google/gemma-3-12b-it": {
    "closed": {
     "list_enum_uniform": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_balanced": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_minimum": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_random": {
      "journal_rows": 2048,
      "steps": 2048,
      "uncertain_dispatches": []
@@ -207,13 +267,40 @@
    }
   },
   "microsoft/phi-4": {
-   "closed": {},
+   "closed": {
+    "list_enum_uniform": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_balanced": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_minimum": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_random": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_uniform": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    }
+   },
    "fixed": {
-    "missing_journal": true
+    "attempts": 1792,
+    "uncertain_dispatches": []
    }
   }
  },
- "max_valid_rate_shift_from_parser": 0.953125,
+ "max_valid_rate_shift_from_parser": 1.0,
  "mixture_identity_max_abs_error": 8.673617379884035e-19,
  "models": [
   "HuggingFaceTB/SmolLM3-3B",
@@ -229,5 +316,5 @@
  "pairs_analysed": 285,
  "pairs_invertible_by_default_choice": 105,
  "pairs_invertible_share": 0.3684210526315789,
- "rank_flips": 14
+ "rank_flips": 58
 }

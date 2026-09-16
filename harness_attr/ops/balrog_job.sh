@@ -3,7 +3,7 @@
 # usage: bash balrog_job.sh <snapshot_dir> <run_id> <model_id> <envs> <policies> <episodes> <max_steps> <walltime_hours> [think]
 # think=1 leaves the model's own default decoding (thinking enabled for reasoning families); think=0 disables it.
 set -u
-SNAP=$1; RUN_ID=$2; MODEL=$3; ENVS=$4; POLICIES=$5; EPISODES=$6; MAXSTEPS=$7; WALL_H=$8; THINK=${9:-0}; CORRUPT=${10:-0}
+SNAP=$1; RUN_ID=$2; MODEL=$3; ENVS=$4; POLICIES=$5; EPISODES=$6; MAXSTEPS=$7; WALL_H=$8; THINK=${9:-0}; CORRUPT=${10:-0}; REP=${11:-0}
 REPO=/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark
 GPUENV=/data/rtxw01/nbak/robot_intel/kztrgg/envs/rehab_gpu
 BENV=/data/rtxw01/nbak/robot_intel/kztrgg/envs/balrog
@@ -50,9 +50,10 @@ for SPEC in $(echo "$POLICIES" | tr ',' ' '); do
   case "$SPEC" in *@*) P=${SPEC#*@} ;; *) P=$CORRUPT ;; esac
   export HA_DEFAULT_POLICY=$POLICY HA_CORRUPT_P=$P
   case "$P" in 0|0.0) PTAG="" ;; *) PTAG="__cp$(echo "$P" | tr -d '.')" ;; esac
+  case "$REP" in 0) RTAG="" ;; *) RTAG="__rep$REP" ;; esac
   export OPENAI_BASE_URL="http://127.0.0.1:$PORT/v1"
-  export HA_SUBSTITUTION_LOG="$OUT/substitutions_${SAFE}${TAG}${PTAG}_${POLICY}.jsonl"
-  RESULTS="$OUT/results_${SAFE}${TAG}${PTAG}_${POLICY}"
+  export HA_SUBSTITUTION_LOG="$OUT/substitutions_${SAFE}${TAG}${PTAG}${RTAG}_${POLICY}.jsonl"
+  RESULTS="$OUT/results_${SAFE}${TAG}${PTAG}${RTAG}_${POLICY}"
   mkdir -p "$RESULTS"
   ( cd "$BALROG" && PYTHONPATH="$SNAP:$BALROG" "$BENV/bin/python" -c "
 import harness_attr.balrog_patch  # patches the default policy before hydra starts
@@ -64,7 +65,7 @@ sys.argv = ['eval.py', 'envs.names=$ENVS', 'client.client_name=vllm', 'client.mo
             'eval.num_episodes.babyai=$EPISODES', 'eval.num_episodes.crafter=$EPISODES',
             'eval.max_steps_per_episode=$MAXSTEPS', 'envs.env_kwargs.seed=7']
 runpy.run_path('eval.py', run_name='__main__')
-" > "$SNAP/balrog_${SAFE}${TAG}${PTAG}_${POLICY}_$LSB_JOBID.log" 2>&1 ) || RC=$?
+" > "$SNAP/balrog_${SAFE}${TAG}${PTAG}${RTAG}_${POLICY}_$LSB_JOBID.log" 2>&1 ) || RC=$?
 done
 kill $SERVER 2>/dev/null; sleep 10; kill -9 $SERVER 2>/dev/null
 printf '{"event":"job_end","job":"%s","epoch":%s,"utc":"%s","rc":%s,"model":"%s","arm":"balrog"}\n' "$LSB_JOBID" "$(date +%s)" "$(now)" "$RC" "$MODEL" >> "$GPU_LEDGER"

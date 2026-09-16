@@ -11,6 +11,11 @@ from pathlib import Path
 import numpy as np
 
 from followup24.stage_c import write_csv
+from harness_attr.release import ALLOWED_MODELS
+
+# The BALROG job names result directories with "/" replaced by "-", which is lossy (organisation names contain
+# dashes too). Recover the real model id by matching against the allowlist instead of guessing.
+SAFE_TO_MODEL = {m.replace("/", "-"): m for m in ALLOWED_MODELS}
 
 
 def episodes_of(results_dir: Path):
@@ -50,19 +55,23 @@ def main(argv=None):
         candidates += [(d, sub.name) for d in sorted(sub.glob("results_*"))]
     rows, per_task = [], []
     for d, env in candidates:
-        m = re.match(r"results_(.+?)(__think)?(?:__cp(\d+))?_(benchmark|random_valid|sticky|expert)$", d.name)
+        m = re.match(r"results_(.+?)(__think)?(?:__cp(\d+))?(?:__rep(\d+))?_(benchmark|random_valid|sticky|expert)$", d.name)
         if not m:
             continue
-        model, policy = m.group(1).replace("--", "/"), m.group(4)
+        raw = m.group(1)
+        model, policy = SAFE_TO_MODEL.get(raw, raw.replace("--", "/")), m.group(5)
         thinking = m.group(2) is not None
-        corrupt = float("0." + m.group(3)) if m.group(3) else 0.0
+        # The directory tag is the fraction with its decimal point removed ("0.25" -> "025", "1.0" -> "10"),
+        # so the first digit is the integer part.
+        corrupt = float(m.group(3)[0] + "." + m.group(3)[1:]) if m.group(3) else 0.0
+        replicate = int(m.group(4)) if m.group(4) else 0
         eps = episodes_of(d)
         if not eps:
             continue
         steps = sum(e["steps"] for e in eps)
         subs = sum(e["substitutions"] for e in eps)
         mean, lo, hi = bootstrap([e["progression"] for e in eps])
-        rows.append({"model_id": model, "env": env, "thinking": int(thinking), "forced_invalid_rate": corrupt, "policy": policy, "episodes": len(eps),
+        rows.append({"model_id": model, "env": env, "thinking": int(thinking), "forced_invalid_rate": corrupt, "replicate": replicate, "policy": policy, "episodes": len(eps),
                      "mean_progress": mean, "ci95_lo": lo, "ci95_hi": hi,
                      "mean_return": float(np.mean([e["episode_return"] for e in eps])), "steps": steps,
                      "substitutions": subs, "invalid_rate": subs / max(steps, 1),
@@ -79,7 +88,7 @@ def main(argv=None):
     args.report.mkdir(parents=True, exist_ok=True)
     write_csv(args.report / "balrog_summary.csv", rows)
     write_csv(args.report / "balrog_per_task.csv", per_task)
-    print(json.dumps({"rows": len(rows), "runs": sorted({r["env"] + ":" + r["model_id"] + ("+think" if r["thinking"] else "") + ("+cp%g" % r["forced_invalid_rate"] if r["forced_invalid_rate"] else "") + "/" + r["policy"] for r in rows})}, indent=1))
+    print(json.dumps({"rows": len(rows), "runs": sorted({r["env"] + ":" + r["model_id"] + ("+think" if r["thinking"] else "") + ("+cp%g" % r["forced_invalid_rate"] if r["forced_invalid_rate"] else "") + ("+rep%d" % r["replicate"] if r["replicate"] else "") + "/" + r["policy"] for r in rows})}, indent=1))
     for r in rows:
         print("%-28s%-7s %-14s eps=%3d progress=%.4f [%.4f, %.4f] invalid_rate=%.3f steps=%d" % (
             r["model_id"], "+think" if r["thinking"] else "", r["policy"], r["episodes"], r["mean_progress"], r["ci95_lo"], r["ci95_hi"],

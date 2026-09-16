@@ -40,26 +40,35 @@ def _rng(self, candidate):
 
 
 def _expert_action(self, space):
-    """BabyAI expert bot as a strong default. The bot is re-synced every step with the executed action."""
+    """BabyAI's built-in bot as a strong default, planned on a COPY of the environment.
+
+    The bot keeps a reference to the environment's own ObjDesc instances and, while planning, calls
+    find_matching_objs(env, use_location=True) on them. On the live environment that re-matches the target object
+    set against the agent's current position and so corrupts the environment's success verifier: episodes the
+    agent had solved stop being recognised as solved. Planning on a deep copy keeps the intervention confined to
+    the substituted action, which is the whole point of the experiment. Because the copy carries the current
+    state, the bot is constructed fresh each time and needs no cross-step synchronisation.
+    """
+    import copy
+
     from minigrid.utils.baby_ai_bot import BabyAIBot
 
-    env = self.env.unwrapped
-    if getattr(self, "_ha_bot_env", None) is not env:
-        self._ha_bot = BabyAIBot(env)
-        self._ha_bot_env = env
-        self._ha_last_executed = None
     try:
-        suggestion = self._ha_bot.replan(self._ha_last_executed)
+        mirror = copy.deepcopy(self.env.unwrapped)
+        bot = BabyAIBot(mirror)
+        # The bot is rebuilt from the current state on each substitution, so it starts with an empty visibility
+        # map and would otherwise re-explore ground it has already seen. A harness author installing an expert
+        # fallback would give it the map it already has; marking everything visible does that and makes this the
+        # strongest default we can construct from the benchmark's own code.
+        bot.vis_mask[:] = True
+        suggestion = bot.replan(None)
         return space[int(suggestion)]
-    except Exception:  # a desynchronised or impossible mission falls back to the benchmark default
-        self._ha_bot_env = None
+    except Exception:  # an impossible or unsupported mission falls back to the benchmark default
         return self.env.default_action
 
 
 def check_action_validity(self, candidate_action):
     space = list(self.env.language_action_space)
-    if POLICY == "expert" and getattr(self, "env_name", None) == "babyai":
-        self._ha_expert = _expert_action(self, space)
     forced = False
     if CORRUPT_P > 0 and candidate_action in space:
         self._ha_corrupt_n = getattr(self, "_ha_corrupt_n", 0) + 1
@@ -77,7 +86,8 @@ def check_action_validity(self, candidate_action):
     elif POLICY == "sticky":
         chosen = getattr(self, "_ha_last_valid", None) or self.env.default_action
     elif POLICY == "expert":
-        chosen = getattr(self, "_ha_expert", None) or self.env.default_action
+        chosen = (_expert_action(self, space) if getattr(self, "env_name", None) == "babyai"
+                  else self.env.default_action)
     else:
         raise ValueError(f"unknown default policy: {POLICY}")
     if LOG:
@@ -88,15 +98,7 @@ def check_action_validity(self, candidate_action):
     return chosen
 
 
-def step(self, action):
-    space = list(getattr(self.env, "language_action_space", []) or [])
-    if POLICY == "expert" and action in space:
-        self._ha_last_executed = space.index(action)
-    return _original_step(self, action)
-
-
 env_wrapper.EnvWrapper.check_action_validity = check_action_validity
-env_wrapper.EnvWrapper.step = step
 
 
 # --------------------------------------------------------------------------- non-thinking decoding

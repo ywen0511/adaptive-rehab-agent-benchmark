@@ -33,11 +33,14 @@ own decisions replace a default that is already better than any of them; and (ii
 rankings by the models' own decisions; we further derive the exact default policy at which any given pair of models
 inverts, and find that for $\InvertiblePct\%$ of pairs that critical default lies inside the range spanned by
 ordinary default choices. We then show the same mechanism in a public benchmark, BALROG: swapping only its default action
-for BabyAI's built-in expert bot makes a \emph{null agent}---one that never emits a single valid action---score a
-perfect $1.0$, while every real model we test scores $0.0$; and sweeping a model's format compliance while holding
-everything else fixed makes the model's measured score rise as it gets \emph{worse}. We give a drop-in
+for BabyAI's built-in expert bot makes a \emph{null agent}---one that never emits a single valid action---outscore
+every model we test; and sweeping a model's format compliance while holding everything else fixed makes the model's
+measured score rise as it gets \emph{worse}. We give a drop-in
 protocol---report the default policy, the valid-action rate, the harness floor, and the model-attributable
-score---and release the audit code.
+score---and release the audit code. A source-verified survey of \SurveyN{} deployed harnesses finds that every one
+of them resolves an invalid output into some executed behaviour, that only \SurveyInvalid{} publish an
+invalid-action rate, and that only \SurveyFloor{} publish their fallback's own score---both of which turn out to be
+competitive with the models they evaluate.
 \end{abstract}
 
 \section{Introduction}
@@ -67,6 +70,8 @@ three repair protocols, four default policies, two observation views and two age
 closed loops (\S\ref{sec:setup}).
 \item \textbf{In the wild.} The same intervention on the public BALROG harness, plus a null agent that measures the
 harness floor with no model at all (\S\ref{sec:balrog}).
+\item \textbf{Survey.} The invalid-action path of \SurveyN{} deployed harnesses, read at pinned commits in their
+own repositories, with what each substitutes and what each reports (\S\ref{sec:related}).
 \item \textbf{The parser, not just the default.} We show the same analysis applies to the harness's
 \emph{parsing} rule, and that for one of nine backbones it alone decides whether the model's decisions enter the
 score at all (\S\ref{sec:results}).
@@ -75,12 +80,39 @@ score at all (\S\ref{sec:results}).
 \end{enumerate}
 
 \section{Related work}
+\label{sec:related}
 
 \paragraph{Harness effects.} Recent work shows that agent scaffolds matter as much as models for coding and tool
 benchmarks \citep{harnessbench2026,discloseharness2026}, and that fixed scaffolds can own execution-critical
 decisions while scorers grade output shape rather than ground truth \citep{doublemeasurement2026}. These papers
 compare whole harnesses on end-task success. We isolate one mechanism---invalid-action substitution inside a
 sequential episode---and identify its contribution exactly rather than comparing bundles.
+
+\paragraph{What deployed harnesses actually do.} We read the invalid-action path in the source of
+\SurveyN{} widely used agent harnesses (Table~\ref{tab:survey}). Every one of them resolves an unparseable or
+inadmissible output into \emph{some} executed behaviour: \SurveyNoop{} execute a no-op, others substitute a
+concrete action, re-prompt a bounded number of times, or terminate the episode. A no-op is not the absence of a
+policy---it is the policy ``do nothing'', and in most of these harnesses it still consumes a step of the budget.
+Only \SurveyInvalid{} of \SurveyN{} publish an invalid-action rate, and only \SurveyFloor{} publish the score of
+their fallback alone.
+
+\input{tables/harness_survey}
+
+Where the rate \emph{is} published it is large. AgentBench \citep{liu2024agentbench} reports ``invalid action'' as
+$64.1\%$ of outcomes on its ALFWorld-derived task, averaged over models---the dominant failure mode, and one whose
+consequences are decided entirely by the harness. AgentBoard \citep{ma2024agentboard} publishes grounding accuracy
+as a first-class column: GPT-4 reaches $80.3\%$ on BabyAI, Claude~2 $61.6\%$ and Gemini~1.5~Flash $62.9\%$, so
+roughly one action in five to two in five is chosen by the harness even for frontier models. Our contribution is
+to show what that fraction does to the reported number.
+
+\paragraph{The two harnesses that do report a floor.} Both find it competitive with the models. GLAM
+\citep{carta2023grounding} includes a Random column: zero-shot Flan-T5 scores $0.11\pm0.03$ against a random floor
+of $0.15\pm0.05$---\emph{below} it---while NPAE and DRRN score $0.31$ against a floor of $0.30\pm0.05$, i.e. at it.
+NetPlay \citep{jeurissen2024nethack} compares against a handcrafted seven-rule agent over the same skill library
+and scores $284.85\pm222.10$ against its $250.24\pm159.17$; the authors' own conclusion is that ``while NetPlay
+managed to beat the handcrafted agent by a small margin, it is likely that with a few tweaks, the handcrafted agent
+can also outperform NetPlay.'' Publishing the floor is what made those readings possible; the other
+\SurveyNoFloor{} harnesses cannot be read this way at all.
 
 \paragraph{Agentic game benchmarks.} BALROG \citep{paglieri2025balrog} evaluates LLM and VLM agents on games and
 documents its default-action fallback; NetHack studies report large invalid-action rates for zero-shot LLM agents
@@ -156,16 +188,30 @@ decision states (16 patients $\times$ 4 visits) and 32 closed-loop episodes (32 
 
 \paragraph{Models.} Nine local open-weight backbones spanning five families and 1.7B--14B parameters: Qwen3-1.7B,
 Qwen3-4B, Qwen3-8B, Qwen3-14B, Qwen3.5-9B, Llama-3.1-8B-Instruct, Gemma-3-12B-IT, Phi-4 and SmolLM3-3B. All are
-served locally with pinned revisions and SHA-256-verified weights, greedy decoding, non-thinking mode, and a
-160-token budget.
+served locally with pinned revisions and SHA-256-verified weights, greedy decoding and a 160-token budget. In E1
+all models run in non-thinking mode; in E2 we report both non-thinking mode and each model's \emph{own default}
+configuration, since that is what a user who runs the benchmark out of the box measures.
 
 \paragraph{Factors.} Interface $\in$ \{no feasible list, feasible list\}; decoding $\in$ \{free, enum-constrained\};
 repair $\in$ \{none, generic, feasible-list\}; default policy $\in$ \{uniform, minimum, random feasible,
-balanced-front\}; view $\in$ \{JSON, English\}; agent $\in$ \{direct, tool\}.
+balanced-front\}; view $\in$ \{JSON, English\}; agent $\in$ \{direct, tool\}; parser $\in$ \{strict,
+fence-tolerant\}. The parser factor is applied post hoc to the stored replies, so it regenerates no text. Two
+reference policies bound the floor: a privileged oracle and \emph{m1-mpc}, a model-predictive planner---a default a
+benchmark could plausibly ship, and one that turns out to beat every backbone we test.
 
-\paragraph{Public environment (E2).} BALROG \citep{paglieri2025balrog} on BabyAI, served by the same local models.
-We change \emph{only} the harness default: its own default action, a seeded random valid action, or repeating the
-agent's last valid action. A null agent that never emits a valid action measures the harness floor directly.
+\paragraph{Public environment (E2).} BALROG \citep{paglieri2025balrog} on BabyAI, served by the same local models,
+at BALROG's own settings: five task families, ten episodes each, and the environment's native step budget. We
+change \emph{only} the harness default: its own default action (a fixed move), a seeded random valid action,
+repeating the agent's last valid action, or an \emph{expert} default that substitutes the action suggested by
+BabyAI's own bot. The bot is constructed from a \emph{deep copy} of the current environment state each time a
+substitution is required, and is given the visibility map it would already have; it falls back to the benchmark
+default if the mission is unsupported. The copy matters: planned on the live environment, the bot re-matches the
+task's target objects against the agent's current position and silently corrupts the environment's own success
+verifier, which inflates the measured score. Our expert default is therefore memoryless---it holds no plan across
+steps---and is a lower bound on what a stateful expert fallback would achieve. A null agent that returns a fixed string outside every
+action space measures the harness floor directly, with no model and no GPU. Finally, a \emph{compliance sweep}
+discards a seeded fraction of the model's valid actions before execution, sweeping the valid-action rate while
+holding the model, prompts, tasks and seeds fixed.
 
 \paragraph{Integrity.} Every model call is written to a durable reserve-before-dispatch journal; scores are
 recomputed from the journals by an independent replay path; the noise tapes are shared across arms so paired
@@ -195,11 +241,12 @@ decoding fixed and changes only the substituted action.
 
 \paragraph{The parser is a harness knob too.} Which outputs count as valid is decided by the harness's parser, and
 that decision is upstream of the default policy. Re-reading the \emph{same stored replies} under a parser that
-tolerates a markdown code fence---regenerating nothing---leaves eight of our nine backbones untouched, because they
-emit bare JSON. The ninth, Phi-4, wraps every answer in a fence. Under the strict parser its valid-action rate is
-$0$ and its entire measured score is the default policy's; under the tolerant parser the same replies become its
-own decisions (Table~\ref{tab:parser}). A single line of harness code decides whether that model is being measured
-at all.
+tolerates a markdown code fence---regenerating nothing---leaves \ParserUnaffected{} of our nine backbones
+bit-identical, because they emit bare JSON. The ninth, \ParserModel{}, wraps every answer in a fence. Under the
+strict parser its valid-action rate is $\ParserStrictV\%$, so its entire measured score is the default policy's;
+under the tolerant parser the same stored replies yield $\ParserTolerantV\%$ and its measured regret moves from
+$\ParserStrict$ to $\ParserTolerant$ (Table~\ref{tab:parser}). One line of harness code decides both whether that
+model is measured at all and, once it is, that it looks far worse.
 
 \input{tables/parser_sensitivity}
 
@@ -208,12 +255,16 @@ different harness conditions and between measured ranking and ranking by the mod
 
 \input{tables/rank_stability}
 
-\paragraph{How often can a default choice reverse a comparison?} Applying Proposition 3 to all $\binom{9}{2}=36$
-pairs in each condition, we compute $\ell^\star_{AB}$ and compare it with the interval of default losses spanned by
-the four default policies. In the no-list interface, where valid rates range from $0.28$ to $0.73$, the critical
-default is reachable for $37\%$ of pairs: those comparisons are decided by the harness, not the models. In the
-feasible-list interface almost every model reaches $v=1$, the affine term vanishes, and the ranking becomes
-identified---the interface that removes substitution is also the one that makes the ranking mean something.
+\paragraph{How often can a default choice reverse a comparison?} We apply Proposition 3 to every model pair with
+$v_A\neq v_B$ in each condition, computing $\ell^\star_{AB}$ from that pair's measured valid rates and
+model-attributable scores. We then ask whether $\ell^\star_{AB}$ falls inside $[\ell_{\min},\ell_{\max}]$, the
+interval of conditional losses that the four default policies actually attain on substituted states in the same
+condition---that is, whether a harness author could have landed on either side of the critical default
+\emph{without inventing a new one}. Across all conditions this holds for $\InvertiblePct\%$ of pairs
+(\texttt{rank\_inversion.csv} reports $\ell^\star$ and the interval per pair). In the no-list interface, where
+valid rates are spread widely, such pairs are common; in the feasible-list interface nearly every model reaches
+$v=1$, the affine term $(v_B-v_A)\ell$ vanishes, and the ranking becomes identified. The interface that removes
+substitution is also the one that makes the ranking mean something.
 
 \section{The same mechanism in a public benchmark}
 \label{sec:balrog}
@@ -222,21 +273,26 @@ We now leave the controlled environment and intervene on BALROG \citep{paglieri2
 its own prompts, tasks, seeds and agent. We change one thing: the action the harness substitutes when the model's
 output is not in the action space.
 
-\paragraph{The harness floor can be a perfect score.} We first run a \emph{null agent}: a client that returns a
+\paragraph{The harness floor can beat the models.} We first run a \emph{null agent}: a client that returns a
 fixed string outside every action space, so every executed action is chosen by the harness. Its score is the
-harness floor, and it requires no model and no GPU. Under BALROG's own default (a fixed move) the floor is $0.0$,
-as one would hope. Under an \emph{expert} default---BabyAI's built-in bot, which any harness author could reach
-for as a ``sensible fallback''---the floor is a perfect $1.0$ (Table~\ref{tab:balrog_floor}). The benchmark reports
-complete success for an agent that never produced a single executable action.
+harness floor, and it requires no model and no GPU. Under BALROG's own default (a fixed move) the floor is
+$\FloorBenchmark$, as one would hope, and the same holds for the random-valid and sticky defaults. Under an
+\emph{expert} default---BabyAI's own bot, which any harness author could reach for as a ``sensible
+fallback''---the floor is $\FloorExpert$ (Table~\ref{tab:balrog_floor}), which is higher than the score of every
+one of the \NumModels{} models we evaluate on this benchmark. The null agent solves \texttt{goto}, \texttt{open}
+and \texttt{pickup} outright and fails the two tasks that require carrying progress across steps, which our
+default cannot do because it replans from scratch each time it is invoked.
 
 \input{tables/balrog_floor}
 
-\paragraph{Whether the floor bites depends on $1-v$.} With thinking disabled, the models we test emit valid actions
-at essentially every step, so the default almost never fires and swapping it changes little
-(Table~\ref{tab:balrog_models}). But reasoning-family models in their \emph{own default configuration} open a
-thinking block the harness cannot parse; their valid rate collapses and the default policy then chooses nearly
-every executed action. The same model, same prompts, same seeds, scores $0.0$ or $1.0$ depending only on which
-default the harness installs.
+\paragraph{Whether the floor bites depends on $1-v$.} With thinking disabled, most of the models we test emit
+valid actions at essentially every step, so the default almost never fires and swapping it changes little
+(Table~\ref{tab:balrog_models}). Two cases break that pattern, and both are ordinary rather than contrived. First,
+reasoning-family models in their \emph{own default configuration} open a thinking block the harness cannot parse;
+their valid rate collapses to zero and the default policy chooses every executed action. Second, Phi-4 wraps its
+answers in a markdown code fence, so under the harness's parser only $\PhiBenchV\%$ of its actions are admissible:
+its measured progress is $\PhiBench$ under BALROG's own default and $\PhiExpert$ under the expert default. That is
+a real model, unmodified, whose published score on this benchmark is set by a choice the benchmark never reports.
 
 \input{tables/balrog_models}
 
@@ -244,8 +300,10 @@ default the harness installs.
 degrading a model's format compliance \emph{raises} its measured score. We test this directly: we discard a fixed
 fraction of the model's valid actions before execution, as if the model had emitted an unparseable string, holding
 the model, prompts, tasks and seeds fixed. Measured progress rises monotonically with the forced-invalid fraction
-(Table~\ref{tab:balrog_sweep}). Under BALROG's own weak default the same sweep does nothing---the sign of the
-effect is set by the harness.
+(Table~\ref{tab:balrog_sweep}): Qwen3-8B goes from $\SweepBase$ when all of its actions are executed to
+$\SweepHalf$ when half of them are thrown away. Under BALROG's own weak default the identical corruption moves it
+from $\SweepBenchBase$ to $\SweepBenchHalf$---nothing. Degrading a model improves its score, or does not, according
+to the harness.
 
 \input{tables/balrog_sweep}
 
@@ -262,12 +320,22 @@ We recommend that any sequential agent benchmark report, alongside its headline 
 A model whose measured score is close to the harness floor has not been shown to be competent at the task; a
 ranking that is not stable under a change of default is not a ranking of models.
 
+None of these four numbers is expensive. The harness floor is the cheapest of all: it is one run of the existing
+harness against a client that emits nothing valid, with no model and no GPU, and it is exactly the measurement
+that would have caught every effect in this paper. Of the \SurveyN{} harnesses we surveyed, \SurveyNoFloor{} do
+not report it, and several already compute the valid-action rate internally without publishing it.
+
 \section{Limitations}
 
 E1 is a model-conditional simulation of recorded rehabilitation data, not a clinical evaluation; nothing here
 supports clinical or causal-dose claims. The oracle-exact decomposition requires an environment with a computable
 optimal continuation; in general environments the same quantities must be estimated. Our public-benchmark arm
-covers one benchmark family and short horizons. All models are open-weight in the 1.7B--14B range.
+covers BabyAI within one benchmark family and short horizons: BALROG's Crafter path requires the NetHack Learning
+Environment, which was not installable on our cluster, so we did not extend E2 to it. All models are open-weight in
+the 1.7B--14B range, and on BabyAI all of them score zero, so E2 establishes the size of the harness floor and the
+effect of the valid-action rate rather than a ranking among competent agents. The \emph{expert} default is an
+upper bound on default strength chosen to expose the mechanism; we do not claim any deployed benchmark uses one,
+though E1's planner default shows that a default better than every evaluated model is not hypothetical.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
