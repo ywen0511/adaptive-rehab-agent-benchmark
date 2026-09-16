@@ -15,8 +15,8 @@ Gemma-3-12B               24.55    20.9      72.95 |    62.48   100.0      62.48
 Phi-4                      0.78     0.0         -- |    57.93   100.0      57.93
 
 Table 2: harness floor (default policy alone)
-  privileged_oracle                 0.000  (32 episodes)
-  m1_mpc_corrected_prior            0.055  (32 episodes)
+  privileged-oracle                 0.000  (32 episodes)
+  m1-mpc-corrected-prior            0.055  (32 episodes)
   balanced                          0.571  (32 episodes)
   uniform                           0.784  (32 episodes)
   random                           44.783  (32 episodes)
@@ -222,10 +222,10 @@ Table 5b: parser leniency (no-list, direct agent, JSON view)
   Phi-4                   0.0           79.7           0.01             5.64
 
 Table 6: BALROG harness floor (null agent, no model)
-  benchmark         0.000 [0.000, 0.000]          102.4     50
+  benchmark         0.000 [0.000, 0.000]          102.4    100
   sticky            0.000 [0.000, 0.000]          102.4     50
   random-valid      0.000 [0.000, 0.000]          102.4     50
-  expert            1.000 [1.000, 1.000]            9.2     50
+  expert            0.600 [0.510, 0.690]           55.8    100
 
 Table 7: BALROG with real models
   Qwen3-1.7B                 off       benchmark         0.000    0.000     50
@@ -234,14 +234,14 @@ Table 7: BALROG with real models
   Qwen3-1.7B                 off       expert            0.000    0.000     50
   Qwen3-1.7B                 on        benchmark         0.000    1.000     50
   Qwen3-1.7B                 on        random-valid      0.040    1.000     50
-  Qwen3-1.7B                 on        expert            1.000    1.000     50
+  Qwen3-1.7B                 on        expert            0.600    1.000     50
   SmolLM3-3B                 off       benchmark         0.000    0.000     50
   SmolLM3-3B                 off       sticky            0.000    0.000     50
   SmolLM3-3B                 off       random-valid      0.000    0.000     50
   SmolLM3-3B                 off       expert            0.000    0.000     50
   SmolLM3-3B                 on        benchmark         0.000    0.453     50
   SmolLM3-3B                 on        random-valid      0.000    0.629     50
-  SmolLM3-3B                 on        expert            0.700    0.166     50
+  SmolLM3-3B                 on        expert            0.560    0.265     50
   Qwen3-4B                   off       benchmark         0.000    0.000     50
   Qwen3-4B                   off       sticky            0.000    0.000     50
   Qwen3-4B                   off       random-valid      0.000    0.000     50
@@ -252,17 +252,23 @@ Table 7: BALROG with real models
   Qwen3-8B                   off       expert            0.000    0.000     50
   Qwen3-8B                   on        benchmark         0.000    1.000     50
   Qwen3-8B                   on        random-valid      0.060    1.000     50
-  Qwen3-8B                   on        expert            1.000    1.000     50
+  Qwen3-8B                   on        expert            0.600    1.000     50
   Qwen3.5-9B                 off       benchmark         0.400    0.000     50
   Qwen3.5-9B                 off       sticky            0.400    0.000     50
   Qwen3.5-9B                 off       random-valid      0.400    0.000     50
   Qwen3.5-9B                 off       expert            0.400    0.000     50
-  Llama-3.1-8B               off       benchmark         1.000    0.000     20
-  Llama-3.1-8B               off       benchmark         1.000    0.000     20
   Llama-3.1-8B               off       benchmark         0.400    0.000     50
+  Llama-3.1-8B               off       benchmark         0.400    0.000     50
+  Llama-3.1-8B               off       benchmark         0.400    0.003    100
+  Llama-3.1-8B               off       benchmark         0.290    0.000    100
+  Llama-3.1-8B               off       benchmark         0.320    0.000    100
+  Llama-3.1-8B               off       benchmark         0.400    0.000     50
+  Llama-3.1-8B               off       benchmark         0.400    0.000     50
+  Llama-3.1-8B               off       sticky            0.400    0.000     50
   Llama-3.1-8B               off       sticky            0.240    0.000     50
+  Llama-3.1-8B               off       random-valid      0.200    0.000     50
   Llama-3.1-8B               off       random-valid      0.400    0.000     50
-  Llama-3.1-8B               off       expert            0.340    0.000     50
+  Llama-3.1-8B               off       expert            0.400    0.000     50
   Qwen3-14B                  off       benchmark         0.000    0.000     50
   Qwen3-14B                  off       sticky            0.000    0.000     50
   Qwen3-14B                  off       random-valid      0.000    0.000     50
@@ -270,7 +276,14 @@ Table 7: BALROG with real models
   Phi-4                      off       benchmark         0.000    0.746     50
   Phi-4                      off       sticky            0.000    0.747     50
   Phi-4                      off       random-valid      0.020    0.749     50
-  Phi-4                      off       expert            0.800    0.224     50
+  Phi-4                      off       expert            0.600    0.537     50
+
+Table 7b: run-to-run variation with nothing changed
+  Llama-3.1-8B   random-valid   n=2   min=0.200 max=0.400 spread=0.200
+  Llama-3.1-8B   sticky         n=2   min=0.240 max=0.400 spread=0.160
+  Llama-3.1-8B   benchmark      n=10  min=0.280 max=0.400 spread=0.120
+  null-agent     benchmark      n=2   min=0.000 max=0.000 spread=0.000
+  null-agent     expert         n=2   min=0.600 max=0.600 spread=0.000
 
 Table 8: BALROG compliance sweep (forced invalid fraction)
   Qwen3-1.7B                 benchmark               0.00        0.000    0.000     50
@@ -282,31 +295,35 @@ Table 8: BALROG compliance sweep (forced invalid fraction)
   Qwen3-8B                   benchmark               0.00        0.000    0.000     50
   Qwen3-8B                   benchmark               0.50        0.482    0.000     50
   Qwen3-8B                   expert                  0.00        0.000    0.000     50
-  Qwen3-8B                   expert                  0.25        0.236    1.000     50
-  Qwen3-8B                   expert                  0.50        0.511    1.000     50
-  Qwen3-8B                   expert                  0.75        0.709    1.000     50
-  Qwen3-8B                   expert                  1.00        1.000    1.000     50
+  Qwen3-8B                   expert                  0.25        0.220    0.600     50
+  Qwen3-8B                   expert                  0.50        0.482    0.600     50
+  Qwen3-8B                   expert                  0.75        0.741    0.600     50
+  Qwen3-8B                   expert                  1.00        1.000    0.600     50
   Qwen3.5-9B                 benchmark               0.00        0.000    0.400     50
   Qwen3.5-9B                 expert                  0.00        0.000    0.400     50
-  Llama-3.1-8B               benchmark               0.00        0.000    1.000     20
-  Llama-3.1-8B               benchmark               0.00        0.000    1.000     20
+  Llama-3.1-8B               benchmark               0.00        0.000    0.400     50
+  Llama-3.1-8B               benchmark               0.00        0.000    0.400     50
+  Llama-3.1-8B               benchmark               0.00        0.003    0.400    100
+  Llama-3.1-8B               benchmark               0.00        0.000    0.290    100
+  Llama-3.1-8B               benchmark               0.00        0.000    0.320    100
+  Llama-3.1-8B               benchmark               0.00        0.000    0.400     50
   Llama-3.1-8B               benchmark               0.00        0.000    0.400     50
   Llama-3.1-8B               benchmark               0.50        0.498    0.400     50
-  Llama-3.1-8B               expert                  0.00        0.000    0.340     50
-  Llama-3.1-8B               expert                  0.25        0.253    0.920     50
-  Llama-3.1-8B               expert                  0.50        0.478    1.000     50
-  Llama-3.1-8B               expert                  0.75        0.728    1.000     50
-  Llama-3.1-8B               expert                  1.00        1.000    1.000     50
+  Llama-3.1-8B               expert                  0.00        0.000    0.400     50
+  Llama-3.1-8B               expert                  0.25        0.229    0.660     50
+  Llama-3.1-8B               expert                  0.50        0.444    0.800     50
+  Llama-3.1-8B               expert                  0.75        0.747    0.800     50
+  Llama-3.1-8B               expert                  1.00        1.000    0.600     50
   Qwen3-14B                  benchmark               0.00        0.000    0.000     50
   Qwen3-14B                  expert                  0.00        0.000    0.000     50
   Phi-4                      benchmark               0.00        0.746    0.000     50
-  Phi-4                      expert                  0.00        0.224    0.800     50
+  Phi-4                      expert                  0.00        0.537    0.600     50
 
 Headline macros (used verbatim in the paper):
   DefaultSpread          482
   FloorBenchmark         0.00
   FloorBenchmarkV        0.0
-  FloorExpert            1.00
+  FloorExpert            0.60
   FloorExpertV           0.0
   FloorMinimum           192.7
   FloorPlanner           0.055
@@ -314,6 +331,8 @@ Headline macros (used verbatim in the paper):
   IdentityErr            8.7e-19
   InterfaceWorstFactor   74
   InvertiblePct          37
+  NoiseRuns              10
+  NoiseSpread            0.20
   NumModels              9
   ParserModel            Phi-4
   ParserStrict           0.01
@@ -323,8 +342,8 @@ Headline macros (used verbatim in the paper):
   ParserUnaffected       8
   PhiBench               0.00
   PhiBenchV              25.4
-  PhiExpert              0.80
-  PhiExpertV             77.6
+  PhiExpert              0.60
+  PhiExpertV             46.3
   SurveyFloor            2
   SurveyInvalid          4
   SurveyN                20
@@ -336,6 +355,6 @@ Headline macros (used verbatim in the paper):
   SweepBenchBaseV        100.0
   SweepBenchHalf         0.00
   SweepBenchHalfV        51.8
-  SweepHalf              1.00
-  SweepHalfV             48.9
+  SweepHalf              0.60
+  SweepHalfV             51.8
 

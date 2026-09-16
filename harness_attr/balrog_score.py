@@ -17,6 +17,9 @@ from harness_attr.release import ALLOWED_MODELS
 # dashes too). Recover the real model id by matching against the allowlist instead of guessing.
 SAFE_TO_MODEL = {m.replace("/", "-"): m for m in ALLOWED_MODELS}
 
+RESULT_DIR = re.compile(
+    r"results_(.+?)(__think)?(?:__cp(\d+))?(?:__rep(\d+))?_(benchmark|random_valid|sticky|expert)$")
+
 
 def episodes_of(results_dir: Path):
     out = []
@@ -55,7 +58,7 @@ def main(argv=None):
         candidates += [(d, sub.name) for d in sorted(sub.glob("results_*"))]
     rows, per_task = [], []
     for d, env in candidates:
-        m = re.match(r"results_(.+?)(__think)?(?:__cp(\d+))?(?:__rep(\d+))?_(benchmark|random_valid|sticky|expert)$", d.name)
+        m = RESULT_DIR.match(d.name)
         if not m:
             continue
         raw = m.group(1)
@@ -85,6 +88,27 @@ def main(argv=None):
                              "mean_progress": float(np.mean([x["progression"] for x in g])),
                              "steps": sum(x["steps"] for x in g),
                              "substitutions": sum(x["substitutions"] for x in g)})
+    # Validation: a default policy can only change a run in which it actually fires. Any two policies compared on
+    # the same model with zero substitutions must therefore report identical scores. This check is what caught an
+    # earlier expert-default implementation that perturbed the environment even when it never substituted.
+    checks, by_model = [], {}
+    for r in rows:
+        if not r["substitutions"] and not r["forced_invalid_rate"] and not r["thinking"] and not r["replicate"]:
+            by_model.setdefault((r["model_id"], r["env"]), {})[r["policy"]] = r["mean_progress"]
+    for (model, env), got in sorted(by_model.items()):
+        if len(got) > 1:
+            values = sorted(set(round(v, 12) for v in got.values()))
+            checks.append({"model_id": model, "env": env, "policies": "|".join(sorted(got)),
+                           "distinct_scores": len(values), "agree": int(len(values) == 1),
+                           "scores": "|".join("%s=%.4f" % (k, got[k]) for k in sorted(got))})
+    write_csv(args.report / "no_substitution_agreement.csv", checks or [{"note": "none"}])
+    bad = [c for c in checks if not c["agree"]]
+    print(json.dumps({"no_substitution_checks": len(checks), "disagreeing": len(bad),
+                      "note": "differences here are bounded by the benchmark's run-to-run variation; compare each "
+                              "against run_order_control.csv before reading one as an effect"}))
+    for c in bad:
+        print("  NO-SUBSTITUTION DIFFERENCE (check against run_order_control.csv) %s %s"
+              % (c["model_id"], c["scores"]))
     args.report.mkdir(parents=True, exist_ok=True)
     write_csv(args.report / "balrog_summary.csv", rows)
     write_csv(args.report / "balrog_per_task.csv", per_task)

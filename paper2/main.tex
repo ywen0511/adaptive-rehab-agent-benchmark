@@ -285,9 +285,23 @@ default cannot do because it replans from scratch each time it is invoked.
 
 \input{tables/balrog_floor}
 
+\paragraph{How much does the benchmark move on its own?} Before interpreting any contrast we measured the
+benchmark's own run-to-run variation, by evaluating an identical condition repeatedly---same model, same default,
+same tasks, same seed, same server, nothing changed between runs. Ten such evaluations of one condition span
+$0.28$ to $0.40$ mean progression, and across conditions the spread reaches $\NoiseSpread$
+(Table~\ref{tab:noise}). Greedy decoding does not make an LLM-served benchmark reproducible: successive
+evaluations sharing a server do not agree. We therefore interpret only contrasts far larger than
+$\NoiseSpread$, and we explicitly decline to interpret differences among the three weak defaults
+(\emph{benchmark}, \emph{random-valid}, \emph{sticky}) for models whose valid rate is near $1$, which fall inside
+it. The null-agent floors are exact by construction: no language model is involved, so those runs are
+deterministic.
+
+\input{tables/run_order_control}
+
 \paragraph{Whether the floor bites depends on $1-v$.} With thinking disabled, most of the models we test emit
 valid actions at essentially every step, so the default almost never fires and swapping it changes little
-(Table~\ref{tab:balrog_models}). Two cases break that pattern, and both are ordinary rather than contrived. First,
+(Table~\ref{tab:balrog_models}), and what change there is sits inside the run-to-run variation just measured. Two
+cases break that pattern by margins far outside it, and both are ordinary rather than contrived. First,
 reasoning-family models in their \emph{own default configuration} open a thinking block the harness cannot parse;
 their valid rate collapses to zero and the default policy chooses every executed action. Second, Phi-4 wraps its
 answers in a markdown code fence, so under the harness's parser only $\PhiBenchV\%$ of its actions are admissible:

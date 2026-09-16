@@ -204,3 +204,31 @@ plan across steps, 0.60 is a *lower* bound on what a stateful expert fallback wo
 All expert-policy runs made before the fix are in `balrog_superseded/` and are not used in the paper. Runs under
 the `benchmark`, `random_valid` and `sticky` defaults never invoked this code path and are unaffected, as is all
 of E1.
+
+### A8. Run-to-run variation of the public benchmark, and what it licenses us to claim
+
+The no-substitution agreement check (`no_substitution_agreement.csv`) asserts something that must hold by
+construction: two default policies compared on the same model with *zero* substitutions execute identical actions
+and must report identical scores. It is what caught the expert-default bug in A7. After that fix it flagged a
+second disagreement --- Llama-3.1-8B reading 0.40 under three defaults and 0.24 under `sticky`, again with no
+substitutions anywhere.
+
+This one is not a bug in the harness patch. Repeating an identical condition (same model, default, tasks, seed and
+server, nothing changed) gives, over ten evaluations, mean progressions of
+0.40, 0.40, 0.40, 0.40, 0.28, 0.30, 0.34, 0.30, 0.40, 0.40 --- a spread of 0.12, reaching 0.20 across conditions
+(`run_order_control.csv`). Greedy decoding does not make an LLM-served benchmark reproducible: successive
+evaluations sharing a vLLM server disagree, and the number of invalid actions the model emits varies too (one of
+the ten repeats produced 22 substitutions where the others produced none).
+
+Consequences we adopt:
+
+- The **null-agent floors are exact**. No language model is involved, and repeats are bit-identical
+  (`benchmark` 0.0000|0.0000, `expert` 0.6000|0.6000). Every floor number in the paper is reproducible.
+- **Differences among the three weak defaults for models with `v` near 1 are not interpretable** and we do not
+  interpret them. They are smaller than 0.20.
+- The claims we do make clear that bar by a wide margin: the expert floor at 0.60 against 0.00 for the weak
+  defaults; the compliance sweep taking Qwen3-8B from 0.00 to 0.60 while the same corruption under the benchmark
+  default leaves it at 0.00; and every model's own score sitting at or below 0.40 against a 0.60 floor.
+
+This is itself a measurement result about the benchmark, and it is the reason the paper reports a noise floor
+alongside its effects rather than quoting differences of a few points.

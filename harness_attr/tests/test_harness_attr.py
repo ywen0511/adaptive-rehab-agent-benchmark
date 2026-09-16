@@ -13,16 +13,18 @@ import pytest
 from harness_attr import balrog_score, score
 
 
-RESULT_DIR = re.compile(r"results_(.+?)(__think)?(?:__cp(\d+))?_(benchmark|random_valid|sticky|expert)$")
+RESULT_DIR = re.compile(
+    r"results_(.+?)(__think)?(?:__cp(\d+))?(?:__rep(\d+))?_(benchmark|random_valid|sticky|expert)$")
 
 
 @pytest.mark.parametrize("name,expected", [
-    ("results_Qwen--Qwen3-8B_benchmark", ("Qwen--Qwen3-8B", None, None, "benchmark")),
-    ("results_Qwen--Qwen3-8B__think_expert", ("Qwen--Qwen3-8B", "__think", None, "expert")),
-    ("results_Qwen--Qwen3-8B__cp05_expert", ("Qwen--Qwen3-8B", None, "05", "expert")),
-    ("results_null-agent_random_valid", ("null-agent", None, None, "random_valid")),
+    ("results_Qwen--Qwen3-8B_benchmark", ("Qwen--Qwen3-8B", None, None, None, "benchmark")),
+    ("results_Qwen--Qwen3-8B__think_expert", ("Qwen--Qwen3-8B", "__think", None, None, "expert")),
+    ("results_Qwen--Qwen3-8B__cp05_expert", ("Qwen--Qwen3-8B", None, "05", None, "expert")),
+    ("results_Qwen--Qwen3-8B__rep2_benchmark", ("Qwen--Qwen3-8B", None, None, "2", "benchmark")),
+    ("results_null-agent_random_valid", ("null-agent", None, None, None, "random_valid")),
     ("results_meta-llama--Llama-3.1-8B-Instruct_sticky",
-     ("meta-llama--Llama-3.1-8B-Instruct", None, None, "sticky")),
+     ("meta-llama--Llama-3.1-8B-Instruct", None, None, None, "sticky")),
 ])
 def test_result_dir_names_parse(name, expected):
     """Model, thinking flag, forced-invalid fraction and policy must survive the directory naming round trip."""
@@ -37,7 +39,9 @@ def test_result_dir_regex_matches_scorer():
     assert src is not None
     with open(balrog_score.__file__) as f:
         text = f.read()
-    assert RESULT_DIR.pattern in text
+    # The scorer writes the pattern across two lines; compare the token sequence rather than the literal.
+    assert all(tok in text for tok in ("(__think)?", r"(?:__cp(\d+))?", r"(?:__rep(\d+))?",
+                                       "(benchmark|random_valid|sticky|expert)$"))
 
 
 def test_mixture_identity_is_exact_for_a_known_split():

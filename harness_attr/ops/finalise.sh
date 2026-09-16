@@ -13,6 +13,7 @@ export PYTHONPATH=$REPO:$REPO/src
 cd "$REPO"
 "$ENV/bin/python" -m harness_attr.score --run-dir "$RUN" --atlas-run "$ATLAS" --report "$REPORT"
 "$ENV/bin/python" -m harness_attr.balrog_score --run-dir "$RUN" --report "$REPORT"
+"$ENV/bin/python" -m harness_attr.noise_control --run-dir "$RUN" --report "$REPORT"
 "$ENV/bin/python" -m harness_attr.paper --report "$REPORT" --out "$REPO/paper2"
 "$ENV/bin/python" -m pytest harness_attr/tests followup24/tests -q | tail -3
 cp "$REPORT/results.txt" "$REPO/paper2/results.txt" 2>/dev/null || true

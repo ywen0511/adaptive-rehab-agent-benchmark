@@ -46,11 +46,15 @@ done
 curl -sf "http://127.0.0.1:$PORT/v1/models" > "$SNAP/server_models_$LSB_JOBID.json" || { echo "server failed"; kill $SERVER; exit 4; }
 RC=0
 for SPEC in $(echo "$POLICIES" | tr ',' ' '); do
-  POLICY=${SPEC%%@*}
-  case "$SPEC" in *@*) P=${SPEC#*@} ;; *) P=$CORRUPT ;; esac
+  # "policy[@forced_invalid][:run_index]"; the run index tags repeats of the SAME policy against one server,
+  # which is how we measure run-order nondeterminism rather than attributing it to the policy.
+  BASE=${SPEC%%:*}
+  case "$SPEC" in *:*) RUNIDX=${SPEC##*:} ;; *) RUNIDX="" ;; esac
+  POLICY=${BASE%%@*}
+  case "$BASE" in *@*) P=${BASE#*@} ;; *) P=$CORRUPT ;; esac
   export HA_DEFAULT_POLICY=$POLICY HA_CORRUPT_P=$P
   case "$P" in 0|0.0) PTAG="" ;; *) PTAG="__cp$(echo "$P" | tr -d '.')" ;; esac
-  case "$REP" in 0) RTAG="" ;; *) RTAG="__rep$REP" ;; esac
+  case "${RUNIDX:-$REP}" in 0|"") RTAG="" ;; *) RTAG="__rep${RUNIDX:-$REP}" ;; esac
   export OPENAI_BASE_URL="http://127.0.0.1:$PORT/v1"
   export HA_SUBSTITUTION_LOG="$OUT/substitutions_${SAFE}${TAG}${PTAG}${RTAG}_${POLICY}.jsonl"
   RESULTS="$OUT/results_${SAFE}${TAG}${PTAG}${RTAG}_${POLICY}"

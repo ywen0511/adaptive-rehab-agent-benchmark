@@ -92,7 +92,7 @@ def build(report: Path, out: Path):
     txt.append("")
 
     # Table 2: harness floor (default policies alone)
-    fbody = [[r["policy"], fnum(float(r["mean_regret"]) * SCALE, 3), r["episodes"]] for r in
+    fbody = [[r["policy"].replace("_", "-"), fnum(float(r["mean_regret"]) * SCALE, 3), r["episodes"]] for r in
              sorted(floor, key=lambda r: float(r["mean_regret"]))]
     tex_table(tables / "harness_floor.tex",
               "Harness floor: the default policy alone on the same 32 episodes and seeds, with reference policies. "
@@ -299,6 +299,28 @@ def build(report: Path, out: Path):
             if r:
                 macros[key] = fnum(r["mean_progress"], 2)
                 macros[key + "V"] = fnum((1 - float(r["invalid_rate"])) * 100, 1)
+
+        # 5b-bis: how much does the benchmark move on its own?
+        noise = report / "run_order_control.csv"
+        if noise.exists():
+            nz = [r for r in rows(noise) if r.get("evaluations")]
+            if nz:
+                nbody = [[SHORT.get(r["model_id"], r["model_id"]), r["policy"].replace("_", "-"),
+                          r["evaluations"], fnum(r["min_progress"], 3), fnum(r["max_progress"], 3),
+                          fnum(r["spread"], 3)] for r in
+                         sorted(nz, key=lambda r: -float(r["spread"]))]
+                tex_table(tables / "run_order_control.tex",
+                          "Repeated evaluations of an \\emph{identical} condition: same model, same default policy, "
+                          "same tasks, same seed, same server, nothing changed between them. The spread is the "
+                          "benchmark's own run-to-run variation and is the threshold below which no contrast on "
+                          "this benchmark can be interpreted.", "tab:noise",
+                          ["Model", "Default", "Runs", "Min", "Max", "Spread"], nbody,
+                          note="Greedy decoding does not make an LLM-served benchmark reproducible across "
+                               "evaluations sharing a server.")
+                macros["NoiseSpread"] = fnum(max(float(r["spread"]) for r in nz), 2)
+                macros["NoiseRuns"] = str(max(int(r["evaluations"]) for r in nz))
+                txt += ["Table 7b: run-to-run variation with nothing changed"] + \
+                       ["  %-14s %-14s n=%-3s min=%s max=%s spread=%s" % tuple(r) for r in nbody] + [""]
 
         # 5c: compliance sweep (Proposition 2 in the wild)
         sweep = sel(lambda r: float(r.get("forced_invalid_rate") or 0) > 0 or

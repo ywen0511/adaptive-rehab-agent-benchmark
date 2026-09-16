@@ -1,0 +1,8 @@
+model_id,env,policies,distinct_scores,agree,scores
+HuggingFaceTB/SmolLM3-3B,babyai,benchmark|expert|random_valid|sticky,1,1,benchmark=0.0000|expert=0.0000|random_valid=0.0000|sticky=0.0000
+Qwen/Qwen3-1.7B,babyai,benchmark|expert|random_valid|sticky,1,1,benchmark=0.0000|expert=0.0000|random_valid=0.0000|sticky=0.0000
+Qwen/Qwen3-14B,babyai,benchmark|expert|random_valid|sticky,1,1,benchmark=0.0000|expert=0.0000|random_valid=0.0000|sticky=0.0000
+Qwen/Qwen3-4B,babyai,benchmark|expert|random_valid|sticky,1,1,benchmark=0.0000|expert=0.0000|random_valid=0.0000|sticky=0.0000
+Qwen/Qwen3-8B,babyai,benchmark|expert|random_valid|sticky,1,1,benchmark=0.0000|expert=0.0000|random_valid=0.0000|sticky=0.0000
+Qwen/Qwen3.5-9B,babyai,benchmark|expert|random_valid|sticky,1,1,benchmark=0.4000|expert=0.4000|random_valid=0.4000|sticky=0.4000
+meta-llama/Llama-3.1-8B-Instruct,babyai,benchmark|expert|random_valid|sticky,2,0,benchmark=0.4000|expert=0.4000|random_valid=0.4000|sticky=0.2400
