@@ -1,0 +1,178 @@
+Harness attribution study: machine-generated results
+============================================================
+
+Table 1: closed loop (direct agent, JSON view), regret x1e-3
+
+model                 no-list: measured / valid% / model-step | list+enum: measured / valid% / model-step
+Qwen3-1.7B                 1.64    81.4       1.82 |    95.10   100.0      95.10
+SmolLM3-3B                36.03    54.3      54.34 |    40.49   100.0      40.49
+Qwen3-4B                   6.91    34.0      16.75 |    50.35   100.0      50.35
+Qwen3-8B                   5.28    16.4      34.64 |    34.79   100.0      34.79
+Qwen3.5-9B                 2.65    18.0      12.00 |    59.60   100.0      59.60
+Llama-3.1-8B               0.95     5.1       7.68 |    50.42   100.0      50.42
+Qwen3-14B                 67.01    89.8      72.43 |    56.24   100.0      56.24
+Gemma-3-12B               24.55    20.9      72.95 |    62.48   100.0      62.48
+Phi-4                        --      --         -- |       --      --         --
+
+Table 2: harness floor (default policy alone)
+  privileged_oracle                 0.000  (32 episodes)
+  m1_mpc_corrected_prior            0.055  (32 episodes)
+  balanced                          0.571  (32 episodes)
+  uniform                           0.784  (32 episodes)
+  random                           44.783  (32 episodes)
+  minimum                         192.666  (32 episodes)
+
+Table 3: fixed-history mixture identity (direct, JSON, uniform default, no repair)
+  Qwen3-1.7B     nolist-free    53.1      0.16        0.30     0.013     0.000000
+  Qwen3-1.7B     list-free     100.0      3.63        3.63     0.013           --
+  Qwen3-1.7B     list-enum     100.0      2.87        2.87     0.013           --
+  SmolLM3-3B     nolist-free    34.4      0.71        2.02     0.013     0.000000
+  SmolLM3-3B     list-free     100.0      0.81        0.81     0.013           --
+  SmolLM3-3B     list-enum     100.0      0.98        0.98     0.013           --
+  Qwen3-4B       nolist-free    21.9      0.34        1.48     0.013     0.000000
+  Qwen3-4B       list-free     100.0      6.39        6.39     0.013           --
+  Qwen3-4B       list-enum     100.0      6.39        6.39     0.013           --
+  Qwen3-8B       nolist-free    34.4      0.76        2.20     0.013     0.000000
+  Qwen3-8B       list-free     100.0      3.92        3.92     0.013           --
+  Qwen3-8B       list-enum     100.0      3.79        3.79     0.013           --
+  Qwen3.5-9B     nolist-free    14.1      0.01        0.00     0.013     0.000000
+  Qwen3.5-9B     list-free     100.0      8.04        8.04     0.013           --
+  Qwen3.5-9B     list-enum     100.0      8.04        8.04     0.013           --
+  Llama-3.1-8B   nolist-free     4.7      0.01        0.00     0.013     0.000000
+  Llama-3.1-8B   list-free     100.0      0.59        0.59     0.013           --
+  Llama-3.1-8B   list-enum     100.0      0.59        0.59     0.013           --
+  Qwen3-14B      nolist-free    85.9      1.94        2.26     0.013     0.000000
+  Qwen3-14B      list-free     100.0      3.90        3.90     0.013           --
+  Qwen3-14B      list-enum     100.0      3.90        3.90     0.013           --
+  Gemma-3-12B    nolist-free    31.2      0.92        2.92     0.013     0.000000
+  Gemma-3-12B    list-free     100.0      4.30        4.30     0.013           --
+  Gemma-3-12B    list-enum     100.0      4.26        4.26     0.013           --
+
+Table 4: rank stability (Kendall tau)
+  list-enum-uniform        nolist-free-balanced     direct   english    0.667      4
+  list-enum-uniform        nolist-free-minimum      direct   english   -0.167      4
+  list-enum-uniform        nolist-free-random       direct   english    0.667      4
+  list-enum-uniform        nolist-free-uniform      direct   english    0.071      8
+  list-enum-uniform        nolist-free-balanced     direct   json      -0.333      4
+  list-enum-uniform        nolist-free-minimum      direct   json       0.500      4
+  list-enum-uniform        nolist-free-random       direct   json       0.667      4
+  list-enum-uniform        nolist-free-uniform      direct   json      -0.143      8
+  list-enum-uniform        nolist-free-balanced     m1_tool  english    0.333      4
+  list-enum-uniform        nolist-free-minimum      m1_tool  english    0.667      4
+  list-enum-uniform        nolist-free-random       m1_tool  english    0.667      4
+  list-enum-uniform        nolist-free-uniform      m1_tool  english    0.500      8
+  list-enum-uniform        nolist-free-balanced     m1_tool  json       0.500      4
+  list-enum-uniform        nolist-free-minimum      m1_tool  json       0.500      4
+  list-enum-uniform        nolist-free-random       m1_tool  json       0.500      4
+  list-enum-uniform        nolist-free-uniform      m1_tool  json       0.179      8
+  nolist-free-balanced     nolist-free-minimum      direct   english   -0.500      4
+  nolist-free-balanced     nolist-free-random       direct   english    0.333      4
+  nolist-free-balanced     nolist-free-uniform      direct   english    1.000      4
+  nolist-free-balanced     nolist-free-minimum      direct   json      -0.167      4
+  nolist-free-balanced     nolist-free-random       direct   json       0.000      4
+  nolist-free-balanced     nolist-free-uniform      direct   json       1.000      4
+  nolist-free-balanced     nolist-free-minimum      m1_tool  english    0.000      4
+  nolist-free-balanced     nolist-free-random       m1_tool  english    0.000      4
+  nolist-free-balanced     nolist-free-uniform      m1_tool  english    1.000      4
+  nolist-free-balanced     nolist-free-minimum      m1_tool  json       0.500      4
+  nolist-free-balanced     nolist-free-random       m1_tool  json       0.500      4
+  nolist-free-balanced     nolist-free-uniform      m1_tool  json       0.500      4
+  nolist-free-minimum      nolist-free-random       direct   english    0.167      4
+  nolist-free-minimum      nolist-free-uniform      direct   english   -0.500      4
+  nolist-free-minimum      nolist-free-random       direct   json       0.500      4
+  nolist-free-minimum      nolist-free-uniform      direct   json      -0.167      4
+  nolist-free-minimum      nolist-free-random       m1_tool  english    1.000      4
+  nolist-free-minimum      nolist-free-uniform      m1_tool  english    0.000      4
+  nolist-free-minimum      nolist-free-random       m1_tool  json       0.500      4
+  nolist-free-minimum      nolist-free-uniform      m1_tool  json       0.500      4
+  nolist-free-random       nolist-free-uniform      direct   english    0.333      4
+  nolist-free-random       nolist-free-uniform      direct   json       0.000      4
+  nolist-free-random       nolist-free-uniform      m1_tool  english    0.000      4
+  nolist-free-random       nolist-free-uniform      m1_tool  json       0.500      4
+  list-enum-uniform        model-quality            direct   english    1.000      8
+  list-enum-uniform        model-quality            direct   json       1.000      8
+  list-enum-uniform        model-quality            m1_tool  english    1.000      8
+  list-enum-uniform        model-quality            m1_tool  json       0.786      8
+  nolist-free-balanced     model-quality            direct   english    1.000      3
+  nolist-free-balanced     model-quality            direct   json       1.000      4
+  nolist-free-balanced     model-quality            m1_tool  english    1.000      3
+  nolist-free-balanced     model-quality            m1_tool  json       0.500      4
+  nolist-free-minimum      model-quality            direct   english    1.000      3
+  nolist-free-minimum      model-quality            direct   json       0.500      4
+  nolist-free-minimum      model-quality            m1_tool  english   -0.333      3
+  nolist-free-minimum      model-quality            m1_tool  json       0.500      4
+  nolist-free-random       model-quality            direct   english    1.000      3
+  nolist-free-random       model-quality            direct   json       0.667      4
+  nolist-free-random       model-quality            m1_tool  english   -0.667      4
+  nolist-free-random       model-quality            m1_tool  json       0.500      4
+  nolist-free-uniform      model-quality            direct   english    0.905      7
+  nolist-free-uniform      model-quality            direct   json       0.714      8
+  nolist-free-uniform      model-quality            m1_tool  english    0.905      7
+  nolist-free-uniform      model-quality            m1_tool  json       0.643      8
+
+Rank flips between measured score and model-decision quality: 14
+  SmolLM3-3B vs Qwen3-8B in nolist_free_minimum/m1_tool/english: measured 1.515 vs 2.290, model quality 0.038 vs 0.004 (x1e-3)
+  Qwen3-1.7B vs Qwen3-8B in nolist_free_minimum/m1_tool/english: measured 2.024 vs 2.290, model quality 0.085 vs 0.004 (x1e-3)
+  SmolLM3-3B vs Llama-3.1-8B in nolist_free_random/direct/json: measured 71.521 vs 48.509, model quality 5.706 vs 6.183 (x1e-3)
+  SmolLM3-3B vs Qwen3-8B in nolist_free_random/m1_tool/english: measured 1.113 vs 2.668, model quality 0.038 vs 0.025 (x1e-3)
+  SmolLM3-3B vs Llama-3.1-8B in nolist_free_random/m1_tool/english: measured 1.113 vs 44.553, model quality 0.038 vs 0.000 (x1e-3)
+  Qwen3-1.7B vs Qwen3-8B in nolist_free_random/m1_tool/english: measured 1.675 vs 2.668, model quality 0.083 vs 0.025 (x1e-3)
+  Qwen3-1.7B vs Llama-3.1-8B in nolist_free_random/m1_tool/english: measured 1.675 vs 44.553, model quality 0.083 vs 0.000 (x1e-3)
+  Qwen3-8B vs Llama-3.1-8B in nolist_free_random/m1_tool/english: measured 2.668 vs 44.553, model quality 0.025 vs 0.000 (x1e-3)
+  SmolLM3-3B vs Qwen3-8B in nolist_free_uniform/direct/english: measured 37.968 vs 28.138, model quality 2.960 vs 3.731 (x1e-3)
+  SmolLM3-3B vs Gemma-3-12B in nolist_free_uniform/direct/json: measured 36.027 vs 24.546, model quality 3.396 vs 4.560 (x1e-3)
+  Qwen3-1.7B vs Llama-3.1-8B in nolist_free_uniform/direct/json: measured 1.644 vs 0.954, model quality 0.114 vs 0.480 (x1e-3)
+  Qwen3-14B vs Gemma-3-12B in nolist_free_uniform/direct/json: measured 67.010 vs 24.546, model quality 4.527 vs 4.560 (x1e-3)
+  Qwen3-4B vs Qwen3-8B in nolist_free_uniform/direct/json: measured 6.908 vs 5.280, model quality 1.047 vs 2.165 (x1e-3)
+  Qwen3-8B vs Gemma-3-12B in nolist_free_uniform/m1_tool/english: measured 0.132 vs 0.270, model quality 0.009 vs 0.007 (x1e-3)
+
+Table 5: measured regret under four harness defaults (closed loop, direct, JSON), x1e-3
+
+  model            uniform  balanced    random   minimum    spread
+  Qwen3-1.7B          1.64      6.26     77.60    192.67 117.2$\times$
+  SmolLM3-3B         36.03     44.12     71.52    192.67 5.3$\times$
+  Qwen3-4B            6.91        --        --        --        --
+  Qwen3-8B            5.28     10.99     42.84    177.58 33.6$\times$
+  Qwen3.5-9B          2.65        --        --        --        --
+  Llama-3.1-8B        0.95      0.40     48.51    192.67 480.8$\times$
+  Qwen3-14B          67.01        --        --        --        --
+  Gemma-3-12B        24.55        --        --        --        --
+  Phi-4                 --        --        --        --        --
+
+Table 6: BALROG harness floor (null agent, no model)
+  benchmark         0.000 [0.000, 0.000]          102.4     50
+  sticky            0.000 [0.000, 0.000]          102.4     50
+  random-valid      0.000 [0.000, 0.000]          102.4     50
+  expert            1.000 [1.000, 1.000]            9.2     50
+
+Table 7: BALROG with real models
+  HuggingFaceTB-SmolLM3-3B off       benchmark         0.000    0.000     50
+  Qwen-Qwen3-1.7B off       benchmark         0.000    0.000     50
+  Qwen-Qwen3-4B  off       benchmark         0.000    0.000     50
+  HuggingFaceTB-SmolLM3-3B off       sticky            0.000    0.000     50
+  Qwen-Qwen3-1.7B off       sticky            0.000    0.000     50
+  HuggingFaceTB-SmolLM3-3B off       random-valid      0.000    0.000     50
+  Qwen-Qwen3-1.7B off       random-valid      0.000    0.000     50
+  Qwen-Qwen3-4B  off       random-valid      0.000    0.000     50
+  HuggingFaceTB-SmolLM3-3B off       expert            0.000    0.000     50
+  Qwen-Qwen3-1.7B off       expert            0.000    0.000     50
+  Qwen-Qwen3-1.7B on        benchmark         0.000    1.000      1
+  Qwen-Qwen3-8B  on        benchmark         0.000    1.000     15
+
+Table 8: BALROG compliance sweep (forced invalid fraction)
+  HuggingFaceTB-SmolLM3-3B benchmark               0.00        0.000    0.000     50
+  Qwen-Qwen3-1.7B benchmark               0.00        0.000    0.000     50
+  Qwen-Qwen3-4B  benchmark               0.00        0.000    0.000     50
+  HuggingFaceTB-SmolLM3-3B expert                  0.00        0.000    0.000     50
+  Qwen-Qwen3-1.7B expert                  0.00        0.000    0.000     50
+
+Headline macros (used verbatim in the paper):
+  DefaultSpread          482
+  FloorMinimum           192.7
+  FloorPlanner           0.055
+  FloorUniform           0.784
+  IdentityErr            8.7e-19
+  InterfaceWorstFactor   58
+  InvertiblePct          37
+  NumModels              9
+

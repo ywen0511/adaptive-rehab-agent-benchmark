@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Harness floor: the default policy alone on the same 32 episodes and seeds, with reference policies. Regret in $10^{-3}$ reps/s.}
+\label{tab:floor}
+\begin{tabular}{lrr}
+\toprule
+Policy & Regret & Episodes \\
+\midrule
+privileged_oracle & 0.000 & 32 \\
+m1_mpc_corrected_prior & 0.055 & 32 \\
+balanced & 0.571 & 32 \\
+uniform & 0.784 & 32 \\
+random & 44.783 & 32 \\
+minimum & 192.666 & 32 \\
+\bottomrule
+\end{tabular}
+\end{table}

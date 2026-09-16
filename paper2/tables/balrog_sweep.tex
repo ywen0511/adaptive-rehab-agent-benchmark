@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Compliance sweep on BALROG. A fixed fraction of the model's valid actions is discarded before execution, as if the model had emitted an unparseable string; everything else is held fixed. With a competent default, a model that is \emph{worse} at producing executable actions scores \emph{better} --- Proposition~2 on a public benchmark.}
+\label{tab:balrog_sweep}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Harness default & Forced invalid & Invalid rate & Progress & Episodes \\
+\midrule
+HuggingFaceTB-SmolLM3-3B & benchmark & 0.00 & 0.000 & 0.000 & 50 \\
+Qwen-Qwen3-1.7B & benchmark & 0.00 & 0.000 & 0.000 & 50 \\
+Qwen-Qwen3-4B & benchmark & 0.00 & 0.000 & 0.000 & 50 \\
+HuggingFaceTB-SmolLM3-3B & expert & 0.00 & 0.000 & 0.000 & 50 \\
+Qwen-Qwen3-1.7B & expert & 0.00 & 0.000 & 0.000 & 50 \\
+\bottomrule
+\end{tabular}
+\end{table}

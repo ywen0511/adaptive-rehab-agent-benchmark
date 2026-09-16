@@ -13,8 +13,10 @@ mkdir -p "$OUT"
 RC=0
 for POLICY in $(echo "$POLICIES" | tr ',' ' '); do
   export HA_DEFAULT_POLICY=$POLICY
-  export HA_SUBSTITUTION_LOG="$OUT/substitutions_null-agent_${POLICY}.jsonl"
-  RESULTS="$OUT/results_null-agent_${POLICY}"
+  export HA_SUBSTITUTION_LOG="$OUT/substitutions_null-agent_${ENVS}_${POLICY}.jsonl"
+  case "$ENVS" in babyai) SUB="$OUT" ;; *) SUB="$OUT/$ENVS" ;; esac
+  mkdir -p "$SUB"
+  RESULTS="$SUB/results_null-agent_${POLICY}"
   mkdir -p "$RESULTS"
   STEPS_ARG="eval.max_steps_per_episode=$MAXSTEPS"
   [ "$MAXSTEPS" = "null" ] && STEPS_ARG="eval.max_steps_per_episode=null"

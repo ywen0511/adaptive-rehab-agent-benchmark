@@ -19,6 +19,14 @@ ORDER = ["Qwen/Qwen3-1.7B", "HuggingFaceTB/SmolLM3-3B", "Qwen/Qwen3-4B", "Qwen/Q
          "meta-llama/Llama-3.1-8B-Instruct", "Qwen/Qwen3-14B", "google/gemma-3-12b-it", "microsoft/phi-4"]
 
 
+DIGIT_LETTERS = str.maketrans("0123456789", "abcdefghij")
+
+
+def macro_name(name):
+    """LaTeX control sequences are letters only, so digits are mapped injectively onto letters."""
+    return "".join(c for c in name.translate(DIGIT_LETTERS) if c.isalpha())
+
+
 def rows(path):
     with open(path) as f:
         return list(csv.DictReader(f))
@@ -95,7 +103,7 @@ def build(report: Path, out: Path):
     # Table 3: fixed-history mixture identity and attribution, no-repair, uniform default
     body = []
     for model in ORDER:
-        for cond in ("nolist_free", "list_enum"):
+        for cond in ("nolist_free", "list_free", "list_enum"):
             r = [x for x in fixed if x["model_id"] == model and x["condition"] == cond and x["protocol"] == "no_repair"
                  and x["default"] == "uniform" and x["agent"] == "direct" and x["view"] == "json"]
             if not r:
@@ -108,7 +116,10 @@ def build(report: Path, out: Path):
     tex_table(tables / "fixed_identity.tex",
               "Fixed histories (64 decisions, direct agent, JSON view, uniform default, no repair). The measured "
               "score is exactly the mixture of the model's own decisions and the harness default; the last column is "
-              "the absolute error of that identity. Regret in $10^{-3}$ reps/s.", "tab:identity",
+              "the absolute error of that identity. The three interfaces separate the two changes usually bundled "
+              "together: \\emph{nolist-free} gives no feasible list, \\emph{list-free} shows the feasible list but "
+              "leaves decoding free, and \\emph{list-enum} additionally constrains decoding to the enumerated "
+              "actions. Regret in $10^{-3}$ reps/s.", "tab:identity",
               ["Model", "Interface", "Valid \\%", "Measured", "Model-only", "Default", "Identity err."], body)
     txt += ["Table 3: fixed-history mixture identity (direct, JSON, uniform default, no repair)"]
     txt += ["  %-14s %-12s %6s %9s %11s %9s %12s" % tuple(r) for r in body] + [""]
@@ -132,21 +143,168 @@ def build(report: Path, out: Path):
                 float(f["model_quality_a"]) * SCALE, float(f["model_quality_b"]) * SCALE))
     txt.append("")
 
-    # Optional BALROG arm
+    # Table 5: the same model under four harness defaults (closed loop)
+    defaults = ["nolist_free_uniform", "nolist_free_balanced", "nolist_free_random", "nolist_free_minimum"]
+    dbody = []
+    for model in ORDER:
+        cells, vals = [SHORT[model]], []
+        for cond in defaults:
+            r = [x for x in closed if x["model_id"] == model and x["condition"] == cond and x["agent"] == "direct"
+                 and x["view"] == "json"]
+            if r:
+                v = float(r[0]["measured_regret"]) * SCALE
+                vals.append(v)
+                cells.append(fnum(v))
+            else:
+                cells.append("--")
+        cells.append(fnum(max(vals) / min(vals), 1) + "$\\times$" if len(vals) == len(defaults) and min(vals) > 0
+                     else "--")
+        dbody.append(cells)
+    tex_table(tables / "default_swap.tex",
+              "One model, four harness defaults. Model, prompts, patients, seeds and decoding are identical across "
+              "columns; only the action the harness substitutes for an invalid output changes. Measured regret in "
+              "$10^{-3}$ reps/s; the last column is the ratio between the largest and smallest measured score.",
+              "tab:default_swap",
+              ["Model", "Uniform", "Balanced", "Random", "Minimum", "Spread"], dbody,
+              note="A benchmark reporting any single column would present it as a property of the model.")
+    txt += ["Table 5: measured regret under four harness defaults (closed loop, direct, JSON), x1e-3", ""]
+    txt += ["  %-14s %9s %9s %9s %9s %9s" % ("model", "uniform", "balanced", "random", "minimum", "spread")]
+    txt += ["  %-14s %9s %9s %9s %9s %9s" % tuple(r) for r in dbody] + [""]
+
+    # Table 5b: parser leniency, recomputed from the same stored replies
+    pshift = report / "parser_shift.csv"
+    if pshift.exists():
+        ps = [r for r in rows(pshift) if r.get("agent") == "direct" and r.get("view") == "json"
+              and r.get("condition") == "nolist_free"]
+        if ps and any(abs(float(r["valid_rate_delta"])) > 1e-9 for r in ps):
+            pbody = []
+            for r in sorted(ps, key=lambda r: ORDER.index(r["model_id"]) if r["model_id"] in ORDER else 99):
+                pbody.append([SHORT.get(r["model_id"], r["model_id"]),
+                              fnum(float(r["valid_rate_strict"]) * 100, 1),
+                              fnum(float(r["valid_rate_tolerant"]) * 100, 1),
+                              fnum(float(r["measured_strict"]) * SCALE),
+                              fnum(float(r["measured_tolerant"]) * SCALE)])
+            tex_table(tables / "parser_sensitivity.tex",
+                      "Parser leniency is also a harness choice. The same stored replies are re-read under a strict "
+                      "parser and one that tolerates a markdown code fence; no text is regenerated. One model in "
+                      "nine formats its answers inside a fence, and for that model the harness's parsing rule "
+                      "decides whether its score is its own or the default policy's. Regret in $10^{-3}$ reps/s.",
+                      "tab:parser",
+                      ["Model", "Valid \\% strict", "Valid \\% tolerant", "Measured strict", "Measured tolerant"],
+                      pbody)
+            txt += ["Table 5b: parser leniency (no-list, direct agent, JSON view)"] + \
+                   ["  %-14s %12s %14s %14s %16s" % tuple(r) for r in pbody] + [""]
+
+    # BALROG arm (public benchmark)
     bal = report / "balrog_summary.csv"
     if bal.exists():
         b = rows(bal)
-        bbody = [[SHORT.get(r["model_id"], r["model_id"]), r["env"], r["policy"], fnum(r["mean_progress"], 3),
-                  fnum(r["invalid_rate"], 3), r["episodes"]] for r in b]
-        tex_table(tables / "balrog.tex",
-                  "BALROG (public benchmark) under three default-action policies. Only the harness default changes; "
-                  "prompts, tasks, seeds, model and decoding are identical.", "tab:balrog",
-                  ["Model", "Env", "Default policy", "Progress", "Invalid rate", "Episodes"], bbody)
-        txt += ["Table 5: BALROG default-policy intervention"] + \
-               ["  %-14s %-10s %-14s %8s %8s %6s" % tuple(r) for r in bbody] + [""]
+        def sel(pred):
+            return [r for r in b if pred(r)]
+        def pol_order(r):
+            return ["benchmark", "sticky", "random_valid", "expert"].index(r["policy"]) \
+                if r["policy"] in ("benchmark", "sticky", "random_valid", "expert") else 9
+
+        # 5a: harness floor measured directly by a null agent
+        nulls = sorted(sel(lambda r: r["model_id"] == "null-agent"), key=pol_order)
+        nbody = [[r["policy"].replace("_", "-"), fnum(r["mean_progress"], 3),
+                  "[%s, %s]" % (fnum(r["ci95_lo"], 3), fnum(r["ci95_hi"], 3)),
+                  fnum(float(r["steps"]) / max(float(r["episodes"]), 1), 1), r["episodes"]] for r in nulls]
+        tex_table(tables / "balrog_floor.tex",
+                  "BALROG harness floor on BabyAI, measured with a null agent that never emits a valid action, so "
+                  "every executed action is the harness's. No model is involved. The benchmark's own default is a "
+                  "fixed move; \\emph{expert} is BabyAI's built-in bot, a default a harness designer could plausibly "
+                  "choose.", "tab:balrog_floor",
+                  ["Harness default", "Progress", "95\\% CI", "Steps/ep.", "Episodes"], nbody,
+                  note="A benchmark whose default is competent reports a perfect score for an agent that contributes "
+                       "nothing.")
+        txt += ["Table 6: BALROG harness floor (null agent, no model)"] + \
+               ["  %-14s %8s %-18s %10s %6s" % tuple(r) for r in nbody] + [""]
+
+        # 5b: real models, thinking disabled (v ~ 1) and in their own default configuration (thinking on)
+        mbody = []
+        for r in sorted(sel(lambda r: r["model_id"] != "null-agent" and not float(r.get("forced_invalid_rate") or 0)),
+                        key=lambda r: (ORDER.index(r["model_id"]) if r["model_id"] in ORDER else 99,
+                                       int(r.get("thinking") or 0), pol_order(r))):
+            mbody.append([SHORT.get(r["model_id"], r["model_id"]), "on" if int(r.get("thinking") or 0) else "off",
+                          r["policy"].replace("_", "-"), fnum(r["mean_progress"], 3), fnum(r["invalid_rate"], 3),
+                          r["episodes"]])
+        tex_table(tables / "balrog_models.tex",
+                  "BALROG on BabyAI with real models, under each harness default. \\emph{Thinking} indicates whether "
+                  "the model ran in its own default decoding configuration; reasoning families open a thinking block "
+                  "that the harness cannot parse, which drives the invalid rate to~1 and hands the entire score to "
+                  "the default policy.", "tab:balrog_models",
+                  ["Model", "Thinking", "Harness default", "Progress", "Invalid rate", "Episodes"], mbody)
+        txt += ["Table 7: BALROG with real models"] + \
+               ["  %-14s %-9s %-14s %8s %8s %6s" % tuple(r) for r in mbody] + [""]
+
+        # 5c: compliance sweep (Proposition 2 in the wild)
+        sweep = sel(lambda r: float(r.get("forced_invalid_rate") or 0) > 0 or
+                    (r["model_id"] != "null-agent" and not int(r.get("thinking") or 0)))
+        sbody = []
+        for r in sorted(sweep, key=lambda r: (ORDER.index(r["model_id"]) if r["model_id"] in ORDER else 99,
+                                              pol_order(r), float(r.get("forced_invalid_rate") or 0))):
+            if r["policy"] not in ("expert", "benchmark"):
+                continue
+            sbody.append([SHORT.get(r["model_id"], r["model_id"]), r["policy"].replace("_", "-"),
+                          fnum(float(r.get("forced_invalid_rate") or 0), 2), fnum(r["invalid_rate"], 3),
+                          fnum(r["mean_progress"], 3), r["episodes"]])
+        if sbody:
+            tex_table(tables / "balrog_sweep.tex",
+                      "Compliance sweep on BALROG. A fixed fraction of the model's valid actions is discarded before "
+                      "execution, as if the model had emitted an unparseable string; everything else is held fixed. "
+                      "With a competent default, a model that is \\emph{worse} at producing executable actions scores "
+                      "\\emph{better} --- Proposition~2 on a public benchmark.", "tab:balrog_sweep",
+                      ["Model", "Harness default", "Forced invalid", "Invalid rate", "Progress", "Episodes"], sbody)
+            txt += ["Table 8: BALROG compliance sweep (forced invalid fraction)"] + \
+                   ["  %-14s %-14s %13s %12s %8s %6s" % tuple(r) for r in sbody] + [""]
+
+    # Headline numbers used in the abstract and introduction, so prose can never drift from the data.
+    def ratio_interface():
+        best = 0.0
+        for model in ORDER:
+            a = [x for x in closed if x["model_id"] == model and x["condition"] == "nolist_free_uniform"
+                 and x["agent"] == "direct" and x["view"] == "json"]
+            b = [x for x in closed if x["model_id"] == model and x["condition"] == "list_enum_uniform"
+                 and x["agent"] == "direct" and x["view"] == "json"]
+            if a and b and float(a[0]["measured_regret"]) > 0:
+                best = max(best, float(b[0]["measured_regret"]) / float(a[0]["measured_regret"]))
+        return best
+
+    def spread_default():
+        best = 0.0
+        for cells in dbody:
+            vals = [float(c) for c in cells[1:5] if c != "--"]
+            if len(vals) == 4 and min(vals) > 0:
+                best = max(best, max(vals) / min(vals))
+        return best
+
+    floors = {r["policy"]: float(r["mean_regret"]) * SCALE for r in floor}
+    summary_json = json.loads((report / "analysis_summary.json").read_text())
+    inv = summary_json.get("pairs_invertible_share")
+    macros.update({
+        "IdentityErr": "%.1e" % float(summary_json.get("mixture_identity_max_abs_error", float("nan"))),
+        "InterfaceWorstFactor": fnum(ratio_interface(), 0),
+        "DefaultSpread": fnum(spread_default(), 0),
+        "InvertiblePct": fnum((inv or 0) * 100, 0),
+        "NumModels": str(len(ORDER)),
+        "FloorUniform": fnum(floors.get("uniform", float("nan")), 3),
+        "FloorMinimum": fnum(floors.get("minimum", float("nan")), 1),
+        "FloorPlanner": fnum(floors.get("m1_mpc_corrected_prior", float("nan")), 3),
+    })
+    txt += ["Headline macros (used verbatim in the paper):"] + \
+           ["  %-22s %s" % (k, v) for k, v in sorted(macros.items()) if not k.endswith("Meas")] + [""]
 
     (out / "results.txt").write_text("\n".join(txt) + "\n")
-    (out / "macros.tex").write_text("\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in macros.items()) + "\n")
+    written = {}
+    for k, v in macros.items():
+        name = macro_name(k)
+        if name in written and written[name] != v:
+            raise ValueError(f"macro name collision after sanitising: {k} -> {name}")
+        written[name] = v
+    (out / "macros.tex").write_text(
+        "% Generated by harness_attr.paper -- do not edit; every number here comes from the result CSVs.\n" +
+        "\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in sorted(written.items())) + "\n")
     print(json.dumps({"tables": sorted(p.name for p in tables.iterdir()), "results_txt_lines": len(txt)}))
 
 

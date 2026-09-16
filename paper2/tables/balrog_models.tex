@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\small
+\caption{BALROG on BabyAI with real models, under each harness default. \emph{Thinking} indicates whether the model ran in its own default decoding configuration; reasoning families open a thinking block that the harness cannot parse, which drives the invalid rate to~1 and hands the entire score to the default policy.}
+\label{tab:balrog_models}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Thinking & Harness default & Progress & Invalid rate & Episodes \\
+\midrule
+HuggingFaceTB-SmolLM3-3B & off & benchmark & 0.000 & 0.000 & 50 \\
+Qwen-Qwen3-1.7B & off & benchmark & 0.000 & 0.000 & 50 \\
+Qwen-Qwen3-4B & off & benchmark & 0.000 & 0.000 & 50 \\
+HuggingFaceTB-SmolLM3-3B & off & sticky & 0.000 & 0.000 & 50 \\
+Qwen-Qwen3-1.7B & off & sticky & 0.000 & 0.000 & 50 \\
+HuggingFaceTB-SmolLM3-3B & off & random-valid & 0.000 & 0.000 & 50 \\
+Qwen-Qwen3-1.7B & off & random-valid & 0.000 & 0.000 & 50 \\
+Qwen-Qwen3-4B & off & random-valid & 0.000 & 0.000 & 50 \\
+HuggingFaceTB-SmolLM3-3B & off & expert & 0.000 & 0.000 & 50 \\
+Qwen-Qwen3-1.7B & off & expert & 0.000 & 0.000 & 50 \\
+Qwen-Qwen3-1.7B & on & benchmark & 0.000 & 1.000 & 1 \\
+Qwen-Qwen3-8B & on & benchmark & 0.000 & 1.000 & 15 \\
+\bottomrule
+\end{tabular}
+\end{table}

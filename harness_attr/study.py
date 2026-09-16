@@ -274,9 +274,16 @@ def dev_gate(run_dir, model_id, backend, fake):
         c = committed(reply)
         ok.append(c["error"] is None and ix.classify(rec, c["raw"]) not in
                   ("empty", "invalid_json", "missing_action", "unexpected_fields", "invalid_dose"))
+    # A model that fails this gate is not necessarily broken: it may simply format its answer in a way this
+    # harness's parser rejects (phi-4 wraps its JSON in markdown code fences). That is a harness/model interaction
+    # we want to measure rather than exclude, so the failure is recorded and the run may proceed under
+    # HA_ALLOW_GATE_FAIL=1. The parser's effect is then quantified post hoc in harness_attr.score.
+    allowed = os.environ.get("HA_ALLOW_GATE_FAIL", "0") == "1"
+    samples = [committed(r)["raw"][:200] for r in replies[:4]]
     write_json(run_dir / "receipts" / f"dev_gate_{safe(model_id)}.json",
-               {"formatting_ok": ok, "passed": all(ok), "rule": "formatting only; no prompt tuning", "utc": now()})
-    return all(ok)
+               {"formatting_ok": ok, "passed": all(ok), "rule": "formatting only; no prompt tuning",
+                "proceeded_despite_failure": bool(not all(ok) and allowed), "samples": samples, "utc": now()})
+    return all(ok) or allowed
 
 
 def worker(run_dir: Path, model_id: str, stages, conditions, backend=None, job=None, fake=False, hub=None):

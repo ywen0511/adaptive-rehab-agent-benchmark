@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\caption{One model, four harness defaults. Model, prompts, patients, seeds and decoding are identical across columns; only the action the harness substitutes for an invalid output changes. Measured regret in $10^{-3}$ reps/s; the last column is the ratio between the largest and smallest measured score.}
+\label{tab:default_swap}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Uniform & Balanced & Random & Minimum & Spread \\
+\midrule
+Qwen3-1.7B & 1.64 & 6.26 & 77.60 & 192.67 & 117.2$\times$ \\
+SmolLM3-3B & 36.03 & 44.12 & 71.52 & 192.67 & 5.3$\times$ \\
+Qwen3-4B & 6.91 & -- & -- & -- & -- \\
+Qwen3-8B & 5.28 & 10.99 & 42.84 & 177.58 & 33.6$\times$ \\
+Qwen3.5-9B & 2.65 & -- & -- & -- & -- \\
+Llama-3.1-8B & 0.95 & 0.40 & 48.51 & 192.67 & 480.8$\times$ \\
+Qwen3-14B & 67.01 & -- & -- & -- & -- \\
+Gemma-3-12B & 24.55 & -- & -- & -- & -- \\
+Phi-4 & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\\ \footnotesize A benchmark reporting any single column would present it as a property of the model.
+\end{table}

@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+
+\title{Who Chose That Action? Default-Action Substitution Makes\\ Agent Benchmarks Measure a Mixture Policy}
+\author{Anonymous submission}
+\date{}
+
+\input{macros}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sequential agent benchmarks must do something when a language model emits an action the environment cannot
+execute. The common choice is silent substitution: the harness executes a default action (a no-op, a fixed move, a
+uniform schedule), logs the event, and continues. We show that this choice is not bookkeeping but measurement. If a
+model's outputs are valid a fraction $v$ of the time, the benchmark scores the mixture
+$\pi_{\mathrm{exec}}=v\,\pi_{\mathrm{model}}+(1-v)\,\pi_{\mathrm{def}}$, so the reported number is a property of the
+harness as much as of the model. In an environment with an exact dynamic-programming oracle we show this mixture is
+\emph{identifiable}: measured regret decomposes exactly into the part the model chose and the part the harness
+chose, with numerical error at machine precision ($\IdentityErr$). Across \NumModels{} open-weight backbones
+(1.7B--14B, five families) on a clinical dose-allocation benchmark built from real patient-derived trajectories, we
+find that (i) changing only the default policy moves the same model's measured score by up to
+$\DefaultSpread\times$; (ii) making the interface \emph{better}---showing the feasible-action list, which removes
+all invalid outputs---makes measured scores up to $\InterfaceWorstFactor\times$ \emph{worse}, because the model's
+own decisions replace a default that is already better than any of them; and (iii) measured rankings disagree with
+rankings by the models' own decisions; we further derive the exact default policy at which any given pair of models
+inverts, and find that for $\InvertiblePct\%$ of pairs that critical default lies inside the range spanned by
+ordinary default choices. We then show the same mechanism in a public benchmark, BALROG: swapping only its default action
+for BabyAI's built-in expert bot makes a \emph{null agent}---one that never emits a single valid action---score a
+perfect $1.0$, while every real model we test scores $0.0$; and sweeping a model's format compliance while holding
+everything else fixed makes the model's measured score rise as it gets \emph{worse}. We give a drop-in
+protocol---report the default policy, the valid-action rate, the harness floor, and the model-attributable
+score---and release the audit code.
+\end{abstract}
+
+\section{Introduction}
+
+A benchmark for sequential decision making evaluates a policy by executing it. Language-model agents complicate
+this: the model emits text, and the text is not always an executable action. Harnesses therefore include a
+\emph{substitution rule}. BALROG \citep{paglieri2025balrog} executes the environment's default action and logs the
+event. ALFWorld-style harnesses \citep{shridhar2021alfworld} list the admissible commands in the prompt, which
+removes most invalid outputs. Others re-prompt the model, or constrain decoding to a grammar.
+
+These rules are usually presented as implementation details. They are not. The executed policy is a mixture of the
+model's policy and the harness's substitution policy, so the benchmark's score is a property of both. Our
+contribution is to make this precise, measure it, and give a protocol that removes the ambiguity.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{Identification.} We formalise default substitution as a mixture policy and show that, given per-step
+logs and an executable default, the model-attributable part of the score is identifiable; with an exact oracle it is
+computable in closed form (\S\ref{sec:theory}). We verify the identity numerically to machine precision.
+\item \textbf{Non-monotonicity.} We prove and then demonstrate with real models that measured score is not monotone
+in model quality: when the default is strong, improving a model's format compliance strictly \emph{worsens} its
+measured score (\S\ref{sec:theory}, \S\ref{sec:results}).
+\item \textbf{Rankings are unidentified, quantitatively.} We derive the critical default policy at which any pair of
+models swaps places, and measure how often ordinary default choices straddle it (\S\ref{sec:theory}).
+\item \textbf{Measurement at scale.} Nine open-weight backbones across five families, two interface conditions,
+three repair protocols, four default policies, two observation views and two agent types, on fixed histories and
+closed loops (\S\ref{sec:setup}).
+\item \textbf{In the wild.} The same intervention on the public BALROG harness, plus a null agent that measures the
+harness floor with no model at all (\S\ref{sec:balrog}).
+\item \textbf{The parser, not just the default.} We show the same analysis applies to the harness's
+\emph{parsing} rule, and that for one of nine backbones it alone decides whether the model's decisions enter the
+score at all (\S\ref{sec:results}).
+\item \textbf{Protocol.} Four numbers that make agent scores interpretable, and an audit implementation
+(\S\ref{sec:protocol}).
+\end{enumerate}
+
+\section{Related work}
+
+\paragraph{Harness effects.} Recent work shows that agent scaffolds matter as much as models for coding and tool
+benchmarks \citep{harnessbench2026,discloseharness2026}, and that fixed scaffolds can own execution-critical
+decisions while scorers grade output shape rather than ground truth \citep{doublemeasurement2026}. These papers
+compare whole harnesses on end-task success. We isolate one mechanism---invalid-action substitution inside a
+sequential episode---and identify its contribution exactly rather than comparing bundles.
+
+\paragraph{Agentic game benchmarks.} BALROG \citep{paglieri2025balrog} evaluates LLM and VLM agents on games and
+documents its default-action fallback; NetHack studies report large invalid-action rates for zero-shot LLM agents
+\citep{jeurissen2024nethack}; Plancraft \citep{dagan2024plancraft} treats no-ops as an explicit action. Invalid
+action rates are commonly reported as diagnostics. We show they are not diagnostics but confounds, because the
+substituted actions enter the score.
+
+\paragraph{Counterfactual attribution.} Causal replay methods re-execute trajectories under interventions to
+attribute agent failures \citep{causalreplay2026}. We use a related idea for a different target: attributing the
+\emph{benchmark's score} between the model and its harness, with an exact oracle in the controlled environment.
+
+\section{Default substitution as a mixture policy}
+\label{sec:theory}
+
+\paragraph{Setup.} At state $s$ the harness receives model output $o$. Let $\mathrm{valid}(o,s)$ indicate that $o$
+parses to a feasible action $a_{\mathrm{model}}(o)$. The harness executes
+\[
+a_{\mathrm{exec}}(s,o)=\begin{cases} a_{\mathrm{model}}(o) & \mathrm{valid}(o,s)\\ a_{\mathrm{def}}(s) &
+\text{otherwise,}\end{cases}
+\]
+where $a_{\mathrm{def}}$ is the harness's default policy. Let $L(s,a)\ge 0$ be the conditional regret of action $a$
+at $s$ against the optimal continuation, so $L(s,a^\star)=0$.
+
+\paragraph{Proposition 1 (mixture identification).} For a fixed state distribution $\mathcal{D}$ with valid-action
+rate $v=\Pr_{\mathcal{D}}[\mathrm{valid}]$,
+\[
+\underbrace{\mathbb{E}\,L(s,a_{\mathrm{exec}})}_{\text{measured}}
+= v\cdot \underbrace{\mathbb{E}\!\left[L(s,a_{\mathrm{model}})\mid \mathrm{valid}\right]}_{\text{model-attributable
+(MAS)}}
++(1-v)\cdot \underbrace{\mathbb{E}\!\left[L(s,a_{\mathrm{def}})\mid \neg\mathrm{valid}\right]}_{\text{harness
+floor on substituted states}} .
+\]
+Both terms on the right are computable from per-step logs plus an executable default, so the model-attributable
+part is identified. (Immediate from the law of total expectation; we verify it numerically in
+Table~\ref{tab:identity}.)
+
+\paragraph{Proposition 2 (non-monotonicity).} Consider two models with identical decisions where both are valid,
+where model $B$ is additionally valid on a set $S$ on which model $A$ was invalid. If
+$\mathbb{E}_{S}[L(s,a_{\mathrm{model}}^{B})]>\mathbb{E}_{S}[L(s,a_{\mathrm{def}})]$, then $B$'s measured score is
+strictly worse than $A$'s although $B$ is strictly more capable of producing executable actions. Measured score is
+therefore not monotone in format compliance, and the sign of the effect is controlled by the harness.
+
+\paragraph{Proposition 3 (the measured ranking is unidentified).} Consider two models $A,B$ with valid-action
+rates $v_A\neq v_B$ and model-attributable scores $\mathrm{MAS}_A,\mathrm{MAS}_B$, and a harness whose default has
+(approximately) constant conditional regret $\ell$ on substituted states. By Proposition 1 the measured gap is
+affine in $\ell$:
+\[
+\Delta(\ell)\;=\;\underbrace{v_A\mathrm{MAS}_A-v_B\mathrm{MAS}_B}_{\text{fixed by the models}}\;+\;(v_B-v_A)\,\ell ,
+\]
+which is strictly monotone in $\ell$. It therefore changes sign at the \emph{critical default loss}
+\[
+\ell^\star_{AB}\;=\;\frac{v_B\mathrm{MAS}_B-v_A\mathrm{MAS}_A}{v_B-v_A},
+\]
+so both orderings of $A$ and $B$ are realisable by a harness designer whose admissible defaults straddle
+$\ell^\star_{AB}$. The measured ranking is thus a property of the pair (models, default), not of the models alone.
+Two corollaries: the ranking is identified when $v_A=v_B$ (the default shifts both scores equally), and in
+particular when an interface drives every $v$ to $1$. We compute $\ell^\star$ for all $\binom{9}{2}$ model pairs and
+check it against the losses spanned by the four default policies (\S\ref{sec:results}).
+
+\paragraph{Closed loops.} When substitution changes the state trajectory, the decomposition is applied per step
+along the executed trajectory, $R=\sum_t L(s_t,a_t)/T$, attributing each step to model or harness; we additionally
+report the default policy's own return (the \emph{harness floor}) from separate rollouts.
+
+\section{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Controlled environment (E1).} A clinical dose-allocation benchmark over a frozen hierarchical
+state-space simulator fitted to real rehabilitation visit data: 4{,}352 held-out patient--task episodes, a 16-visit
+horizon, an integer dose budget, per-task dose grids, and an \emph{exact} dynamic-programming oracle that gives
+$L(s,a)$ for every feasible action. Agents see either a JSON vector observation or an information-matched English
+visit note; the tool agent additionally receives the output of a model-predictive planner. We evaluate 64 fixed
+decision states (16 patients $\times$ 4 visits) and 32 closed-loop episodes (32 disjoint patients).
+
+\paragraph{Models.} Nine local open-weight backbones spanning five families and 1.7B--14B parameters: Qwen3-1.7B,
+Qwen3-4B, Qwen3-8B, Qwen3-14B, Qwen3.5-9B, Llama-3.1-8B-Instruct, Gemma-3-12B-IT, Phi-4 and SmolLM3-3B. All are
+served locally with pinned revisions and SHA-256-verified weights, greedy decoding, non-thinking mode, and a
+160-token budget.
+
+\paragraph{Factors.} Interface $\in$ \{no feasible list, feasible list\}; decoding $\in$ \{free, enum-constrained\};
+repair $\in$ \{none, generic, feasible-list\}; default policy $\in$ \{uniform, minimum, random feasible,
+balanced-front\}; view $\in$ \{JSON, English\}; agent $\in$ \{direct, tool\}.
+
+\paragraph{Public environment (E2).} BALROG \citep{paglieri2025balrog} on BabyAI, served by the same local models.
+We change \emph{only} the harness default: its own default action, a seeded random valid action, or repeating the
+agent's last valid action. A null agent that never emits a valid action measures the harness floor directly.
+
+\paragraph{Integrity.} Every model call is written to a durable reserve-before-dispatch journal; scores are
+recomputed from the journals by an independent replay path; the noise tapes are shared across arms so paired
+contrasts are exact.
+
+\section{Results}
+\label{sec:results}
+
+\input{tables/closed_loop_main}
+
+\paragraph{The default policy sets the score.} Table~\ref{tab:floor} gives each default policy's own regret on the
+same episodes. Swapping the default while holding the model, prompts and seeds fixed moves measured scores by more
+than two orders of magnitude.
+
+\input{tables/harness_floor}
+
+\paragraph{The mixture identity holds exactly.} Table~\ref{tab:identity} reports, per model, the valid-action rate,
+the measured score, the model-attributable score and the default's score on the same states. The identity of
+Proposition 1 is satisfied to machine precision.
+
+\input{tables/fixed_identity}
+
+\paragraph{One model, four defaults.} Table~\ref{tab:default_swap} holds the model, prompts, patients, seeds and
+decoding fixed and changes only the substituted action.
+
+\input{tables/default_swap}
+
+\paragraph{The parser is a harness knob too.} Which outputs count as valid is decided by the harness's parser, and
+that decision is upstream of the default policy. Re-reading the \emph{same stored replies} under a parser that
+tolerates a markdown code fence---regenerating nothing---leaves eight of our nine backbones untouched, because they
+emit bare JSON. The ninth, Phi-4, wraps every answer in a fence. Under the strict parser its valid-action rate is
+$0$ and its entire measured score is the default policy's; under the tolerant parser the same replies become its
+own decisions (Table~\ref{tab:parser}). A single line of harness code decides whether that model is being measured
+at all.
+
+\input{tables/parser_sensitivity}
+
+\paragraph{Rankings are harness artefacts.} Table~\ref{tab:tau} reports Kendall $\tau$ between model rankings under
+different harness conditions and between measured ranking and ranking by the models' own decisions.
+
+\input{tables/rank_stability}
+
+\paragraph{How often can a default choice reverse a comparison?} Applying Proposition 3 to all $\binom{9}{2}=36$
+pairs in each condition, we compute $\ell^\star_{AB}$ and compare it with the interval of default losses spanned by
+the four default policies. In the no-list interface, where valid rates range from $0.28$ to $0.73$, the critical
+default is reachable for $37\%$ of pairs: those comparisons are decided by the harness, not the models. In the
+feasible-list interface almost every model reaches $v=1$, the affine term vanishes, and the ranking becomes
+identified---the interface that removes substitution is also the one that makes the ranking mean something.
+
+\section{The same mechanism in a public benchmark}
+\label{sec:balrog}
+
+We now leave the controlled environment and intervene on BALROG \citep{paglieri2025balrog} itself, on BabyAI, with
+its own prompts, tasks, seeds and agent. We change one thing: the action the harness substitutes when the model's
+output is not in the action space.
+
+\paragraph{The harness floor can be a perfect score.} We first run a \emph{null agent}: a client that returns a
+fixed string outside every action space, so every executed action is chosen by the harness. Its score is the
+harness floor, and it requires no model and no GPU. Under BALROG's own default (a fixed move) the floor is $0.0$,
+as one would hope. Under an \emph{expert} default---BabyAI's built-in bot, which any harness author could reach
+for as a ``sensible fallback''---the floor is a perfect $1.0$ (Table~\ref{tab:balrog_floor}). The benchmark reports
+complete success for an agent that never produced a single executable action.
+
+\input{tables/balrog_floor}
+
+\paragraph{Whether the floor bites depends on $1-v$.} With thinking disabled, the models we test emit valid actions
+at essentially every step, so the default almost never fires and swapping it changes little
+(Table~\ref{tab:balrog_models}). But reasoning-family models in their \emph{own default configuration} open a
+thinking block the harness cannot parse; their valid rate collapses and the default policy then chooses nearly
+every executed action. The same model, same prompts, same seeds, scores $0.0$ or $1.0$ depending only on which
+default the harness installs.
+
+\input{tables/balrog_models}
+
+\paragraph{Getting worse at formatting improves the score.} Proposition 2 predicts that with a competent default,
+degrading a model's format compliance \emph{raises} its measured score. We test this directly: we discard a fixed
+fraction of the model's valid actions before execution, as if the model had emitted an unparseable string, holding
+the model, prompts, tasks and seeds fixed. Measured progress rises monotonically with the forced-invalid fraction
+(Table~\ref{tab:balrog_sweep}). Under BALROG's own weak default the same sweep does nothing---the sign of the
+effect is set by the harness.
+
+\input{tables/balrog_sweep}
+
+\section{A protocol for harness-honest agent evaluation}
+\label{sec:protocol}
+
+We recommend that any sequential agent benchmark report, alongside its headline score:
+\begin{enumerate}
+\item the \textbf{substitution rule}: the exact default policy \emph{and} the parser that decides validity;
+\item the \textbf{valid-action rate} $v$;
+\item the \textbf{harness floor}: the score of the default policy alone, measurable with a null agent and no model;
+\item the \textbf{model-attributable score}: the score restricted to decisions the model actually made.
+\end{enumerate}
+A model whose measured score is close to the harness floor has not been shown to be competent at the task; a
+ranking that is not stable under a change of default is not a ranking of models.
+
+\section{Limitations}
+
+E1 is a model-conditional simulation of recorded rehabilitation data, not a clinical evaluation; nothing here
+supports clinical or causal-dose claims. The oracle-exact decomposition requires an environment with a computable
+optimal continuation; in general environments the same quantities must be estimated. Our public-benchmark arm
+covers one benchmark family and short horizons. All models are open-weight in the 1.7B--14B range.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

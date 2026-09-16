@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Closed-loop dose allocation (32 patients, 16 visits, direct agent, JSON view). Measured regret is what a benchmark reports; valid rate is the share of steps the model itself chose; model-step regret rescales the model's own decisions to a full episode. Regret in $10^{-3}$ reps/s.}
+\label{tab:closed_main}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Measured & Valid \% & Model-step & Measured & Valid \% & Model-step \\
+\midrule
+Qwen3-1.7B & 1.64 & 81.4 & 1.82 & 95.10 & 100.0 & 95.10 \\
+SmolLM3-3B & 36.03 & 54.3 & 54.34 & 40.49 & 100.0 & 40.49 \\
+Qwen3-4B & 6.91 & 34.0 & 16.75 & 50.35 & 100.0 & 50.35 \\
+Qwen3-8B & 5.28 & 16.4 & 34.64 & 34.79 & 100.0 & 34.79 \\
+Qwen3.5-9B & 2.65 & 18.0 & 12.00 & 59.60 & 100.0 & 59.60 \\
+Llama-3.1-8B & 0.95 & 5.1 & 7.68 & 50.42 & 100.0 & 50.42 \\
+Qwen3-14B & 67.01 & 89.8 & 72.43 & 56.24 & 100.0 & 56.24 \\
+Gemma-3-12B & 24.55 & 20.9 & 72.95 & 62.48 & 100.0 & 62.48 \\
+Phi-4 & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\\ \footnotesize Left block: no feasible list (harness substitutes a uniform default). Right block: feasible list plus enum-constrained decoding (no substitution).
+\end{table}

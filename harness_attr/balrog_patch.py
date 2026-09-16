@@ -24,6 +24,10 @@ import numpy as np
 from balrog.environments import env_wrapper
 
 POLICY = os.environ.get("HA_DEFAULT_POLICY", "benchmark")
+# Compliance sweep: independently drop a fraction of the model's VALID actions, as if the model had emitted an
+# unparseable string. This varies the valid-action rate v while holding the model, prompts, tasks and seeds fixed,
+# which is exactly the comparison Proposition 2 describes.
+CORRUPT_P = float(os.environ.get("HA_CORRUPT_P", "0"))
 SEED = int(os.environ.get("HA_DEFAULT_SEED", "12345"))
 LOG = os.environ.get("HA_SUBSTITUTION_LOG")
 _original = env_wrapper.EnvWrapper.check_action_validity
@@ -56,7 +60,13 @@ def check_action_validity(self, candidate_action):
     space = list(self.env.language_action_space)
     if POLICY == "expert" and getattr(self, "env_name", None) == "babyai":
         self._ha_expert = _expert_action(self, space)
-    if candidate_action in space:
+    forced = False
+    if CORRUPT_P > 0 and candidate_action in space:
+        self._ha_corrupt_n = getattr(self, "_ha_corrupt_n", 0) + 1
+        key = f"corrupt/{SEED}/{getattr(self, 'env_name', '?')}/{getattr(self, 'task_name', '?')}/{self._ha_corrupt_n}"
+        draw = np.random.default_rng(int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "little")).random()
+        forced = draw < CORRUPT_P
+    if candidate_action in space and not forced:
         self._ha_last_valid = candidate_action
         return candidate_action
     self.failed_candidates.append(candidate_action)
@@ -74,7 +84,7 @@ def check_action_validity(self, candidate_action):
         with open(LOG, "a") as f:
             f.write(json.dumps({"env": getattr(self, "env_name", None), "task": getattr(self, "task_name", None),
                                 "policy": POLICY, "candidate": str(candidate_action)[:200], "substituted": str(chosen),
-                                "benchmark_default": str(self.env.default_action)}) + "\n")
+                                "benchmark_default": str(self.env.default_action), "forced_invalid": forced}) + "\n")
     return chosen
 
 

@@ -17,7 +17,7 @@ export XDG_CACHE_HOME=/data/rtxw01/nbak/robot_intel/kztrgg/.cache
 export TRITON_CACHE_DIR=/data/rtxw01/nbak/robot_intel/kztrgg/.triton_cache
 export TORCHINDUCTOR_CACHE_DIR=/data/rtxw01/nbak/robot_intel/kztrgg/.inductor_cache
 export FLASHINFER_CACHE_DIR=/data/rtxw01/nbak/robot_intel/kztrgg/.flashinfer_cache
-export TOKENIZERS_PARALLELISM=false HA_WALLTIME_HOURS=$WALL_H
+export TOKENIZERS_PARALLELISM=false HA_WALLTIME_HOURS=$WALL_H HA_ALLOW_GATE_FAIL=${HA_ALLOW_GATE_FAIL:-1}
 export PYTHONPATH=$SNAP:$REPO/src
 unset HF_TOKEN
 now() { date -u +%Y-%m-%dT%H:%M:%SZ; }

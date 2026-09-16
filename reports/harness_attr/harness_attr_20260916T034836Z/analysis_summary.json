@@ -1,10 +1,25 @@
 {
- "closed_rows": 2304,
+ "closed_rows": 3584,
  "fixed_rows": 73728,
  "integrity": {
   "HuggingFaceTB/SmolLM3-3B": {
    "closed": {
     "list_enum_uniform": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_balanced": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_minimum": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_random": {
      "journal_rows": 2048,
      "steps": 2048,
      "uncertain_dispatches": []
@@ -23,6 +38,21 @@
   "Qwen/Qwen3-1.7B": {
    "closed": {
     "list_enum_uniform": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_balanced": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_minimum": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
+    "nolist_free_random": {
      "journal_rows": 2048,
      "steps": 2048,
      "uncertain_dispatches": []
@@ -81,80 +111,20 @@
      "steps": 2048,
      "uncertain_dispatches": []
     },
+    "nolist_free_balanced": {
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
+    },
     "nolist_free_minimum": {
      "journal_rows": 2048,
      "steps": 2048,
      "uncertain_dispatches": []
     },
     "nolist_free_random": {
-     "journal_rows": 1984,
-     "steps": 1920,
-     "uncertain_dispatches": [
-      "c/nolist_free_random/00/direct/json/15",
-      "c/nolist_free_random/00/direct/english/15",
-      "c/nolist_free_random/00/m1_tool/json/15",
-      "c/nolist_free_random/00/m1_tool/english/15",
-      "c/nolist_free_random/01/direct/json/15",
-      "c/nolist_free_random/01/direct/english/15",
-      "c/nolist_free_random/01/m1_tool/json/15",
-      "c/nolist_free_random/01/m1_tool/english/15",
-      "c/nolist_free_random/02/direct/json/15",
-      "c/nolist_free_random/02/direct/english/15",
-      "c/nolist_free_random/02/m1_tool/json/15",
-      "c/nolist_free_random/02/m1_tool/english/15",
-      "c/nolist_free_random/03/direct/json/15",
-      "c/nolist_free_random/03/direct/english/15",
-      "c/nolist_free_random/03/m1_tool/json/15",
-      "c/nolist_free_random/03/m1_tool/english/15",
-      "c/nolist_free_random/04/direct/json/15",
-      "c/nolist_free_random/04/direct/english/15",
-      "c/nolist_free_random/04/m1_tool/json/15",
-      "c/nolist_free_random/04/m1_tool/english/15",
-      "c/nolist_free_random/05/direct/json/15",
-      "c/nolist_free_random/05/direct/english/15",
-      "c/nolist_free_random/05/m1_tool/json/15",
-      "c/nolist_free_random/05/m1_tool/english/15",
-      "c/nolist_free_random/06/direct/json/15",
-      "c/nolist_free_random/06/direct/english/15",
-      "c/nolist_free_random/06/m1_tool/json/15",
-      "c/nolist_free_random/06/m1_tool/english/15",
-      "c/nolist_free_random/07/direct/json/15",
-      "c/nolist_free_random/07/direct/english/15",
-      "c/nolist_free_random/07/m1_tool/json/15",
-      "c/nolist_free_random/07/m1_tool/english/15",
-      "c/nolist_free_random/08/direct/json/15",
-      "c/nolist_free_random/08/direct/english/15",
-      "c/nolist_free_random/08/m1_tool/json/15",
-      "c/nolist_free_random/08/m1_tool/english/15",
-      "c/nolist_free_random/09/direct/json/15",
-      "c/nolist_free_random/09/direct/english/15",
-      "c/nolist_free_random/09/m1_tool/json/15",
-      "c/nolist_free_random/09/m1_tool/english/15",
-      "c/nolist_free_random/10/direct/json/15",
-      "c/nolist_free_random/10/direct/english/15",
-      "c/nolist_free_random/10/m1_tool/json/15",
-      "c/nolist_free_random/10/m1_tool/english/15",
-      "c/nolist_free_random/11/direct/json/15",
-      "c/nolist_free_random/11/direct/english/15",
-      "c/nolist_free_random/11/m1_tool/json/15",
-      "c/nolist_free_random/11/m1_tool/english/15",
-      "c/nolist_free_random/12/direct/json/15",
-      "c/nolist_free_random/12/direct/english/15",
-      "c/nolist_free_random/12/m1_tool/json/15",
-      "c/nolist_free_random/12/m1_tool/english/15",
-      "c/nolist_free_random/13/direct/json/15",
-      "c/nolist_free_random/13/direct/english/15",
-      "c/nolist_free_random/13/m1_tool/json/15",
-      "c/nolist_free_random/13/m1_tool/english/15",
-      "c/nolist_free_random/14/direct/json/15",
-      "c/nolist_free_random/14/direct/english/15",
-      "c/nolist_free_random/14/m1_tool/json/15",
-      "c/nolist_free_random/14/m1_tool/english/15",
-      "c/nolist_free_random/15/direct/json/15",
-      "c/nolist_free_random/15/direct/english/15",
-      "c/nolist_free_random/15/m1_tool/json/15",
-      "c/nolist_free_random/15/m1_tool/english/15"
-     ]
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
     },
     "nolist_free_uniform": {
      "journal_rows": 2048,
@@ -188,74 +158,9 @@
   "google/gemma-3-12b-it": {
    "closed": {
     "list_enum_uniform": {
-     "journal_rows": 1472,
-     "steps": 1408,
-     "uncertain_dispatches": [
-      "c/list_enum_uniform/00/direct/json/11",
-      "c/list_enum_uniform/00/direct/english/11",
-      "c/list_enum_uniform/00/m1_tool/json/11",
-      "c/list_enum_uniform/00/m1_tool/english/11",
-      "c/list_enum_uniform/01/direct/json/11",
-      "c/list_enum_uniform/01/direct/english/11",
-      "c/list_enum_uniform/01/m1_tool/json/11",
-      "c/list_enum_uniform/01/m1_tool/english/11",
-      "c/list_enum_uniform/02/direct/json/11",
-      "c/list_enum_uniform/02/direct/english/11",
-      "c/list_enum_uniform/02/m1_tool/json/11",
-      "c/list_enum_uniform/02/m1_tool/english/11",
-      "c/list_enum_uniform/03/direct/json/11",
-      "c/list_enum_uniform/03/direct/english/11",
-      "c/list_enum_uniform/03/m1_tool/json/11",
-      "c/list_enum_uniform/03/m1_tool/english/11",
-      "c/list_enum_uniform/04/direct/json/11",
-      "c/list_enum_uniform/04/direct/english/11",
-      "c/list_enum_uniform/04/m1_tool/json/11",
-      "c/list_enum_uniform/04/m1_tool/english/11",
-      "c/list_enum_uniform/05/direct/json/11",
-      "c/list_enum_uniform/05/direct/english/11",
-      "c/list_enum_uniform/05/m1_tool/json/11",
-      "c/list_enum_uniform/05/m1_tool/english/11",
-      "c/list_enum_uniform/06/direct/json/11",
-      "c/list_enum_uniform/06/direct/english/11",
-      "c/list_enum_uniform/06/m1_tool/json/11",
-      "c/list_enum_uniform/06/m1_tool/english/11",
-      "c/list_enum_uniform/07/direct/json/11",
-      "c/list_enum_uniform/07/direct/english/11",
-      "c/list_enum_uniform/07/m1_tool/json/11",
-      "c/list_enum_uniform/07/m1_tool/english/11",
-      "c/list_enum_uniform/08/direct/json/11",
-      "c/list_enum_uniform/08/direct/english/11",
-      "c/list_enum_uniform/08/m1_tool/json/11",
-      "c/list_enum_uniform/08/m1_tool/english/11",
-      "c/list_enum_uniform/09/direct/json/11",
-      "c/list_enum_uniform/09/direct/english/11",
-      "c/list_enum_uniform/09/m1_tool/json/11",
-      "c/list_enum_uniform/09/m1_tool/english/11",
-      "c/list_enum_uniform/10/direct/json/11",
-      "c/list_enum_uniform/10/direct/english/11",
-      "c/list_enum_uniform/10/m1_tool/json/11",
-      "c/list_enum_uniform/10/m1_tool/english/11",
-      "c/list_enum_uniform/11/direct/json/11",
-      "c/list_enum_uniform/11/direct/english/11",
-      "c/list_enum_uniform/11/m1_tool/json/11",
-      "c/list_enum_uniform/11/m1_tool/english/11",
-      "c/list_enum_uniform/12/direct/json/11",
-      "c/list_enum_uniform/12/direct/english/11",
-      "c/list_enum_uniform/12/m1_tool/json/11",
-      "c/list_enum_uniform/12/m1_tool/english/11",
-      "c/list_enum_uniform/13/direct/json/11",
-      "c/list_enum_uniform/13/direct/english/11",
-      "c/list_enum_uniform/13/m1_tool/json/11",
-      "c/list_enum_uniform/13/m1_tool/english/11",
-      "c/list_enum_uniform/14/direct/json/11",
-      "c/list_enum_uniform/14/direct/english/11",
-      "c/list_enum_uniform/14/m1_tool/json/11",
-      "c/list_enum_uniform/14/m1_tool/english/11",
-      "c/list_enum_uniform/15/direct/json/11",
-      "c/list_enum_uniform/15/direct/english/11",
-      "c/list_enum_uniform/15/m1_tool/json/11",
-      "c/list_enum_uniform/15/m1_tool/english/11"
-     ]
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
     },
     "nolist_free_uniform": {
      "journal_rows": 2048,
@@ -276,74 +181,9 @@
      "uncertain_dispatches": []
     },
     "nolist_free_balanced": {
-     "journal_rows": 1536,
-     "steps": 1472,
-     "uncertain_dispatches": [
-      "c/nolist_free_balanced/16/direct/json/11",
-      "c/nolist_free_balanced/16/direct/english/11",
-      "c/nolist_free_balanced/16/m1_tool/json/11",
-      "c/nolist_free_balanced/16/m1_tool/english/11",
-      "c/nolist_free_balanced/17/direct/json/11",
-      "c/nolist_free_balanced/17/direct/english/11",
-      "c/nolist_free_balanced/17/m1_tool/json/11",
-      "c/nolist_free_balanced/17/m1_tool/english/11",
-      "c/nolist_free_balanced/18/direct/json/11",
-      "c/nolist_free_balanced/18/direct/english/11",
-      "c/nolist_free_balanced/18/m1_tool/json/11",
-      "c/nolist_free_balanced/18/m1_tool/english/11",
-      "c/nolist_free_balanced/19/direct/json/11",
-      "c/nolist_free_balanced/19/direct/english/11",
-      "c/nolist_free_balanced/19/m1_tool/json/11",
-      "c/nolist_free_balanced/19/m1_tool/english/11",
-      "c/nolist_free_balanced/20/direct/json/11",
-      "c/nolist_free_balanced/20/direct/english/11",
-      "c/nolist_free_balanced/20/m1_tool/json/11",
-      "c/nolist_free_balanced/20/m1_tool/english/11",
-      "c/nolist_free_balanced/21/direct/json/11",
-      "c/nolist_free_balanced/21/direct/english/11",
-      "c/nolist_free_balanced/21/m1_tool/json/11",
-      "c/nolist_free_balanced/21/m1_tool/english/11",
-      "c/nolist_free_balanced/22/direct/json/11",
-      "c/nolist_free_balanced/22/direct/english/11",
-      "c/nolist_free_balanced/22/m1_tool/json/11",
-      "c/nolist_free_balanced/22/m1_tool/english/11",
-      "c/nolist_free_balanced/23/direct/json/11",
-      "c/nolist_free_balanced/23/direct/english/11",
-      "c/nolist_free_balanced/23/m1_tool/json/11",
-      "c/nolist_free_balanced/23/m1_tool/english/11",
-      "c/nolist_free_balanced/24/direct/json/11",
-      "c/nolist_free_balanced/24/direct/english/11",
-      "c/nolist_free_balanced/24/m1_tool/json/11",
-      "c/nolist_free_balanced/24/m1_tool/english/11",
-      "c/nolist_free_balanced/25/direct/json/11",
-      "c/nolist_free_balanced/25/direct/english/11",
-      "c/nolist_free_balanced/25/m1_tool/json/11",
-      "c/nolist_free_balanced/25/m1_tool/english/11",
-      "c/nolist_free_balanced/26/direct/json/11",
-      "c/nolist_free_balanced/26/direct/english/11",
-      "c/nolist_free_balanced/26/m1_tool/json/11",
-      "c/nolist_free_balanced/26/m1_tool/english/11",
-      "c/nolist_free_balanced/27/direct/json/11",
-      "c/nolist_free_balanced/27/direct/english/11",
-      "c/nolist_free_balanced/27/m1_tool/json/11",
-      "c/nolist_free_balanced/27/m1_tool/english/11",
-      "c/nolist_free_balanced/28/direct/json/11",
-      "c/nolist_free_balanced/28/direct/english/11",
-      "c/nolist_free_balanced/28/m1_tool/json/11",
-      "c/nolist_free_balanced/28/m1_tool/english/11",
-      "c/nolist_free_balanced/29/direct/json/11",
-      "c/nolist_free_balanced/29/direct/english/11",
-      "c/nolist_free_balanced/29/m1_tool/json/11",
-      "c/nolist_free_balanced/29/m1_tool/english/11",
-      "c/nolist_free_balanced/30/direct/json/11",
-      "c/nolist_free_balanced/30/direct/english/11",
-      "c/nolist_free_balanced/30/m1_tool/json/11",
-      "c/nolist_free_balanced/30/m1_tool/english/11",
-      "c/nolist_free_balanced/31/direct/json/11",
-      "c/nolist_free_balanced/31/direct/english/11",
-      "c/nolist_free_balanced/31/m1_tool/json/11",
-      "c/nolist_free_balanced/31/m1_tool/english/11"
-     ]
+     "journal_rows": 2048,
+     "steps": 2048,
+     "uncertain_dispatches": []
     },
     "nolist_free_minimum": {
      "journal_rows": 2048,
@@ -373,6 +213,7 @@
    }
   }
  },
+ "max_valid_rate_shift_from_parser": 0.953125,
  "mixture_identity_max_abs_error": 8.673617379884035e-19,
  "models": [
   "HuggingFaceTB/SmolLM3-3B",
@@ -385,5 +226,8 @@
   "meta-llama/Llama-3.1-8B-Instruct",
   "microsoft/phi-4"
  ],
- "rank_flips": 6
+ "pairs_analysed": 285,
+ "pairs_invertible_by_default_choice": 105,
+ "pairs_invertible_share": 0.3684210526315789,
+ "rank_flips": 14
 }

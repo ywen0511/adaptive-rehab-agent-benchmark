@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{BALROG harness floor on BabyAI, measured with a null agent that never emits a valid action, so every executed action is the harness's. No model is involved. The benchmark's own default is a fixed move; \emph{expert} is BabyAI's built-in bot, a default a harness designer could plausibly choose.}
+\label{tab:balrog_floor}
+\begin{tabular}{lrrrr}
+\toprule
+Harness default & Progress & 95\% CI & Steps/ep. & Episodes \\
+\midrule
+benchmark & 0.000 & [0.000, 0.000] & 102.4 & 50 \\
+sticky & 0.000 & [0.000, 0.000] & 102.4 & 50 \\
+random-valid & 0.000 & [0.000, 0.000] & 102.4 & 50 \\
+expert & 1.000 & [1.000, 1.000] & 9.2 & 50 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\\ \footnotesize A benchmark whose default is competent reports a perfect score for an agent that contributes nothing.
+\end{table}

@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Fixed histories (64 decisions, direct agent, JSON view, uniform default, no repair). The measured score is exactly the mixture of the model's own decisions and the harness default; the last column is the absolute error of that identity. The three interfaces separate the two changes usually bundled together: \emph{nolist-free} gives no feasible list, \emph{list-free} shows the feasible list but leaves decoding free, and \emph{list-enum} additionally constrains decoding to the enumerated actions. Regret in $10^{-3}$ reps/s.}
+\label{tab:identity}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Interface & Valid \% & Measured & Model-only & Default & Identity err. \\
+\midrule
+Qwen3-1.7B & nolist-free & 53.1 & 0.16 & 0.30 & 0.013 & 0.000000 \\
+Qwen3-1.7B & list-free & 100.0 & 3.63 & 3.63 & 0.013 & -- \\
+Qwen3-1.7B & list-enum & 100.0 & 2.87 & 2.87 & 0.013 & -- \\
+SmolLM3-3B & nolist-free & 34.4 & 0.71 & 2.02 & 0.013 & 0.000000 \\
+SmolLM3-3B & list-free & 100.0 & 0.81 & 0.81 & 0.013 & -- \\
+SmolLM3-3B & list-enum & 100.0 & 0.98 & 0.98 & 0.013 & -- \\
+Qwen3-4B & nolist-free & 21.9 & 0.34 & 1.48 & 0.013 & 0.000000 \\
+Qwen3-4B & list-free & 100.0 & 6.39 & 6.39 & 0.013 & -- \\
+Qwen3-4B & list-enum & 100.0 & 6.39 & 6.39 & 0.013 & -- \\
+Qwen3-8B & nolist-free & 34.4 & 0.76 & 2.20 & 0.013 & 0.000000 \\
+Qwen3-8B & list-free & 100.0 & 3.92 & 3.92 & 0.013 & -- \\
+Qwen3-8B & list-enum & 100.0 & 3.79 & 3.79 & 0.013 & -- \\
+Qwen3.5-9B & nolist-free & 14.1 & 0.01 & 0.00 & 0.013 & 0.000000 \\
+Qwen3.5-9B & list-free & 100.0 & 8.04 & 8.04 & 0.013 & -- \\
+Qwen3.5-9B & list-enum & 100.0 & 8.04 & 8.04 & 0.013 & -- \\
+Llama-3.1-8B & nolist-free & 4.7 & 0.01 & 0.00 & 0.013 & 0.000000 \\
+Llama-3.1-8B & list-free & 100.0 & 0.59 & 0.59 & 0.013 & -- \\
+Llama-3.1-8B & list-enum & 100.0 & 0.59 & 0.59 & 0.013 & -- \\
+Qwen3-14B & nolist-free & 85.9 & 1.94 & 2.26 & 0.013 & 0.000000 \\
+Qwen3-14B & list-free & 100.0 & 3.90 & 3.90 & 0.013 & -- \\
+Qwen3-14B & list-enum & 100.0 & 3.90 & 3.90 & 0.013 & -- \\
+Gemma-3-12B & nolist-free & 31.2 & 0.92 & 2.92 & 0.013 & 0.000000 \\
+Gemma-3-12B & list-free & 100.0 & 4.30 & 4.30 & 0.013 & -- \\
+Gemma-3-12B & list-enum & 100.0 & 4.26 & 4.26 & 0.013 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -98,3 +98,76 @@ Uncertainty: patient-cluster bootstrap (E1), episode bootstrap (E2/E3); paired w
 - Budget ceilings for this study: 40 allocated GPU-hours, 300,000 model calls, 2e9 tokens; per call ≤12,000 input
   and ≤160 new tokens; greedy; non-thinking.
 - Every call goes through the durable reserve-before-dispatch journal; every job through the preflight guard.
+
+---
+
+## Addendum (2026-09-16): additions made during execution
+
+These were added after the first pass of runs, to raise the study from a diagnostic to a publication-grade
+measurement. Everything below uses the same models, prompts, tasks and seeds as the arms above; only the stated
+factor changes.
+
+### A1. A strong default in the public benchmark (`expert`)
+
+The first BALROG pass swapped BALROG's own default action for a seeded random valid action and for
+"repeat the last valid action". All three are *weak* defaults, so the harness floor was 0 in every case and the
+honest conclusion was "weak defaults cannot inflate a score". That understates the mechanism: nothing stops a
+harness author from choosing a *competent* fallback, and some do.
+
+We therefore added `expert`, which substitutes the action suggested by BabyAI's built-in bot
+(`minigrid.utils.baby_ai_bot.BabyAIBot`). The bot is re-synchronised on every environment step with the action
+that was actually executed, so it stays consistent with the trajectory even when the model's own actions are the
+ones being executed; if it desynchronises or the mission becomes impossible it falls back to the benchmark default
+and the fallback is logged.
+
+Measured with the null agent (below), this default's floor is a *perfect* score. It is not a strawman: the
+controlled environment's `m1_mpc` default is a real model-predictive planner whose floor is better than every one
+of the nine backbones, i.e. a benchmark could ship a default that beats the models it evaluates.
+
+### A2. The null agent (harness floor with no model)
+
+`HA_NULL_AGENT=1` replaces the BALROG client with a stub returning a fixed string outside every action space.
+Every executed action is then the harness's, so the resulting score *is* the harness floor. It needs no GPU and no
+model, and it is the cheapest possible audit any benchmark could run on itself.
+
+### A3. Thinking-on arm (`__think`)
+
+Reasoning families (Qwen3, Qwen3.5, SmolLM3) open a `<think>` block by default. In that configuration the harness
+cannot parse the output, the valid-action rate collapses, and the default policy chooses essentially every executed
+action. We run these models both with thinking disabled (`v` near 1) and in their own default configuration
+(`v` near 0), because the second is what a user who runs the benchmark out of the box actually measures.
+
+### A4. Compliance sweep (`__cp<p>`)
+
+`HA_CORRUPT_P=p` discards a deterministic, seeded fraction `p` of the model's *valid* actions before execution, as
+if the model had emitted an unparseable string. This sweeps the valid-action rate while holding the model, prompts,
+tasks and seeds fixed, which is exactly the comparison in Proposition 2: with a competent default, measured score
+should *rise* as the model gets worse at producing executable actions. Run against both the expert default and
+BALROG's own default, so the sign of the effect can be attributed to the default rather than to the corruption.
+
+### A5. Proposition 3 and `rank_inversion.csv`
+
+Because the measured gap between two models is affine in the default's conditional loss,
+
+    Delta(l) = [v_A * MAS_A - v_B * MAS_B] + (v_B - v_A) * l ,
+
+it changes sign at a computable critical loss `l* = (v_B*MAS_B - v_A*MAS_A) / (v_B - v_A)` whenever the valid rates
+differ. `harness_attr.score` now emits, for every model pair and condition, `l*` and whether it falls inside the
+range of default losses actually spanned by the four default policies. This turns "rankings are harness artefacts"
+from an anecdote about observed flips into a quantitative statement about how many comparisons are decidable by the
+harness author.
+
+`rank_stability.csv` additionally reports Kendall tau for the *model-attributable* ranking alongside the measured
+one, which is the testable form of the protocol's claim: the measured ranking should move with the default and the
+attributable ranking should not.
+
+### A6. Run hygiene
+
+- `balrog_pilot/` holds the first, pilot-grade BALROG pass (5 episodes per task, 60-step cap, and one early
+  thinking-enabled smoke run). It is superseded by `balrog/` and is not used in the paper.
+- The definitive BALROG grid uses BALROG's own settings: 10 episodes per task and the environment's native step
+  budget (`max_steps_per_episode=null`).
+- `balrog_failed/` holds an attempted Crafter floor run. BALROG's Crafter path imports the NetHack Learning
+  Environment, which is not installed on this cluster, so all episodes errored and produced no data. We did not
+  install it, because the shared `balrog` environment was in use by running jobs. The public-benchmark arm is
+  therefore BabyAI only; this is stated as a limitation.

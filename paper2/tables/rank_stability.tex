@@ -1,0 +1,72 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Kendall $\tau$ between model rankings under different harness conditions, and between the measured ranking and the ranking by the models' own decisions.}
+\label{tab:tau}
+\begin{tabular}{lrrrrr}
+\toprule
+Condition A & Condition B & Agent & View & $\tau$ & Models \\
+\midrule
+list-enum-uniform & nolist-free-balanced & direct & english & 0.667 & 4 \\
+list-enum-uniform & nolist-free-minimum & direct & english & -0.167 & 4 \\
+list-enum-uniform & nolist-free-random & direct & english & 0.667 & 4 \\
+list-enum-uniform & nolist-free-uniform & direct & english & 0.071 & 8 \\
+list-enum-uniform & nolist-free-balanced & direct & json & -0.333 & 4 \\
+list-enum-uniform & nolist-free-minimum & direct & json & 0.500 & 4 \\
+list-enum-uniform & nolist-free-random & direct & json & 0.667 & 4 \\
+list-enum-uniform & nolist-free-uniform & direct & json & -0.143 & 8 \\
+list-enum-uniform & nolist-free-balanced & m1_tool & english & 0.333 & 4 \\
+list-enum-uniform & nolist-free-minimum & m1_tool & english & 0.667 & 4 \\
+list-enum-uniform & nolist-free-random & m1_tool & english & 0.667 & 4 \\
+list-enum-uniform & nolist-free-uniform & m1_tool & english & 0.500 & 8 \\
+list-enum-uniform & nolist-free-balanced & m1_tool & json & 0.500 & 4 \\
+list-enum-uniform & nolist-free-minimum & m1_tool & json & 0.500 & 4 \\
+list-enum-uniform & nolist-free-random & m1_tool & json & 0.500 & 4 \\
+list-enum-uniform & nolist-free-uniform & m1_tool & json & 0.179 & 8 \\
+nolist-free-balanced & nolist-free-minimum & direct & english & -0.500 & 4 \\
+nolist-free-balanced & nolist-free-random & direct & english & 0.333 & 4 \\
+nolist-free-balanced & nolist-free-uniform & direct & english & 1.000 & 4 \\
+nolist-free-balanced & nolist-free-minimum & direct & json & -0.167 & 4 \\
+nolist-free-balanced & nolist-free-random & direct & json & 0.000 & 4 \\
+nolist-free-balanced & nolist-free-uniform & direct & json & 1.000 & 4 \\
+nolist-free-balanced & nolist-free-minimum & m1_tool & english & 0.000 & 4 \\
+nolist-free-balanced & nolist-free-random & m1_tool & english & 0.000 & 4 \\
+nolist-free-balanced & nolist-free-uniform & m1_tool & english & 1.000 & 4 \\
+nolist-free-balanced & nolist-free-minimum & m1_tool & json & 0.500 & 4 \\
+nolist-free-balanced & nolist-free-random & m1_tool & json & 0.500 & 4 \\
+nolist-free-balanced & nolist-free-uniform & m1_tool & json & 0.500 & 4 \\
+nolist-free-minimum & nolist-free-random & direct & english & 0.167 & 4 \\
+nolist-free-minimum & nolist-free-uniform & direct & english & -0.500 & 4 \\
+nolist-free-minimum & nolist-free-random & direct & json & 0.500 & 4 \\
+nolist-free-minimum & nolist-free-uniform & direct & json & -0.167 & 4 \\
+nolist-free-minimum & nolist-free-random & m1_tool & english & 1.000 & 4 \\
+nolist-free-minimum & nolist-free-uniform & m1_tool & english & 0.000 & 4 \\
+nolist-free-minimum & nolist-free-random & m1_tool & json & 0.500 & 4 \\
+nolist-free-minimum & nolist-free-uniform & m1_tool & json & 0.500 & 4 \\
+nolist-free-random & nolist-free-uniform & direct & english & 0.333 & 4 \\
+nolist-free-random & nolist-free-uniform & direct & json & 0.000 & 4 \\
+nolist-free-random & nolist-free-uniform & m1_tool & english & 0.000 & 4 \\
+nolist-free-random & nolist-free-uniform & m1_tool & json & 0.500 & 4 \\
+list-enum-uniform & model-quality & direct & english & 1.000 & 8 \\
+list-enum-uniform & model-quality & direct & json & 1.000 & 8 \\
+list-enum-uniform & model-quality & m1_tool & english & 1.000 & 8 \\
+list-enum-uniform & model-quality & m1_tool & json & 0.786 & 8 \\
+nolist-free-balanced & model-quality & direct & english & 1.000 & 3 \\
+nolist-free-balanced & model-quality & direct & json & 1.000 & 4 \\
+nolist-free-balanced & model-quality & m1_tool & english & 1.000 & 3 \\
+nolist-free-balanced & model-quality & m1_tool & json & 0.500 & 4 \\
+nolist-free-minimum & model-quality & direct & english & 1.000 & 3 \\
+nolist-free-minimum & model-quality & direct & json & 0.500 & 4 \\
+nolist-free-minimum & model-quality & m1_tool & english & -0.333 & 3 \\
+nolist-free-minimum & model-quality & m1_tool & json & 0.500 & 4 \\
+nolist-free-random & model-quality & direct & english & 1.000 & 3 \\
+nolist-free-random & model-quality & direct & json & 0.667 & 4 \\
+nolist-free-random & model-quality & m1_tool & english & -0.667 & 4 \\
+nolist-free-random & model-quality & m1_tool & json & 0.500 & 4 \\
+nolist-free-uniform & model-quality & direct & english & 0.905 & 7 \\
+nolist-free-uniform & model-quality & direct & json & 0.714 & 8 \\
+nolist-free-uniform & model-quality & m1_tool & english & 0.905 & 7 \\
+nolist-free-uniform & model-quality & m1_tool & json & 0.643 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}

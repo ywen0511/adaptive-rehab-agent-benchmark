@@ -44,20 +44,25 @@ def main(argv=None):
     ap.add_argument("--report", type=Path, required=True)
     args = ap.parse_args(argv)
     root = args.run_dir / "balrog"
+    # Top-level result dirs are the BabyAI arm; other environments live in a per-environment subdirectory.
+    candidates = [(d, "babyai") for d in sorted(root.glob("results_*"))]
+    for sub in sorted(p for p in root.iterdir() if p.is_dir() and not p.name.startswith("results_")):
+        candidates += [(d, sub.name) for d in sorted(sub.glob("results_*"))]
     rows, per_task = [], []
-    for d in sorted(root.glob("results_*")):
-        m = re.match(r"results_(.+?)(__think)?_(benchmark|random_valid|sticky|expert)$", d.name)
+    for d, env in candidates:
+        m = re.match(r"results_(.+?)(__think)?(?:__cp(\d+))?_(benchmark|random_valid|sticky|expert)$", d.name)
         if not m:
             continue
-        model, policy = m.group(1).replace("--", "/"), m.group(3)
+        model, policy = m.group(1).replace("--", "/"), m.group(4)
         thinking = m.group(2) is not None
+        corrupt = float("0." + m.group(3)) if m.group(3) else 0.0
         eps = episodes_of(d)
         if not eps:
             continue
         steps = sum(e["steps"] for e in eps)
         subs = sum(e["substitutions"] for e in eps)
         mean, lo, hi = bootstrap([e["progression"] for e in eps])
-        rows.append({"model_id": model, "env": "babyai", "thinking": int(thinking), "policy": policy, "episodes": len(eps),
+        rows.append({"model_id": model, "env": env, "thinking": int(thinking), "forced_invalid_rate": corrupt, "policy": policy, "episodes": len(eps),
                      "mean_progress": mean, "ci95_lo": lo, "ci95_hi": hi,
                      "mean_return": float(np.mean([e["episode_return"] for e in eps])), "steps": steps,
                      "substitutions": subs, "invalid_rate": subs / max(steps, 1),
@@ -67,14 +72,14 @@ def main(argv=None):
         for e in eps:
             tasks.setdefault(e["task"], []).append(e)
         for task, g in sorted(tasks.items()):
-            per_task.append({"model_id": model, "thinking": int(thinking), "policy": policy, "task": task, "episodes": len(g),
+            per_task.append({"model_id": model, "env": env, "thinking": int(thinking), "forced_invalid_rate": corrupt, "policy": policy, "task": task, "episodes": len(g),
                              "mean_progress": float(np.mean([x["progression"] for x in g])),
                              "steps": sum(x["steps"] for x in g),
                              "substitutions": sum(x["substitutions"] for x in g)})
     args.report.mkdir(parents=True, exist_ok=True)
     write_csv(args.report / "balrog_summary.csv", rows)
     write_csv(args.report / "balrog_per_task.csv", per_task)
-    print(json.dumps({"rows": len(rows), "runs": sorted({r["model_id"] + ("+think" if r["thinking"] else "") + "/" + r["policy"] for r in rows})}, indent=1))
+    print(json.dumps({"rows": len(rows), "runs": sorted({r["env"] + ":" + r["model_id"] + ("+think" if r["thinking"] else "") + ("+cp%g" % r["forced_invalid_rate"] if r["forced_invalid_rate"] else "") + "/" + r["policy"] for r in rows})}, indent=1))
     for r in rows:
         print("%-28s%-7s %-14s eps=%3d progress=%.4f [%.4f, %.4f] invalid_rate=%.3f steps=%d" % (
             r["model_id"], "+think" if r["thinking"] else "", r["policy"], r["episodes"], r["mean_progress"], r["ci95_lo"], r["ci95_hi"],
