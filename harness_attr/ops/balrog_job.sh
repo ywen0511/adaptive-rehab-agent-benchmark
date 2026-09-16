@@ -1,0 +1,68 @@
+#!/bin/bash
+# BALROG arm: serve one local open-weight model with vLLM, then run BALROG under one or more default policies.
+# usage: bash balrog_job.sh <snapshot_dir> <run_id> <model_id> <envs> <policies> <episodes> <max_steps> <walltime_hours> [think]
+# think=1 leaves the model's own default decoding (thinking enabled for reasoning families); think=0 disables it.
+set -u
+SNAP=$1; RUN_ID=$2; MODEL=$3; ENVS=$4; POLICIES=$5; EPISODES=$6; MAXSTEPS=$7; WALL_H=$8; THINK=${9:-0}
+REPO=/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark
+GPUENV=/data/rtxw01/nbak/robot_intel/kztrgg/envs/rehab_gpu
+BENV=/data/rtxw01/nbak/robot_intel/kztrgg/envs/balrog
+BALROG=/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/balrog_src
+HUB=/data/rtxw01/nbak/robot_intel/hf_cache/hub
+OUT=$REPO/outputs/runs/$RUN_ID/balrog
+GPU_LEDGER=$REPO/reports/harness_attr/$RUN_ID/GPU_LEDGER.jsonl
+export CUDA_HOME=$GPUENV/lib/python3.12/site-packages/nvidia/cu13
+export PATH=$CUDA_HOME/bin:$GPUENV/bin:$PATH
+export LD_LIBRARY_PATH=$GPUENV/lib:$CUDA_HOME/lib:${LD_LIBRARY_PATH:-}
+export VLLM_USE_FLASHINFER_SAMPLER=0 VLLM_WORKER_MULTIPROC_METHOD=spawn VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1
+export VLLM_CACHE_ROOT=/data/rtxw01/nbak/robot_intel/kztrgg/.vllm_cache
+export XDG_CACHE_HOME=/data/rtxw01/nbak/robot_intel/kztrgg/.cache
+export TRITON_CACHE_DIR=/data/rtxw01/nbak/robot_intel/kztrgg/.triton_cache
+export TORCHINDUCTOR_CACHE_DIR=/data/rtxw01/nbak/robot_intel/kztrgg/.inductor_cache
+export FLASHINFER_CACHE_DIR=/data/rtxw01/nbak/robot_intel/kztrgg/.flashinfer_cache
+export TOKENIZERS_PARALLELISM=false OPENAI_API_KEY=EMPTY
+if [ "$THINK" = 1 ]; then export HA_DISABLE_THINKING=0; TAG="__think"; else
+  case "$MODEL" in Qwen/Qwen3*|HuggingFaceTB/SmolLM3*) export HA_DISABLE_THINKING=1 ;; *) export HA_DISABLE_THINKING=0 ;; esac
+  TAG=""
+fi
+export NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
+unset HF_TOKEN
+now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
+SAFE=$(echo "$MODEL" | tr / -)
+MODEL_PATH=$(ls -d $HUB/models--$(echo "$MODEL" | sed 's|/|--|')/snapshots/*/ | head -1)
+PORT=$((8000 + RANDOM % 900))
+printf '{"event":"job_start","job":"%s","host":"%s","gpus":1,"walltime_hours":%s,"model":"%s","arm":"balrog","envs":"%s","policies":"%s","epoch":%s,"utc":"%s","cuda_visible_devices":"%s"}\n' \
+  "$LSB_JOBID" "$(hostname -f)" "$WALL_H" "$MODEL" "$ENVS" "$POLICIES" "$(date +%s)" "$(now)" "${CUDA_VISIBLE_DEVICES:-}" >> "$GPU_LEDGER"
+mkdir -p "$OUT"
+"$GPUENV/bin/python" -m vllm.entrypoints.openai.api_server --model "$MODEL_PATH" --served-model-name "$MODEL" \
+  --max-model-len 16384 --gpu-memory-utilization 0.80 --max-num-seqs 32 --port "$PORT" --seed 0 \
+  --disable-log-stats > "$SNAP/vllm_$LSB_JOBID.log" 2>&1 &
+SERVER=$!
+for i in $(seq 1 120); do
+  curl -sf "http://127.0.0.1:$PORT/v1/models" > /dev/null && break
+  sleep 10
+done
+curl -sf "http://127.0.0.1:$PORT/v1/models" > "$SNAP/server_models_$LSB_JOBID.json" || { echo "server failed"; kill $SERVER; exit 4; }
+RC=0
+for POLICY in $(echo "$POLICIES" | tr ',' ' '); do
+  export HA_DEFAULT_POLICY=$POLICY
+  export OPENAI_BASE_URL="http://127.0.0.1:$PORT/v1"
+  export HA_SUBSTITUTION_LOG="$OUT/substitutions_${SAFE}${TAG}_${POLICY}.jsonl"
+  RESULTS="$OUT/results_${SAFE}${TAG}_${POLICY}"
+  mkdir -p "$RESULTS"
+  ( cd "$BALROG" && PYTHONPATH="$SNAP:$BALROG" "$BENV/bin/python" -c "
+import harness_attr.balrog_patch  # patches the default policy before hydra starts
+import runpy, sys
+sys.argv = ['eval.py', 'envs.names=$ENVS', 'client.client_name=vllm', 'client.model_id=$MODEL',
+            'client.base_url=http://127.0.0.1:$PORT/v1', 'client.generate_kwargs.temperature=0.0',
+            'client.generate_kwargs.max_tokens=512', 'agent.type=naive', 'agent.max_text_history=16',
+            'eval.num_workers=8', 'eval.output_dir=$RESULTS', 'eval.save_trajectories=True',
+            'eval.num_episodes.babyai=$EPISODES', 'eval.num_episodes.crafter=$EPISODES',
+            'eval.max_steps_per_episode=$MAXSTEPS', 'envs.env_kwargs.seed=7']
+runpy.run_path('eval.py', run_name='__main__')
+" > "$SNAP/balrog_${SAFE}${TAG}_${POLICY}_$LSB_JOBID.log" 2>&1 ) || RC=$?
+done
+kill $SERVER 2>/dev/null; sleep 10; kill -9 $SERVER 2>/dev/null
+printf '{"event":"job_end","job":"%s","epoch":%s,"utc":"%s","rc":%s,"model":"%s","arm":"balrog"}\n' "$LSB_JOBID" "$(date +%s)" "$(now)" "$RC" "$MODEL" >> "$GPU_LEDGER"
+exit $RC

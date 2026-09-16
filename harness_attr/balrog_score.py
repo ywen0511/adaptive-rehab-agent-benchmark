@@ -1,0 +1,85 @@
+"""Summarise the BALROG arm: per model and default policy, the measured progression and the substitution share."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+from pathlib import Path
+
+import numpy as np
+
+from followup24.stage_c import write_csv
+
+
+def episodes_of(results_dir: Path):
+    out = []
+    for f in sorted(results_dir.rglob("*_run_*.json")):
+        try:
+            d = json.loads(f.read_text())
+        except json.JSONDecodeError:
+            continue
+        out.append({"task": d.get("task"), "progression": float(d.get("progression") or 0.0),
+                    "episode_return": float(d.get("episode_return") or 0.0), "steps": int(d.get("num_steps") or 0),
+                    "substitutions": len(d.get("failed_candidates") or []),
+                    "input_tokens": int(d.get("input_tokens") or 0), "output_tokens": int(d.get("output_tokens") or 0),
+                    "seed": d.get("seed")})
+    return out
+
+
+def bootstrap(values, draws=2000, seed=0):
+    v = np.asarray(values, float)
+    if len(v) < 2:
+        return float(v.mean()) if len(v) else math.nan, math.nan, math.nan
+    rng = np.random.default_rng(seed)
+    stats = v[rng.integers(0, len(v), size=(draws, len(v)))].mean(1)
+    lo, hi = np.quantile(stats, [0.025, 0.975])
+    return float(v.mean()), float(lo), float(hi)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run-dir", type=Path, required=True)
+    ap.add_argument("--report", type=Path, required=True)
+    args = ap.parse_args(argv)
+    root = args.run_dir / "balrog"
+    rows, per_task = [], []
+    for d in sorted(root.glob("results_*")):
+        m = re.match(r"results_(.+?)(__think)?_(benchmark|random_valid|sticky|expert)$", d.name)
+        if not m:
+            continue
+        model, policy = m.group(1).replace("--", "/"), m.group(3)
+        thinking = m.group(2) is not None
+        eps = episodes_of(d)
+        if not eps:
+            continue
+        steps = sum(e["steps"] for e in eps)
+        subs = sum(e["substitutions"] for e in eps)
+        mean, lo, hi = bootstrap([e["progression"] for e in eps])
+        rows.append({"model_id": model, "env": "babyai", "thinking": int(thinking), "policy": policy, "episodes": len(eps),
+                     "mean_progress": mean, "ci95_lo": lo, "ci95_hi": hi,
+                     "mean_return": float(np.mean([e["episode_return"] for e in eps])), "steps": steps,
+                     "substitutions": subs, "invalid_rate": subs / max(steps, 1),
+                     "input_tokens": sum(e["input_tokens"] for e in eps),
+                     "output_tokens": sum(e["output_tokens"] for e in eps)})
+        tasks = {}
+        for e in eps:
+            tasks.setdefault(e["task"], []).append(e)
+        for task, g in sorted(tasks.items()):
+            per_task.append({"model_id": model, "thinking": int(thinking), "policy": policy, "task": task, "episodes": len(g),
+                             "mean_progress": float(np.mean([x["progression"] for x in g])),
+                             "steps": sum(x["steps"] for x in g),
+                             "substitutions": sum(x["substitutions"] for x in g)})
+    args.report.mkdir(parents=True, exist_ok=True)
+    write_csv(args.report / "balrog_summary.csv", rows)
+    write_csv(args.report / "balrog_per_task.csv", per_task)
+    print(json.dumps({"rows": len(rows), "runs": sorted({r["model_id"] + ("+think" if r["thinking"] else "") + "/" + r["policy"] for r in rows})}, indent=1))
+    for r in rows:
+        print("%-28s%-7s %-14s eps=%3d progress=%.4f [%.4f, %.4f] invalid_rate=%.3f steps=%d" % (
+            r["model_id"], "+think" if r["thinking"] else "", r["policy"], r["episodes"], r["mean_progress"], r["ci95_lo"], r["ci95_hi"],
+            r["invalid_rate"], r["steps"]))
+
+
+if __name__ == "__main__":
+    main()

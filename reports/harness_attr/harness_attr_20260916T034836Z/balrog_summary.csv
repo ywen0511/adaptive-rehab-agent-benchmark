@@ -1,0 +1,14 @@
+model_id,env,policy,episodes,mean_progress,ci95_lo,ci95_hi,mean_return,steps,substitutions,invalid_rate,input_tokens,output_tokens
+HuggingFaceTB-SmolLM3-3B,babyai,benchmark,25,0.0,0.0,0.0,0.0,1500,0,0.0,1272875,3845
+HuggingFaceTB-SmolLM3-3B,babyai,random_valid,25,0.0,0.0,0.0,0.0,1500,0,0.0,1272875,3845
+HuggingFaceTB-SmolLM3-3B,babyai,sticky,25,0.0,0.0,0.0,0.0,1500,0,0.0,1272875,3845
+Qwen-Qwen3-1.7B,babyai,benchmark,25,0.0,0.0,0.0,0.0,1500,0,0.0,906480,4200
+Qwen-Qwen3-1.7B,babyai,random_valid,25,0.0,0.0,0.0,0.0,1500,0,0.0,906480,4200
+Qwen-Qwen3-1.7B,babyai,sticky,25,0.0,0.0,0.0,0.0,1500,0,0.0,906480,4200
+Qwen-Qwen3-8B,babyai,benchmark,35,0.0,0.0,0.0,0.0,1800,150,0.08333333333333333,1615796,44954
+Qwen-Qwen3-8B,babyai,random_valid,25,0.0,0.0,0.0,0.0,1500,0,0.0,998160,4495
+Qwen-Qwen3-8B,babyai,sticky,25,0.0,0.0,0.0,0.0,1500,0,0.0,998160,4495
+null-agent,babyai,benchmark,50,0.0,0.0,0.0,0.0,5120,5120,1.0,0,0
+null-agent,babyai,expert,25,1.0,1.0,1.0,0.9170312500000002,230,230,1.0,0,0
+null-agent,babyai,random_valid,50,0.0,0.0,0.0,0.0,5120,5120,1.0,0,0
+null-agent,babyai,sticky,50,0.0,0.0,0.0,0.0,5120,5120,1.0,0,0
