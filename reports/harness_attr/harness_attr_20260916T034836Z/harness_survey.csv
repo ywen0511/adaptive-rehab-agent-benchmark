@@ -5,7 +5,7 @@ ALFWorld (THOR embodied),no-op,bare except around dispatch; unknown verb falls t
 ReAct ALFWorld loop,no-op,no validity check at all; raw string passed to env.step,engine returns Nothing happens.; 49-step cap,no,no,SOURCE,yao2023react,alfworld.ipynb::alfworld_run,
 AgentBench v0.2,substitute / terminate,BLEU-snaps output onto nearest admissible command else terminates,nearest admissible command or AGENT_INVALID_ACTION,yes,no,SOURCE,liu2024agentbench,src/server/tasks/alfworld/utils.py::process_action,d1e4a10
 AgentBoard,no-op,true no-op; error string returned as next observation,no environment action; step counter still increments,yes,no,SOURCE,ma2024agentboard,environment/babyai_env.py::check_action_is_valid,
-AgentGym,no-op,sets action_is_valid False,no environment action,unverified,unverified,SOURCE (flag only),xi2024agentgym,agentenv_babyai/environment.py:634,
+AgentGym,no-op,sets action_is_valid False,no environment action,unverified,unverified,SOURCE (flag only),xi2025agentgym,agentenv_babyai/environment.py:634,
 WebArena,no-op,catches ActionParsingError and emits a NONE action,NONE no-op; max_retry 1 so no re-prompt; 3 NONEs stop,no,no,SOURCE,zhou2024webarena,agent/agent.py::PromptAgent.next_action,dce0468
 VisualWebArena,no-op,same path as WebArena,NONE no-op,no,no,SOURCE,koh2024visualwebarena,agent/agent.py:76,
 BrowserGym core,no-op,no substitution; error exposed as an observation field,no default action; step consumed,no,no,SOURCE,drouin2024workarena,core/env.py::step,
@@ -13,8 +13,8 @@ AgentLab GenericAgent,re-prompt / truncate,pre-validates and re-prompts in-conve
 MiniWoB++ (Farama),cannot occur,cannot occur; structured Dict action space,not applicable,not applicable,not applicable,SOURCE,miniwobpp,miniwob/action.py::get_action_space,
 SWE-agent,re-prompt / autosubmit,re-prompts off-history then exits and force-submits the diff,max_requeries 3 then autosubmit,yes,no,SOURCE+PAPER,yang2024sweagent,sweagent/agent/agents.py,3ea751c
 SWE-bench harness,score as unresolved,empty or non-applying patch leaves the instance unresolved,instance unresolved,yes,computed but unpublished,SOURCE+PAPER,jimenez2024swebench,harness/grading.py::get_eval_report,
-tau-bench,no-op,returns an error string as the tool observation and continues,error string; episode continues,no,no,SOURCE,yao2024taubench,tau_bench/envs/base.py::step,
-tau2-bench,no-op / terminate,same error string but flagged counted and terminating,max_errors 10 then TOO_MANY_ERRORS,aggregated but unpublished,no,SOURCE,barres2025tau2bench,orchestrator/orchestrator.py,
+tau-bench,no-op,returns an error string as the tool observation and continues,error string; episode continues,no,no,SOURCE,yao2025taubench,tau_bench/envs/base.py::step,
+tau2-bench,no-op / terminate,same error string but flagged counted and terminating,max_errors 10 then TOO_MANY_ERRORS,aggregated but unpublished,no,SOURCE,barres2026tau2bench,orchestrator/orchestrator.py,
 OSWorld,no-op,returns an empty action list when no fenced code block is found,no env.step and no trajectory row; step index still increments,no,no,SOURCE,xie2024osworld,mm_agents/agent.py::parse_code_from_string,
 SmartPlay (Crafter and MineDojo),substitute,substring-matches action names by earliest offset else silent fallback,action index 0 (Crafter Noop),no,no,SOURCE,wu2024smartplay,examples/experiment.py::match_act,9dec5f2
 NetPlay,re-prompt,raises and re-prompts with the error text; takes no environment action,max_tries_per_gamestep 10 then Step.failed,no,yes,SOURCE+PAPER,jeurissen2024nethack,netplay/nethack_agent/skill_selection.py:191,
