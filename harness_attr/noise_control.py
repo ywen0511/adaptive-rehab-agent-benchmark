@@ -42,14 +42,17 @@ def main(argv=None):
             continue
         raw = m.group(1)
         model = SAFE_TO_MODEL.get(raw, raw.replace("--", "/"))
-        key = (model, m.group(5), m.group(3) or "", bool(m.group(2)))
+        # Group order follows RESULT_DIR: 1 model, 2 think, 3 forced-invalid, 4 episodes/task, 5 replicate,
+        # 6 policy. Episodes per task is part of the condition -- runs at different sizes are not repeats.
+        key = (model, m.group(6), m.group(3) or "", int(m.group(4) or 10), bool(m.group(2)))
         for ev in evaluations(d):
             groups.setdefault(key, []).append({**ev, "dir": d.name})
-    for (model, policy, cp, think), evs in sorted(groups.items()):
+    for (model, policy, cp, episodes_per_task, think), evs in sorted(groups.items()):
         if len(evs) < 2:
             continue
         values = [e["progress"] for e in evs]
-        rows.append({"model_id": model, "policy": policy, "forced_invalid": cp, "thinking": int(think),
+        rows.append({"model_id": model, "policy": policy, "forced_invalid": cp,
+                     "episodes_per_task": episodes_per_task, "thinking": int(think),
                      "evaluations": len(evs), "min_progress": min(values), "max_progress": max(values),
                      "spread": max(values) - min(values), "mean_progress": statistics.fmean(values),
                      "stdev": statistics.pstdev(values) if len(values) > 1 else 0.0,

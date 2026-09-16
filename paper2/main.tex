@@ -342,6 +342,31 @@ to the harness.
 
 \input{tables/balrog_sweep}
 
+\paragraph{A second environment, and a different fallback does it.} The mechanism is not specific to BabyAI or to
+an expert bot. On Crafter---the other BALROG environment we could run---the floor under BALROG's own default is
+again $0$, but under a \emph{seeded random valid action}, the most innocuous fallback a harness author could write,
+a null agent scores $0.105$ $[0.073, 0.136]$: random play unlocks Crafter achievements, and the benchmark credits
+them to the agent. Two environments, two different fallbacks, the same failure.
+
+\paragraph{Auditing the leaderboard.} Because the floor needs no model, we can run it against a public benchmark's
+own code and ask what its published numbers inherit from its fallback (Table~\ref{tab:audit}). For BALROG the
+answer is reassuring: under the defaults it actually ships, the floor is $0$ on both environments, so its
+published BabyAI and Crafter numbers are not inflated. We stress that this is a \emph{result of measuring}, not a
+property anyone could have assumed---the same harness scores $\AuditWorstFloor$ on
+\AuditWorstEnv{} if its fallback is changed to \AuditWorstPolicy, a one-line edit---and that the audit cost one
+CPU run per environment.
+
+\input{tables/leaderboard_audit}
+
+\paragraph{What the benchmarks already report.} Two of the numbers our protocol asks for are occasionally
+published, and where they are, they are large (Table~\ref{tab:published}). AgentBoard's grounding accuracy puts
+$1-v$ at $0.197$ for GPT-4 on BabyAI; AgentBench reports invalid actions as $64.1\%$ of outcomes on its
+ALFWorld-derived task. The two published no-model floors we found are the ones that matter most: GLAM's random
+policy scores $0.30$ where zero-shot Flan-T5 scores $0.27$, and NetPlay's handcrafted agent scores $250.24$ against
+the LLM agent's $284.85$. Both papers could draw those comparisons only because they published the floor.
+
+\input{tables/published_rates}
+
 \section{A protocol for harness-honest agent evaluation}
 \label{sec:protocol}
 

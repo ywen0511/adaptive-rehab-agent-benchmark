@@ -11,12 +11,14 @@ export HA_NULL_AGENT=1 OPENAI_API_KEY=EMPTY TOKENIZERS_PARALLELISM=false
 export XDG_CACHE_HOME=/data/rtxw01/nbak/robot_intel/kztrgg/.cache
 mkdir -p "$OUT"
 RC=0
+# Episodes per task is part of the measurement and must not be pooled across settings.
+case "$EPISODES" in 10) ETAG="" ;; *) ETAG="__ep$EPISODES" ;; esac
 for POLICY in $(echo "$POLICIES" | tr ',' ' '); do
   export HA_DEFAULT_POLICY=$POLICY
-  export HA_SUBSTITUTION_LOG="$OUT/substitutions_null-agent_${ENVS}_${POLICY}.jsonl"
+  export HA_SUBSTITUTION_LOG="$OUT/substitutions_null-agent_${ENVS}${ETAG}_${POLICY}.jsonl"
   case "$ENVS" in babyai) SUB="$OUT" ;; *) SUB="$OUT/$ENVS" ;; esac
   mkdir -p "$SUB"
-  RESULTS="$SUB/results_null-agent_${POLICY}"
+  RESULTS="$SUB/results_null-agent${ETAG}_${POLICY}"
   mkdir -p "$RESULTS"
   STEPS_ARG="eval.max_steps_per_episode=$MAXSTEPS"
   [ "$MAXSTEPS" = "null" ] && STEPS_ARG="eval.max_steps_per_episode=null"

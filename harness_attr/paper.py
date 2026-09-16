@@ -416,6 +416,49 @@ def build(report: Path, out: Path):
     txt += ["Headline macros (used verbatim in the paper):"] + \
            ["  %-22s %s" % (k, v) for k, v in sorted(macros.items()) if not k.endswith("Meas")] + [""]
 
+    # Audit: what would a benchmark's own published numbers inherit from its fallback?
+    bal = report / "balrog_summary.csv"
+    pub = report / "published_rates.csv"
+    if bal.exists():
+        b = rows(bal)
+        floors = {}
+        for r in b:
+            if r["model_id"] == "null-agent" and not int(r.get("replicate") or 0):
+                floors.setdefault((r.get("env", "babyai"), r["policy"]), float(r["mean_progress"]))
+        abody = []
+        for (env, policy), val in sorted(floors.items()):
+            own = "yes" if policy == "benchmark" else "--"
+            abody.append([env, policy.replace("_", "-"), own, fnum(val, 3)])
+        if abody:
+            tex_table(tables / "leaderboard_audit.tex",
+                      "Auditing a public leaderboard for its own floor. Each row is the score of the harness's "
+                      "fallback alone, with no model, measured by running the benchmark's own code against a "
+                      "client that never emits a valid action. \\emph{Own default} marks the policy the benchmark "
+                      "actually ships. Under its own defaults BALROG's floor is zero on both environments, so its "
+                      "published numbers are not inflated --- but that could not be known without measuring it.",
+                      "tab:audit", ["Environment", "Fallback", "Own default", "Floor"], abody,
+                      note="The audit is one CPU run per environment and requires no model.")
+            txt += ["Table 9: leaderboard audit (floor of each fallback, no model)"] + \
+                   ["  %-10s %-14s own_default=%-4s floor=%s" % tuple(r) for r in abody] + [""]
+            worst = max(floors.items(), key=lambda kv: kv[1])
+            macros["AuditWorstFloor"] = fnum(worst[1], 3)
+            macros["AuditWorstEnv"] = worst[0][0]
+            macros["AuditWorstPolicy"] = worst[0][1].replace("_", "-")
+    if pub.exists():
+        pb = [r for r in rows(pub) if r.get("value")]
+        if pb:
+            pbody = [[r["benchmark"], r["environment"], r["model"], r["reported_quantity"],
+                      r["value"], r["location"]] for r in pb]
+            tex_table(tables / "published_rates.tex",
+                      "What published agent benchmarks already tell us, read from their own papers. The grounding "
+                      "and invalid-action rows give $1-v$ directly: a fifth of GPT-4's actions on BabyAI are not "
+                      "executable, and on AgentBench's ALFWorld-derived task invalid actions are the single "
+                      "largest outcome class. The GLAM and NetPlay rows are the only published no-model floors we "
+                      "found, and in both the floor is competitive with the models.",
+                      "tab:published", ["Benchmark", "Environment", "Model", "Quantity", "Value", "Where"], pbody)
+            txt += ["Table 10: published rates and floors (from the benchmarks' own papers)"] + \
+                   ["  %-11s %-22s %-22s %-28s %-7s %s" % tuple(r) for r in pbody] + [""]
+
     (out / "results.txt").write_text("\n".join(txt) + "\n")
     written = {}
     for k, v in macros.items():

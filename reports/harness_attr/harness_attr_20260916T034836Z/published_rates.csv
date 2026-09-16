@@ -1,0 +1,14 @@
+benchmark,citation,environment,model,reported_quantity,value,location,meaning
+AgentBoard,ma2024agentboard,BabyAI,GPT-4,grounding accuracy,0.803,Table 4 column BA,share of actions the environment could execute
+AgentBoard,ma2024agentboard,BabyAI,Claude 2,grounding accuracy,0.616,Table 4 column BA,share of actions the environment could execute
+AgentBoard,ma2024agentboard,BabyAI,Gemini 1.5 Flash,grounding accuracy,0.629,Table 4 column BA,share of actions the environment could execute
+AgentBoard,ma2024agentboard,ALFWorld,GPT-4,grounding accuracy,0.826,Table 4 column ALF,share of actions the environment could execute
+AgentBoard,ma2024agentboard,ScienceWorld,GPT-4,grounding accuracy,0.228,Table 4 column SW,share of actions the environment could execute
+AgentBench,liu2024agentbench,ALFWorld-derived,averaged over models,invalid action share,0.641,Table 4 House Holding row,share of outcomes ending in an invalid action
+SWE-agent,yang2024sweagent,SWE-bench,GPT-4 Turbo,early exit from malformed output,0.0006,Table 13,episodes ended by repeated malformed responses
+GLAM,carta2023grounding,BabyAI-Text Go To English,random policy,success,0.30,Table 3 Random column,score of a random policy with no model
+GLAM,carta2023grounding,BabyAI-Text Go To English,zero-shot Flan-T5,success,0.27,Table 3,model score for comparison with the random floor
+GLAM,carta2023grounding,BabyAI-Text Mix no change,random policy,success,0.15,Table 3 Random column,score of a random policy with no model
+GLAM,carta2023grounding,BabyAI-Text Mix no change,zero-shot Flan-T5,success,0.11,Table 3,"model score, below the random floor"
+NetPlay,jeurissen2024nethack,NetHack Valkyrie,handcrafted 7-rule agent,score,250.24,Table II,score of a scripted agent with no model
+NetPlay,jeurissen2024nethack,NetHack Valkyrie,NetPlay unguided,score,284.85,Table II,model score for comparison with the scripted floor

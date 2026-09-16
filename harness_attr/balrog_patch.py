@@ -21,6 +21,40 @@ import os
 
 import numpy as np
 
+# BALROG's balrog/environments/wrappers/__init__.py eagerly imports an NLE-only time-limit wrapper, so importing
+# ANY environment -- Crafter included -- requires the NetHack Learning Environment to be importable even when it is
+# never used. NLE needs a CMake toolchain this cluster does not provide. We install a stub that satisfies only that
+# import. It cannot affect a non-NetHack run, because NLETimeLimit is applied exclusively to NLE environments and
+# is never instantiated elsewhere; and asking for an env that really needs NLE raises instead of misbehaving.
+try:  # pragma: no cover - exercised only where NLE is genuinely installed
+    import nle  # noqa: F401
+
+    NLE_STUBBED = False
+except ImportError:
+    import enum
+    import sys
+    import types
+
+    class _StubNLE:
+        class StepStatus(enum.IntEnum):
+            ABORTED = -1
+
+        def __init__(self, *a, **k):
+            raise RuntimeError(
+                "The NetHack Learning Environment is not installed; harness_attr stubs it so that Crafter and "
+                "BabyAI can be imported. Install nle to run the nle or minihack environments.")
+
+    _base = types.ModuleType("nle.env.base")
+    _base.NLE = _StubNLE
+    _env = types.ModuleType("nle.env")
+    _env.base = _base
+    _root = types.ModuleType("nle")
+    _root.env = _env
+    sys.modules.setdefault("nle", _root)
+    sys.modules.setdefault("nle.env", _env)
+    sys.modules.setdefault("nle.env.base", _base)
+    NLE_STUBBED = True
+
 from balrog.environments import env_wrapper
 
 POLICY = os.environ.get("HA_DEFAULT_POLICY", "benchmark")

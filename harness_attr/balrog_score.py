@@ -18,7 +18,8 @@ from harness_attr.release import ALLOWED_MODELS
 SAFE_TO_MODEL = {m.replace("/", "-"): m for m in ALLOWED_MODELS}
 
 RESULT_DIR = re.compile(
-    r"results_(.+?)(__think)?(?:__cp(\d+))?(?:__rep(\d+))?_(benchmark|random_valid|sticky|expert)$")
+    r"results_(.+?)(__think)?(?:__cp(\d+))?(?:__ep(\d+))?(?:__rep(\d+))?"
+    r"_(benchmark|random_valid|sticky|expert)$")
 
 
 def episodes_of(results_dir: Path):
@@ -62,19 +63,20 @@ def main(argv=None):
         if not m:
             continue
         raw = m.group(1)
-        model, policy = SAFE_TO_MODEL.get(raw, raw.replace("--", "/")), m.group(5)
+        model, policy = SAFE_TO_MODEL.get(raw, raw.replace("--", "/")), m.group(6)
         thinking = m.group(2) is not None
         # The directory tag is the fraction with its decimal point removed ("0.25" -> "025", "1.0" -> "10"),
         # so the first digit is the integer part.
         corrupt = float(m.group(3)[0] + "." + m.group(3)[1:]) if m.group(3) else 0.0
-        replicate = int(m.group(4)) if m.group(4) else 0
+        episodes_per_task = int(m.group(4)) if m.group(4) else 10
+        replicate = int(m.group(5)) if m.group(5) else 0
         eps = episodes_of(d)
         if not eps:
             continue
         steps = sum(e["steps"] for e in eps)
         subs = sum(e["substitutions"] for e in eps)
         mean, lo, hi = bootstrap([e["progression"] for e in eps])
-        rows.append({"model_id": model, "env": env, "thinking": int(thinking), "forced_invalid_rate": corrupt, "replicate": replicate, "policy": policy, "episodes": len(eps),
+        rows.append({"model_id": model, "env": env, "thinking": int(thinking), "forced_invalid_rate": corrupt, "replicate": replicate, "episodes_per_task": episodes_per_task, "policy": policy, "episodes": len(eps),
                      "mean_progress": mean, "ci95_lo": lo, "ci95_hi": hi,
                      "mean_return": float(np.mean([e["episode_return"] for e in eps])), "steps": steps,
                      "substitutions": subs, "invalid_rate": subs / max(steps, 1),

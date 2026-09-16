@@ -55,9 +55,10 @@ for SPEC in $(echo "$POLICIES" | tr ',' ' '); do
   export HA_DEFAULT_POLICY=$POLICY HA_CORRUPT_P=$P
   case "$P" in 0|0.0) PTAG="" ;; *) PTAG="__cp$(echo "$P" | tr -d '.')" ;; esac
   case "${RUNIDX:-$REP}" in 0|"") RTAG="" ;; *) RTAG="__rep${RUNIDX:-$REP}" ;; esac
+  case "$EPISODES" in 10) ETAG="" ;; *) ETAG="__ep$EPISODES" ;; esac
   export OPENAI_BASE_URL="http://127.0.0.1:$PORT/v1"
-  export HA_SUBSTITUTION_LOG="$OUT/substitutions_${SAFE}${TAG}${PTAG}${RTAG}_${POLICY}.jsonl"
-  RESULTS="$OUT/results_${SAFE}${TAG}${PTAG}${RTAG}_${POLICY}"
+  export HA_SUBSTITUTION_LOG="$OUT/substitutions_${SAFE}${TAG}${PTAG}${ETAG}${RTAG}_${POLICY}.jsonl"
+  RESULTS="$OUT/results_${SAFE}${TAG}${PTAG}${ETAG}${RTAG}_${POLICY}"
   mkdir -p "$RESULTS"
   ( cd "$BALROG" && PYTHONPATH="$SNAP:$BALROG" "$BENV/bin/python" -c "
 import harness_attr.balrog_patch  # patches the default policy before hydra starts
@@ -69,7 +70,7 @@ sys.argv = ['eval.py', 'envs.names=$ENVS', 'client.client_name=vllm', 'client.mo
             'eval.num_episodes.babyai=$EPISODES', 'eval.num_episodes.crafter=$EPISODES',
             'eval.max_steps_per_episode=$MAXSTEPS', 'envs.env_kwargs.seed=7']
 runpy.run_path('eval.py', run_name='__main__')
-" > "$SNAP/balrog_${SAFE}${TAG}${PTAG}${RTAG}_${POLICY}_$LSB_JOBID.log" 2>&1 ) || RC=$?
+" > "$SNAP/balrog_${SAFE}${TAG}${PTAG}${ETAG}${RTAG}_${POLICY}_$LSB_JOBID.log" 2>&1 ) || RC=$?
 done
 kill $SERVER 2>/dev/null; sleep 10; kill -9 $SERVER 2>/dev/null
 printf '{"event":"job_end","job":"%s","epoch":%s,"utc":"%s","rc":%s,"model":"%s","arm":"balrog"}\n' "$LSB_JOBID" "$(date +%s)" "$(now)" "$RC" "$MODEL" >> "$GPU_LEDGER"

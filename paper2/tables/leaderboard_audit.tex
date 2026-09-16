@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Auditing a public leaderboard for its own floor. Each row is the score of the harness's fallback alone, with no model, measured by running the benchmark's own code against a client that never emits a valid action. \emph{Own default} marks the policy the benchmark actually ships. Under its own defaults BALROG's floor is zero on both environments, so its published numbers are not inflated --- but that could not be known without measuring it.}
+\label{tab:audit}
+\begin{tabular}{lrrr}
+\toprule
+Environment & Fallback & Own default & Floor \\
+\midrule
+babyai & benchmark & yes & 0.000 \\
+babyai & expert & -- & 0.600 \\
+babyai & random-valid & -- & 0.000 \\
+babyai & sticky & -- & 0.000 \\
+crafter & benchmark & yes & 0.000 \\
+crafter & random-valid & -- & 0.130 \\
+crafter & sticky & -- & 0.000 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\\ \footnotesize The audit is one CPU run per environment and requires no model.
+\end{table}
