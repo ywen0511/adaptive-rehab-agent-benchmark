@@ -440,6 +440,28 @@ def analyse(run_dir: Path, atlas_run: Path, report: Path):
     write_csv(report / "rank_inversion.csv", inversions or [{"note": "none"}])
     write_csv(report / "rank_stability.csv", tau_rows)
     write_csv(report / "rank_flips.csv", flips or [{"note": "none"}])
+    # Does the protocol's headline quantity actually do what it claims? On fixed histories the states and the
+    # model's replies are held constant, so the model-attributable score must be invariant to the default while
+    # the measured score moves. That is testable rather than assertable, and we test it.
+    invariance, by_cell = [], {}
+    for r in fsum:
+        key = (r["model_id"], r["condition"], r["protocol"], r["agent"], r["view"])
+        by_cell.setdefault(key, {})[r["default"]] = r
+    for key, got in sorted(by_cell.items()):
+        mas = [g["model_attributable_regret"] for g in got.values()
+               if not math.isnan(g["model_attributable_regret"])]
+        meas = [g["measured_regret"] for g in got.values() if not math.isnan(g["measured_regret"])]
+        if len(got) < 2 or not meas:
+            continue
+        invariance.append({
+            "model_id": key[0], "condition": key[1], "protocol": key[2], "agent": key[3], "view": key[4],
+            "defaults": len(got),
+            "model_attributable_spread": (max(mas) - min(mas)) if mas else math.nan,
+            "measured_spread": max(meas) - min(meas),
+            "measured_ratio": (max(meas) / min(meas)) if min(meas) > 0 else math.nan,
+            "has_attributable_score": int(bool(mas))})
+    write_csv(report / "attributable_invariance.csv", invariance or [{"note": "none"}])
+
     # how much does parser leniency alone move the measured score?
     parser_shift = []
     by_key = {}
@@ -459,6 +481,10 @@ def analyse(run_dir: Path, atlas_run: Path, report: Path):
     summary = {"models": models, "fixed_rows": len(fixed_all), "closed_rows": len(closed_all),
                "integrity": integrity, "rank_flips": len(flips),
                "pairs_analysed": len(inversions), "pairs_invertible_by_default_choice": len(reachable),
+               "max_attributable_spread_fixed": max((r["model_attributable_spread"] for r in invariance
+                                                     if not math.isnan(r["model_attributable_spread"])), default=math.nan),
+               "max_measured_ratio_fixed": max((r["measured_ratio"] for r in invariance
+                                                if not math.isnan(r["measured_ratio"])), default=math.nan),
                "max_valid_rate_shift_from_parser": max((r["valid_rate_delta"] for r in parser_shift), default=math.nan),
                "pairs_invertible_share": (len(reachable) / len(inversions)) if inversions else math.nan,
                "mixture_identity_max_abs_error": max((r["mixture_identity_abs_error"] for r in fsum

@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\caption{The protocol's quantity, tested rather than asserted. On fixed histories the states and the model's replies are identical across the four default policies, so the model-attributable score must not move and the measured score may. It does not move at all. Phi-4 has no attributable score because none of its outputs parse. Regret in $10^{-3}$ reps/s.}
+\label{tab:invariance}
+\begin{tabular}{lrrr}
+\toprule
+Model & Measured spread & Measured ratio & Attributable spread \\
+\midrule
+Qwen3-1.7B & 2.90 & 18.9$\times$ & 0.000 \\
+SmolLM3-3B & 4.43 & 7.3$\times$ & 0.000 \\
+Qwen3-4B & 4.94 & 15.7$\times$ & 0.000 \\
+Qwen3-8B & 4.37 & 6.7$\times$ & 0.000 \\
+Qwen3.5-9B & 4.52 & 485.4$\times$ & 0.000 \\
+Llama-3.1-8B & 5.58 & 437.5$\times$ & 0.000 \\
+Qwen3-14B & 0.82 & 1.4$\times$ & 0.000 \\
+Gemma-3-12B & 4.22 & 5.6$\times$ & 0.000 \\
+Phi-4 & 6.30 & 493.9$\times$ & n/a \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\\ \footnotesize This is the well-posed case. In closed loops the substituted action changes which states the model then faces, and the attributable score is no longer invariant; see \S\ref{sec:protocol}.
+\end{table}

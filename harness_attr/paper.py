@@ -207,6 +207,38 @@ def build(report: Path, out: Path):
                ["", "  %d harnesses surveyed; %d report an invalid-action rate; %d report a no-model floor; "
                 "%d execute a no-op." % (len(sv), n_inv, n_floor, n_noop), ""]
 
+    # Table 5a-bis: does the protocol's quantity behave as claimed?
+    inv = report / "attributable_invariance.csv"
+    if inv.exists():
+        iv = [r for r in rows(inv) if r.get("condition") == "nolist_free" and r.get("protocol") == "no_repair"
+              and r.get("agent") == "direct" and r.get("view") == "json"]
+        if iv:
+            ibody = []
+            for r in sorted(iv, key=lambda r: ORDER.index(r["model_id"]) if r["model_id"] in ORDER else 99):
+                has = int(r["has_attributable_score"])
+                ratio = fnum(float(r["measured_ratio"]), 1) if r["measured_ratio"] not in ("", "nan") else "--"
+                ibody.append([SHORT.get(r["model_id"], r["model_id"]),
+                              fnum(float(r["measured_spread"]) * SCALE, 2), ratio,
+                              fnum(float(r["model_attributable_spread"]) * SCALE, 3) if has else "n/a"])
+            tex_table(tables / "attributable_invariance.tex",
+                      "The protocol's quantity, tested rather than asserted. On fixed histories the states and the "
+                      "model's replies are identical across the four default policies, so the model-attributable "
+                      "score must not move and the measured score may. It does not move at all. Phi-4 has no "
+                      "attributable score because none of its outputs parse. Regret in $10^{-3}$ reps/s.",
+                      "tab:invariance",
+                      ["Model", "Measured spread", "Measured ratio", "Attributable spread"],
+                      [c[:2] + [c[2] + "$\\times$" if c[2] != "--" else "--"] + c[3:] for c in ibody],
+                      note="This is the well-posed case. In closed loops the substituted action changes which "
+                           "states the model then faces, and the attributable score is no longer invariant; see "
+                           "\\S\\ref{sec:protocol}.")
+            spreads = [float(r["model_attributable_spread"]) for r in iv
+                       if int(r["has_attributable_score"])]
+            ratios = [float(r["measured_ratio"]) for r in iv if r["measured_ratio"] not in ("", "nan")]
+            macros["AttrSpread"] = "%.1e" % (max(spreads) if spreads else float("nan"))
+            macros["MeasRatioFixed"] = fnum(max(ratios) if ratios else float("nan"), 0)
+            txt += ["Table 5a: attributable-score invariance (fixed history, no-list, direct, JSON)"] + \
+                   ["  %-14s measured spread=%8s  ratio=%7sx  attributable spread=%s" % tuple(r) for r in ibody] + [""]
+
     # Table 5b: parser leniency, recomputed from the same stored replies
     pshift = report / "parser_shift.csv"
     if pshift.exists():

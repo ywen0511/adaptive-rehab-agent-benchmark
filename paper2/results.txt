@@ -210,6 +210,17 @@ Table 0: harness survey (what happens on an invalid action)
 
   20 harnesses surveyed; 4 report an invalid-action rate; 2 report a no-model floor; 11 execute a no-op.
 
+Table 5a: attributable-score invariance (fixed history, no-list, direct, JSON)
+  Qwen3-1.7B     measured spread=    2.90  ratio=   18.9x  attributable spread=0.000
+  SmolLM3-3B     measured spread=    4.43  ratio=    7.3x  attributable spread=0.000
+  Qwen3-4B       measured spread=    4.94  ratio=   15.7x  attributable spread=0.000
+  Qwen3-8B       measured spread=    4.37  ratio=    6.7x  attributable spread=0.000
+  Qwen3.5-9B     measured spread=    4.52  ratio=  485.4x  attributable spread=0.000
+  Llama-3.1-8B   measured spread=    5.58  ratio=  437.5x  attributable spread=0.000
+  Qwen3-14B      measured spread=    0.82  ratio=    1.4x  attributable spread=0.000
+  Gemma-3-12B    measured spread=    4.22  ratio=    5.6x  attributable spread=0.000
+  Phi-4          measured spread=    6.30  ratio=  493.9x  attributable spread=n/a
+
 Table 5b: parser leniency (no-list, direct agent, JSON view)
   Qwen3-1.7B             53.1           53.1           0.16             0.16
   SmolLM3-3B             34.4           34.4           0.71             0.71
@@ -320,6 +331,7 @@ Table 8: BALROG compliance sweep (forced invalid fraction)
   Phi-4                      expert                  0.00        0.537    0.600     50
 
 Headline macros (used verbatim in the paper):
+  AttrSpread             0.0e+00
   DefaultSpread          482
   FloorBenchmark         0.00
   FloorBenchmarkV        0.0
@@ -331,6 +343,7 @@ Headline macros (used verbatim in the paper):
   IdentityErr            8.7e-19
   InterfaceWorstFactor   74
   InvertiblePct          37
+  MeasRatioFixed         494
   NoiseRuns              10
   NoiseSpread            0.20
   NumModels              9

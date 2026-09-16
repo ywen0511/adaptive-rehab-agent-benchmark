@@ -246,6 +246,16 @@ decoding fixed and changes only the substituted action.
 
 \input{tables/default_swap}
 
+\paragraph{Does the protocol's quantity behave as claimed?} The protocol below asks benchmarks to report a
+model-attributable score. That is only worth reporting if it is stable under the harness choices that move the
+measured score, so we test it rather than assert it. On fixed histories the states and the model's replies are
+identical across the four default policies, so the attributable score \emph{must} be invariant and the measured
+score need not be. Across all nine backbones the attributable score moves by $\AttrSpread$---exactly nothing---while
+the measured score moves by up to $\MeasRatioFixed\times$ (Table~\ref{tab:invariance}). Phi-4 has no attributable
+score at all, because none of its outputs parse: there is nothing of the model in its number.
+
+\input{tables/attributable_invariance}
+
 \paragraph{The parser is a harness knob too.} Which outputs count as valid is decided by the harness's parser, and
 that decision is upstream of the default policy. Re-reading the \emph{same stored replies} under a parser that
 tolerates a markdown code fence---regenerating nothing---leaves \ParserUnaffected{} of our nine backbones
@@ -258,7 +268,11 @@ model is measured at all and, once it is, that it looks far worse.
 \input{tables/parser_sensitivity}
 
 \paragraph{Rankings are harness artefacts.} Table~\ref{tab:tau} reports Kendall $\tau$ between model rankings under
-different harness conditions and between measured ranking and ranking by the models' own decisions.
+different harness conditions, and between the measured ranking and the ranking by the models' own decisions. The
+measured ranking is unstable across defaults (mean $\tau=0.23$ over the four default policies). We report
+alongside it the same statistic for the model-attributable ranking, which in the closed loop is no more stable
+(mean $\tau=0.19$) for the reason given in \S\ref{sec:protocol}: the default changes the trajectory, so the two
+rankings are not computed over the same states.
 
 \input{tables/rank_stability}
 
@@ -340,6 +354,15 @@ We recommend that any sequential agent benchmark report, alongside its headline 
 \end{enumerate}
 A model whose measured score is close to the harness floor has not been shown to be competent at the task; a
 ranking that is not stable under a change of default is not a ranking of models.
+
+One caveat belongs with the fourth number rather than in a footnote. The invariance just demonstrated holds when
+the states are held fixed. In a closed loop the substituted action changes which states the model subsequently
+faces, so the model-attributable score is computed over a different distribution under each default and is no
+longer invariant: across our nine backbones and four defaults the mean Kendall $\tau$ of the attributable ranking
+($0.19$) is no better than that of the measured ranking ($0.23$). Reporting the model-attributable score therefore
+identifies what the harness contributed, but it does not by itself restore a stable ranking in closed-loop
+settings---for that, the default has to be fixed and disclosed, which is what item~1 is for. We regard this as a
+limitation of the quantity, not a reason to omit it.
 
 None of these four numbers is expensive. The harness floor is the cheapest of all: it is one run of the existing
 harness against a client that emits nothing valid, with no model and no GPU, and it is exactly the measurement

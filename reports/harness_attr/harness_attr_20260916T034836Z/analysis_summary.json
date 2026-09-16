@@ -300,6 +300,8 @@
    }
   }
  },
+ "max_attributable_spread_fixed": 0.0,
+ "max_measured_ratio_fixed": 1212.1539306632103,
  "max_valid_rate_shift_from_parser": 1.0,
  "mixture_identity_max_abs_error": 8.673617379884035e-19,
  "models": [
