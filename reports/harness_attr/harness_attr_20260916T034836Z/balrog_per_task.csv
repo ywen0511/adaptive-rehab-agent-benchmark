@@ -386,9 +386,14 @@ meta-llama/Llama-3.1-8B-Instruct,babyai,0,0.0,sticky,BabyAI-MixedTrainLocal-v0/p
 meta-llama/Llama-3.1-8B-Instruct,babyai,0,0.0,sticky,BabyAI-MixedTrainLocal-v0/putnext,10,0.0,1280,0
 microsoft/phi-4,babyai,0,0.0,benchmark,BabyAI-MixedTrainLocal-v0/goto,40,0.0,2560,2507
 microsoft/phi-4,babyai,0,0.0,benchmark,BabyAI-MixedTrainLocal-v0/open,40,0.0,5120,5120
-microsoft/phi-4,babyai,0,0.0,benchmark,BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to,25,0.0,3200,3200
+microsoft/phi-4,babyai,0,0.0,benchmark,BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to,40,0.0,5120,5103
 microsoft/phi-4,babyai,0,0.0,benchmark,BabyAI-MixedTrainLocal-v0/pickup,40,0.0,2560,2560
 microsoft/phi-4,babyai,0,0.0,benchmark,BabyAI-MixedTrainLocal-v0/putnext,40,0.0,5120,0
+microsoft/phi-4,babyai,0,0.0,expert,BabyAI-MixedTrainLocal-v0/goto,40,1.0,240,240
+microsoft/phi-4,babyai,0,0.0,expert,BabyAI-MixedTrainLocal-v0/open,40,1.0,400,400
+microsoft/phi-4,babyai,0,0.0,expert,BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to,40,0.0,5120,5095
+microsoft/phi-4,babyai,0,0.0,expert,BabyAI-MixedTrainLocal-v0/pickup,40,1.0,280,280
+microsoft/phi-4,babyai,0,0.0,expert,BabyAI-MixedTrainLocal-v0/putnext,40,0.0,5120,0
 microsoft/phi-4,babyai,0,0.0,benchmark,BabyAI-MixedTrainLocal-v0/goto,10,0.0,640,626
 microsoft/phi-4,babyai,0,0.0,benchmark,BabyAI-MixedTrainLocal-v0/open,10,0.0,1280,1280
 microsoft/phi-4,babyai,0,0.0,benchmark,BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to,10,0.0,1280,1274
@@ -449,6 +454,10 @@ null-agent,babyai,0,0.0,sticky,BabyAI-MixedTrainLocal-v0/open,10,0.0,1280,1280
 null-agent,babyai,0,0.0,sticky,BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to,10,0.0,1280,1280
 null-agent,babyai,0,0.0,sticky,BabyAI-MixedTrainLocal-v0/pickup,10,0.0,640,640
 null-agent,babyai,0,0.0,sticky,BabyAI-MixedTrainLocal-v0/putnext,10,0.0,1280,1280
+Qwen/Qwen3.5-9B,crafter,0,0.0,benchmark,default,10,0.07272727272727272,1971,0
+Qwen/Qwen3.5-9B,crafter,0,0.0,random_valid,default,10,0.031818181818181815,1378,0
+meta-llama/Llama-3.1-8B-Instruct,crafter,0,0.0,benchmark,default,10,0.1590909090909091,1619,12
+meta-llama/Llama-3.1-8B-Instruct,crafter,0,0.0,random_valid,default,10,0.17727272727272728,1658,76
 null-agent,crafter,0,0.0,benchmark,default,50,0.0,11943,11943
 null-agent,crafter,0,0.0,random_valid,default,50,0.13,8478,8478
 null-agent,crafter,0,0.0,sticky,default,50,0.0,11892,11892

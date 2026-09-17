@@ -151,3 +151,5 @@
 {"event":"job_end","job":"7234968","epoch":1789612216,"utc":"2026-09-17T02:30:16Z","rc":0,"model":"microsoft/phi-4","arm":"balrog"}
 {"event":"job_start","job":"7256269","host":"dcwipphhgc214.edc.nam.gm.com","gpus":1,"walltime_hours":6,"model":"meta-llama/Llama-3.1-8B-Instruct","arm":"balrog","envs":"crafter","policies":"benchmark,random_valid","epoch":1789688514,"utc":"2026-09-17T23:41:54Z","cuda_visible_devices":"1"}
 {"event":"job_start","job":"7256272","host":"dcwipphhgc214.edc.nam.gm.com","gpus":1,"walltime_hours":6,"model":"Qwen/Qwen3.5-9B","arm":"balrog","envs":"crafter","policies":"benchmark,random_valid","epoch":1789688565,"utc":"2026-09-17T23:42:45Z","cuda_visible_devices":"0"}
+{"event":"job_end","job":"7256269","epoch":1789688873,"utc":"2026-09-17T23:47:53Z","rc":0,"model":"meta-llama/Llama-3.1-8B-Instruct","arm":"balrog"}
+{"event":"job_end","job":"7256272","epoch":1789688962,"utc":"2026-09-17T23:49:22Z","rc":0,"model":"Qwen/Qwen3.5-9B","arm":"balrog"}

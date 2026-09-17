@@ -276,8 +276,8 @@ def build(report: Path, out: Path):
     bal = report / "balrog_summary.csv"
     if bal.exists():
         b = rows(bal)
-        def sel(pred):
-            return [r for r in b if pred(r)]
+        def sel(pred, env="babyai"):
+            return [r for r in b if r.get("env", "babyai") == env and pred(r)]
         def pol_order(r):
             return ["benchmark", "sticky", "random_valid", "expert"].index(r["policy"]) \
                 if r["policy"] in ("benchmark", "sticky", "random_valid", "expert") else 9
@@ -458,6 +458,38 @@ def build(report: Path, out: Path):
                       "tab:published", ["Benchmark", "Environment", "Model", "Quantity", "Value", "Where"], pbody)
             txt += ["Table 10: published rates and floors (from the benchmarks' own papers)"] + \
                    ["  %-11s %-22s %-22s %-28s %-7s %s" % tuple(r) for r in pbody] + [""]
+
+    # Crafter: a second public environment, with models as well as floors.
+    if bal.exists():
+        cr = [r for r in rows(bal) if r.get("env") == "crafter"]
+        if cr:
+            def _key(r):
+                return (r["model_id"] == "null-agent", r["model_id"], r["policy"])
+            cbody = []
+            for r in sorted(cr, key=_key):
+                if r["model_id"] == "null-agent" and r["episodes_per_task"] != "50":
+                    continue  # the floor is reported at its largest sample
+                name = "null agent (floor)" if r["model_id"] == "null-agent" else \
+                    SHORT.get(r["model_id"], r["model_id"])
+                cbody.append([name, r["policy"].replace("_", "-"), r["episodes"],
+                              fnum(r["mean_progress"], 3),
+                              "[%s, %s]" % (fnum(r["ci95_lo"], 3), fnum(r["ci95_hi"], 3)),
+                              fnum(r["invalid_rate"], 3)])
+            tex_table(tables / "crafter.tex",
+                      "Crafter, the second public environment. The floor under a seeded random valid action is "
+                      "non-zero because random play unlocks achievements. Neither model clears it convincingly: "
+                      "Qwen3.5-9B scores \\emph{below} the floor with disjoint intervals, and Llama-3.1-8B's "
+                      "interval overlaps it. Both models emit valid actions almost always, so these are their own "
+                      "scores, not mixtures.", "tab:crafter",
+                      ["Agent", "Harness default", "Episodes", "Progress", "95\\% CI", "Invalid rate"], cbody)
+            txt += ["Table 11: Crafter (second public environment)"] + \
+                   ["  %-20s %-14s eps=%-4s progress=%-7s %-18s invalid=%s" % tuple(r) for r in cbody] + [""]
+            fl = [r for r in cr if r["model_id"] == "null-agent" and r["policy"] == "random_valid"
+                  and r["episodes_per_task"] == "50"]
+            lo = [r for r in cr if r["model_id"] == "Qwen/Qwen3.5-9B" and r["policy"] == "benchmark"]
+            if fl and lo:
+                macros["CrafterFloor"] = fnum(fl[0]["mean_progress"], 3)
+                macros["CrafterBelow"] = fnum(lo[0]["mean_progress"], 3)
 
     (out / "results.txt").write_text("\n".join(txt) + "\n")
     written = {}

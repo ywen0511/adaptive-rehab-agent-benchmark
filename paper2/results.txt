@@ -235,37 +235,37 @@ Table 5b: parser leniency (no-list, direct agent, JSON view)
 Table 6: BALROG harness floor (null agent, no model)
   benchmark         0.000 [0.000, 0.000]          102.4    200
   benchmark         0.000 [0.000, 0.000]          102.4    100
-  benchmark         0.000 [0.000, 0.000]          238.9     50
-  benchmark         0.000 [0.000, 0.000]          181.2     10
   sticky            0.000 [0.000, 0.000]          102.4    200
   sticky            0.000 [0.000, 0.000]          102.4     50
-  sticky            0.000 [0.000, 0.000]          237.8     50
-  sticky            0.000 [0.000, 0.000]          197.1     10
   random-valid      0.000 [0.000, 0.000]          102.4    200
   random-valid      0.000 [0.000, 0.000]          102.4     50
-  random-valid      0.130 [0.123, 0.135]          169.6     50
-  random-valid      0.105 [0.073, 0.136]          185.6     10
   expert            0.600 [0.535, 0.670]           55.8    200
   expert            0.600 [0.510, 0.690]           55.8    100
 
 Table 7: BALROG with real models
+  Qwen3-1.7B                 off       benchmark         0.000    0.000    200
   Qwen3-1.7B                 off       benchmark         0.000    0.000     50
   Qwen3-1.7B                 off       sticky            0.000    0.000     50
   Qwen3-1.7B                 off       random-valid      0.000    0.000     50
+  Qwen3-1.7B                 off       expert            0.000    0.000    200
   Qwen3-1.7B                 off       expert            0.000    0.000     50
   Qwen3-1.7B                 on        benchmark         0.000    1.000     50
   Qwen3-1.7B                 on        random-valid      0.040    1.000     50
   Qwen3-1.7B                 on        expert            0.600    1.000     50
+  SmolLM3-3B                 off       benchmark         0.000    0.000    200
   SmolLM3-3B                 off       benchmark         0.000    0.000     50
   SmolLM3-3B                 off       sticky            0.000    0.000     50
   SmolLM3-3B                 off       random-valid      0.000    0.000     50
+  SmolLM3-3B                 off       expert            0.000    0.000    200
   SmolLM3-3B                 off       expert            0.000    0.000     50
   SmolLM3-3B                 on        benchmark         0.000    0.453     50
   SmolLM3-3B                 on        random-valid      0.000    0.629     50
   SmolLM3-3B                 on        expert            0.560    0.265     50
+  Qwen3-4B                   off       benchmark         0.000    0.000    200
   Qwen3-4B                   off       benchmark         0.000    0.000     50
   Qwen3-4B                   off       sticky            0.000    0.000     50
   Qwen3-4B                   off       random-valid      0.000    0.000     50
+  Qwen3-4B                   off       expert            0.000    0.000    200
   Qwen3-4B                   off       expert            0.000    0.000     50
   Qwen3-8B                   off       benchmark         0.000    0.000    200
   Qwen3-8B                   off       benchmark         0.000    0.000     50
@@ -280,7 +280,7 @@ Table 7: BALROG with real models
   Qwen3.5-9B                 off       benchmark         0.400    0.000     50
   Qwen3.5-9B                 off       sticky            0.400    0.000     50
   Qwen3.5-9B                 off       random-valid      0.400    0.000     50
-  Qwen3.5-9B                 off       expert            0.667    0.000    120
+  Qwen3.5-9B                 off       expert            0.400    0.000    200
   Qwen3.5-9B                 off       expert            0.400    0.000     50
   Llama-3.1-8B               off       benchmark         0.400    0.000    200
   Llama-3.1-8B               off       benchmark         0.400    0.000     50
@@ -296,15 +296,17 @@ Table 7: BALROG with real models
   Llama-3.1-8B               off       random-valid      0.400    0.000     50
   Llama-3.1-8B               off       expert            0.400    0.000    200
   Llama-3.1-8B               off       expert            0.400    0.000     50
-  Qwen3-14B                  off       benchmark         0.000    0.000     80
+  Qwen3-14B                  off       benchmark         0.000    0.000    200
   Qwen3-14B                  off       benchmark         0.000    0.000     50
   Qwen3-14B                  off       sticky            0.000    0.000     50
   Qwen3-14B                  off       random-valid      0.000    0.000     50
+  Qwen3-14B                  off       expert            0.000    0.000    200
   Qwen3-14B                  off       expert            0.000    0.000     50
-  Phi-4                      off       benchmark         0.000    1.000      1
+  Phi-4                      off       benchmark         0.000    0.747    200
   Phi-4                      off       benchmark         0.000    0.746     50
   Phi-4                      off       sticky            0.000    0.747     50
   Phi-4                      off       random-valid      0.020    0.749     50
+  Phi-4                      off       expert            0.600    0.539    200
   Phi-4                      off       expert            0.600    0.537     50
 
 Table 7b: run-to-run variation with nothing changed
@@ -315,24 +317,34 @@ Table 7b: run-to-run variation with nothing changed
   null-agent     expert         n=2   min=0.600 max=0.600 spread=0.000
 
 Table 8: BALROG compliance sweep (forced invalid fraction)
+  Qwen3-1.7B                 benchmark               0.00        0.000    0.000    200
   Qwen3-1.7B                 benchmark               0.00        0.000    0.000     50
+  Qwen3-1.7B                 expert                  0.00        0.000    0.000    200
   Qwen3-1.7B                 expert                  0.00        0.000    0.000     50
+  SmolLM3-3B                 benchmark               0.00        0.000    0.000    200
   SmolLM3-3B                 benchmark               0.00        0.000    0.000     50
+  SmolLM3-3B                 expert                  0.00        0.000    0.000    200
   SmolLM3-3B                 expert                  0.00        0.000    0.000     50
+  Qwen3-4B                   benchmark               0.00        0.000    0.000    200
   Qwen3-4B                   benchmark               0.00        0.000    0.000     50
+  Qwen3-4B                   expert                  0.00        0.000    0.000    200
   Qwen3-4B                   expert                  0.00        0.000    0.000     50
   Qwen3-8B                   benchmark               0.00        0.000    0.000    200
   Qwen3-8B                   benchmark               0.00        0.000    0.000     50
+  Qwen3-8B                   benchmark               0.50        0.482    0.000    200
   Qwen3-8B                   benchmark               0.50        0.482    0.000     50
   Qwen3-8B                   expert                  0.00        0.000    0.000    200
   Qwen3-8B                   expert                  0.00        0.000    0.000     50
+  Qwen3-8B                   expert                  0.25        0.220    0.600    200
   Qwen3-8B                   expert                  0.25        0.220    0.600     50
+  Qwen3-8B                   expert                  0.50        0.482    0.600    200
   Qwen3-8B                   expert                  0.50        0.482    0.600     50
+  Qwen3-8B                   expert                  0.75        0.741    0.600    200
   Qwen3-8B                   expert                  0.75        0.741    0.600     50
   Qwen3-8B                   expert                  1.00        1.000    0.600     50
   Qwen3.5-9B                 benchmark               0.00        0.000    0.400    200
   Qwen3.5-9B                 benchmark               0.00        0.000    0.400     50
-  Qwen3.5-9B                 expert                  0.00        0.000    0.667    120
+  Qwen3.5-9B                 expert                  0.00        0.000    0.400    200
   Qwen3.5-9B                 expert                  0.00        0.000    0.400     50
   Llama-3.1-8B               benchmark               0.00        0.000    0.400    200
   Llama-3.1-8B               benchmark               0.00        0.000    0.400     50
@@ -342,18 +354,24 @@ Table 8: BALROG compliance sweep (forced invalid fraction)
   Llama-3.1-8B               benchmark               0.00        0.000    0.320    100
   Llama-3.1-8B               benchmark               0.00        0.000    0.400     50
   Llama-3.1-8B               benchmark               0.00        0.000    0.400     50
+  Llama-3.1-8B               benchmark               0.50        0.498    0.400    200
   Llama-3.1-8B               benchmark               0.50        0.498    0.400     50
   Llama-3.1-8B               expert                  0.00        0.000    0.400    200
   Llama-3.1-8B               expert                  0.00        0.000    0.400     50
+  Llama-3.1-8B               expert                  0.25        0.230    0.635    200
   Llama-3.1-8B               expert                  0.25        0.229    0.660     50
+  Llama-3.1-8B               expert                  0.50        0.435    0.835    200
   Llama-3.1-8B               expert                  0.50        0.444    0.800     50
+  Llama-3.1-8B               expert                  0.75        0.742    0.745    200
   Llama-3.1-8B               expert                  0.75        0.747    0.800     50
   Llama-3.1-8B               expert                  1.00        1.000    0.600     50
-  Qwen3-14B                  benchmark               0.00        0.000    0.000     80
+  Qwen3-14B                  benchmark               0.00        0.000    0.000    200
   Qwen3-14B                  benchmark               0.00        0.000    0.000     50
+  Qwen3-14B                  expert                  0.00        0.000    0.000    200
   Qwen3-14B                  expert                  0.00        0.000    0.000     50
-  Phi-4                      benchmark               0.00        1.000    0.000      1
+  Phi-4                      benchmark               0.00        0.747    0.000    200
   Phi-4                      benchmark               0.00        0.746    0.000     50
+  Phi-4                      expert                  0.00        0.539    0.600    200
   Phi-4                      expert                  0.00        0.537    0.600     50
 
 Headline macros (used verbatim in the paper):
@@ -380,9 +398,9 @@ Headline macros (used verbatim in the paper):
   ParserTolerantV        79.7
   ParserUnaffected       8
   PhiBench               0.00
-  PhiBenchV              0.0
+  PhiBenchV              25.3
   PhiExpert              0.60
-  PhiExpertV             46.3
+  PhiExpertV             46.1
   SurveyFloor            2
   SurveyInvalid          4
   SurveyN                20
@@ -420,4 +438,13 @@ Table 10: published rates and floors (from the benchmarks' own papers)
   GLAM        BabyAI-Text Mix no change zero-shot Flan-T5      success                      0.11    Table 3
   NetPlay     NetHack Valkyrie       handcrafted 7-rule agent score                        250.24  Table II
   NetPlay     NetHack Valkyrie       NetPlay unguided       score                        284.85  Table II
+
+Table 11: Crafter (second public environment)
+  Qwen3.5-9B           benchmark      eps=10   progress=0.073   [0.041, 0.109]     invalid=0.000
+  Qwen3.5-9B           random-valid   eps=10   progress=0.032   [0.009, 0.055]     invalid=0.000
+  Llama-3.1-8B         benchmark      eps=10   progress=0.159   [0.127, 0.195]     invalid=0.007
+  Llama-3.1-8B         random-valid   eps=10   progress=0.177   [0.123, 0.236]     invalid=0.046
+  null agent (floor)   benchmark      eps=50   progress=0.000   [0.000, 0.000]     invalid=1.000
+  null agent (floor)   random-valid   eps=50   progress=0.130   [0.123, 0.135]     invalid=1.000
+  null agent (floor)   sticky         eps=50   progress=0.000   [0.000, 0.000]     invalid=1.000
 

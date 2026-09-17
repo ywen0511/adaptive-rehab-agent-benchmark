@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Crafter, the second public environment. The floor under a seeded random valid action is non-zero because random play unlocks achievements. Neither model clears it convincingly: Qwen3.5-9B scores \emph{below} the floor with disjoint intervals, and Llama-3.1-8B's interval overlaps it. Both models emit valid actions almost always, so these are their own scores, not mixtures.}
+\label{tab:crafter}
+\begin{tabular}{lrrrrr}
+\toprule
+Agent & Harness default & Episodes & Progress & 95\% CI & Invalid rate \\
+\midrule
+Qwen3.5-9B & benchmark & 10 & 0.073 & [0.041, 0.109] & 0.000 \\
+Qwen3.5-9B & random-valid & 10 & 0.032 & [0.009, 0.055] & 0.000 \\
+Llama-3.1-8B & benchmark & 10 & 0.159 & [0.127, 0.195] & 0.007 \\
+Llama-3.1-8B & random-valid & 10 & 0.177 & [0.123, 0.236] & 0.046 \\
+null agent (floor) & benchmark & 50 & 0.000 & [0.000, 0.000] & 1.000 \\
+null agent (floor) & random-valid & 50 & 0.130 & [0.123, 0.135] & 1.000 \\
+null agent (floor) & sticky & 50 & 0.000 & [0.000, 0.000] & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

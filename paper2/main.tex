@@ -345,8 +345,20 @@ to the harness.
 \paragraph{A second environment, and a different fallback does it.} The mechanism is not specific to BabyAI or to
 an expert bot. On Crafter---the other BALROG environment we could run---the floor under BALROG's own default is
 again $0$, but under a \emph{seeded random valid action}, the most innocuous fallback a harness author could write,
-a null agent scores $0.105$ $[0.073, 0.136]$: random play unlocks Crafter achievements, and the benchmark credits
-them to the agent. Two environments, two different fallbacks, the same failure.
+a null agent scores $\CrafterFloor$ $[0.123, 0.135]$: random play unlocks Crafter achievements, and the benchmark
+credits them to the agent. In BabyAI it took an expert bot to lift the floor; here the laziest possible fallback
+suffices. Two environments, two different fallbacks, the same failure.
+
+Crafter also lets us complete the comparison, because unlike BabyAI the models score non-trivially there
+(Table~\ref{tab:crafter}). Neither clears the floor convincingly. Qwen3.5-9B scores $\CrafterBelow$
+$[0.041, 0.109]$, \emph{below} the $\CrafterFloor$ floor with disjoint intervals: an agent that emits a valid
+action at every step is beaten by one that never emits a valid action at all. Llama-3.1-8B scores $0.159$
+$[0.127, 0.195]$, overlapping the floor. Both models are valid on essentially every step, so these are their own
+scores and not mixtures --- the harness is not helping them here, it is simply that the fallback they are measured
+against is better than they are. This is the same reading GLAM's Random column and NetPlay's handcrafted agent
+invite, reproduced in a current harness with current models.
+
+\input{tables/crafter}
 
 \paragraph{Auditing the leaderboard.} Because the floor needs no model, we can run it against a public benchmark's
 own code and ask what its published numbers inherit from its fallback (Table~\ref{tab:audit}). For BALROG the
