@@ -232,3 +232,37 @@ Consequences we adopt:
 
 This is itself a measurement result about the benchmark, and it is the reason the paper reports a noise floor
 alongside its effects rather than quoting differences of a few points.
+
+### A9. Second environment, statistical power, and the leaderboard audit (2026-09-17)
+
+**Crafter unblocked.** BALROG's `balrog/environments/wrappers/__init__.py` imports an NLE-only time-limit wrapper
+at module scope, so importing *any* environment requires the NetHack Learning Environment, which needs a CMake
+toolchain this cluster does not have. That is a packaging bug rather than a real dependency: `NLETimeLimit` is
+applied only to NetHack environments and is never instantiated for Crafter or BabyAI. `harness_attr.balrog_patch`
+now installs a stub satisfying exactly that import, and the stub raises if an environment that genuinely needs NLE
+is constructed, so it cannot mask a real problem. Result directories are scoped per environment in both the GPU
+and the CPU job, so a Crafter run cannot land in BabyAI's namespace.
+
+**The mechanism reproduces under a different fallback.** On Crafter the null-agent floor is 0.000 under BALROG's
+own default (a no-op) and under `sticky`, but **0.130 [0.123, 0.136]** under a seeded random valid action: random
+play unlocks Crafter achievements and the benchmark credits them to the agent. In BabyAI it took an expert bot to
+lift the floor; in Crafter the most innocuous fallback anyone might write is enough. Two environments, two
+different fallbacks, the same failure.
+
+**Statistical power.** Every BabyAI condition was re-run at 40 episodes per task (200 per condition) under an
+`__ep40` tag so the larger runs are never pooled with the 10-per-task ones. This matters for the headline claim:
+at 50 episodes the expert floor [0.510, 0.690] overlapped the best model [0.280, 0.540]; at 200 episodes the floor
+is **0.600 [0.535, 0.670]** and the best model **0.400 [0.335, 0.470]**, and the intervals are disjoint. The claim
+that a null agent outscores every model tested is now statistically separated rather than merely suggestive.
+
+**Leaderboard audit.** Because the floor needs no model, it can be run against a public benchmark's own code.
+Under the defaults BALROG actually ships, the floor is 0 on both environments, so its published BabyAI and Crafter
+numbers are not inflated. This is a result of measuring rather than an assumption: the same harness scores 0.600 on
+BabyAI if its fallback is changed to the expert bot, a one-line edit. The audit costs one CPU run per environment
+and no GPU. `published_rates.csv` records, with table locations, the invalid-action rates and no-model floors that
+public benchmarks already report.
+
+**Still open.** Five of nine backbones score exactly 0.000 on BabyAI, so for those models the mixture is
+degenerate and only the floor term is informative. Crafter model runs (Llama-3.1-8B and Qwen3.5-9B under the
+benchmark and random-valid defaults) are in flight to give a complete model-plus-floor mixture in a public
+environment where the models are not degenerate.

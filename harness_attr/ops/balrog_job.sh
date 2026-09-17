@@ -57,8 +57,11 @@ for SPEC in $(echo "$POLICIES" | tr ',' ' '); do
   case "${RUNIDX:-$REP}" in 0|"") RTAG="" ;; *) RTAG="__rep${RUNIDX:-$REP}" ;; esac
   case "$EPISODES" in 10) ETAG="" ;; *) ETAG="__ep$EPISODES" ;; esac
   export OPENAI_BASE_URL="http://127.0.0.1:$PORT/v1"
-  export HA_SUBSTITUTION_LOG="$OUT/substitutions_${SAFE}${TAG}${PTAG}${ETAG}${RTAG}_${POLICY}.jsonl"
-  RESULTS="$OUT/results_${SAFE}${TAG}${PTAG}${ETAG}${RTAG}_${POLICY}"
+  export HA_SUBSTITUTION_LOG="$OUT/substitutions_${SAFE}_${ENVS}${TAG}${PTAG}${ETAG}${RTAG}_${POLICY}.jsonl"
+  # Results are scoped per environment, matching the floor job: a Crafter run must not land in BabyAI's namespace.
+  case "$ENVS" in babyai) SUB="$OUT" ;; *) SUB="$OUT/$ENVS" ;; esac
+  mkdir -p "$SUB"
+  RESULTS="$SUB/results_${SAFE}${TAG}${PTAG}${ETAG}${RTAG}_${POLICY}"
   mkdir -p "$RESULTS"
   ( cd "$BALROG" && PYTHONPATH="$SNAP:$BALROG" "$BENV/bin/python" -c "
 import harness_attr.balrog_patch  # patches the default policy before hydra starts
