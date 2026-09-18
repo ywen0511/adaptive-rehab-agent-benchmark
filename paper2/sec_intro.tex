@@ -1,0 +1,73 @@
+\section{Introduction}
+\label{sec:intro}
+
+A benchmark for sequential decision making evaluates a policy by executing it. Language-model agents complicate
+this in a way that is easy to overlook: the model emits \emph{text}, and text is not always an executable action.
+Every agent harness therefore contains a rule for what to do when parsing fails. BALROG executes the
+environment's default action and records the event \citep{paglieri2025balrog}. ALFWorld's text engine returns
+``Nothing happens.'' and charges the step to the budget \citep{shridhar2021alfworld}. WebArena emits a no-op
+action after a single failed retry \citep{zhou2024webarena}. SmartPlay substring-matches the output against the
+action names and silently falls back to action index $0$ \citep{wu2024smartplay}. AgentBench snaps the output onto
+the nearest admissible command by BLEU similarity \citep{liu2024agentbench}.
+
+These rules are presented, when they are mentioned at all, as implementation details. They are not. Whatever the
+harness substitutes is executed in the environment, changes the state, and is scored. The policy the benchmark
+rolls out is therefore a mixture of the model's policy and the harness author's policy, mixed in proportion to how
+often the model's text happens to parse (\S\ref{sec:mixture}). The number on the leaderboard is a property of that
+pair, not of the model.
+
+Our contention is that this is not a small correction. We measure it three ways, and in each the harness turns out
+to be capable of dominating the score.
+
+\paragraph{A benchmark can award a perfect-looking score for nothing.} We run a \emph{null agent} --- a client that
+returns a fixed unparseable string, so that every executed action is the harness's --- against unmodified BALROG.
+Under BALROG's own defaults it scores $0$, as it should. Under an \emph{expert} default, BabyAI's own bot, which
+any harness author could reach for as a sensible fallback, it scores $\FloorExpert$ on $200$ episodes, above every
+one of the nine open-weight backbones we evaluate. On Crafter the effect needs nothing so elaborate: under a
+\emph{seeded random valid action}, the laziest fallback anyone might write, the null agent scores $\CrafterFloor$,
+because random play unlocks Crafter achievements and the benchmark credits them to the agent. A real model,
+Qwen3.5-9B, scores $\CrafterBelow$ there --- \emph{below} the no-model floor, with disjoint confidence intervals.
+
+\paragraph{Improving a model can lower its score, and we can do it on demand.} Proposition~\ref{prop:nonmono}
+predicts that when the default is good, making a model better at emitting executable actions makes its measured
+score worse. We confirm this in both directions with real models: giving nine backbones the feasible-action list
+--- an unambiguous interface improvement that drives the valid rate to $1$ --- makes measured scores up to
+$\InterfaceWorstFactor\times$ worse; and deliberately discarding a fraction of a model's valid actions, holding
+model, prompts, tasks and seeds fixed, monotonically \emph{improves} its BALROG score under a competent default
+while doing nothing at all under BALROG's own.
+
+\paragraph{The ranking is not determined by the models.} Because the measured gap between two models is affine in
+the default's regret (\S\ref{sec:unident}), there is a computable critical default at which any pair swaps places.
+Across all $\binom{9}{2}$ pairs, $\InvertiblePct\%$ have that critical point inside the range spanned by four
+ordinary default policies: those comparisons are settled by the harness author, not by the models.
+
+Against this we give a positive result. The model-attributable score --- the benchmark's own loss restricted to
+the decisions the model actually made --- is identified from per-step logs plus an executable default
+(Proposition~\ref{prop:identify}), and in the fixed-history setting it is invariant to the default \emph{exactly}:
+across nine backbones it moves by $\AttrSpread$ while the measured score moves by a factor of $\MeasRatioFixed$.
+It is also more informative than the number benchmarks report today: asked to recover the ranking that would hold
+if the harness never substituted, it attains Kendall $\tau=\RecoveryAttr$ under every default, whereas the raw
+measured score attains at best $\RecoveryRawBest$ and, under a random fallback, $\RecoveryRawWorst$ --- it is
+anti-correlated with the ranking it purports to report.
+
+\paragraph{Contributions.}
+\begin{enumerate}\itemsep2pt
+\item \textbf{A formal account} of the harness as part of the policy: the executed policy is a mixture
+\eqref{eq:mixture}; the model-attributable part is identified \eqref{eq:identity}; measured score is not monotone
+in model quality (Proposition~\ref{prop:nonmono}); and the induced ranking is unidentified with a computable
+inversion point \eqref{eq:critical}.
+\item \textbf{An audit instrument.} The null-agent floor (Definition~\ref{def:null}) measures what a benchmark
+awards for nothing, using the benchmark's own code, one CPU run, and no model.
+\item \textbf{Measurement at scale.} Nine open-weight backbones across five families on an oracle-exact
+controlled environment ($82{,}944$ scored decisions), with four default policies, three interfaces, two
+observation views, two agent types and two parsers; plus two public BALROG environments with floors, models, a
+compliance sweep and a thinking-mode arm.
+\item \textbf{A source-verified survey} of the invalid-action path of \SurveyN{} deployed harnesses, read at
+pinned commits, showing that all of them resolve invalid output into executed behaviour, only \SurveyInvalid{}
+report an invalid-action rate, and only \SurveyFloor{} report a no-model floor.
+\item \textbf{A protocol and an estimator} that beats current practice at recovering the substitution-free
+ranking, together with an honest account of where its guarantee stops (\S\ref{sec:closedloop}).
+\end{enumerate}
+
+All tables and figures in this paper are generated directly from the result files by a single command; no value is
+transcribed by hand.

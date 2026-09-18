@@ -1,0 +1,213 @@
+\section{The executed policy is a mixture}
+\label{sec:theory}
+
+This section makes precise what a sequential agent benchmark measures when the model's output is not always
+executable. We define the harness as a first-class object, show that the executed policy is a mixture of the model
+and the harness (\S\ref{sec:mixture}), give the estimator that separates them and prove it is identified
+(\S\ref{sec:identification}), and then derive two consequences that make the raw measured score unsafe to report
+on its own: it is not monotone in model quality (\S\ref{sec:nonmono}), and the ranking it induces is not
+determined by the models (\S\ref{sec:unident}).
+
+\subsection{Setup: the harness as part of the policy}
+\label{sec:mixture}
+
+Let the environment be a finite-horizon Markov decision process $\mathcal{M}=(\mathcal{S},\mathcal{A},P,r,T)$ with
+states $s\in\mathcal{S}$, a finite action set $\mathcal{A}$, transition kernel $P$, reward $r$ and horizon $T$. At
+state $s$ the harness renders an observation, queries the model, and receives a \emph{string} $o\in\Sigma^\star$.
+A benchmark harness is then the triple
+\begin{equation}
+  \mathcal{H}=\bigl(\rho,\;\pi_{\mathrm{def}},\;\mathcal{P}\bigr),
+  \label{eq:harness}
+\end{equation}
+where $\rho:\Sigma^\star\times\mathcal{S}\to\mathcal{A}\cup\{\bot\}$ is the \emph{parser}, mapping a string to an
+executable action or to the failure symbol $\bot$; $\pi_{\mathrm{def}}:\mathcal{S}\to\mathcal{A}$ is the
+\emph{default policy}, the action executed when parsing fails; and $\mathcal{P}$ is a \emph{repair protocol} that
+may re-query the model a bounded number of times before giving up. Every harness we surveyed
+(\S\ref{sec:related}) instantiates \eqref{eq:harness}; they differ only in how the three components are chosen,
+and---this is the point---none of the three is reported alongside the score.
+
+Write $\mathrm{valid}(o,s)\coloneqq\mathbf{1}[\rho(o,s)\neq\bot]$ and let the model's conditional output
+distribution be $o\sim\mu(\cdot\mid s)$. The action the environment actually executes is
+\begin{equation}
+  a_{\mathrm{exec}}(s,o)=
+  \begin{cases}
+    \rho(o,s), & \mathrm{valid}(o,s)=1,\\[2pt]
+    \pi_{\mathrm{def}}(s), & \text{otherwise.}
+  \end{cases}
+  \label{eq:exec}
+\end{equation}
+Define the \emph{valid-action rate} at $s$ as $v(s)\coloneqq\Pr_{o\sim\mu(\cdot\mid s)}[\mathrm{valid}(o,s)=1]$ and
+the model's induced action distribution conditional on parsing, $\pi_{\mathrm{model}}(a\mid s)\coloneqq
+\Pr[\rho(o,s)=a\mid \mathrm{valid}(o,s)=1]$. Then \eqref{eq:exec} says exactly that the policy rolled out in the
+environment is the state-dependent mixture
+\begin{equation}
+  \boxed{\;\pi_{\mathrm{exec}}(\cdot\mid s)\;=\;v(s)\,\pi_{\mathrm{model}}(\cdot\mid s)\;+\;\bigl(1-v(s)\bigr)\,
+  \delta_{\pi_{\mathrm{def}}(s)}\;}
+  \label{eq:mixture}
+\end{equation}
+with $\delta$ the point mass. Equation~\eqref{eq:mixture} is the whole paper in one line: the object the benchmark
+rolls out, scores and puts on a leaderboard is $\pi_{\mathrm{exec}}$, a convex combination of the model's policy
+and the harness author's policy, with mixing weight set by how often the model's text happens to parse. A score
+reported for ``the model'' is a score for this mixture.
+
+\subsection{Attribution and identification}
+\label{sec:identification}
+
+To attribute the score we need a per-step notion of quality that is comparable across states. Let
+$Q^\star(s,a)$ and $V^\star(s)=\max_a Q^\star(s,a)$ be the optimal action-value and value functions of
+$\mathcal{M}$, and define the \emph{conditional regret} of an action,
+\begin{equation}
+  L(s,a)\;\coloneqq\;V^\star(s)-Q^\star(s,a)\;\ge\;0,
+  \qquad L(s,a^\star)=0 \ \text{ for } a^\star\in\arg\max_a Q^\star(s,a).
+  \label{eq:loss}
+\end{equation}
+$L$ measures how much return is given up by taking $a$ at $s$ and behaving optimally thereafter. In our controlled
+environment $\mathcal{M}$ admits an exact dynamic-programming solution, so $L$ is computed exactly rather than
+estimated; this is what lets us verify the identity below to machine precision instead of within sampling error.
+
+Fix a state distribution $\mathcal{D}$ and let $v=\Pr_{\mathcal{D}}[\mathrm{valid}]$ be the marginal valid rate.
+Taking expectations of \eqref{eq:exec} under \eqref{eq:loss} and conditioning on the parse outcome gives the
+decomposition we use throughout.
+
+\begin{proposition}[Mixture identification]
+\label{prop:identify}
+For any $\mathcal{D}$ with $0<v<1$,
+\begin{equation}
+  \underbrace{\mathbb{E}\bigl[L(s,a_{\mathrm{exec}})\bigr]}_{\textstyle R_{\mathrm{meas}}}
+  \;=\;
+  v\cdot\underbrace{\mathbb{E}\bigl[L(s,\rho(o,s))\;\big|\;\mathrm{valid}\bigr]}_{\textstyle \mathrm{MAS}}
+  \;+\;
+  (1-v)\cdot\underbrace{\mathbb{E}\bigl[L(s,\pi_{\mathrm{def}}(s))\;\big|\;\neg\mathrm{valid}\bigr]}_{\textstyle
+  \mathrm{FLOOR}} .
+  \label{eq:identity}
+\end{equation}
+Both terms on the right are computable from per-step logs together with an executable copy of
+$\pi_{\mathrm{def}}$. Hence the model-attributable score $\mathrm{MAS}$ is identified.
+\end{proposition}
+
+\begin{proof}
+Partition the event space on $\mathrm{valid}(o,s)$ and apply the law of total expectation to
+$\mathbb{E}[L(s,a_{\mathrm{exec}})]$, substituting \eqref{eq:exec} in each branch.
+\end{proof}
+
+Proposition~\ref{prop:identify} is elementary, and deliberately so: the content is not the algebra but that the
+three quantities on the right are \emph{separately measurable} and are currently not separately reported. We call
+$\mathrm{MAS}$ the \textbf{model-attributable score} --- the benchmark's own loss restricted to the decisions the
+model actually made --- and $\mathrm{FLOOR}$ the \textbf{harness floor} on substituted states. The floor admits a
+particularly cheap estimator that requires no model at all.
+
+\begin{definition}[Null-agent floor]
+\label{def:null}
+Let $\mathcal{N}$ be the client that returns a fixed string $o_\varnothing$ with $\rho(o_\varnothing,s)=\bot$ for
+every $s$. Running the unmodified harness against $\mathcal{N}$ yields $v\equiv0$, so by \eqref{eq:mixture}
+$\pi_{\mathrm{exec}}=\pi_{\mathrm{def}}$ and the benchmark's reported score for $\mathcal{N}$ is the return of the
+harness's default policy alone.
+\end{definition}
+
+Definition~\ref{def:null} is the audit instrument used throughout \S\ref{sec:results}: it is one run of the
+benchmark's own code, needs no GPU, and answers the question ``what does this benchmark award for nothing?''
+
+\subsection{Measured score is not monotone in model quality}
+\label{sec:nonmono}
+
+\begin{proposition}[Non-monotonicity]
+\label{prop:nonmono}
+Let models $A$ and $B$ induce the same parsed action wherever both parse, and let $S$ be a set of states on which
+$B$ parses and $A$ does not. If
+\begin{equation}
+  \mathbb{E}_{S}\bigl[L(s,\rho(o_B,s))\bigr] \;>\; \mathbb{E}_{S}\bigl[L(s,\pi_{\mathrm{def}}(s))\bigr],
+  \label{eq:nonmono}
+\end{equation}
+then $R_{\mathrm{meas}}(B)>R_{\mathrm{meas}}(A)$: $B$ is measured as strictly worse than $A$ although $B$ is
+strictly more capable of emitting executable actions and identical to $A$ everywhere else.
+\end{proposition}
+
+\begin{proof}
+The two measured scores differ only through the states in $S$, where $A$ contributes
+$\mathbb{E}_S[L(s,\pi_{\mathrm{def}}(s))]$ and $B$ contributes $\mathbb{E}_S[L(s,\rho(o_B,s))]$. Apply
+\eqref{eq:nonmono}.
+\end{proof}
+
+The hypothesis \eqref{eq:nonmono} is not exotic: it holds whenever the default policy is better than the model on
+the states where the model fails to parse, which is precisely the regime a well-intentioned harness author creates
+by choosing a ``sensible'' fallback. \S\ref{sec:results} exhibits it with real models in both directions --- by
+improving the interface, and by deliberately corrupting a model's format compliance while holding everything else
+fixed.
+
+\subsection{The induced ranking is not a property of the models}
+\label{sec:unident}
+
+Write the measured score of model $i$ as a function of the default's conditional regret. If the default has
+(approximately) constant regret $\ell$ on the states where model $i$ fails to parse, \eqref{eq:identity} becomes
+affine in $\ell$:
+\begin{equation}
+  R_{\mathrm{meas}}^{(i)}(\ell)\;=\;v_i\,\mathrm{MAS}_i\;+\;(1-v_i)\,\ell .
+  \label{eq:affine}
+\end{equation}
+
+\begin{proposition}[Rank unidentifiability]
+\label{prop:rank}
+For models $A,B$ with $v_A\neq v_B$, the measured gap
+$\Delta(\ell)=R_{\mathrm{meas}}^{(A)}(\ell)-R_{\mathrm{meas}}^{(B)}(\ell)$ is strictly monotone in $\ell$ and
+vanishes at the \emph{critical default regret}
+\begin{equation}
+  \ell^\star_{AB}\;=\;\frac{v_B\,\mathrm{MAS}_B-v_A\,\mathrm{MAS}_A}{v_B-v_A}.
+  \label{eq:critical}
+\end{equation}
+Consequently, if the harness author's admissible defaults attain regrets on both sides of $\ell^\star_{AB}$, then
+\emph{both} orderings of $A$ and $B$ are realisable without changing either model. If $v_A=v_B$ the ranking is
+invariant to $\ell$.
+\end{proposition}
+
+\begin{proof}
+Subtract two instances of \eqref{eq:affine}: $\Delta(\ell)=\bigl(v_A\mathrm{MAS}_A-v_B\mathrm{MAS}_B\bigr)
++(v_B-v_A)\ell$, which is affine with non-zero slope $v_B-v_A$; solve $\Delta(\ell^\star)=0$.
+\end{proof}
+
+Proposition~\ref{prop:rank} converts ``rankings are harness-dependent'' from an anecdote about observed flips into
+a decidable question: compute $\ell^\star_{AB}$ from measured quantities and check whether ordinary defaults
+straddle it. \S\ref{sec:results} does this for all $\binom{9}{2}$ model pairs. Two corollaries are worth stating.
+First, an interface that drives every $v_i\to1$ removes the affine term entirely and restores identifiability ---
+the intervention that removes substitution is also the one that makes the ranking meaningful. Second, because
+$\mathrm{MAS}_i$ in \eqref{eq:affine} carries no $\ell$, it is invariant to the default by construction; we test
+this prediction directly rather than assume it.
+
+\subsection{Closed loops, and where invariance fails}
+\label{sec:closedloop}
+
+Propositions~\ref{prop:identify}--\ref{prop:rank} are stated for a fixed state distribution $\mathcal{D}$. That is
+the right model for \emph{fixed-history} evaluation, where every model is scored on the same frozen decision
+points. In a closed loop the substituted action changes the next state, so the harness perturbs the distribution
+itself. Writing $d^{\pi}$ for the state distribution induced by rolling out $\pi$, the measured episode score is
+\begin{equation}
+  R_{\mathrm{meas}} \;=\; \frac{1}{T}\sum_{t=0}^{T-1}\mathbb{E}_{s_t\sim d^{\pi_{\mathrm{exec}}}}
+  \bigl[L(s_t,a_{\mathrm{exec}})\bigr],
+  \label{eq:closed}
+\end{equation}
+and the per-step decomposition \eqref{eq:identity} still applies \emph{along the executed trajectory}, attributing
+each step to model or harness. What no longer holds is invariance: $\mathrm{MAS}$ is now an average over
+$d^{\pi_{\mathrm{exec}}}$, which itself depends on $\pi_{\mathrm{def}}$, so two defaults evaluate the model on
+different states. We report this explicitly in \S\ref{sec:results} --- the attributable ranking is stable in the
+fixed-history setting and is \emph{not} stable in the closed loop --- because it bounds what the protocol of
+\S\ref{sec:protocol} can promise. Telescoping \eqref{eq:closed} against the remaining-horizon oracle is what makes
+the per-step attribution sum to the episode regret; we give the derivation in Appendix~\ref{app:telescope}.
+
+\subsection{The audit procedure}
+\label{sec:procedure}
+
+Collecting the above, auditing a benchmark requires four measurements, three of which are free:
+
+\begin{enumerate}\itemsep2pt
+\item \textbf{Disclose $\mathcal{H}$.} Report the parser $\rho$, the default policy $\pi_{\mathrm{def}}$ and the
+repair protocol $\mathcal{P}$ of \eqref{eq:harness}. This costs nothing and is currently absent from every
+benchmark we surveyed.
+\item \textbf{Report $v$.} The valid-action rate is already computed inside most harnesses in order to trigger
+substitution; it simply is not aggregated.
+\item \textbf{Report the floor.} Run Definition~\ref{def:null}: one pass of the benchmark against a null client,
+no model, no GPU.
+\item \textbf{Report $\mathrm{MAS}$.} Restrict the benchmark's own scoring function to the steps the model chose,
+per \eqref{eq:identity}.
+\end{enumerate}
+
+A model whose measured score lies within the floor's confidence interval has not been shown to be competent at the
+task. A ranking that moves when $\pi_{\mathrm{def}}$ is changed is not a ranking of models.

@@ -59,7 +59,32 @@ def build(report: Path, out: Path):
     fixed = rows(report / "fixed_history_summary.csv")
     closed = rows(report / "closed_loop_summary.csv")
     floor = rows(report / "harness_floor.csv")
-    txt = ["Harness attribution study: machine-generated results", "=" * 60, ""]
+    txt = [
+        "WHO CHOSE THAT ACTION?",
+        "Default-action substitution makes agent benchmarks measure a mixture policy",
+        "=" * 100,
+        "",
+        "Machine-generated results file. Every number below is read from the result CSVs written by",
+        "harness_attr.score and harness_attr.balrog_score; nothing here is transcribed or estimated by hand,",
+        "and the same values are emitted as LaTeX macros so the paper's prose cannot drift from this file.",
+        "Regenerate with: bash harness_attr/ops/finalise.sh <run_id>",
+        "",
+        "WHAT IS MEASURED",
+        "  A harness is (parser, default policy, repair protocol). When the parser rejects a model's output the",
+        "  harness executes its default action, so the policy actually rolled out is a mixture of the model's",
+        "  policy and the harness author's, weighted by how often the model's text parses. These tables separate",
+        "  the two: MEASURED is what a benchmark reports, MODEL-ATTRIBUTABLE is the part the model chose, and",
+        "  the HARNESS FLOOR is the score of the default policy alone, measured with no model at all.",
+        "",
+        "ARMS",
+        "  E1  controlled dose-allocation environment with an exact dynamic-programming oracle; 9 open-weight",
+        "      backbones, 4 default policies, 3 interfaces, 2 views, 2 agent types, 2 parsers.",
+        "  E2  BALROG (public): BabyAI and Crafter, with null-agent floors, model runs, a compliance sweep,",
+        "      a thinking-mode arm and a run-order control.",
+        "  S   source-verified survey of the invalid-action path of 20 deployed harnesses.",
+        "",
+        "=" * 100,
+        ""]
 
     # Table 1: closed loop, measured vs attributable, per model, both interface conditions (direct agent, JSON view)
     body, macros = [], {}

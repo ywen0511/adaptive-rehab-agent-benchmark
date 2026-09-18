@@ -1,0 +1,46 @@
+\section{Limitations, and what we did not run}
+\label{sec:limitations}
+
+We state the boundaries of the evidence plainly, including experiments a reader may reasonably want that we did
+not perform. No number anywhere in this paper is projected, imputed or otherwise produced by anything but a
+completed run; where an experiment is missing, it is listed here rather than estimated.
+
+\paragraph{The controlled environment is not public.} E1 is built on restricted, patient-derived rehabilitation
+records that cannot be released. A reader can reproduce our code and our analysis but not that dataset. This is
+why the public arm (E2) carries the reproducibility burden: every BALROG result here can be regenerated from
+public code, public weights and our patch. E1's role is to supply the one thing the public environments cannot ---
+an \emph{exact} $L(s,a)$ from a dynamic-programming oracle, which is what allows Proposition~\ref{prop:identify}
+to be verified at $\IdentityErr$ rather than within sampling error.
+
+\paragraph{E1 is a simulation, not a clinical study.} The environment is a model-conditional simulator fitted to
+recorded visit data. Nothing here supports a clinical or causal dose claim, and we make none.
+
+\paragraph{Two public environments, not five.} E2 covers BabyAI and Crafter. BALROG's NetHack, MiniHack and
+BabaIsAI paths require the NetHack Learning Environment or the Baba-Is-You engine, neither of which builds on our
+cluster; its TextWorld path never substitutes, because its action space accepts any string. The most conspicuous
+absence is \textbf{ALFWorld}, the most widely used text-agent benchmark, whose ``Nothing happens.'' response is a
+no-op default of exactly the kind we study. We expect the mechanism to appear there and we have not shown it.
+
+\paragraph{Open-weight models in the 1.7B--14B range.} We evaluate nine backbones we can serve locally. We did not
+evaluate frontier API models, both because the restricted E1 inputs may not leave the local environment and
+because we did not have budget for the public arm. This matters for the reading of our BabyAI numbers: five of our
+nine models score $0.000$ there, so for those the mixture is degenerate. AgentBoard's published grounding
+accuracy indicates that the relevant regime is not exclusive to small models --- roughly one action in five from
+GPT-4 on BabyAI is ungrounded --- but we did not measure that ourselves.
+
+\paragraph{The estimator's guarantee is conditional.} $\mathrm{MAS}$ is invariant to the default when the state
+distribution is held fixed, and we verify this at exactly $\AttrSpread$ (\S\ref{sec:results}). In closed loops it
+is not invariant, for the reason given in \S\ref{sec:closedloop}, and we measure the failure rather than hide it:
+the attributable ranking is no more stable than the measured one there. Reporting $\mathrm{MAS}$ therefore
+identifies the harness's contribution but does not, on its own, restore a stable closed-loop ranking.
+
+\paragraph{Benchmark noise bounds what can be claimed.} Repeated evaluations of an identical condition differ by
+up to $\NoiseSpread$ absolute progression on BabyAI (\S\ref{sec:results}). We interpret only effects far larger
+than this, and we explicitly decline to interpret differences among the three weak defaults for models whose valid
+rate is near one. Null-agent floors involve no model and are exactly reproducible.
+
+\paragraph{Experiments we would run next.} In descending order of what we think they would change: (i) ALFWorld,
+for a third environment and the most-used harness; (ii) frontier API models on the public arm, to test whether the
+floor still competes when the models are much stronger; (iii) a repair-protocol sweep, since $\mathcal{P}$ in
+\eqref{eq:harness} is the one component of the harness we vary least; (iv) human-written fallbacks elicited from
+benchmark authors, to establish what defaults practitioners actually reach for rather than the four we chose.
