@@ -51,50 +51,7 @@ competitive with the models they evaluate.
 
 \input{sec_intro}
 
-\section{Related work}
-\label{sec:related}
-
-\paragraph{What deployed harnesses actually do.} We read the invalid-action path in the source of
-\SurveyN{} widely used agent harnesses (Table~\ref{tab:survey}). Every one of them resolves an unparseable or
-inadmissible output into \emph{some} executed behaviour: \SurveyNoop{} execute a no-op, others substitute a
-concrete action, re-prompt a bounded number of times, or terminate the episode. A no-op is not the absence of a
-policy---it is the policy ``do nothing'', and in most of these harnesses it still consumes a step of the budget.
-Only \SurveyInvalid{} of \SurveyN{} publish an invalid-action rate, and only \SurveyFloor{} publish the score of
-their fallback alone.
-
-\input{tables/harness_survey}
-
-Where the rate \emph{is} published it is large. AgentBench \citep{liu2024agentbench} reports ``invalid action'' as
-$64.1\%$ of outcomes on its ALFWorld-derived task, averaged over models---the dominant failure mode, and one whose
-consequences are decided entirely by the harness. AgentBoard \citep{ma2024agentboard} publishes grounding accuracy
-as a first-class column: GPT-4 reaches $80.3\%$ on BabyAI, Claude~2 $61.6\%$ and Gemini~1.5~Flash $62.9\%$, so
-roughly one action in five to two in five is chosen by the harness even for frontier models. Our contribution is
-to show what that fraction does to the reported number.
-
-\paragraph{Harness effects.} A line of recent work argues that agent scaffolds matter as much as the models they
-wrap, and that comparisons which hold the model fixed while varying the harness can move end-task success
-substantially \citep{harnessbench2026,discloseharness2026,doublemeasurement2026}. That work compares whole
-harnesses against one another on end-task success. We isolate a single mechanism inside the episode---what is
-executed when the model's output cannot be---and identify its contribution exactly rather than comparing bundles.
-
-\paragraph{The two harnesses that do report a floor.} Both find it competitive with the models. GLAM
-\citep{carta2023grounding} includes a Random column: zero-shot Flan-T5 scores $0.11\pm0.03$ against a random floor
-of $0.15\pm0.05$---\emph{below} it---while NPAE and DRRN score $0.31$ against a floor of $0.30\pm0.05$, i.e. at it.
-NetPlay \citep{jeurissen2024nethack} compares against a handcrafted seven-rule agent over the same skill library
-and scores $284.85\pm222.10$ against its $250.24\pm159.17$; the authors' own conclusion is that ``while NetPlay
-managed to beat the handcrafted agent by a small margin, it is likely that with a few tweaks, the handcrafted agent
-can also outperform NetPlay.'' Publishing the floor is what made those readings possible; the other
-\SurveyNoFloor{} harnesses cannot be read this way at all.
-
-\paragraph{Agentic game benchmarks.} BALROG \citep{paglieri2025balrog} evaluates LLM and VLM agents on games and
-documents its default-action fallback; NetHack studies report large invalid-action rates for zero-shot LLM agents
-\citep{jeurissen2024nethack}; Plancraft \citep{dagan2025plancraft} treats no-ops as an explicit action. Invalid
-action rates are commonly reported as diagnostics. We show they are not diagnostics but confounds, because the
-substituted actions enter the score.
-
-\paragraph{Counterfactual attribution.} Causal replay methods re-execute trajectories under interventions to
-attribute agent failures \citep{causalreplay2026}. We use a related idea for a different target: attributing the
-\emph{benchmark's score} between the model and its harness, with an exact oracle in the controlled environment.
+\input{sec_related}
 
 \input{sec_method}
 
