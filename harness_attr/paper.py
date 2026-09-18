@@ -239,6 +239,33 @@ def build(report: Path, out: Path):
             txt += ["Table 5a: attributable-score invariance (fixed history, no-list, direct, JSON)"] + \
                    ["  %-14s measured spread=%8s  ratio=%7sx  attributable spread=%s" % tuple(r) for r in ibody] + [""]
 
+    # Table 5c: our estimator against the one benchmarks use today
+    rec = report / "ranking_recovery.csv"
+    if rec.exists():
+        rc = [r for r in rows(rec) if r.get("default")]
+        if rc:
+            order = {d: i for i, d in enumerate(("uniform", "balanced", "random", "minimum"))}
+            rbody = [[r["default"], r["models"], fnum(r["kendall_tau_raw_measured"], 3),
+                      fnum(r["kendall_tau_model_attributable"], 3)]
+                     for r in sorted(rc, key=lambda r: order.get(r["default"], 9))]
+            tex_table(tables / "ranking_recovery.tex",
+                      "Recovering the substitution-free ranking. The enum-constrained interface drives the "
+                      "valid rate to one, so the ranking it produces is the one that would hold if the harness "
+                      "never substituted. We ask which number computed from the \\emph{substituting} interface "
+                      "recovers it: the raw measured score, which is what benchmarks report today, or the "
+                      "model-attributable score. Kendall $\\tau$ against the substitution-free ranking; higher "
+                      "is better.", "tab:recovery",
+                      ["Harness default", "Models", "Raw measured", "Model-attributable"], rbody,
+                      note="The attributable score is invariant to the default by construction, so it scores the "
+                           "same in every row. The raw measured score is not, and under a random fallback it is "
+                           "anti-correlated with the ranking it is meant to report.")
+            raws = [float(r["kendall_tau_raw_measured"]) for r in rc]
+            macros["RecoveryAttr"] = fnum(float(rc[0]["kendall_tau_model_attributable"]), 2)
+            macros["RecoveryRawBest"] = fnum(max(raws), 2)
+            macros["RecoveryRawWorst"] = fnum(min(raws), 2)
+            txt += ["Table 5c: recovering the substitution-free ranking (Kendall tau, higher better)"] + \
+                   ["  %-10s n=%-3s raw_measured=%-8s model_attributable=%s" % tuple(r) for r in rbody] + [""]
+
     # Table 5b: parser leniency, recomputed from the same stored replies
     pshift = report / "parser_shift.csv"
     if pshift.exists():

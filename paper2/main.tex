@@ -256,6 +256,25 @@ score at all, because none of its outputs parse: there is nothing of the model i
 
 \input{tables/attributable_invariance}
 
+\paragraph{Does it beat what benchmarks report today?} The two previous paragraphs establish that the
+attributable score is invariant; invariance is only useful if the quantity is also \emph{more informative} than
+the one it would replace. We test that directly. The enum-constrained interface drives the valid rate to one, so
+the ranking it produces is the ranking that would hold if the harness never substituted---the thing a reader of a
+leaderboard actually wants. We then ask which number, computed from the \emph{substituting} interface, recovers
+it (Table~\ref{tab:recovery}). The model-attributable score reaches $\tau=\RecoveryAttr$ under every default. The
+raw measured score---current standard practice---reaches at best $\RecoveryRawBest$, and under a random fallback
+$\RecoveryRawWorst$: it is \emph{anti-correlated} with the ranking it purports to report. Our estimator dominates
+it under all four defaults.
+
+We do not oversell this. An absolute $\tau$ of $\RecoveryAttr$ is weak recovery: constraining decoding changes
+the model's behaviour and not merely its validity, so the two interfaces do not evaluate an identical policy, and
+no estimator computed on one can fully recover the other. The claim we make is the comparative one, which is the
+one that matters for practice: given the same logs, reporting the model-attributable score is never worse than
+reporting the raw score and is sometimes the difference between a positive and a negative correlation with the
+truth.
+
+\input{tables/ranking_recovery}
+
 \paragraph{The parser is a harness knob too.} Which outputs count as valid is decided by the harness's parser, and
 that decision is upstream of the default policy. Re-reading the \emph{same stored replies} under a parser that
 tolerates a markdown code fence---regenerating nothing---leaves \ParserUnaffected{} of our nine backbones

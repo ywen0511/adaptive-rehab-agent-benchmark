@@ -462,6 +462,35 @@ def analyse(run_dir: Path, atlas_run: Path, report: Path):
             "has_attributable_score": int(bool(mas))})
     write_csv(report / "attributable_invariance.csv", invariance or [{"note": "none"}])
 
+    # Estimator comparison. A benchmark user wants the ranking that would hold if the harness never substituted.
+    # The enum-constrained interface produces exactly that ranking, because it drives the valid rate to one. We
+    # therefore ask which number computed from the SUBSTITUTING interface recovers it: the raw measured score,
+    # which is what benchmarks report today, or the model-attributable score, which is what we propose.
+    def _cell(cond, default, field):
+        out = {}
+        for r in fsum:
+            if (r["condition"] == cond and r["protocol"] == "no_repair" and r["default"] == default
+                    and r["agent"] == "direct" and r["view"] == "json"
+                    and not math.isnan(r[field])):
+                out[r["model_id"]] = r[field]
+        return out
+
+    target = _cell("list_enum", "uniform", "measured_regret")
+    recovery = []
+    for dk in DEFAULTS:
+        raw, attr = _cell("nolist_free", dk, "measured_regret"), _cell("nolist_free", dk,
+                                                                      "model_attributable_regret")
+        common = sorted(set(target) & set(raw) & set(attr))
+        if len(common) < 3:
+            continue
+        recovery.append({
+            "default": dk, "models": len(common),
+            "kendall_tau_raw_measured": kendall_tau({k: target[k] for k in common},
+                                                    {k: raw[k] for k in common}),
+            "kendall_tau_model_attributable": kendall_tau({k: target[k] for k in common},
+                                                          {k: attr[k] for k in common})})
+    write_csv(report / "ranking_recovery.csv", recovery or [{"note": "none"}])
+
     # how much does parser leniency alone move the measured score?
     parser_shift = []
     by_key = {}
@@ -481,6 +510,9 @@ def analyse(run_dir: Path, atlas_run: Path, report: Path):
     summary = {"models": models, "fixed_rows": len(fixed_all), "closed_rows": len(closed_all),
                "integrity": integrity, "rank_flips": len(flips),
                "pairs_analysed": len(inversions), "pairs_invertible_by_default_choice": len(reachable),
+               "ranking_recovery_raw_min": min((r["kendall_tau_raw_measured"] for r in recovery), default=math.nan),
+               "ranking_recovery_attributable": (recovery[0]["kendall_tau_model_attributable"]
+                                                 if recovery else math.nan),
                "max_attributable_spread_fixed": max((r["model_attributable_spread"] for r in invariance
                                                      if not math.isnan(r["model_attributable_spread"])), default=math.nan),
                "max_measured_ratio_fixed": max((r["measured_ratio"] for r in invariance

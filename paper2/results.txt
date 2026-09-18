@@ -221,6 +221,12 @@ Table 5a: attributable-score invariance (fixed history, no-list, direct, JSON)
   Gemma-3-12B    measured spread=    4.22  ratio=    5.6x  attributable spread=0.000
   Phi-4          measured spread=    6.30  ratio=  493.9x  attributable spread=n/a
 
+Table 5c: recovering the substitution-free ranking (Kendall tau, higher better)
+  uniform    n=8   raw_measured=0.107    model_attributable=0.179
+  balanced   n=8   raw_measured=0.071    model_attributable=0.179
+  random     n=8   raw_measured=-0.286   model_attributable=0.179
+  minimum    n=8   raw_measured=-0.143   model_attributable=0.179
+
 Table 5b: parser leniency (no-list, direct agent, JSON view)
   Qwen3-1.7B             53.1           53.1           0.16             0.16
   SmolLM3-3B             34.4           34.4           0.71             0.71
@@ -401,6 +407,9 @@ Headline macros (used verbatim in the paper):
   PhiBenchV              25.3
   PhiExpert              0.60
   PhiExpertV             46.1
+  RecoveryAttr           0.18
+  RecoveryRawBest        0.11
+  RecoveryRawWorst       -0.29
   SurveyFloor            2
   SurveyInvalid          4
   SurveyN                20

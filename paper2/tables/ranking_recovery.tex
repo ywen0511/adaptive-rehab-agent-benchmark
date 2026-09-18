@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Recovering the substitution-free ranking. The enum-constrained interface drives the valid rate to one, so the ranking it produces is the one that would hold if the harness never substituted. We ask which number computed from the \emph{substituting} interface recovers it: the raw measured score, which is what benchmarks report today, or the model-attributable score. Kendall $\tau$ against the substitution-free ranking; higher is better.}
+\label{tab:recovery}
+\begin{tabular}{lrrr}
+\toprule
+Harness default & Models & Raw measured & Model-attributable \\
+\midrule
+uniform & 8 & 0.107 & 0.179 \\
+balanced & 8 & 0.071 & 0.179 \\
+random & 8 & -0.286 & 0.179 \\
+minimum & 8 & -0.143 & 0.179 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\\ \footnotesize The attributable score is invariant to the default by construction, so it scores the same in every row. The raw measured score is not, and under a random fallback it is anti-correlated with the ranking it is meant to report.
+\end{table}

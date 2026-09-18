@@ -318,5 +318,7 @@
  "pairs_analysed": 285,
  "pairs_invertible_by_default_choice": 105,
  "pairs_invertible_share": 0.3684210526315789,
- "rank_flips": 58
+ "rank_flips": 58,
+ "ranking_recovery_attributable": 0.17857142857142858,
+ "ranking_recovery_raw_min": -0.2857142857142857
 }
