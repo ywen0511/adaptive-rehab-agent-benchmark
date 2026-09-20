@@ -2,6 +2,16 @@
 
 These instructions apply to the entire repository.
 
+CURRENT TASK ROUTING (2026-09-20): when the owner sends the new audit task, read
+`NEXT_STEP_PLAN_20260920.md` and execute its bounded CPU-only evidence correction
+without another ordinary confirmation. Its scoped authorization supersedes older
+receiving-only / wait-for-confirmation wording for that phase, not privacy rules,
+frozen evidence, live-operation locks, or zero-cost restrictions. No new real-model
+calls or GPU jobs are authorized. Record blocked branches and continue independent
+work. Publication of the plan does not grant blanket result-upload authority.
+The older `NEXT_STEP_PLAN.md` and `prompt.md` remain historical instructions, not
+the current execution queue. Read the new plan's boundaries and completion gates.
+
 ORGANIZATION COPY UPDATE: the owner additionally authorized copying the two existing
 private HF datasets into `adaptive-rehab-research`, verifying the copies, and updating
 the existing private GitHub handoff. Read `docs/PRIVATE_RELEASE.md` and

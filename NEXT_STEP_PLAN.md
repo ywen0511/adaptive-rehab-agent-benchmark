@@ -1,5 +1,9 @@
 # Next-step execution plan: a 24-hour, zero-additional-cost follow-up
 
+> Historical plan for the earlier follow-up. The current owner-directed task is
+> [NEXT_STEP_PLAN_20260920.md](NEXT_STEP_PLAN_20260920.md): CPU-only evidence audit
+> and scientific correction. Do not restart this older GPU queue for that task.
+
 ## Start here
 
 Repository: https://github.com/ywen0511/adaptive-rehab-agent-benchmark
