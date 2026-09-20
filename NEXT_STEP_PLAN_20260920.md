@@ -1,10 +1,15 @@
 # Execute now: zero-cost evidence audit and scientific correction
 
-Version: `audit24_v1_20260920`.
+Version: `completion_v2_20260920` (supersedes `audit24_v1_20260920`).
 Repository: https://github.com/ywen0511/adaptive-rehab-agent-benchmark
 Delivery branch: `zt_0917`.
 Reviewed scientific baseline: `936e627225a040ea99b5d1d655642d848149a535`.
 Primary evidence: `reports/harness_attr/harness_attr_20260916T034836Z/` and `paper2/`.
+
+Revision note: the owner requested completion-based execution instead of the
+earlier time-box. If v1 is already running, preserve its run ID, completed work,
+artifacts and cumulative ledger; record this amendment and continue, not restart.
+Lifting the CPU cutoff does not reset accounting or authorize retroactive GPU use.
 
 ## 0. Instruction to the receiving coding agent
 
@@ -14,16 +19,20 @@ one test batch.** Audit, implement the bounded corrections, analyze available
 evidence, update the manuscript, and deliver the final report. The owner has asked
 for autonomous execution with **zero additional monetary cost**.
 
-This is a new, CPU-only correction phase, not a restart of the previous GPU study.
-Aim to deliver within **24 elapsed hours**, sooner if finished. This document is
-a work specification, not a claim that its scripts already exist. Implement and
-test missing pieces before using them. Do not fabricate commands or results.
+This is a completion-driven, CPU-first correction phase, not a restart of the
+previous GPU study. **There is no 24-hour delivery deadline and no four-hour
+cumulative CPU cutoff.** Continue until the acceptance criteria are satisfied or
+all remaining branches have specific blockers after safe alternatives are exhausted.
+Necessary, small local-GPU diagnostics are conditionally authorized by Section 5,
+not required merely to keep working. This document specifies work, not already
+implemented commands. Implement and test missing pieces; never fabricate results.
 
 For this phase only, the current owner instruction supersedes historical
-receiving-only / wait-for-confirmation wording for the CPU work listed here. It
+receiving-only / wait-for-confirmation wording for the work listed here. It
 does NOT override privacy rules, frozen scientific inputs, runtime security, or
-the ban on additional charges. Do not change `configs/execution_policy.json` to
-unlock live execution; no live model operation is needed in this phase.
+the ban on additional charges. Keep the global `configs/execution_policy.json`
+locked. Any Section 5 GPU diagnostic needs a separate phase-scoped, tested,
+fail-closed release route; never disable or bypass existing guards globally.
 
 ### Authorized without another ordinary confirmation
 
@@ -33,14 +42,17 @@ unlock live execution; no live model operation is needed in this phase.
 - Install free dependencies into an isolated environment, subject to the guards
   below; use locked dependencies where possible.
 - Run bounded CPU reanalysis, saved-output replay, synthetic unit experiments,
-  and public-environment checks with scripted/null clients, never a live LLM.
+  and public-environment checks with scripted/null clients.
+- Run only the narrow live local-model diagnostics in Section 5 after every
+  necessity, zero-charge, privacy, capacity, and execution-policy gate passes.
+  This is conditional owner authorization; no repeated ordinary approval is needed.
 - Make ordinary implementation/statistical choices within this plan, documenting
   them before the corresponding analysis. Report results even if negative.
 
 ### Not authorized by this phase
 
-- New GPU jobs, training, live LLM evaluation, hosted inference, paid API calls,
-  paid storage, cloud rental, purchases, or subscription overages.
+- GPU/live-model work outside Section 5, training, hosted inference, paid API
+  calls, paid storage, cloud rental, purchases, or subscription overages.
 - Treating a Claude/ChatGPT coding subscription as permission for model API use.
   Use only the already available coding session; do not buy credits or start
   separately billed agents/services when a quota is exhausted.
@@ -63,10 +75,20 @@ Stop an unsafe subprocess, not the whole project. Synthetic substitutes can test
 software but must never masquerade as missing real evidence.
 
 End with `complete`, `partial_with_blockers`, or `blocked_no_safe_work` as supported
-by evidence. The deadline is a delivery bound, not a reason to wait, repeat work,
-exceed budgets, or call incomplete work complete. User silence grants no extra
-authority. Send brief progress updates without requiring replies, at phase
-boundaries and during long work.
+by evidence. Do not stop because 24 hours elapsed, one test batch passed, or a
+report draft exists. Do not wait or repeat experiments merely to prolong the run.
+User silence grants no extra authority. Send brief updates without requiring
+replies, at phase boundaries and during long work.
+
+Maintain `ISSUE_TRACKER.md`: each issue, evidence, dependencies, attempted fixes,
+test/reanalysis outcome, and status (open / resolved / blocked / not identifiable
+from available evidence). After each work unit, update `RESUME.md` with the next
+safe action, current ledgers and artifact hashes. Resume from these records after
+a session interruption; do not reset budgets or redo completed runs. Platform
+session/quota limits cannot be bypassed and are not authorization to buy credits.
+Do not turn an unsupported scientific claim into a positive result to close it:
+withdrawal or appropriate narrowing can resolve the claim, while unavailable
+evidence remains explicitly unresolved.
 
 ## 1. Read, isolate, and inventory
 
@@ -108,7 +130,7 @@ the original plan after seeing results.
 
 ## 2. Zero-cost and resource gates
 
-Use existing no-charge local/institutional CPU resources only. If CPU allocation
+Use existing no-charge local/institutional resources only. If allocation
 or network/storage charges cannot be established as zero, do not submit that
 operation. A new allocation/download is not required to finish theory/code work.
 
@@ -116,30 +138,38 @@ Hard limits shared across subprocesses, retries, and sessions:
 
 | Resource | Limit |
 | --- | --- |
-| Delivery deadline | 24 elapsed hours from phase start |
-| Experimental/reanalysis/test job wall time | 4 cumulative hours |
-| One compute job | 20 minutes; terminate on timeout |
+| Delivery deadline | None; finish against Section 7 acceptance criteria |
+| Cumulative CPU time | No fixed total cap; record all use and require a concrete purpose for each job |
+| One CPU compute job | 20 minutes; terminate on timeout |
 | Compute concurrency | 1 job; numerical libraries 1 thread |
-| Memory | default 2 GiB; at most min(8 GiB, 25% available RAM at preflight) |
+| CPU job memory | default 2 GiB; at most min(8 GiB, 25% available RAM at preflight) |
 | New raw/result disk use | 2 GiB; stream large historical artifacts |
 | Cluster-bootstrap replicates | 2,000 primary; reduce before analysis if timed pilot projects over budget |
-| New real-model calls / tokens / GPU hours | 0 / 0 / 0 |
+| Live calls / tokens / GPU time | Zero by default; Section 5 C3 is the only conditional exception |
 | Additional monetary spend | 0 |
 
 Set `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, and
 `NUMEXPR_NUM_THREADS` to 1. Enforce memory with OS/scheduler limits or a supervisor
-that samples aggregate child RSS and terminates on breach. Reserve time budget
-before launch, charge actual elapsed time afterward, and retain crash entries.
-Do not reset ledgers or split work to evade limits. Never launch the old
+that samples aggregate child RSS and terminates on breach. Record expected time,
+memory, question and stopping rule before each job; record actual use afterward
+and retain crash entries. No cumulative CPU cutoff does not mean unlimited
+unplanned work. Keep numerical compute single-threaded and one job at a time.
+Do not reset ledgers or split work to evade per-job or GPU limits. Never launch the old
 `harness_attr/ops/submit_*.sh` queues.
 
 Time a small representative pilot, project total work, and record the chosen
 sample/replicate count before full analysis. Preserve free RAM/disk for others.
-Code review/documentation need not consume the compute budget but cannot extend
-the delivery deadline. Use local tests, not hosted CI.
+At each phase boundary, check whether more computation could resolve an open issue.
+Do not run new sweeps once evidence supports a conclusion or further progress
+requires unavailable data/new authority. Retry an identical failed job at most
+once; further attempts require a concrete changed cause/configuration recorded
+in the issue tracker. After three unsuccessful corrected attempts on one issue,
+mark that branch blocked unless new evidence supplies a materially different
+safe remedy. Continue other work. Use local tests, not hosted CI.
 
-Inspect old drivers/imports before use: they must not start servers, jobs,
-uploads, or large allocations. Disable compute-job network where feasible.
+Inspect old drivers/imports before use: CPU analysis must not start servers,
+GPU jobs, uploads, or large allocations. Section 5 must use its own released
+route. Disable compute-job network where feasible.
 Install missing free dependencies in isolation only; no global/Conda changes,
 new model weights, or GPU drivers.
 
@@ -204,7 +234,7 @@ Retain old numbers in the audit trail rather than erasing them.
 ## 4. Phase B: correct and recompute E1 analyses
 
 Reuse saved requests/replies and provenance-verified oracle outputs; no new model
-calls. Aggregate CSVs support some descriptive checks but cannot reconstruct
+calls for E1. Aggregate CSVs support some descriptive checks but cannot reconstruct
 patient-level intervals, conditional means or complete trajectories. State the
 available evidence level for each analysis.
 
@@ -267,9 +297,9 @@ and coverage otherwise. Aggregate files cannot establish raw replay success.
 Retain all-data-atlas and model-conditional simulation limitations. This phase
 does not establish independent-patient clinical validation or universal lack of
 feedback value. Review the prior feedback finding; rerun its CPU analysis only
-if a concrete bug changes its interpretation and the shared budget permits.
+if a concrete bug changes its interpretation and resource gates pass.
 
-## 5. Phase C: public-environment integrity without model calls
+## 5. Phase C: public-environment integrity, CPU first
 
 ### C1. Diagnose the zero-substitution discrepancy
 
@@ -304,9 +334,83 @@ isolation, preserved exceptions, deterministic seeds including episode identity,
 and action-tape semantic replay. Do not retroactively relabel old runs after a fix.
 
 Start with at most 10 episodes per available public environment and 100 scripted
-steps per episode, inside the shared budget. No large missing engine downloads,
-new ALFWorld experiments or live-model reruns. Missing dependencies must not block
+steps per episode, within CPU resource guards. No large missing engine downloads
+or new ALFWorld experiments. Live reruns require C3. Missing dependencies must not block
 E1, theory, or documentation. Synthetic substitutes test software only.
+
+### C3. Conditional, genuinely zero-charge local-GPU diagnostic
+
+This branch is optional. Run it only when A/B and C1/C2 identify a specific
+unresolved issue that cannot be answered from saved logs, CPU rescoring, or
+scripted replay. Examples are whether a no-substitution discrepancy persists
+under matched seeds/repeated serving, or whether a corrected parser/fallback bug
+changes the affected public-environment finding. Do not use it to rescue an
+unsupported MAS interpretation, search for significance, or extend the model sweep.
+
+Before dispatch, save `GPU_DIAGNOSTIC_PLAN.md` and `GPU_RELEASE.json` containing:
+
+1. The issue ID, why saved/CPU evidence is insufficient, hypothesis, paired
+   conditions, seeds, endpoint, sample size, completion/failure denominators,
+   interpretation and stopping rules. Freeze these before seeing new outputs.
+   This is a targeted follow-up informed by old results, not an untouched test set.
+2. Documentary basis for **zero incremental charges** on the existing assigned
+   institution/local GPU, scheduler/account/queue and allocation limits. Historical
+   zero-cost statements, installed CUDA, account access or a positive credit
+   balance alone are insufficient. Never access another user's credentials or
+   alter billing. If evidence is absent/uncertain, mark C3 blocked and continue
+   the CPU/manuscript handoff without asking repeatedly or submitting a job.
+3. Exact cached weights/tokenizer/runtime revisions, hardware allocation,
+   required peak RAM/VRAM, context/output limits, network isolation, and prospective
+   cumulative resource reservations. Do not fetch new models or rent hardware.
+4. A narrow phase-specific release route built on the existing guard architecture,
+   with tests rejecting the wrong model/environment, missing cost evidence,
+   remote API endpoint, missing allocation, excess budget and expired release.
+   The new owner instruction supplies scope authorization, not proof of cost.
+   Never change a global policy boolean, remove guard calls, or reuse an old
+   release as a blanket permission. CPU fake/dry-run tests must pass first.
+
+Only the previously evaluated **Qwen3.5-9B and Llama-3.1-8B** at their recorded
+revisions, with existing **BabyAI/Crafter public inputs**, are eligible. Use the
+minimum subset needed for the issue; no new E1 patient prompts or model training.
+Do not send benchmark requests to a subscription coding assistant as the evaluated
+model. Serve the cached open-weight model only inside the approved local allocation;
+no hosted APIs, external inference fallback or automatic model substitution.
+
+Hard cumulative limits for this entire phase, across all issues/retries/sessions:
+
+| GPU diagnostic resource | Maximum |
+| --- | --- |
+| Concurrent GPUs | 1 exclusively assigned GPU; no overlap with another compute job |
+| Allocated GPU time, including startup/idle allocation | 4 GPU-hours total |
+| Single GPU job | 60 minutes; scheduler/wrapper terminates on timeout |
+| Actual live model requests, including repair and failed attempts | 4,096 |
+| Reserved input + maximum output tokens | 20,000,000 total |
+| Prompt / generated tokens per request | 12,000 / 160, or lower historical cap |
+| Completed or attempted environment episodes | 32 total, including repeats/arms |
+| GPU job host RAM | At most min(32 GiB, 25% available host RAM at preflight) |
+| VRAM | At most 80% of assigned GPU capacity; stop on breach |
+
+Use the stricter limit if the scheduler/allocation has a smaller allowance. Do not
+relax caps for a model that does not fit; use the other eligible model if relevant,
+otherwise block that branch. Preserve the historical environment horizon and
+generation settings for claimed matched comparisons. If these do not fit the
+budget, reduce the number of paired seeds before execution or mark the comparison
+infeasible; do not shorten episodes and call scores comparable. Re-run generation
+only to answer the frozen diagnostic, not until a desired outcome appears.
+
+Reserve GPU-hours, attempts and worst-case tokens before dispatch. The supervisor
+must account for startup, errors, retries and unfinished episodes. Stop admitting
+work that cannot fit the remaining allowance; save partials and finish CPU analysis.
+Exhausting C3 does not end the whole task or authorize an automatic budget increase.
+
+Log raw public requests/replies, seeds, generation parameters, initial-state and
+observation hashes, parsed/executed actions, action sources, exceptions, fallback,
+termination and serving order. Use paired seeds; counterbalance condition order
+when feasible and log it. A same-condition repeat must be planned before effects
+are inspected. If no-substitution trajectories diverge, locate the first divergence
+rather than automatically attributing it to fallback. Compare complete and failed
+episode counts, report small-sample uncertainty, and never merge corrected reruns
+into the old evidence files. Follow the existing private staging/publication rules.
 
 ## 6. Phase D: tests, manuscript, and engineering handoff
 
@@ -320,7 +424,8 @@ Add focused regressions before or alongside fixes:
 5. Seeded cluster pairing; repeated records do not inflate independent clusters.
 6. Valid-action tapes cannot depend on an unused fallback.
 7. Action/source/loss tampering is rejected even after file hashes are recomputed.
-8. Resource/no-live-route guards reject oversize, timeout and forbidden operations.
+8. Resource guards reject oversize, timeout and forbidden operations; CPU entry
+   points reject live calls, and optional C3 rejects every missing release gate.
 
 Run relevant existing tests and the focused suite in isolation. Do not weaken a
 scientific assertion to match a bug. Fix it or record an unresolved failure. Record
@@ -359,7 +464,9 @@ The small report directory must contain:
 | Artifact | Content |
 | --- | --- |
 | `PLAN.md`, `CHANGELOG.md` | Frozen phase choices; timestamped exploratory amendments |
-| `resolved_config.json`, `RESOURCE_LEDGER.jsonl` | Limits, seeds, usage/failures; explicit zero model calls/GPU |
+| `ISSUE_TRACKER.md`, `RESUME.md` | Issue status/evidence and durable next safe action |
+| `resolved_config.json`, `RESOURCE_LEDGER.jsonl` | Limits, seeds, actual CPU/GPU/call/token use and failures; explicit zeros if C3 was not run |
+| `GPU_DIAGNOSTIC_PLAN.md`, `GPU_RELEASE.json` | If C3 is used: question, cost evidence, pinned runtime and release checks; otherwise record not-needed/blocked status |
 | `INPUT_INVENTORY.json` | Sources, revisions, hashes, availability, restricted-artifact references |
 | `CLAIM_AUDIT.md` | Old claim -> evidence -> corrected claim/status |
 | `METRIC_SPEC.md` | Formulas, denominators, weighting, action sources, missingness and NA |
@@ -389,10 +496,19 @@ The readable final report must answer:
    applicable authorization?
 
 Completion requires the claim audit, available-data reanalysis, tested corrections,
-manuscript consistency and local handoff, or precise blockers against each unmet
-criterion. Passing synthetic tests does not validate missing historical logs.
-Do not call the whole research finished or submission-ready merely because this
-phase is complete. Do not require an owner reply to assemble the final deliverable.
+manuscript consistency and local handoff. Revisit each open issue after its
+dependencies are resolved; implement and validate every feasible in-scope remedy,
+not just recommend it. Run C3 if necessary and all gates pass; otherwise give its
+specific not-needed/blocked status and consequences for the claims.
+
+Before ending, every issue must have evidence of resolution or a precise account
+of exhausted safe alternatives, missing evidence/authority, or non-identifiability.
+Only use `complete` when all applicable acceptance gates pass; unresolved required
+gates mean `partial_with_blockers`, not completion. Do not label a question blocked
+merely because it needs more ordinary coding or CPU analysis. Passing synthetic
+tests does not validate missing logs. Do not call the whole research finished or
+submission-ready merely because this phase is complete. Do not require an owner
+reply to assemble the final deliverable.
 
 ## 8. Final publication boundary
 

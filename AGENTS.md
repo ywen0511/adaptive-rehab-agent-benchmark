@@ -3,11 +3,14 @@
 These instructions apply to the entire repository.
 
 CURRENT TASK ROUTING (2026-09-20): when the owner sends the new audit task, read
-`NEXT_STEP_PLAN_20260920.md` and execute its bounded CPU-only evidence correction
-without another ordinary confirmation. Its scoped authorization supersedes older
+`NEXT_STEP_PLAN_20260920.md` (completion_v2) and execute its completion-driven,
+CPU-first evidence correction without another ordinary confirmation. There is no
+24-hour deadline or fixed cumulative CPU cutoff. Its scoped authorization supersedes older
 receiving-only / wait-for-confirmation wording for that phase, not privacy rules,
-frozen evidence, live-operation locks, or zero-cost restrictions. No new real-model
-calls or GPU jobs are authorized. Record blocked branches and continue independent
+frozen evidence, global live-operation locks, or zero-cost restrictions. The only
+new live-model/GPU exception is the narrow, demonstrably zero-charge diagnostic
+in Section 5 C3, with a separately tested phase-scoped release and hard cumulative
+limits. Do not launch the old study queues. Record blocked branches and continue independent
 work. Publication of the plan does not grant blanket result-upload authority.
 The older `NEXT_STEP_PLAN.md` and `prompt.md` remain historical instructions, not
 the current execution queue. Read the new plan's boundaries and completion gates.

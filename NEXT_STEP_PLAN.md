@@ -1,8 +1,9 @@
 # Next-step execution plan: a 24-hour, zero-additional-cost follow-up
 
 > Historical plan for the earlier follow-up. The current owner-directed task is
-> [NEXT_STEP_PLAN_20260920.md](NEXT_STEP_PLAN_20260920.md): CPU-only evidence audit
-> and scientific correction. Do not restart this older GPU queue for that task.
+> [NEXT_STEP_PLAN_20260920.md](NEXT_STEP_PLAN_20260920.md): completion-driven,
+> CPU-first correction with a narrowly gated zero-charge GPU diagnostic. It has
+> no 24-hour deadline. Do not restart this older GPU queue for that task.
 
 ## Start here
 
