@@ -2,13 +2,27 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb}
+\usepackage{mathtools}  % \coloneqq
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage{natbib}
 \usepackage{amsthm}
 \usepackage{float}
+% Keep every table inside the section that discusses it; without this the float backlog
+% pushed tables past the bibliography.
+\usepackage[section]{placeins}
 \usepackage[title]{appendix}
+
+% Float placement. With ~17 tables the default limits (2 floats per page, 70%% max) build a
+% backlog that pushed tables more than ten pages past the text discussing them.
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.65}
 
 \newtheorem{proposition}{Proposition}
 \newtheorem{definition}{Definition}
@@ -19,6 +33,7 @@
 
 \input{macros}
 \input{macros_corrected}
+\input{macros_paired}
 
 \begin{document}
 \maketitle
@@ -41,9 +56,9 @@ rankings by the models' own decisions: scoring every implemented fallback on a f
 $\FlipObservedPct\%$ of model-pair contrasts change order ($\FlipQualifiedPct\%$ with a paired cluster bootstrap
 agreeing in sign), while an interface that admits every output produces no order changes at all. We then show the
 same mechanism in a public benchmark, BALROG: a \emph{null agent}---one that never emits a single valid
-action---solves 3 of 5 BabyAI task families under a privileged expert fallback, and reaches a world-level mean of
-$\CrafterFloorWorldMean$ on Crafter under a merely random one, because random play unlocks achievements the
-benchmark credits to the agent. Sweeping a model's format compliance while holding everything else fixed makes its
+action---solves 3 of 5 BabyAI task families outright under a privileged expert fallback, on
+$\PairedCrafterWorlds$ distinct seeded worlds per family, and reaches a mean of $\CraftNullRandom$ on Crafter
+under a merely random one, because random play unlocks achievements the benchmark credits to the agent. Sweeping a model's format compliance while holding everything else fixed makes its
 measured score rise as it gets \emph{worse}. We give a drop-in
 protocol---report the fallback policy, the valid-action rate, the harness floor, and the model-attributable score
 with its coverage---and release the audit code. We are explicit about what the decomposition does not deliver: the
@@ -85,15 +100,21 @@ reference policies bound the floor: a privileged oracle and \emph{m1-mpc}, a mod
 benchmark could plausibly ship, and one that turns out to beat every backbone we test.
 
 \paragraph{Public environment (E2).} BALROG \citep{paglieri2025balrog} on BabyAI, served by the same local models,
-at BALROG's own settings: five task families, ten episodes each, and the environment's native step budget. We
-change \emph{only} the harness default: its own default action (a fixed move), a seeded random valid action,
-repeating the agent's last valid action, or an \emph{expert} default that substitutes the action suggested by
-BabyAI's own bot. The bot is constructed from a \emph{deep copy} of the current environment state each time a
-substitution is required, and is given the visibility map it would already have; it falls back to the benchmark
-default if the mission is unsupported. The copy matters: planned on the live environment, the bot re-matches the
-task's target objects against the agent's current position and silently corrupts the environment's own success
-verifier, which inflates the measured score. Our expert default is therefore memoryless---it holds no plan across
-steps---and is a lower bound on what a stateful expert fallback would achieve. A null agent that returns a fixed string outside every
+at BALROG's own settings otherwise: five task families and the environment's native step budget, with
+$32$ episodes per family under \emph{per-episode} environment seeds, so that each episode is a distinct
+reproducible world and episode $i$ is the same world in every condition. We change \emph{only} the harness
+default: its own default action (a fixed move), a seeded random valid action, repeating the agent's last valid
+action, or an \emph{expert} default that substitutes the action suggested by BabyAI's own bot. The bot is
+constructed from a \emph{deep copy} of the current environment state each time a substitution is required, and is
+given the visibility map it would already have; it falls back to the benchmark default if the mission is
+unsupported or the planner raises. The deep copy is defensive isolation: we verify by replay that invoking the
+planner leaves the live environment's state and success verifier untouched. (An earlier version of this paper
+claimed the copy was necessary because live planning corrupted the verifier; we could not reproduce that and have
+withdrawn it --- see \S\ref{sec:repro}.) Our expert default is memoryless---it holds no plan across steps---and
+is a lower bound on what a stateful expert fallback would achieve. Because it is rebuilt from the current state
+at every substitution and handed a fully-explored visibility map, its planner frequently has no exploration
+subgoal left and raises; we count those failures explicitly rather than scoring them as expert actions
+(\S\ref{sec:limitations}). A null agent that returns a fixed string outside every
 action space measures the harness floor directly, with no model and no GPU. Finally, a \emph{compliance sweep}
 discards a seeded fraction of the model's valid actions before execution, sweeping the valid-action rate while
 holding the model, prompts, tasks and seeds fixed.
@@ -214,17 +235,21 @@ output is not in the action space.
 \paragraph{The harness floor can beat the models.} We first run a \emph{null agent}: a client that returns a
 fixed string outside every action space, so every executed action is chosen by the harness. Its score is the
 harness floor, and it requires no model and no GPU. Under BALROG's own default (a fixed move) the floor is
-$\FloorBenchmark$, as one would hope, and the same holds for the random-valid and sticky defaults. Under an
+$\BabyNullBench$ $[\BabyNullBenchLo, \BabyNullBenchHi]$ --- near zero, as one would hope, though not exactly
+zero: at a single fixed seed the benchmark default never succeeded, and only per-episode seeding revealed the
+occasional world where a fixed move happens to satisfy the mission. The sticky default matches it. The
+random-valid default already does better, at $\BabyNullRandom$ $[\BabyNullRandomLo, \BabyNullRandomHi]$. Under an
 \emph{expert} default---BabyAI's own bot, which any harness author could reach for as a ``sensible
-fallback''---the null agent solves \texttt{goto}, \texttt{open} and \texttt{pickup} outright and fails the two
-tasks that require carrying progress across steps, giving 3 of 5 task families
-(Table~\ref{tab:balrog_floor}). No model we evaluate solves more. Two qualifications are essential. First, we
+fallback''---the null agent solves \texttt{goto}, \texttt{open} and \texttt{pickup} outright, in all
+$\EpisodesPerTask$ seeded worlds of each, and fails the two tasks that require carrying progress across
+steps, giving 3 of 5 task families (Table~\ref{tab:audit}). No model we evaluate solves more. Two qualifications are essential. First, we
 grant this fallback the environment's visibility map, which the ordinary agent never receives, so it is a
 \textbf{privileged} upper bound on fallback strength rather than a drop-in an author would ship on equal terms.
-Second, the replication unit here is the task family, not the episode file: all $200$ episode files of a condition
-are $\BabyAIRepeats$ repeats of $\BabyAIDistinct$ distinct configurations under a single environment seed
-(Table~\ref{tab:replication}), so the effective sample size is $\BabyAIDistinct$ and interval estimates over
-episode files are pseudo-replicated.
+Second, the replication unit: in the original runs all $\BabyaiFixedFiles$ episode files of a condition were
+$\BabyaiFixedMaxRepeat$ repeats of $\BabyaiFixedDistinct$ distinct configurations under a single environment
+seed, so intervals over episode files were pseudo-replicated by that factor. The conditions reported here are
+re-run with per-episode seeding, giving $\PairedBabyAIWorlds$ distinct worlds per condition, all shared across
+conditions (Table~\ref{tab:replication}); the effective sample size is now the number of episodes.
 
 \input{tables_corrected/replication_unit}
 
@@ -232,11 +257,14 @@ episode files are pseudo-replicated.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_floor_vs_models}
-\caption{The harness floor against the models, on both public environments. Bars are the models' measured progression with 95\% bootstrap intervals; the vertical line is the score of the harness's fallback alone, measured by running the benchmark's own code against a client that never emits a valid action (Definition~\ref{def:null}). \textbf{Left:} BabyAI at 200 episodes under an expert default --- the floor exceeds every model, with disjoint intervals. \textbf{Right:} Crafter under a seeded random valid action --- Qwen3.5-9B falls below the floor. No model appears on the right-hand side of either line.}
+\caption{The harness floor against the models, on both public environments. Bars are the models' measured progression with 95\% bootstrap intervals; the vertical line is the score of the harness's fallback alone, measured by running the benchmark's own code against a client that never emits a valid action (Definition~\ref{def:null}). \textbf{Left:} BabyAI under an expert default. \textbf{Right:} Crafter under a seeded random valid action. Both panels are now measured on per-episode-seeded worlds ($\PairedBabyAIWorlds$ BabyAI, $\PairedCrafterWorlds$ Crafter), with every condition evaluated on the \emph{same} worlds, so the floor-versus-model comparison is paired within world identity: BabyAI $\BabyQwenMinusExpertFloor$ $[\BabyQwenMinusExpertFloorLo, \BabyQwenMinusExpertFloorHi]$ for Qwen3.5-9B and $\BabyLlamaMinusExpertFloor$ $[\BabyLlamaMinusExpertFloorLo, \BabyLlamaMinusExpertFloorHi]$ for Llama-3.1-8B; Crafter $\CraftQwenMinusRandomFloor$ $[\CraftQwenMinusRandomFloorLo, \CraftQwenMinusRandomFloorHi]$ for Qwen3.5-9B. An earlier version of this caption read significance off \emph{disjoint unpaired} intervals computed over episode files that were all the same world; that reasoning is withdrawn, and the conclusion is restated here on paired evidence that supports it.}
 \label{fig:floor}
 \end{figure}
 
-\input{tables/balrog_floor}
+% tables/balrog_floor is superseded by the paired floor table below: it was measured at a
+% single fixed seed, so its per-condition rows are one world repeated, and its random-valid
+% floor of 0.000 is an artefact of that single world rather than a property of the fallback.
+\input{tables/babyai_paired}
 
 \paragraph{How much does the benchmark move on its own?} Before interpreting any contrast we measured the
 benchmark's own run-to-run variation, by evaluating an identical condition repeatedly---same model, same default,
@@ -284,22 +312,28 @@ to the harness.
 
 \paragraph{A second environment, and a different fallback does it.} The mechanism is not specific to BabyAI or to
 an expert bot. On Crafter---the other BALROG environment we could run---the floor under BALROG's own default is
-again $0$, but under a \emph{seeded random valid action}, the most innocuous fallback a harness author could write,
-a null agent scores a world-level mean of $\CrafterFloorWorldMean \pm \CrafterFloorWorldSem$: random play unlocks
-Crafter achievements, and the benchmark credits them to the agent. This fallback carries \textbf{no} privilege,
-unlike the BabyAI expert. The interval is computed over the $\CrafterDistinct$ distinct worlds actually sampled,
-not over the 50 episode files, $\CrafterMaxRepeat$ of which are the same world.
+again $\CraftNullBench$, but under a \emph{seeded random valid action}, the most innocuous fallback a harness
+author could write, a null agent scores $\CraftNullRandom$ $[\CraftNullRandomLo, \CraftNullRandomHi]$: random play
+unlocks Crafter achievements, and the benchmark credits them to the agent. This fallback carries \textbf{no}
+privilege, unlike the BabyAI expert. The interval is computed over $\PairedCrafterWorlds$ distinct
+per-episode-seeded worlds. The superseded version of this paragraph reported a mean $\pm$ standard error over
+groups recovered by clustering trajectory text; that grouping was invalid --- BALROG records each observation
+\emph{after} the step, so it grouped post-first-action texts rather than worlds --- and by the environment seeds
+the harness actually recorded, all 50 of those episode files were one world.
 
 Crafter also lets us compare models against that floor, because unlike BabyAI the models score non-trivially
-there (Table~\ref{tab:crafter}). Neither clears it convincingly: Qwen3.5-9B scores $\CrafterBelow$, below the
-floor's point estimate, and Llama-3.1-8B scores $0.159$, above it. We stop short of a significance claim in
-either direction. The model runs and the floor run share \textbf{no} worlds, so the comparison is unpaired, and
-once uncertainty is taken over distinct worlds rather than episode files the intervals overlap. What the
-comparison does support is the weaker and still uncomfortable statement that a fallback requiring no model at all
-lands in the same range as the models it is meant to stand in for --- the reading GLAM's Random column and
-NetPlay's handcrafted agent invite, in a current harness with current models.
+there (Table~\ref{tab:crafter}). Model and floor are now run on the same $\PairedCrafterWorlds$ seeded worlds,
+so the comparison is paired within world identity and we can state it directly: Qwen3.5-9B scores
+$\CraftQwenMinusRandomFloor$ $[\CraftQwenMinusRandomFloorLo, \CraftQwenMinusRandomFloorHi]$ relative to the floor
+--- \emph{below} a fallback that requires no model at all, with the interval excluding zero --- while
+Llama-3.1-8B is above it at $\CraftLlamaMinusRandomFloor$ $[\CraftLlamaMinusRandomFloorLo,
+\CraftLlamaMinusRandomFloorHi]$. In the superseded version the model runs and the floor run shared no worlds, the
+comparison was unpaired, and we declined to make a claim in either direction; the pairing, not the conclusion, is
+what was missing. A fallback requiring no model at all lands in the same range as the models it is meant to stand
+in for --- the reading GLAM's Random column and NetPlay's handcrafted agent invite, in a current harness with
+current models.
 
-\input{tables/crafter}
+\input{tables/crafter_paired}
 
 \paragraph{Auditing the leaderboard.} Because the floor needs no model, we can run it against a public benchmark's
 own code and ask what its published numbers inherit from its fallback (Table~\ref{tab:audit}). For BALROG the
@@ -358,20 +392,29 @@ Every model call is written to a durable reserve-before-dispatch journal before 
 cannot silently lose or double-count an attempt. Scores are recomputed from those journals by an independent replay
 path rather than accumulated during generation. The frozen request plan is hashed and checked on every worker
 start, so a run that does not match the plan refuses to proceed. Model weights are pinned by revision and verified
-by SHA-256 against a frozen manifest. Every table and figure in this paper is produced from the result CSVs by a
-single command (\texttt{harness\_attr/ops/finalise.sh}), and the headline numbers quoted in the prose are LaTeX
-macros emitted by that same command, so the text cannot drift from the data. The test suite includes checks that
+by SHA-256 against a frozen manifest. Every table and figure in this paper is generated from the result files, never transcribed:
+the controlled-environment assets by \texttt{harness\_attr/ops/finalise.sh}, and the public-environment assets
+--- including the replication-unit counts, the paired tables and Figure~\ref{fig:floor} --- by
+\texttt{evidence\_audit.corrected\_assets}, \texttt{evidence\_audit.paper\_assets} and
+\texttt{evidence\_audit.figures\_paired}, which read the episode records directly. The headline numbers quoted in
+the prose are LaTeX macros emitted by those generators, so the text cannot drift from the data. The test suite includes checks that
 every cited key resolves, that no placeholder authors remain, and that the mixture identity and critical-default
 algebra behave as claimed.
 
-Two pieces of run hygiene are worth recording because they changed results. First, an early implementation of the
-expert default constructed BabyAI's bot on the live environment; the bot re-matches the task's target objects
-against the agent's current position, which corrupted the environment's own success verifier and inflated the
-floor to a spurious $1.0$. The bot is now built on a deep copy and is invoked only when a substitution is
-required. We caught this with an invariant that we now run automatically: two defaults compared on the same model
-with \emph{zero} substitutions must report identical scores. Second, that same check later flagged a discrepancy
-that was not a bug but benchmark noise, which is how we came to measure the run-to-run variation reported in
-\S\ref{sec:results}.
+Three pieces of run hygiene are worth recording. First, an invariant we now run automatically: two defaults
+compared on the same model with \emph{zero} substitutions must report identical traces. We verify it by replaying
+scripted action tapes through the real environments under all four defaults, comparing environment state rather
+than logged text, and it holds on all $\PairedBabyAIWorlds$ seeded worlds. Per-episode seeding also makes the
+public-environment runs exactly reproducible, which the fixed-seed runs were not (Table~\ref{tab:noise}):
+re-running the expert floor condition four and a half hours later on a different allocation returned identical
+progression and identical step counts on $\ReproIdentical$ of $\ReproWorlds$ worlds. Second, that check once flagged a
+discrepancy that was not a bug but benchmark noise, which is how we came to measure the run-to-run variation
+reported in \S\ref{sec:results}. Third, a \textbf{retraction}: an earlier version of this paper reported that
+building the expert bot on the live environment corrupted the success verifier and inflated the floor to a
+spurious $1.0$. We could not reproduce it. Re-running the identical floor condition with live-environment
+planning deliberately restored gives exactly the deep-copy result, and direct inspection of the instruction
+objects before and after planning shows no mutation on any world tested. We withdraw the claim. The deep copy is
+kept as defensive isolation, not as a fix for a fault we ever demonstrated.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

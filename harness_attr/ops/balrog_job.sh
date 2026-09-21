@@ -22,6 +22,12 @@ export TRITON_CACHE_DIR=/data/rtxw01/nbak/robot_intel/kztrgg/.triton_cache
 export TORCHINDUCTOR_CACHE_DIR=/data/rtxw01/nbak/robot_intel/kztrgg/.inductor_cache
 export FLASHINFER_CACHE_DIR=/data/rtxw01/nbak/robot_intel/kztrgg/.flashinfer_cache
 export TOKENIZERS_PARALLELISM=false OPENAI_API_KEY=EMPTY
+# Per-episode seeding (E3). Opt-in so historical fixed-seed runs stay byte-reproducible. When set,
+# harness_attr.balrog_patch derives each episode's environment seed from (base, env, task, episode index,
+# replicate), which makes episode i the SAME world in every condition and different across episodes.
+export HA_EPISODE_SEED_BASE="${HA_EPISODE_SEED_BASE:-}"
+export HA_GENERATION_REPLICATE="${HA_GENERATION_REPLICATE:-0}"
+case "$HA_EPISODE_SEED_BASE" in "") STAG="" ;; *) STAG="__seed${HA_EPISODE_SEED_BASE}r${HA_GENERATION_REPLICATE}" ;; esac
 if [ "$THINK" = 1 ]; then export HA_DISABLE_THINKING=0; TAG="__think"; else
   case "$MODEL" in Qwen/Qwen3*|HuggingFaceTB/SmolLM3*) export HA_DISABLE_THINKING=1 ;; *) export HA_DISABLE_THINKING=0 ;; esac
   TAG=""
@@ -57,11 +63,11 @@ for SPEC in $(echo "$POLICIES" | tr ',' ' '); do
   case "${RUNIDX:-$REP}" in 0|"") RTAG="" ;; *) RTAG="__rep${RUNIDX:-$REP}" ;; esac
   case "$EPISODES" in 10) ETAG="" ;; *) ETAG="__ep$EPISODES" ;; esac
   export OPENAI_BASE_URL="http://127.0.0.1:$PORT/v1"
-  export HA_SUBSTITUTION_LOG="$OUT/substitutions_${SAFE}_${ENVS}${TAG}${PTAG}${ETAG}${RTAG}_${POLICY}.jsonl"
+  export HA_SUBSTITUTION_LOG="$OUT/substitutions_${SAFE}_${ENVS}${TAG}${PTAG}${ETAG}${STAG}${RTAG}_${POLICY}.jsonl"
   # Results are scoped per environment, matching the floor job: a Crafter run must not land in BabyAI's namespace.
   case "$ENVS" in babyai) SUB="$OUT" ;; *) SUB="$OUT/$ENVS" ;; esac
   mkdir -p "$SUB"
-  RESULTS="$SUB/results_${SAFE}${TAG}${PTAG}${ETAG}${RTAG}_${POLICY}"
+  RESULTS="$SUB/results_${SAFE}${TAG}${PTAG}${ETAG}${STAG}${RTAG}_${POLICY}"
   mkdir -p "$RESULTS"
   ( cd "$BALROG" && PYTHONPATH="$SNAP:$BALROG" "$BENV/bin/python" -c "
 import harness_attr.balrog_patch  # patches the default policy before hydra starts
@@ -73,7 +79,7 @@ sys.argv = ['eval.py', 'envs.names=$ENVS', 'client.client_name=vllm', 'client.mo
             'eval.num_episodes.babyai=$EPISODES', 'eval.num_episodes.crafter=$EPISODES',
             'eval.max_steps_per_episode=$MAXSTEPS', 'envs.env_kwargs.seed=7']
 runpy.run_path('eval.py', run_name='__main__')
-" > "$SNAP/balrog_${SAFE}${TAG}${PTAG}${ETAG}${RTAG}_${POLICY}_$LSB_JOBID.log" 2>&1 ) || RC=$?
+" > "$SNAP/balrog_${SAFE}${TAG}${PTAG}${ETAG}${STAG}${RTAG}_${POLICY}_$LSB_JOBID.log" 2>&1 ) || RC=$?
 done
 kill $SERVER 2>/dev/null; sleep 10; kill -9 $SERVER 2>/dev/null
 printf '{"event":"job_end","job":"%s","epoch":%s,"utc":"%s","rc":%s,"model":"%s","arm":"balrog"}\n' "$LSB_JOBID" "$(date +%s)" "$(now)" "$RC" "$MODEL" >> "$GPU_LEDGER"

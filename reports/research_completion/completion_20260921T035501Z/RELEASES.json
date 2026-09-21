@@ -1,0 +1,57 @@
+{
+  "granted": [
+    {
+      "granted": true,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "environment": "babyai",
+      "host": "dcwipphhgc176",
+      "endpoint": "http://127.0.0.1:8000/v1",
+      "episodes": 32,
+      "purpose": "Section 6 of the completion prompt: the reviewed public-environment comparisons evaluated every episode at one fixed environment seed, so conditions observed a single world per task and were not paired. Re-measure the affected comparisons on per-episode-seeded, paired worlds so the reported intervals describe variation across worlds.",
+      "granted_on": "dcwipphhgc211.edc.nam.gm.com",
+      "scope": "local open-weight inference on the assigned institutional GPU; no hosted API, no paid route, no upload",
+      "policies": "benchmark,random_valid,expert",
+      "episodes_per_task": 32
+    },
+    {
+      "granted": true,
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "environment": "babyai",
+      "host": "dcwipphhgc172",
+      "endpoint": "http://127.0.0.1:8000/v1",
+      "episodes": 32,
+      "purpose": "Section 6 of the completion prompt: the reviewed public-environment comparisons evaluated every episode at one fixed environment seed, so conditions observed a single world per task and were not paired. Re-measure the affected comparisons on per-episode-seeded, paired worlds so the reported intervals describe variation across worlds.",
+      "granted_on": "dcwipphhgc211.edc.nam.gm.com",
+      "scope": "local open-weight inference on the assigned institutional GPU; no hosted API, no paid route, no upload",
+      "policies": "benchmark,random_valid,expert",
+      "episodes_per_task": 32
+    },
+    {
+      "granted": true,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "environment": "crafter",
+      "host": "dcwipphhgc173",
+      "endpoint": "http://127.0.0.1:8000/v1",
+      "episodes": 32,
+      "purpose": "Section 6 of the completion prompt: the reviewed public-environment comparisons evaluated every episode at one fixed environment seed, so conditions observed a single world per task and were not paired. Re-measure the affected comparisons on per-episode-seeded, paired worlds so the reported intervals describe variation across worlds.",
+      "granted_on": "dcwipphhgc211.edc.nam.gm.com",
+      "scope": "local open-weight inference on the assigned institutional GPU; no hosted API, no paid route, no upload",
+      "policies": "benchmark,random_valid",
+      "episodes_per_task": 32
+    },
+    {
+      "granted": true,
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "environment": "crafter",
+      "host": "dcwipphhgc175",
+      "endpoint": "http://127.0.0.1:8000/v1",
+      "episodes": 32,
+      "purpose": "Section 6 of the completion prompt: the reviewed public-environment comparisons evaluated every episode at one fixed environment seed, so conditions observed a single world per task and were not paired. Re-measure the affected comparisons on per-episode-seeded, paired worlds so the reported intervals describe variation across worlds.",
+      "granted_on": "dcwipphhgc211.edc.nam.gm.com",
+      "scope": "local open-weight inference on the assigned institutional GPU; no hosted API, no paid route, no upload",
+      "policies": "benchmark,random_valid",
+      "episodes_per_task": 32
+    }
+  ],
+  "denied": []
+}

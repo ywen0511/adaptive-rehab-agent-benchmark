@@ -1,0 +1,1023 @@
+{
+ "run_id": "completion_20260921T035501Z",
+ "generated_utc": "2026-09-21T05:33:10.370536+00:00",
+ "description": "Every input this phase consumed, with a content hash where the input is a file and a count where it is a directory of records.",
+ "code": [
+  {
+   "path": "evidence_audit",
+   "python_files": 28,
+   "sha256_of_sorted_contents": "f3b6f345f4b3a6f48fa63b37387998e4a51721092bf05ca24ec8c06b5117754f",
+   "files": [
+    {
+     "path": "evidence_audit/__init__.py",
+     "sha256": "5a3ea2f82aec314f4a2247cfe98d7c561af38f60b1aecaca020bdb6ff66e48cb"
+    },
+    {
+     "path": "evidence_audit/corrected_assets.py",
+     "sha256": "69020b397b7a4bae7154f536200fd0c31bb95fe36b3d5273be5474e79a63e4a9"
+    },
+    {
+     "path": "evidence_audit/counts.py",
+     "sha256": "30277f2b899cfdb90fa91ff5731c6ccd0ba2688bc242f343a9efd797ad4d40d1"
+    },
+    {
+     "path": "evidence_audit/divergence.py",
+     "sha256": "14f86e5ec417c8fd9ad75c5e797caaebc4ecf7eb81901435c0cd3d36bfb92e4d"
+    },
+    {
+     "path": "evidence_audit/driver.py",
+     "sha256": "4d15044eeedba684cae42c3995bcd07faf8de0fd173dd5461d7ea9add4eb6704"
+    },
+    {
+     "path": "evidence_audit/env_replay.py",
+     "sha256": "9488e09822ec97e6319b7caf058e92b513dd76bb840d1b0517fc5e6b45652cbf"
+    },
+    {
+     "path": "evidence_audit/episode_identity.py",
+     "sha256": "4262a501f3db528f4edab44b61375ddcee1a078187a5e83c33efaa68e24f57be"
+    },
+    {
+     "path": "evidence_audit/figures_paired.py",
+     "sha256": "d0cd4c3bd10a51b45f959c12edf5891c5f65889710828d86a05d2d1f7f2ea015"
+    },
+    {
+     "path": "evidence_audit/fixture.py",
+     "sha256": "4b6ab921c1f5cc071e91e44ab7a249322cb43de04c64dfe2836d813950062a04"
+    },
+    {
+     "path": "evidence_audit/gpu_release.py",
+     "sha256": "02507bda743a3a88712341ed0bb02bf3b4b5064b2864bc49f0a825779cc94712"
+    },
+    {
+     "path": "evidence_audit/guards.py",
+     "sha256": "fda9e1434f69bac8e506276968e2975d14c10480759326cbae3e8821347187f6"
+    },
+    {
+     "path": "evidence_audit/inventory.py",
+     "sha256": "7caba5ff5267e1d4831e62c1c23a69d9e0e6cdb4f56b5a5b494a16dffa0eac83"
+    },
+    {
+     "path": "evidence_audit/paired_analysis.py",
+     "sha256": "1e1ca27edfde2cbcb06adde0917a8f5d2060239050b8c6ee27b5fdc6de69c1e2"
+    },
+    {
+     "path": "evidence_audit/paper_assets.py",
+     "sha256": "1b66c6e3a52ab1170afbd6cb0afce71f360c9660226ca2da18bd146991fff077"
+    },
+    {
+     "path": "evidence_audit/rank_flips.py",
+     "sha256": "e5c04a559450055d97a6b5cac1e5b31b2c07b1d2fca44bc82ce19a89b3d35a18"
+    },
+    {
+     "path": "evidence_audit/replay.py",
+     "sha256": "dc83a2832e01ba0c21d2d4f121eb568f10e94c97ccc5a6c0a9b30a33fec0ec13"
+    },
+    {
+     "path": "evidence_audit/reproduce.py",
+     "sha256": "de04c4463c0e3fb00d02e9ee902f717adc435077ebff117487772c2cb1f5c772"
+    },
+    {
+     "path": "evidence_audit/request_release.py",
+     "sha256": "403d7a30e3b2e0489078d335c6d202b916186ee88ebafe4344b02f51a6d0c417"
+    },
+    {
+     "path": "evidence_audit/selection.py",
+     "sha256": "0c1fa6a13d738de463d4a77dddd2ed9931bbaf6dd75ebfcde9589ee71421af0e"
+    },
+    {
+     "path": "evidence_audit/source_accounting.py",
+     "sha256": "d53953e08c2ce354a62466ed026fc907aa7e455e662f0eb054fa13020527013d"
+    },
+    {
+     "path": "evidence_audit/tests/__init__.py",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "evidence_audit/tests/guard_power_check.py",
+     "sha256": "ec70a1a4e6a802640236fb973f25bd4bd3cf334bcf297b929239ce311fb56182"
+    },
+    {
+     "path": "evidence_audit/tests/test_evidence_audit.py",
+     "sha256": "02f29c45b657671119c2b64baa36117425f7124d2b47d3226cff613211a22bd2"
+    },
+    {
+     "path": "evidence_audit/tests/test_generated_assets.py",
+     "sha256": "becc88591898d492b6d10ea89fa8d131e448fffa423dbbffcac5862c590ca449"
+    },
+    {
+     "path": "evidence_audit/tests/test_gpu_release.py",
+     "sha256": "0f85314a361d4e2b39de913cfd8bc74c47033d1445daea7fc015b26da3e47dab"
+    },
+    {
+     "path": "evidence_audit/tests/test_guards.py",
+     "sha256": "34dd90b9187aef64d0d865ae8e528b464b219572ac1af19f03925ad75f760ee1"
+    },
+    {
+     "path": "evidence_audit/tests/test_reservation.py",
+     "sha256": "f3d4fd2edd2b4b615aa29cdd8885d63fc31cb056706bb47a6f86fbb084362929"
+    },
+    {
+     "path": "evidence_audit/verify_seeding.py",
+     "sha256": "71d342a14751213d804e327b942d4a4c0a72e53552b7e819a7e0cdfcfae278dd"
+    }
+   ]
+  },
+  {
+   "path": "followup24",
+   "python_files": 20,
+   "sha256_of_sorted_contents": "56f3efbc2fe35e1f0ee319b6b23b32d72ae29a94e356a38c6cae2616e1155b06",
+   "files": [
+    {
+     "path": "followup24/__init__.py",
+     "sha256": "af0fdff38c138f7aa9223f6aee822dc67671a67aebed4c16850c6eb8f426c1a6"
+    },
+    {
+     "path": "followup24/audit_evidence.py",
+     "sha256": "1e77917876f971614aa58db4e6367238fc12dc51349830855a1c46780eae20a4"
+    },
+    {
+     "path": "followup24/audit_summary.py",
+     "sha256": "2ed431eb0058b0134fd218d107e4d5bdacf95b3477e3b9171448bf0a6911998d"
+    },
+    {
+     "path": "followup24/backend.py",
+     "sha256": "fbbde8f603c4c6baf3866e7065e30722c8cdfa80da0117ae1975bd5cb6c5b5dc"
+    },
+    {
+     "path": "followup24/feedback_diagnostic.py",
+     "sha256": "7bd81f05a8a4ce4ea2e017f7fae368347ccdf4916ab85e1277a98f790344c9dd"
+    },
+    {
+     "path": "followup24/interface.py",
+     "sha256": "2ecae2f0501207911b10f0f356e8975755023ecca7add423905ae797af1c6a47"
+    },
+    {
+     "path": "followup24/journal.py",
+     "sha256": "c897391c01b09141d95556817b0f23fd8635f33d2c568d0a2205ed144d8723ef"
+    },
+    {
+     "path": "followup24/live_release.py",
+     "sha256": "b45ebf93c8b1c6cb337de4008501b0dafaac19c56f1e2b20d2e5bb03ef72bf87"
+    },
+    {
+     "path": "followup24/model_license.py",
+     "sha256": "a7350874e58762470c32c252d90b2f3fb17e52981f8b92131c91d69a3002e9ac"
+    },
+    {
+     "path": "followup24/permissions.py",
+     "sha256": "9dc8f963ab0a15106b79865e1963981ef6d8deb126913e6d5c303eb6f0cfa2ba"
+    },
+    {
+     "path": "followup24/report_tables.py",
+     "sha256": "21d326b94b06d1379f29f4c0a9e838c2d2a352feedf56dcab94f56086a7306c9"
+    },
+    {
+     "path": "followup24/sanity_posterior.py",
+     "sha256": "3e3c3f13b50765dbd2a5be6e90f7de44ac31fc6c70d1c203ece036e57197cbbf"
+    },
+    {
+     "path": "followup24/snapshot.py",
+     "sha256": "f260bc5cb8f25e4a0260ad1afa809eabffff6b84c60759ae0c334eff69649d9d"
+    },
+    {
+     "path": "followup24/stage_c.py",
+     "sha256": "37d27ad30f7d49543b8c0a6c6f21b76b159a0dbf9713202771e50d5263469c9f"
+    },
+    {
+     "path": "followup24/stage_cx.py",
+     "sha256": "e61b8795f7d4f3342d4157d7bb9baafa4c37a2fc22617b1e7f297653cb18ed82"
+    },
+    {
+     "path": "followup24/stage_d.py",
+     "sha256": "6ee31be32865d11944b64ca4c4d3e4df48ef94227fe31e997b35a7a6cb943463"
+    },
+    {
+     "path": "followup24/supervise.py",
+     "sha256": "83f7e94819c00aba3ebf1e257ab11f37cb920d066c025a02e36c015a902d841d"
+    },
+    {
+     "path": "followup24/tests/__init__.py",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "followup24/tests/test_followup24.py",
+     "sha256": "70788d0907ee12fa5edf8de92178b6416e77ef27b2eb14d657f0941371d72e34"
+    },
+    {
+     "path": "followup24/tests/test_stage_cd.py",
+     "sha256": "1e0dbb313e97ca9c08bd9be4f67e8d240d94e752fffef2228d1270e8c9337ed5"
+    }
+   ]
+  },
+  {
+   "path": "harness_attr",
+   "python_files": 12,
+   "sha256_of_sorted_contents": "d007288604cc6c5766ab361048aa9df3ad17441ae94633a03d86b3f450b89107",
+   "files": [
+    {
+     "path": "harness_attr/__init__.py",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "harness_attr/backend.py",
+     "sha256": "61e79238aff1bc257382df0807cef97e8f92b834389cba8a702f38d67fd5791d"
+    },
+    {
+     "path": "harness_attr/balrog_patch.py",
+     "sha256": "e8b95fa085fb6db33640827aea04fe7fa2d46f6bf5d19fb83fd9d96b787ab450"
+    },
+    {
+     "path": "harness_attr/balrog_score.py",
+     "sha256": "e59c1392d4e0b46b1844f7db4d2058a23150ac747812f4776071d4ed78979ca1"
+    },
+    {
+     "path": "harness_attr/figures.py",
+     "sha256": "ca27e142a3126282e588dba28e66e216ef241c68468b085054bab22c73cc86bc"
+    },
+    {
+     "path": "harness_attr/noise_control.py",
+     "sha256": "88b728424fe729568458885d5370093cdf41aca37dad37c47a9f602007de6646"
+    },
+    {
+     "path": "harness_attr/paper.py",
+     "sha256": "7cc8c380bee44324358b074890cf96ef5696e4d54b279b4669cd118304929723"
+    },
+    {
+     "path": "harness_attr/release.py",
+     "sha256": "eefd50428df2debc6bbae2b7bfc98b6cb9a0387c138fdecccad27bb4d635881e"
+    },
+    {
+     "path": "harness_attr/score.py",
+     "sha256": "84f16a01abb35e2f36c5d64b70bfedb0efb6b929543b41bfdfead57a2961b081"
+    },
+    {
+     "path": "harness_attr/study.py",
+     "sha256": "cfd7282966a29b2307757bbc8e526e2ff037a092fdbdc9cb1717766aaaa1ab7e"
+    },
+    {
+     "path": "harness_attr/tests/__init__.py",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "harness_attr/tests/test_harness_attr.py",
+     "sha256": "707468f8318c9d7030feae238e44b4766c8c0b19b7aa763218a21eb530c1b273"
+    }
+   ]
+  }
+ ],
+ "data": [
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_Qwen-Qwen3.5-9B__ep32__seedc20260921r0_benchmark",
+   "episode_files": 32,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_Qwen-Qwen3.5-9B__ep32__seedc20260921r0_random_valid",
+   "episode_files": 32,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_Qwen-Qwen3.5-9B_benchmark",
+   "episode_files": 10,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_Qwen-Qwen3.5-9B_random_valid",
+   "episode_files": 10,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_meta-llama-Llama-3.1-8B-Instruct__ep32__seedc20260921r0_benchmark",
+   "episode_files": 32,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_meta-llama-Llama-3.1-8B-Instruct__ep32__seedc20260921r0_random_valid",
+   "episode_files": 32,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_meta-llama-Llama-3.1-8B-Instruct_benchmark",
+   "episode_files": 10,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_meta-llama-Llama-3.1-8B-Instruct_random_valid",
+   "episode_files": 10,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_null-agent__ep32__seedc20260921r0_benchmark",
+   "episode_files": 32,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_null-agent__ep32__seedc20260921r0_random_valid",
+   "episode_files": 32,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_null-agent__ep32__seedc20260921r0_sticky",
+   "episode_files": 32,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_null-agent__ep50_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_null-agent__ep50_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_null-agent__ep50_sticky",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_null-agent_benchmark",
+   "episode_files": 10,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_null-agent_random_valid",
+   "episode_files": 10,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/crafter/results_null-agent_sticky",
+   "episode_files": 10,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_HuggingFaceTB-SmolLM3-3B__ep40_benchmark",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_HuggingFaceTB-SmolLM3-3B__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_HuggingFaceTB-SmolLM3-3B__think_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_HuggingFaceTB-SmolLM3-3B__think_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_HuggingFaceTB-SmolLM3-3B__think_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_HuggingFaceTB-SmolLM3-3B_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_HuggingFaceTB-SmolLM3-3B_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_HuggingFaceTB-SmolLM3-3B_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_HuggingFaceTB-SmolLM3-3B_sticky",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-1.7B__ep40_benchmark",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-1.7B__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-1.7B__think_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-1.7B__think_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-1.7B__think_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-1.7B_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-1.7B_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-1.7B_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-1.7B_sticky",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-14B__ep40_benchmark",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-14B__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-14B_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-14B_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-14B_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-14B_sticky",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-4B__ep40_benchmark",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-4B__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-4B_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-4B_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-4B_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-4B_sticky",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__cp025__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__cp025_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__cp05__ep40_benchmark",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__cp05__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__cp05_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__cp05_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__cp075__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__cp075_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__cp10_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__ep40_benchmark",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__think_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__think_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B__think_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3-8B_sticky",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3.5-9B__ep32__seedc20260921r0_benchmark",
+   "episode_files": 160,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3.5-9B__ep32__seedc20260921r0_expert",
+   "episode_files": 160,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3.5-9B__ep32__seedc20260921r0_random_valid",
+   "episode_files": 160,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3.5-9B__ep40_benchmark",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3.5-9B__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3.5-9B_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3.5-9B_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3.5-9B_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_Qwen-Qwen3.5-9B_sticky",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__cp025__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__cp025_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__cp05__ep40_benchmark",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__cp05__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__cp05_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__cp05_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__cp075__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__cp075_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__cp10_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__ep32__seedc20260921r0_benchmark",
+   "episode_files": 160,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__ep32__seedc20260921r0_expert",
+   "episode_files": 160,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__ep32__seedc20260921r0_random_valid",
+   "episode_files": 160,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__ep40_benchmark",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__rep1_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__rep2_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__rep5_benchmark",
+   "episode_files": 100,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__rep6_benchmark",
+   "episode_files": 100,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__rep7_benchmark",
+   "episode_files": 100,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__rep9_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__rep9_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct__rep9_sticky",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_meta-llama-Llama-3.1-8B-Instruct_sticky",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_microsoft-phi-4__ep40_benchmark",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_microsoft-phi-4__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_microsoft-phi-4_benchmark",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_microsoft-phi-4_expert",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_microsoft-phi-4_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_microsoft-phi-4_sticky",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep32__seedc20260921r0__vis0_expert",
+   "episode_files": 160,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep32__seedc20260921r0_benchmark",
+   "episode_files": 160,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep32__seedc20260921r0_expert",
+   "episode_files": 320,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep32__seedc20260921r0_random_valid",
+   "episode_files": 160,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep32__seedc20260921r0_sticky",
+   "episode_files": 160,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep40_benchmark",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep40_expert",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep40_random_valid",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep40_sticky",
+   "episode_files": 200,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep8__seedc20260921r0__liveplan_expert",
+   "episode_files": 40,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep8__seedc20260921r0_benchmark",
+   "episode_files": 40,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep8__seedc20260921r0_expert",
+   "episode_files": 40,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent__ep8__seedc20260921r0_random_valid",
+   "episode_files": 40,
+   "per_episode_seeded": true,
+   "used_by_this_phase": true
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent_benchmark",
+   "episode_files": 100,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent_expert",
+   "episode_files": 100,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent_random_valid",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  },
+  {
+   "condition": "outputs/runs/harness_attr_20260916T034836Z/balrog/results_null-agent_sticky",
+   "episode_files": 50,
+   "per_episode_seeded": false,
+   "used_by_this_phase": false
+  }
+ ],
+ "environment": {
+  "host": "dcwipphhgc211.edc.nam.gm.com",
+  "python": "3.12.14",
+  "platform": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+  "scheduler": "IBM Spectrum LSF",
+  "gpu_hosts_used": [
+   "dcwipphhgc172",
+   "dcwipphhgc173",
+   "dcwipphhgc175",
+   "dcwipphhgc176"
+  ],
+  "texlive": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025)",
+  "numpy": "2.3.5",
+  "scipy": "1.18.1"
+ }
+}

@@ -1,19 +1,21 @@
 \begin{table}[t]
-\centering
-\small
-\caption{Auditing a public leaderboard for its own floor. Each row is the score of the harness's fallback alone, with no model, measured by running the benchmark's own code against a client that never emits a valid action. \emph{Own default} marks the policy the benchmark actually ships. Under its own defaults BALROG's floor is zero on both environments, so its published numbers are not inflated --- but that could not be known without measuring it.}
+\centering\small
+\caption{Auditing a public leaderboard for its own floor, on 160 per-episode-seeded BabyAI worlds and
+32 Crafter worlds. Each row is the score of the harness's fallback alone, with no model, measured by
+running the benchmark's own code against a client that never emits a valid action. \emph{Own default}
+marks the policy the benchmark actually ships. Under its own shipped default the floor is near zero but \emph{not} exactly zero on BabyAI ($\BabyNullBench$), which only became visible once episodes were seeded individually: at a single fixed seed the benchmark default never succeeded. Under other equally reasonable fallbacks the floor is far from zero.}
 \label{tab:audit}
-\begin{tabular}{lrrr}
+\begin{tabular}{lllrrl}
 \toprule
-Environment & Fallback & Own default & Floor \\
+Environment & Fallback & Own default & Worlds & Floor & 95\% CI \\
 \midrule
-babyai & benchmark & yes & 0.000 \\
-babyai & expert & -- & 0.600 \\
-babyai & random-valid & -- & 0.000 \\
-babyai & sticky & -- & 0.000 \\
-crafter & benchmark & yes & 0.000 \\
-crafter & random-valid & -- & 0.130 \\
-crafter & sticky & -- & 0.000 \\
+babyai & benchmark & yes & 160 & 0.013 & [0.000, 0.031] \\
+babyai & random-valid & -- & 160 & 0.075 & [0.037, 0.119] \\
+babyai & sticky & -- & 160 & 0.013 & [0.000, 0.031] \\
+babyai & expert & -- & 160 & 0.613 & [0.531, 0.688] \\
+crafter & benchmark & yes & 32 & 0.000 & [0.000, 0.000] \\
+crafter & random-valid & -- & 32 & 0.119 & [0.099, 0.139] \\
+crafter & sticky & -- & 32 & 0.000 & [0.000, 0.000] \\
 \bottomrule
 \end{tabular}
 \vspace{2pt}\\ \footnotesize The audit is one CPU run per environment and requires no model.

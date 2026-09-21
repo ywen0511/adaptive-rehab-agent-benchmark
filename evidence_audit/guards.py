@@ -8,12 +8,15 @@ rather than trusted to convention, and every job is recorded with a stated purpo
 
 from __future__ import annotations
 
+import contextlib
+import fcntl
 import json
 import os
 import resource
 import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from dataclasses import dataclass, field
@@ -44,23 +47,42 @@ def single_thread_env(extra=None):
 
 
 def apply_single_thread():
-    """Set thread caps in-process. Call before importing numpy in a worker."""
+    """Set thread caps in-process. Call before importing numpy in a worker.
+
+    CUDA_VISIBLE_DEVICES is assigned, not defaulted. `setdefault` leaves an inherited value in
+    place, so a CPU analysis job launched from a shell that already exported CUDA_VISIBLE_DEVICES=0
+    -- which is exactly what an LSF GPU job does to its children -- would still see the GPU. The
+    guard has to win over the inherited environment or it is not a guard.
+    """
     for var in SINGLE_THREAD_VARS:
         os.environ[var] = "1"
-    os.environ.setdefault("CUDA_VISIBLE_DEVICES", "")
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""
+
+
+DEFAULT_POLICY_PATH = Path(__file__).resolve().parents[1] / "configs" / "execution_policy.json"
 
 
 def assert_cpu_only(policy_path: Path | None = None):
     """Refuse to run if the global execution policy has been unlocked or a live route is implied.
 
-    The policy file is fail-closed and this phase must keep it that way; a CPU analysis entry
-    point that finds live routes enabled has almost certainly been mis-invoked.
+    Fail-closed in both directions. The previous version checked the policy only when a path was
+    supplied AND the file existed, so `assert_cpu_only()` with no argument, or with a path that had
+    been renamed or deleted, passed unconditionally -- the guard was strongest when the policy was
+    present and absent exactly when it went missing. Now the file must exist and must parse; if it
+    does not, the job does not run.
     """
     for var in FORBIDDEN_ENV:
         if os.environ.get(var):
             raise RuntimeError(f"refusing to run: {var} is set; this phase is CPU-only")
-    if policy_path and Path(policy_path).exists():
-        pol = json.loads(Path(policy_path).read_text())
+    path = Path(policy_path) if policy_path else DEFAULT_POLICY_PATH
+    if not path.exists():
+        raise RuntimeError(f"refusing to run: execution policy not found at {path}; the lock must "
+                           "be present and readable, not merely un-contradicted")
+    try:
+        pol = json.loads(path.read_text())
+    except Exception as exc:
+        raise RuntimeError(f"refusing to run: execution policy at {path} is unreadable: {exc}")
+    if True:
         for key in ("live_model_calls", "gpu_execution", "uploads", "paid_api_fallback"):
             if pol.get(key):
                 raise RuntimeError(f"refusing to run: execution policy has {key}=true; "
@@ -68,15 +90,40 @@ def assert_cpu_only(policy_path: Path | None = None):
     return True
 
 
+def _descendants(pid: int, children: dict) -> list:
+    """Every descendant of pid, breadth first, cycle-safe."""
+    seen, out, queue = {pid}, [], list(children.get(pid, ()))
+    while queue:
+        p = queue.pop()
+        if p in seen:
+            continue
+        seen.add(p)
+        out.append(p)
+        queue.extend(children.get(p, ()))
+    return out
+
+
 def _rss_gib_tree(pid: int) -> float:
-    """Aggregate RSS of a process tree, in GiB, via /proc (no external dependency)."""
+    """Aggregate RSS of a whole process TREE, in GiB.
+
+    `ps --ppid <pid>` lists only direct children, so a worker that forks its own pool -- which is
+    precisely how the evaluator runs, and the only case where the memory cap matters -- was
+    invisible to the sampler and its memory went uncounted. The full descendant set is walked here
+    instead.
+    """
     total = 0
     try:
-        out = subprocess.run(["ps", "-o", "rss=", "--ppid", str(pid)], capture_output=True,
-                             text=True, timeout=10).stdout.split()
-        total += sum(int(x) for x in out if x.isdigit())
-        with open(f"/proc/{pid}/statm") as fh:
-            total += int(fh.read().split()[1]) * (os.sysconf("SC_PAGE_SIZE") // 1024)
+        out = subprocess.run(["ps", "-eo", "pid=,ppid=,rss="], capture_output=True, text=True,
+                             timeout=10).stdout
+        children, rss = {}, {}
+        for line in out.splitlines():
+            parts = line.split()
+            if len(parts) != 3 or not all(x.lstrip("-").isdigit() for x in parts):
+                continue
+            cpid, ppid, kb = (int(x) for x in parts)
+            children.setdefault(ppid, []).append(cpid)
+            rss[cpid] = kb
+        total = rss.get(pid, 0) + sum(rss.get(p, 0) for p in _descendants(pid, children))
     except Exception:
         return 0.0
     return total / (1024.0 * 1024.0)
@@ -157,6 +204,9 @@ def run_job(ledger: Ledger, *, job: str, purpose: str, question: str, stopping_r
         os.setsid()
 
     t0 = time.time()
+    # One compute job at a time, shared with the in-process `supervise` path.
+    slot = reservation(purpose=f"{job}: {purpose}")
+    slot.__enter__()
     proc = subprocess.Popen(argv, cwd=cwd, env=single_thread_env(env_extra), preexec_fn=preexec,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     breach = {"hit": False}
@@ -192,5 +242,129 @@ def run_job(ledger: Ledger, *, job: str, purpose: str, question: str, stopping_r
         rec.status = "memory_breach"
         rec.detail = f"aggregate RSS exceeded {mem_limit} GiB"
     rec.seconds = round(time.time() - t0, 3)
+    slot.__exit__(None, None, None)
     ledger.write(rec)
     return rec
+
+
+# --------------------------------------------------------------------------- job reservation
+# The plan fixes "one compute job at a time". That was documented but never enforced: nothing
+# stopped two driver invocations, or a driver and a reproduce run, from executing concurrently.
+# A lock held in memory would not help, because the competing jobs are separate processes and
+# often separate sessions. The reservation is therefore a file lock, which the kernel releases
+# even if the holder is killed.
+
+RESERVATION_PATH = Path(os.environ.get("EVIDENCE_AUDIT_RESERVATION",
+                                       Path(tempfile.gettempdir()) / "evidence_audit.job.lock"))
+
+
+class ReservationBusy(RuntimeError):
+    """Another compute job of this phase already holds the single slot."""
+
+
+@contextlib.contextmanager
+def reservation(path: Path | None = None, *, wait_seconds: float = 0.0, purpose: str = ""):
+    """Hold the phase's single compute slot for the duration of the block.
+
+    Persisted as an flock on a file so the limit survives across processes and sessions, and is
+    released by the kernel if the holder dies. `wait_seconds=0` fails immediately rather than
+    queueing, so an accidental second job is reported instead of silently doubling resource use.
+    """
+    p = Path(path or RESERVATION_PATH)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    fh = open(p, "a+")
+    deadline = time.time() + max(0.0, wait_seconds)
+    while True:
+        try:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            break
+        except OSError:
+            if time.time() >= deadline:
+                fh.seek(0)
+                holder = fh.read()[-200:].strip()
+                fh.close()
+                raise ReservationBusy(
+                    f"the single compute slot is held (reservation {p}); holder: {holder or '?'}")
+            time.sleep(0.25)
+    try:
+        fh.seek(0)
+        fh.truncate()
+        fh.write(json.dumps({"pid": os.getpid(), "purpose": purpose,
+                             "since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
+        fh.flush()
+        yield p
+    finally:
+        try:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+        finally:
+            fh.close()
+
+
+class _TimeCap(Exception):
+    pass
+
+
+@contextlib.contextmanager
+def supervise(ledger: "Ledger", *, job: str, purpose: str, question: str, stopping_rule: str,
+              expected_seconds: float, expected_mem_gib: float = DEFAULT_MEM_GIB,
+              seconds_limit: int = JOB_SECONDS, mem_gib_limit: float | None = None,
+              reserve: bool = True):
+    """Run an IN-PROCESS analysis under the same caps and ledger as a subprocess job.
+
+    `run_job` supervises children only. Entry points that do the work in their own process --
+    reproduce.py did -- ran with no time cap, no memory cap and no ledger entry, which is exactly
+    the accounting the phase claims to keep. This gives them the same treatment: an address-space
+    ceiling, a wall-clock alarm, the single-job reservation, and a ledger record written whatever
+    the outcome.
+    """
+    mem_limit = float(mem_gib_limit or max(DEFAULT_MEM_GIB, expected_mem_gib))
+    if mem_limit > MAX_MEM_GIB:
+        raise ValueError(f"memory request {mem_limit} GiB exceeds the {MAX_MEM_GIB} GiB ceiling")
+    if seconds_limit > JOB_SECONDS:
+        raise ValueError(f"time request {seconds_limit}s exceeds the {JOB_SECONDS}s per-job cap")
+
+    rec = JobRecord(run_id=ledger.run_id, job=job, purpose=purpose, question=question,
+                    stopping_rule=stopping_rule, expected_seconds=expected_seconds,
+                    expected_mem_gib=expected_mem_gib,
+                    started_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+    cap = int(mem_limit * (1024 ** 3))
+
+    def _alarm(_sig, _frm):
+        raise _TimeCap(f"exceeded the {seconds_limit}s per-job cap")
+
+    prev = signal.signal(signal.SIGALRM, _alarm)
+    t0 = time.time()
+    stack = contextlib.ExitStack()
+    try:
+        if reserve:
+            stack.enter_context(reservation(purpose=f"{job}: {purpose}"))
+        resource.setrlimit(resource.RLIMIT_AS, (cap, hard if hard != resource.RLIM_INFINITY
+                                                else cap))
+        signal.alarm(int(seconds_limit))
+        yield rec
+        rec.status = "ok"
+    except _TimeCap as exc:
+        rec.status, rec.detail = "timeout", str(exc)
+        raise
+    except MemoryError as exc:
+        rec.status, rec.detail = "memory_breach", f"address space capped at {mem_limit} GiB: {exc}"
+        raise
+    except ReservationBusy as exc:
+        rec.status, rec.detail = "reservation_busy", str(exc)
+        raise
+    except BaseException as exc:
+        rec.status, rec.detail = "failed", f"{type(exc).__name__}: {exc}"
+        raise
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, prev)
+        try:
+            resource.setrlimit(resource.RLIMIT_AS, (soft, hard))
+        except Exception:
+            pass
+        stack.close()
+        rec.seconds = round(time.time() - t0, 3)
+        rec.peak_mem_gib = max(rec.peak_mem_gib,
+                               resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024.0 ** 2))
+        ledger.write(rec)

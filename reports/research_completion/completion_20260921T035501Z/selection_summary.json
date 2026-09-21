@@ -1,0 +1,18 @@
+{
+ "agreement_rows": 16,
+ "agreement_rows_with_interval_excluding_zero": 2,
+ "bootstrap": {
+  "estimand": "record_weighted",
+  "replicates": 2000,
+  "seed": 20260920,
+  "unequal_cluster_sizes": "records resampled within drawn clusters; no truncation",
+  "unit": "patient_cluster"
+ },
+ "coverage_rows": 108,
+ "multiplicity_note": "Intervals are per-cell and are not corrected for the 16 cells examined.",
+ "panel": {
+  "patient_clusters": 16,
+  "records": 64
+ },
+ "tau_implementation": "scipy.stats.kendalltau(variant='b'); undefined -> NaN"
+}

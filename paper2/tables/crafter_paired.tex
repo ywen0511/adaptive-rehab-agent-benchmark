@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\small
+\caption{Crafter on 32 per-episode-seeded worlds, every condition on the same worlds. The floor
+under a seeded random valid action is non-zero because random play unlocks achievements.
+Paired against that floor on identical worlds, Qwen3.5-9B scores $-0.038$ $[-0.070, -0.009]$ --- below it, with
+the interval excluding zero --- while Llama-3.1-8B scores $+0.054$ $[+0.024, +0.082]$, above it. The superseded
+version of this table compared unpaired runs that shared no worlds and read significance off
+overlapping intervals; that inference is withdrawn, though its direction is confirmed here.}
+\label{tab:crafter}
+\begin{tabular}{llrrl}
+\toprule
+Agent & Harness default & Worlds & Progress & 95\% CI \\
+\midrule
+Qwen3.5-9B & benchmark & 32 & 0.081 & [0.058, 0.108] \\
+Qwen3.5-9B & random-valid & 32 & 0.081 & [0.061, 0.101] \\
+Llama-3.1-8B & benchmark & 32 & 0.159 & [0.141, 0.179] \\
+Llama-3.1-8B & random-valid & 32 & 0.173 & [0.148, 0.197] \\
+null agent (floor) & benchmark & 32 & 0.000 & [0.000, 0.000] \\
+null agent (floor) & random-valid & 32 & 0.119 & [0.099, 0.139] \\
+\bottomrule
+\end{tabular}
+\end{table}

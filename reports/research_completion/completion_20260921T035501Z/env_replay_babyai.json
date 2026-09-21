@@ -1,0 +1,1641 @@
+{
+  "env": "babyai",
+  "seeds": [
+    2469829893,
+    11,
+    12345,
+    777,
+    20260920,
+    314159,
+    98765,
+    424242
+  ],
+  "tasks": [
+    "BabyAI-MixedTrainLocal-v0/goto",
+    "BabyAI-MixedTrainLocal-v0/pickup",
+    "BabyAI-MixedTrainLocal-v0/open",
+    "BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to",
+    "BabyAI-MixedTrainLocal-v0/putnext"
+  ],
+  "cases": [
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/goto",
+      "seed": 2469829893,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 5,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "go forward",
+            "expert": "turn left"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 5,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 5,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 5
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/goto",
+      "seed": 11,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 9,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 9,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 9,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 9
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/goto",
+      "seed": 12345,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 7,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "turn left",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 7,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 7,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 7
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/goto",
+      "seed": 777,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 4,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 4,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 4,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 4
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/goto",
+      "seed": 20260920,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 3,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "turn left",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 3,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 3,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 3
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/goto",
+      "seed": 314159,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 6,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "go forward",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": false
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 6,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 6,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 6
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/goto",
+      "seed": 98765,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 3,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "go forward",
+            "expert": "turn left"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 3,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 3,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 3
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/goto",
+      "seed": 424242,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 5,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 5,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 5,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 5
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pickup",
+      "seed": 2469829893,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 6,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "pick up",
+            "sticky": "go forward",
+            "expert": "turn left"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 6,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 6,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 6
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pickup",
+      "seed": 11,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 10,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "pick up",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 10,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 10,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 10
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pickup",
+      "seed": 12345,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 8,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "pick up",
+            "sticky": "turn left",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 8,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 8,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 8
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pickup",
+      "seed": 777,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 5,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "pick up",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 5,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 5,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 5
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pickup",
+      "seed": 20260920,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 4,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "pick up",
+            "sticky": "turn left",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 4,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 4,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 4
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pickup",
+      "seed": 314159,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 7,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "pick up",
+            "sticky": "go forward",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 7,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 7,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 7
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pickup",
+      "seed": 98765,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 4,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "pick up",
+            "sticky": "go forward",
+            "expert": "turn left"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 4,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 4,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 4
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pickup",
+      "seed": 424242,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 6,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "pick up",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 6,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 6,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 6
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/open",
+      "seed": 2469829893,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 15,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 15,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 15,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 15
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/open",
+      "seed": 11,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 19,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "go forward",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 19,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 19,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 19
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/open",
+      "seed": 12345,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 15,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 15,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 15,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 15
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/open",
+      "seed": 777,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 14,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "go forward",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 14,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 14,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 14
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/open",
+      "seed": 20260920,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 14,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 14,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 14,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 14
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/open",
+      "seed": 314159,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 12,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 12,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 12,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 12
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/open",
+      "seed": 98765,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 26,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "turn left",
+            "expert": "turn right"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 26,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 26,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 26
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/open",
+      "seed": 424242,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 17,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "turn right",
+            "expert": "turn right"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 17,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 17,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 17
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to",
+      "seed": 2469829893,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 9,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "go forward",
+            "expert": "pick up"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 9,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 9,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 9
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to",
+      "seed": 11,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 12,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 12,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 12,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 12
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to",
+      "seed": 12345,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 13,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "turn left",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 13,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 13,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 13
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to",
+      "seed": 777,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 8,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "pick up",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 8,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 8,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 8
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to",
+      "seed": 20260920,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 11,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "go forward",
+            "expert": "pick up"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 11,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 11,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 11
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to",
+      "seed": 314159,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 9,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "go forward",
+            "expert": "turn right"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 9,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 9,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 9
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to",
+      "seed": 98765,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 13,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "go forward",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": false
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 13,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 13,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 13
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/pick_up_seq_go_to",
+      "seed": 424242,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 11,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "go forward",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 11,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 11,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 11
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/putnext",
+      "seed": 2469829893,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 7,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "go forward",
+            "expert": "pick up"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 7,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 7,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 7
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/putnext",
+      "seed": 11,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 10,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "turn right",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 10,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 10,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 10
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/putnext",
+      "seed": 12345,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 12,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "turn left",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 12,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 12,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 12
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/putnext",
+      "seed": 777,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 6,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "pick up",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 6,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 6,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 6
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/putnext",
+      "seed": 20260920,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 8,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "go forward",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 8,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 8,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 8
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/putnext",
+      "seed": 314159,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 8,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "go forward",
+            "expert": "turn right"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 8,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 8,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 8
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/putnext",
+      "seed": 98765,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 12,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "go forward",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 12,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 12,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 12
+    },
+    {
+      "task": "BabyAI-MixedTrainLocal-v0/putnext",
+      "seed": 424242,
+      "checks": {
+        "A_unused_fallback_invariance": {
+          "pass": true,
+          "tape_len": 10,
+          "substitutions_triggered": 0
+        },
+        "B_divergence_timing": {
+          "pass": true,
+          "substituted_step": 2,
+          "identical_pre_action_state_at_k": true,
+          "identical_before": true,
+          "substituted_actions": {
+            "benchmark": "go forward",
+            "random_valid": "drop",
+            "sticky": "go forward",
+            "expert": "go forward"
+          },
+          "policies_chose_differently": true
+        },
+        "C_expert_probe_is_a_noop": {
+          "pass": true,
+          "clean_tape_solves": true,
+          "expert_probes": 10,
+          "trajectory_unchanged": true,
+          "still_recognised_as_solved": true,
+          "vacuous": false
+        },
+        "D_negative_control": {
+          "pass": false,
+          "prefix_expert_perturbs_live_env": false,
+          "prefix_expert_still_recognised_as_solved": true,
+          "expert_probes": 10,
+          "meaning": "pass=True means the pre-fix planner visibly corrupts the live environment, so check C is able to detect it; the deep copy is what makes C pass"
+        }
+      },
+      "solving_tape_len": 10
+    }
+  ],
+  "summary": {
+    "A_unused_fallback_invariance": {
+      "passed": 40,
+      "evaluated": 40
+    },
+    "B_divergence_timing": {
+      "passed": 40,
+      "evaluated": 40
+    },
+    "C_expert_probe_is_a_noop": {
+      "passed": 40,
+      "evaluated": 40
+    },
+    "D_negative_control": {
+      "passed": 0,
+      "evaluated": 40
+    }
+  },
+  "all_pass": false
+}

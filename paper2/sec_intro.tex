@@ -26,10 +26,11 @@ BabyAI's own bot it solves $3$ of the $5$ BabyAI task families, more than any of
 manages. We label that fallback privileged because we grant it full map knowledge the ordinary agent never
 receives (\S\ref{sec:limitations}); it is an upper bound on fallback strength, not a drop-in a harness author
 would ship on equal terms. On Crafter no privilege is needed: under a \emph{seeded random valid action}, the
-laziest fallback anyone might write, the null agent reaches a world-level mean of
-$\CrafterFloorWorldMean \pm \CrafterFloorWorldSem$, because random play unlocks achievements and the benchmark
-credits them to the agent. Qwen3.5-9B scores $\CrafterBelow$ there, below that point estimate, though on a
-disjoint set of worlds and with overlapping intervals once the correct unit of replication is used.
+laziest fallback anyone might write, the null agent reaches $\CraftNullRandom$ $[\CraftNullRandomLo,
+\CraftNullRandomHi]$ over $\PairedCrafterWorlds$ seeded worlds, because random play unlocks achievements and the
+benchmark credits them to the agent. Evaluated on those same worlds, Qwen3.5-9B scores
+$\CraftQwenMinusRandomFloor$ $[\CraftQwenMinusRandomFloorLo, \CraftQwenMinusRandomFloorHi]$ relative to that
+fallback --- below it, paired, with the interval excluding zero.
 
 \paragraph{Improving a model can lower its score, and we can do it on demand.} Proposition~\ref{prop:nonmono}
 predicts that when the default is good, making a model better at emitting executable actions makes its measured

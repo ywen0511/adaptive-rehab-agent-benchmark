@@ -39,33 +39,50 @@ up to $\NoiseSpread$ absolute progression on BabyAI (\S\ref{sec:results}). We in
 than this, and we explicitly decline to interpret differences among the three weak defaults for models whose valid
 rate is near one. Null-agent floors involve no model and are exactly reproducible.
 
-\paragraph{The public-environment replication unit is very small.} Both BALROG environments were run with a
-single fixed environment seed. Every 200-episode BabyAI condition is $\BabyAIRepeats$ repeats of
-$\BabyAIDistinct$ distinct (task, mission, initial observation) configurations, and the 50-episode Crafter floor
-draws only $\CrafterDistinct$ distinct worlds with $\CrafterMaxRepeat$ of the 50 episodes sharing one. Interval
-estimates computed over episode files are therefore pseudo-replicated, and an earlier version of this work
-reported such intervals --- including a claim that a model fell below the Crafter floor with disjoint intervals,
-which does not survive at the correct unit and has been withdrawn. All public-environment uncertainty here is
-reported over distinct configurations. Increasing the episode count without varying the seed adds no information;
-the fix is per-episode seeding with paired assignment across conditions, which is new experimental work.
+\paragraph{The public-environment replication unit was very small, and has been repaired.} The original BALROG
+runs used a single fixed environment seed throughout. Every 200-episode BabyAI condition was $\BabyaiFixedMaxRepeat$
+repeats of $\BabyaiFixedDistinct$ distinct configurations, and all $\CrafterFixedFiles$ episode files of the
+Crafter floor were \emph{one} world. Intervals computed over episode files were pseudo-replicated, and we
+withdrew the claims that rested on them. We have since re-run the affected conditions with per-episode seeding,
+which makes each episode a distinct, reproducible world and pins episode $i$ to the same world in every
+condition: $\PairedBabyAIWorlds$ paired BabyAI worlds and $\PairedCrafterWorlds$ paired Crafter worlds
+(\S\ref{sec:balrog}). Every public-environment interval reported here is computed over those worlds. The
+conclusions the withdrawn intervals had pointed to are recovered on the paired evidence, which is the only reason
+we still state them.
 
-\paragraph{Public-environment conditions are not paired.} Episode-to-world assignment follows worker completion
-order rather than a pinned mapping, so two conditions generally receive different worlds; the model runs and the
-Crafter floor run share none. Comparisons across conditions are therefore unpaired, which costs power and
-prevents the paired analysis we use in the controlled environment.
+\paragraph{Public-environment conditions are now paired.} Under the original fixed seed, conditions were not
+paired by episode identity. We previously attributed this to episode-to-world assignment following worker
+completion order; that mechanism was wrong --- the environment is constructed per episode from the configured
+seed, and completion order plays no part --- and we withdraw it. The actual cause was simpler: one fixed seed for
+every episode. Conditions are now assigned worlds by a hash of (seed base, environment, task, episode index,
+replicate), independent of worker and wall clock, so every condition sees the same worlds and every comparison in
+\S\ref{sec:balrog} is paired within world identity. We verify the pairing against the environment rather than
+trusting our own logs: rebuilding each world from its recorded seed reproduces the recorded mission, and all
+worlds within a task family are distinct.
 
-\paragraph{The expert fallback is privileged.} Our BabyAI expert fallback is given the environment's visibility
-map, so it plans with knowledge of cells the ordinary agent has never observed. It is an upper bound on what a
-fallback can achieve, not a fallback available on equal terms, and we label it as such throughout. The Crafter
-random-valid fallback carries no such asymmetry.
+\paragraph{The expert fallback is privileged, and weaker than it looks.} Our BabyAI expert fallback is given the
+environment's visibility map, so it plans with knowledge of cells the ordinary agent has never observed. It is an
+upper bound on what a fallback can achieve, not a fallback available on equal terms, and we label it as such
+throughout. The Crafter random-valid fallback carries no such asymmetry. Instrumenting the fallback revealed that
+granting the visibility map is also what breaks it: with the whole map marked explored, BabyAI's bot has no
+exploration subgoal left and raises an assertion on $\ExpertExceptionPct\%$ of its $\ExpertInvocations$
+invocations in the floor run, whereupon the fallback silently returns the benchmark default. The reported expert
+floor is therefore a \emph{mixture} of expert and benchmark-default actions, not the expert policy. Removing the
+modification eliminates the failures entirely ($\ExpertUnmodExceptions$ of $\ExpertUnmodInvocations$) and lowers
+the floor to $\BabyNullExpertUnmod$ $[\BabyNullExpertUnmodLo, \BabyNullExpertUnmodHi]$, because a bot rebuilt at
+every substitution with no remembered visibility spends its actions re-exploring. We report both, and the models
+sit below the floor either way.
 
-\paragraph{One fallback path is not instrumented.} The expert fallback catches all exceptions and returns the
-benchmark default; that fallback-of-the-fallback is not counted in the saved logs, so a systematic planner
-failure would be silently scored as the benchmark default.
+\paragraph{The fallback-of-the-fallback is now instrumented.} The expert fallback catches all exceptions and
+returns the benchmark default. That path was not counted in the saved logs, so a systematic planner failure would
+have been scored silently as a deliberate expert action --- and, as the previous paragraph reports, that is
+exactly what was happening. Every episode record now carries the fallback's invocation count, exception count and
+sanitised exception types.
 
 \paragraph{Experiments we would run next.} In descending order of what we think they would change: (i) \textbf{per-episode seeding with paired
 assignment} in the public environments, which is a precondition for any powered public-environment claim and
-would replace every interval in \S\ref{sec:balrog} with one at a meaningful sample size; (ii) ALFWorld, for a
+would replace every interval in \S\ref{sec:balrog} with one at a meaningful sample size --- \textbf{done}, and
+reported here; (ii) ALFWorld, for a
 third environment and the most-used harness; (iii) frontier API models on the public arm, to test whether the
 floor still competes when the models are much stronger; (iv) a repair-protocol sweep, since $\mathcal{P}$ in
 \eqref{eq:harness} is the one component of the harness we vary least; (v) human-written fallbacks elicited from

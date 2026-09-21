@@ -1,0 +1,76 @@
+{
+ "run_id": "completion_20260921T035501Z",
+ "seed_base": "c20260921",
+ "generation_replicate": 0,
+ "episodes_per_task": 32,
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 20260920,
+  "unit": "world identity (task, env seed)"
+ },
+ "environments": {
+  "babyai": {
+   "task_families": 5,
+   "paired_worlds": 160,
+   "policies": [
+    "benchmark",
+    "random_valid",
+    "sticky",
+    "expert"
+   ]
+  },
+  "crafter": {
+   "task_families": 1,
+   "paired_worlds": 32,
+   "policies": [
+    "benchmark",
+    "random_valid",
+    "sticky"
+   ]
+  }
+ },
+ "models": {
+  "Qwen/Qwen3.5-9B": {
+   "thinking": false,
+   "temperature": 0.0,
+   "max_tokens": 512
+  },
+  "meta-llama/Llama-3.1-8B-Instruct": {
+   "thinking": false,
+   "temperature": 0.0,
+   "max_tokens": 512
+  }
+ },
+ "serving": {
+  "engine": "vllm",
+  "endpoint": "http://127.0.0.1:<port>/v1",
+  "offline_weights": true,
+  "external_services": []
+ },
+ "controls": {
+  "HA_EXPERT_LIVE_PLANNING": "0 in every reported run; 1 only for the withdrawn-claim control",
+  "HA_EXPERT_VIS_MASK": "1 in the primary expert condition; 0 for the unmodified-bot variant"
+ },
+ "execution_policy": {
+  "version": "zero_incremental_cost_handoff_v1",
+  "incremental_cost_limit_usd": 0,
+  "mode": "offline_preparation_only",
+  "allowed_backends": [
+   "offline_fake",
+   "saved_response_replay"
+  ],
+  "live_model_calls": false,
+  "gpu_execution": false,
+  "uploads": false,
+  "credential_access": false,
+  "paid_api_fallback": false,
+  "automatic_model_switching": false,
+  "automatic_credit_purchase": false,
+  "hosted_ci": false,
+  "on_uncertain_billing_or_quota": "stop",
+  "future_backends": {
+   "local_gpu": "implemented_offline_tested_not_released",
+   "subscription_cli": "implemented_offline_tested_not_released"
+  }
+ }
+}

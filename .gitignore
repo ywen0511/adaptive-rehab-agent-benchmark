@@ -40,3 +40,10 @@ reference/supplemental_stage33_34/*
 reference/supplemental_manuscript_20260911/*
 !reference/supplemental_manuscript_20260911/MANIFEST.json
 outputs/evidence_audit/
+outputs/research_completion/
+paper2/*.aux
+paper2/*.bbl
+paper2/*.blg
+paper2/*.log
+paper2/*.out
+reports/evidence_audit/supervision_smoke/

@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering\small
+\caption{BabyAI on 160 per-episode-seeded worlds. Every condition is evaluated on the \emph{same}
+worlds, so the comparisons below are paired within world identity and the intervals describe
+variation across worlds rather than repeated draws from one configuration. The expert row marked
+``unmodified bot'' removes a modification of ours that marked the whole visibility map explored;
+see \S\ref{sec:results}.}
+\label{tab:babyai_paired}
+\begin{tabular}{llrrl}
+\toprule
+Agent & Harness default & Worlds & Progress & 95\% CI \\
+\midrule
+Qwen3.5-9B & benchmark & 160 & 0.350 & [0.281, 0.425] \\
+Qwen3.5-9B & random-valid & 160 & 0.344 & [0.275, 0.419] \\
+Qwen3.5-9B & expert & 160 & 0.338 & [0.269, 0.412] \\
+Llama-3.1-8B & benchmark & 160 & 0.369 & [0.287, 0.444] \\
+Llama-3.1-8B & random-valid & 160 & 0.331 & [0.256, 0.400] \\
+Llama-3.1-8B & expert & 160 & 0.338 & [0.263, 0.412] \\
+null agent (floor) & benchmark & 160 & 0.013 & [0.000, 0.031] \\
+null agent (floor) & random-valid & 160 & 0.075 & [0.037, 0.119] \\
+null agent (floor) & expert & 160 & 0.613 & [0.531, 0.688] \\
+null agent (floor) & expert, unmodified bot & 160 & 0.444 & [0.362, 0.519] \\
+\bottomrule
+\end{tabular}
+\end{table}

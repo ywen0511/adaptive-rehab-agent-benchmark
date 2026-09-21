@@ -1,0 +1,448 @@
+{
+  "seed_base": "c20260921",
+  "conditions": {
+    "babyai|Qwen-Qwen3.5-9B|ep32|benchmark": {
+      "worlds": 160,
+      "progression_mean": 0.35,
+      "ci95": [
+        0.28125,
+        0.425
+      ],
+      "mean_substitutions": 0.0,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    },
+    "babyai|Qwen-Qwen3.5-9B|ep32|expert": {
+      "worlds": 160,
+      "progression_mean": 0.3375,
+      "ci95": [
+        0.26875,
+        0.4125
+      ],
+      "mean_substitutions": 0.0,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    },
+    "babyai|Qwen-Qwen3.5-9B|ep32|random_valid": {
+      "worlds": 160,
+      "progression_mean": 0.34375,
+      "ci95": [
+        0.27484375000000005,
+        0.41875
+      ],
+      "mean_substitutions": 0.0,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    },
+    "babyai|meta-llama-Llama-3.1-8B-Instruct|ep32|benchmark": {
+      "worlds": 160,
+      "progression_mean": 0.36875,
+      "ci95": [
+        0.2875,
+        0.44375
+      ],
+      "mean_substitutions": 0.19375,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    },
+    "babyai|meta-llama-Llama-3.1-8B-Instruct|ep32|expert": {
+      "worlds": 160,
+      "progression_mean": 0.3375,
+      "ci95": [
+        0.2625,
+        0.4125
+      ],
+      "mean_substitutions": 0.15625,
+      "expert_exceptions": 0,
+      "expert_invocations": 25
+    },
+    "babyai|meta-llama-Llama-3.1-8B-Instruct|ep32|random_valid": {
+      "worlds": 160,
+      "progression_mean": 0.33125,
+      "ci95": [
+        0.25625,
+        0.4
+      ],
+      "mean_substitutions": 0.24375,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    },
+    "babyai|null-agent|ep32|benchmark": {
+      "worlds": 160,
+      "progression_mean": 0.0125,
+      "ci95": [
+        0.0,
+        0.03125
+      ],
+      "mean_substitutions": 101.625,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    },
+    "babyai|null-agent|ep32|expert": {
+      "worlds": 160,
+      "progression_mean": 0.6125,
+      "ci95": [
+        0.53125,
+        0.6875
+      ],
+      "mean_substitutions": 54.33125,
+      "expert_exceptions": 7597,
+      "expert_invocations": 8693
+    },
+    "babyai|null-agent|ep32|random_valid": {
+      "worlds": 160,
+      "progression_mean": 0.075,
+      "ci95": [
+        0.0375,
+        0.11875
+      ],
+      "mean_substitutions": 97.5375,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    },
+    "crafter|Qwen-Qwen3.5-9B|ep32|benchmark": {
+      "worlds": 32,
+      "progression_mean": 0.0809659090909091,
+      "ci95": [
+        0.058203125,
+        0.10795454545454546
+      ],
+      "mean_substitutions": 0.0,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    },
+    "crafter|Qwen-Qwen3.5-9B|ep32|random_valid": {
+      "worlds": 32,
+      "progression_mean": 0.08096590909090909,
+      "ci95": [
+        0.061079545454545456,
+        0.10085227272727273
+      ],
+      "mean_substitutions": 0.0,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    },
+    "crafter|meta-llama-Llama-3.1-8B-Instruct|ep32|benchmark": {
+      "worlds": 32,
+      "progression_mean": 0.1590909090909091,
+      "ci95": [
+        0.14058948863636364,
+        0.1789772727272727
+      ],
+      "mean_substitutions": 10.03125,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    },
+    "crafter|meta-llama-Llama-3.1-8B-Instruct|ep32|random_valid": {
+      "worlds": 32,
+      "progression_mean": 0.17329545454545453,
+      "ci95": [
+        0.1477272727272727,
+        0.197478693181818
+      ],
+      "mean_substitutions": 5.96875,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    },
+    "crafter|null-agent|ep32|benchmark": {
+      "worlds": 32,
+      "progression_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_substitutions": 166.375,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    },
+    "crafter|null-agent|ep32|random_valid": {
+      "worlds": 32,
+      "progression_mean": 0.11931818181818182,
+      "ci95": [
+        0.09939630681818182,
+        0.13920454545454547
+      ],
+      "mean_substitutions": 165.59375,
+      "expert_exceptions": 0,
+      "expert_invocations": 0
+    }
+  },
+  "paired": [
+    {
+      "environment": "babyai",
+      "model": "Qwen-Qwen3.5-9B",
+      "contrast": "expert - benchmark",
+      "paired_worlds": 160,
+      "unpaired_left": 0,
+      "unpaired_right": 0,
+      "mean_difference": -0.0125,
+      "ci95": [
+        -0.0375,
+        0.0125
+      ],
+      "better": 1,
+      "worse": 3,
+      "equal": 156
+    },
+    {
+      "environment": "babyai",
+      "model": "Qwen-Qwen3.5-9B",
+      "contrast": "random_valid - benchmark",
+      "paired_worlds": 160,
+      "unpaired_left": 0,
+      "unpaired_right": 0,
+      "mean_difference": -0.00625,
+      "ci95": [
+        -0.04375,
+        0.03125
+      ],
+      "better": 4,
+      "worse": 5,
+      "equal": 151
+    },
+    {
+      "environment": "babyai",
+      "model": "meta-llama-Llama-3.1-8B-Instruct",
+      "contrast": "expert - benchmark",
+      "paired_worlds": 160,
+      "unpaired_left": 0,
+      "unpaired_right": 0,
+      "mean_difference": -0.03125,
+      "ci95": [
+        -0.08125,
+        0.0125
+      ],
+      "better": 5,
+      "worse": 10,
+      "equal": 145
+    },
+    {
+      "environment": "babyai",
+      "model": "meta-llama-Llama-3.1-8B-Instruct",
+      "contrast": "random_valid - benchmark",
+      "paired_worlds": 160,
+      "unpaired_left": 0,
+      "unpaired_right": 0,
+      "mean_difference": -0.0375,
+      "ci95": [
+        -0.08125,
+        0.00625
+      ],
+      "better": 4,
+      "worse": 10,
+      "equal": 146
+    },
+    {
+      "environment": "babyai",
+      "model": "null-agent",
+      "contrast": "expert - benchmark",
+      "paired_worlds": 160,
+      "unpaired_left": 0,
+      "unpaired_right": 0,
+      "mean_difference": 0.6,
+      "ci95": [
+        0.525,
+        0.675
+      ],
+      "better": 96,
+      "worse": 0,
+      "equal": 64
+    },
+    {
+      "environment": "babyai",
+      "model": "null-agent",
+      "contrast": "random_valid - benchmark",
+      "paired_worlds": 160,
+      "unpaired_left": 0,
+      "unpaired_right": 0,
+      "mean_difference": 0.0625,
+      "ci95": [
+        0.025,
+        0.10625
+      ],
+      "better": 11,
+      "worse": 1,
+      "equal": 148
+    },
+    {
+      "environment": "crafter",
+      "model": "Qwen-Qwen3.5-9B",
+      "contrast": "random_valid - benchmark",
+      "paired_worlds": 32,
+      "unpaired_left": 0,
+      "unpaired_right": 0,
+      "mean_difference": -3.469446951953614e-18,
+      "ci95": [
+        -0.03409090909090909,
+        0.032670454545454544
+      ],
+      "better": 13,
+      "worse": 12,
+      "equal": 7
+    },
+    {
+      "environment": "crafter",
+      "model": "meta-llama-Llama-3.1-8B-Instruct",
+      "contrast": "random_valid - benchmark",
+      "paired_worlds": 32,
+      "unpaired_left": 0,
+      "unpaired_right": 0,
+      "mean_difference": 0.014204545454545456,
+      "ci95": [
+        -0.018465909090909085,
+        0.046875
+      ],
+      "better": 16,
+      "worse": 8,
+      "equal": 8
+    },
+    {
+      "environment": "crafter",
+      "model": "null-agent",
+      "contrast": "random_valid - benchmark",
+      "paired_worlds": 32,
+      "unpaired_left": 0,
+      "unpaired_right": 0,
+      "mean_difference": 0.11931818181818182,
+      "ci95": [
+        0.09939630681818182,
+        0.140625
+      ],
+      "better": 30,
+      "worse": 0,
+      "equal": 2
+    }
+  ],
+  "floors": [
+    {
+      "environment": "babyai",
+      "model": "Qwen-Qwen3.5-9B",
+      "policy": "benchmark",
+      "paired_worlds": 160,
+      "model_minus_floor": 0.3375,
+      "ci95": [
+        0.26875,
+        0.40625
+      ],
+      "model_mean": 0.35,
+      "floor_mean": 0.0125
+    },
+    {
+      "environment": "babyai",
+      "model": "Qwen-Qwen3.5-9B",
+      "policy": "expert",
+      "paired_worlds": 160,
+      "model_minus_floor": -0.275,
+      "ci95": [
+        -0.35,
+        -0.2
+      ],
+      "model_mean": 0.3375,
+      "floor_mean": 0.6125
+    },
+    {
+      "environment": "babyai",
+      "model": "Qwen-Qwen3.5-9B",
+      "policy": "random_valid",
+      "paired_worlds": 160,
+      "model_minus_floor": 0.26875,
+      "ci95": [
+        0.2,
+        0.3375
+      ],
+      "model_mean": 0.34375,
+      "floor_mean": 0.075
+    },
+    {
+      "environment": "babyai",
+      "model": "meta-llama-Llama-3.1-8B-Instruct",
+      "policy": "benchmark",
+      "paired_worlds": 160,
+      "model_minus_floor": 0.35625,
+      "ci95": [
+        0.28125,
+        0.43125
+      ],
+      "model_mean": 0.36875,
+      "floor_mean": 0.0125
+    },
+    {
+      "environment": "babyai",
+      "model": "meta-llama-Llama-3.1-8B-Instruct",
+      "policy": "expert",
+      "paired_worlds": 160,
+      "model_minus_floor": -0.275,
+      "ci95": [
+        -0.35015624999999995,
+        -0.20609375000000085
+      ],
+      "model_mean": 0.3375,
+      "floor_mean": 0.6125
+    },
+    {
+      "environment": "babyai",
+      "model": "meta-llama-Llama-3.1-8B-Instruct",
+      "policy": "random_valid",
+      "paired_worlds": 160,
+      "model_minus_floor": 0.25625,
+      "ci95": [
+        0.18125,
+        0.33125
+      ],
+      "model_mean": 0.33125,
+      "floor_mean": 0.075
+    },
+    {
+      "environment": "crafter",
+      "model": "Qwen-Qwen3.5-9B",
+      "policy": "benchmark",
+      "paired_worlds": 32,
+      "model_minus_floor": 0.08096590909090909,
+      "ci95": [
+        0.05823863636363636,
+        0.10799005681818162
+      ],
+      "model_mean": 0.08096590909090909,
+      "floor_mean": 0.0
+    },
+    {
+      "environment": "crafter",
+      "model": "Qwen-Qwen3.5-9B",
+      "policy": "random_valid",
+      "paired_worlds": 32,
+      "model_minus_floor": -0.03835227272727273,
+      "ci95": [
+        -0.06960227272727272,
+        -0.008522727272727272
+      ],
+      "model_mean": 0.08096590909090909,
+      "floor_mean": 0.11931818181818182
+    },
+    {
+      "environment": "crafter",
+      "model": "meta-llama-Llama-3.1-8B-Instruct",
+      "policy": "benchmark",
+      "paired_worlds": 32,
+      "model_minus_floor": 0.15909090909090906,
+      "ci95": [
+        0.13920454545454544,
+        0.17897727272727273
+      ],
+      "model_mean": 0.15909090909090906,
+      "floor_mean": 0.0
+    },
+    {
+      "environment": "crafter",
+      "model": "meta-llama-Llama-3.1-8B-Instruct",
+      "policy": "random_valid",
+      "paired_worlds": 32,
+      "model_minus_floor": 0.05397727272727272,
+      "ci95": [
+        0.024147727272727272,
+        0.08238636363636363
+      ],
+      "model_mean": 0.17329545454545453,
+      "floor_mean": 0.11931818181818182
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "env": "babyai",
+  "task": "BabyAI-MixedTrainLocal-v0/goto",
+  "seed": 2469829893,
+  "checks": [
+    {
+      "id": "A_unused_fallback_invariance",
+      "claim": "a tape of only valid actions yields identical traces under every fallback policy",
+      "tape_len": 5,
+      "substitutions_triggered": 0,
+      "pass": true,
+      "detail": "traces compared field by field, including pre- and post-action state hashes"
+    },
+    {
+      "id": "B_divergence_timing",
+      "claim": "policies share the pre-action state at the substituted step and differ only after it",
+      "substituted_step": 2,
+      "identical_before": true,
+      "identical_pre_action_state_at_k": true,
+      "substituted_actions": {
+        "benchmark": "go forward",
+        "random_valid": "go forward",
+        "sticky": "go forward",
+        "expert": "turn left"
+      },
+      "policies_chose_differently": true,
+      "pass": true
+    },
+    {
+      "id": "C_expert_verifier_isolation",
+      "claim": "expert planning on a deep copy leaves the live success verifier intact",
+      "clean_tape_solves": true,
+      "expert_substitutions": 1,
+      "spliced_tape_still_solvable": true,
+      "pass": true,
+      "note": "solved_clean must be true for this check to mean anything; if the tape does not solve the mission the check is vacuous and is reported as such",
+      "vacuous": false
+    }
+  ],
+  "solving_tape_len": 5,
+  "all_pass": true
+}

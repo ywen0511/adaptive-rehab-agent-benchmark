@@ -26,29 +26,32 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+from scipy import stats
 
 
 def kendall_tau_b(x: dict, y: dict) -> float:
-    """Tie-aware Kendall tau-b over the common keys. NaN if undefined."""
+    """Tie-aware Kendall tau-b over the common keys, delegating to SciPy.
+
+    The previous hand-rolled implementation was wrong on pairs tied in *both* rankings: it kept
+    them in both denominator terms, so identical rankings containing a tie scored 2/3 instead of 1,
+    and two constant rankings scored 0 instead of undefined. Correlation with a constant vector is
+    undefined, not zero, and reporting zero there would silently bias any average of agreements
+    toward no-agreement. We therefore use the library implementation, which is exercised against
+    hand-computed cases in the regression suite.
+
+    Returns NaN when tau-b is undefined (fewer than two common keys, or either side constant).
+    """
     keys = sorted(set(x) & set(y))
-    n = len(keys)
-    if n < 2:
+    if len(keys) < 2:
         return math.nan
-    con = dis = tx = ty = 0
-    for a, b in itertools.combinations(keys, 2):
-        dx, dy = x[a] - x[b], y[a] - y[b]
-        if dx == 0 and dy == 0:
-            tx += 1; ty += 1; continue
-        if dx == 0:
-            tx += 1; continue
-        if dy == 0:
-            ty += 1; continue
-        if dx * dy > 0:
-            con += 1
-        else:
-            dis += 1
-    d = math.sqrt((con + dis + tx) * (con + dis + ty))
-    return (con - dis) / d if d > 0 else math.nan
+    a = [x[k] for k in keys]
+    b = [y[k] for k in keys]
+    if not (all(math.isfinite(v) for v in a) and all(math.isfinite(v) for v in b)):
+        return math.nan
+    # A constant vector has zero variance; tau-b's denominator vanishes and the statistic is
+    # undefined. SciPy returns NaN here, which is what we want to propagate.
+    tau = stats.kendalltau(a, b, variant="b", nan_policy="propagate").correlation
+    return float(tau) if tau is not None else math.nan
 
 
 def load(records_csv: Path, protocol: str = "no_repair"):
@@ -77,14 +80,17 @@ def analyse(records_csv: Path, out_dir: Path, replicates: int = 2000, seed: int 
     for r in recs_all:
         by_cluster[cluster[r]].append(r)
     clusters = sorted(by_cluster)
-    pos = {r: i for i, r in enumerate(recs_all)}
     rng = np.random.default_rng(seed)
-    draw_rows = []
-    for _ in range(replicates):
-        picked = rng.integers(0, len(clusters), len(clusters))
-        draw_rows.append([pos[r] for i in picked for r in by_cluster[clusters[i]]])
-    width = min(len(r) for r in draw_rows)
-    draw_index = np.array([r[:width] for r in draw_rows], dtype=np.int64)
+    cluster_index = {c: i for i, c in enumerate(clusters)}
+    cluster_of = np.array([cluster_index[cluster[r]] for r in recs_all], dtype=np.int64)
+    # Whole-patient resamples. Unequal cluster sizes are handled by resampling records *within*
+    # the drawn clusters rather than truncating a ragged index list to its shortest row, which is
+    # what the superseded implementation did and which silently discarded records.
+    draw = rng.integers(0, len(clusters), size=(replicates, len(clusters)))
+    members = [np.flatnonzero(cluster_of == i) for i in range(len(clusters))]
+
+    def resample_indices(b):
+        return np.concatenate([members[i] for i in draw[b]])
 
     cells = sorted({k[:3] for k in per})
     models = sorted({k[3] for k in per})
@@ -180,7 +186,7 @@ def analyse(records_csv: Path, out_dir: Path, replicates: int = 2000, seed: int 
                 b_raw = np.empty(replicates); b_attr = np.empty(replicates)
                 undefined = 0
                 for b in range(replicates):
-                    idx = draw_index[b]
+                    idx = resample_indices(b)
                     rp = {m: float(ref[m][idx].mean()) for m in keep}
                     rr = {m: float(raw[m][idx].mean()) for m in keep}
                     aa = {}
@@ -209,6 +215,7 @@ def analyse(records_csv: Path, out_dir: Path, replicates: int = 2000, seed: int 
                                                           (np.nanquantile(diff, 0.025) > 0 or
                                                            np.nanquantile(diff, 0.975) < 0)))),
                     "undefined_replicates": undefined,
+                    "effective_replicates": int(np.sum(~np.isnan(diff))),
                     "note": ("reference is a different interface (enum-constrained), not the "
                              "unconstrained policy; this is agreement, not recovery of truth"),
                 })
@@ -225,7 +232,13 @@ def analyse(records_csv: Path, out_dir: Path, replicates: int = 2000, seed: int 
     qualified = sum(r["difference_excludes_zero"] for r in agree_rows)
     summary = {"coverage_rows": len(cov_rows), "agreement_rows": len(agree_rows),
                "agreement_rows_with_interval_excluding_zero": qualified,
-               "bootstrap": {"replicates": replicates, "seed": seed, "unit": "patient_cluster"},
+               "bootstrap": {"replicates": replicates, "seed": seed, "unit": "patient_cluster",
+                             "estimand": "record_weighted",
+                             "unequal_cluster_sizes": "records resampled within drawn clusters; "
+                                                      "no truncation"},
+               "tau_implementation": "scipy.stats.kendalltau(variant='b'); undefined -> NaN",
+               "multiplicity_note": ("Intervals are per-cell and are not corrected for the 16 "
+                                     "cells examined."),
                "panel": {"records": len(recs_all), "patient_clusters": len(clusters)}}
     (out_dir / "selection_summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True))
     print(json.dumps(summary, indent=1, sort_keys=True))

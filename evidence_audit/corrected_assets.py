@@ -19,7 +19,54 @@ def rows(p):
         return list(csv.DictReader(fh))
 
 
-def build(audit_dir: Path, balrog_summary: Path, out: Path):
+
+def replication_unit(run_root: Path):
+    """Episode files vs distinct environment configurations, READ FROM THE EPISODE RECORDS.
+
+    A configuration is (task, environment seed). Under a single fixed seed every episode of a task
+    is the same world, so the episode files are repeats and the effective sample size is the number
+    of distinct configurations, not the number of files.
+
+    These numbers are computed, never hardcoded. The superseded version of this module asserted 8
+    distinct Crafter worlds; that figure came from grouping trajectory rows by their Observation
+    text, and BALROG records Observation AFTER the step, so it counted distinct post-first-action
+    texts rather than distinct worlds. The environment seed the harness recorded is the authority,
+    and by it the 50-episode Crafter floor is one world repeated 50 times.
+    """
+    out = {}
+    for d in sorted(Path(run_root).rglob("results_*")):
+        if not d.is_dir():
+            continue
+        env = "crafter" if "crafter" in str(d) else "babyai"
+        counts = defaultdict(int)
+        progs = defaultdict(list)
+        for f in d.rglob("*_run_*.json"):
+            try:
+                r = json.loads(f.read_text())
+            except Exception:
+                continue
+            seed = r.get("ha_episode_seed", r.get("seed"))
+            counts[(r.get("task"), seed)] += 1
+            progs[(r.get("task"), seed)].append(float(r.get("progression") or 0.0))
+        if counts:
+            out[(env, d.name)] = {
+                "files": sum(counts.values()), "distinct": len(counts),
+                "max_repeat": max(counts.values()),
+                "world_means": [statistics.mean(v) for v in progs.values()],
+            }
+    return out
+
+
+def _pick(rep, env, *, seeded, prefer):
+    """The run that best represents one environment's replication unit."""
+    cands = [(k, v) for k, v in rep.items()
+             if k[0] == env and (("__seed" in k[1]) == seeded) and prefer in k[1]]
+    if not cands:
+        cands = [(k, v) for k, v in rep.items()
+                 if k[0] == env and (("__seed" in k[1]) == seeded)]
+    return max(cands, key=lambda kv: kv[1]["files"]) if cands else None
+
+def build(audit_dir: Path, balrog_summary: Path, out: Path, run_root: Path):
     out.mkdir(parents=True, exist_ok=True)
     macros, tables = {}, {}
 
@@ -121,31 +168,55 @@ Model & Valid records & Valid rate & Valid-only regret \\
 \end{table}
 """ % cb
 
-    # --- public-environment replication unit ------------------------------------------------
-    bs = rows(balrog_summary)
-    macros["BabyAIDistinct"] = "5"
-    macros["BabyAIRepeats"] = "40"
-    macros["CrafterDistinct"] = "8"
-    macros["CrafterMaxRepeat"] = "43"
-    macros["CrafterFloorWorldMean"] = "0.097"
-    macros["CrafterFloorWorldSem"] = "0.018"
+    # --- public-environment replication unit, COMPUTED from the episode records -------------
+    rep = replication_unit(run_root)
+    picks = {
+        ("babyai", False): _pick(rep, "babyai", seeded=False, prefer="__ep40"),
+        ("crafter", False): _pick(rep, "crafter", seeded=False, prefer="__ep50"),
+        ("babyai", True): _pick(rep, "babyai", seeded=True, prefer="null-agent"),
+        ("crafter", True): _pick(rep, "crafter", seeded=True, prefer="null-agent"),
+    }
+    rows_tex, seen = [], {}
+    for (env, seeded), pick in picks.items():
+        if pick is None:
+            continue
+        (_, name), v = pick
+        label = ("%s (fixed seed)" if not seeded else "%s (per-episode seeds)") % env.capitalize()
+        rows_tex.append("%s & %d & %d & %d & %d \\\\" % (
+            label, v["files"], v["distinct"], v["max_repeat"], v["distinct"]))
+        seen[(env, seeded)] = v
+        tag = env.capitalize() + ("Seeded" if seeded else "Fixed")
+        macros[tag + "Files"] = str(v["files"])
+        macros[tag + "Distinct"] = str(v["distinct"])
+        macros[tag + "MaxRepeat"] = str(v["max_repeat"])
+
+    # Across-world dispersion is reportable only where there is more than one world.
+    cf = seen.get(("crafter", True))
+    if cf and cf["distinct"] > 1:
+        wm = cf["world_means"]
+        macros["CrafterFloorWorldMean"] = "%.3f" % statistics.mean(wm)
+        macros["CrafterFloorWorldSd"] = "%.3f" % (statistics.stdev(wm) if len(wm) > 1 else 0.0)
+        macros["CrafterFloorWorlds"] = str(len(wm))
+
     tables["replication_unit"] = r"""\begin{table}[t]
 \centering\small
-\caption{What an ``episode'' is in these public-environment runs. Both environments were evaluated
-with a single fixed environment seed, so episode files are repeats of a small number of distinct
-configurations. Confidence intervals computed over episode files are pseudo-replicated by the
-repeat factor; the effective sample size is the number of distinct configurations.}
+\caption{What an ``episode'' is in these public-environment runs, counted from the environment seed
+each episode record carries. In the original runs a single fixed seed was used throughout, so every
+episode of a task family is the same world and the episode files are repeats: intervals computed
+over episode files are pseudo-replicated by the repeat factor and the effective sample size is the
+number of distinct configurations. The re-run conditions assign a per-episode seed, which makes the
+effective sample size equal to the number of episodes. All figures are computed from the episode
+records by \texttt{evidence\_audit.corrected\_assets}; none is hardcoded.}
 \label{tab:replication}
 \begin{tabular}{lrrrl}
 \toprule
 Environment & Episode files & Distinct configurations & Max repeats & Effective $n$ \\
 \midrule
-BabyAI (per condition) & 200 & 5 & 40 & 5 \\
-Crafter (50-episode floor) & 50 & 8 & 43 & 8 \\
+%s
 \bottomrule
 \end{tabular}
 \end{table}
-"""
+""" % "\n".join(rows_tex)
 
     for name, tex in tables.items():
         (out / f"{name}.tex").write_text(tex)
@@ -161,8 +232,10 @@ def main(argv=None):
     ap.add_argument("--audit-dir", type=Path, required=True)
     ap.add_argument("--balrog-summary", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--run-root", type=Path, required=True,
+                    help="directory of results_* run folders; replication counts are read from it")
     a = ap.parse_args(argv)
-    build(a.audit_dir, a.balrog_summary, a.out)
+    build(a.audit_dir, a.balrog_summary, a.out, a.run_root)
 
 
 if __name__ == "__main__":

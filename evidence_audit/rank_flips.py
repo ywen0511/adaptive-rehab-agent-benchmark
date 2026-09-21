@@ -61,9 +61,37 @@ def _mean(d, recs):
     return float(np.mean([d[r] for r in recs]))
 
 
-def _bootstrap_means(vec: np.ndarray, draw_index: np.ndarray) -> np.ndarray:
-    """Bootstrap means for one series, given a shared (replicates, n) index matrix."""
-    return vec[draw_index].mean(axis=1)
+def cluster_totals(vec: np.ndarray, cluster_of: list[int], n_clusters: int):
+    """Per-cluster sums and counts, so resampling never has to truncate to a common width."""
+    sums = np.zeros(n_clusters)
+    counts = np.zeros(n_clusters)
+    np.add.at(sums, cluster_of, vec)
+    np.add.at(counts, cluster_of, 1.0)
+    return sums, counts
+
+
+def _bootstrap_means(sums: np.ndarray, counts: np.ndarray, draw: np.ndarray) -> np.ndarray:
+    """Record-weighted bootstrap means over resampled patient clusters.
+
+    The previous implementation drew variable-length record lists and truncated them to the
+    shortest, which silently discards records whenever clusters differ in size. Resampling whole
+    clusters and dividing summed values by summed counts is exact for unequal cluster sizes and
+    reproduces the record-weighted point estimate, which is what the tables report. A
+    patient-weighted estimand (the unweighted mean of cluster means) would answer a different
+    question and is not used here.
+    """
+    return sums[draw].sum(axis=1) / counts[draw].sum(axis=1)
+
+
+def flip_signs(delta1: float, delta2: float, tol: float):
+    """Signs under the declared tie tolerance, and whether they are strictly opposite.
+
+    A reversal requires both gaps to be non-tied and to have opposite signs. Comparing raw
+    `sign(a) != sign(b)` counts a tie against a non-tie as a reversal, which inflates the rate.
+    """
+    s1 = 0 if abs(delta1) <= tol else (1 if delta1 > 0 else -1)
+    s2 = 0 if abs(delta2) <= tol else (1 if delta2 > 0 else -1)
+    return s1, s2, int(s1 != 0 and s2 != 0 and s1 != s2)
 
 
 def analyse(records_csv: Path, out_dir: Path, replicates: int = 2000, seed: int = 20260920):
@@ -75,17 +103,12 @@ def analyse(records_csv: Path, out_dir: Path, replicates: int = 2000, seed: int 
     clusters = sorted(by_cluster)
     rng = np.random.default_rng(seed)
     pos = {r: i for i, r in enumerate(recs_all)}
-    # One resample plan, reused for every contrast, so differences stay paired across models,
-    # defaults and conditions. Patients are resampled whole; the record count per replicate can
-    # vary if clusters differ in size, so the index matrix is built to a common width by
-    # construction (every patient here contributes the same number of visits).
-    draw_rows = []
-    for _ in range(replicates):
-        picked = rng.integers(0, len(clusters), len(clusters))
-        idx = [pos[r] for i in picked for r in by_cluster[clusters[i]]]
-        draw_rows.append(idx)
-    width = min(len(r) for r in draw_rows)
-    draw_index = np.array([r[:width] for r in draw_rows], dtype=np.int64)
+    cluster_index = {c: i for i, c in enumerate(clusters)}
+    cluster_of = [cluster_index[cluster[r]] for r in recs_all]
+    # One resample plan of whole patients, reused for every contrast so differences stay paired
+    # across models, defaults and conditions. No truncation: unequal cluster sizes are handled by
+    # summing values and counts over the drawn clusters.
+    draw = rng.integers(0, len(clusters), size=(replicates, len(clusters)))
 
     conditions = sorted({k[:3] for k in losses})
     models = sorted({k[3] for k in losses})
@@ -94,13 +117,18 @@ def analyse(records_csv: Path, out_dir: Path, replicates: int = 2000, seed: int 
     # Precompute the bootstrap distribution of each (cell, model, default) mean exactly once.
     # Every contrast below is then arithmetic on these shared draws, which keeps the pairing and
     # makes the full 2,000-replicate analysis tractable in one short job.
-    series, boot = {}, {}
+    series, boot, incomplete = {}, {}, []
     for key, d in losses.items():
         if len(d) != len(recs_all):
+            # A cell missing records cannot be compared on the common panel; record it rather
+            # than skipping silently.
+            incomplete.append({"key": "/".join(map(str, key)), "records": len(d),
+                               "expected": len(recs_all)})
             continue
         vec = np.array([d[r] for r in recs_all], dtype=float)
         series[key] = vec
-        boot[key] = _bootstrap_means(vec, draw_index)
+        sums, counts = cluster_totals(vec, cluster_of, len(clusters))
+        boot[key] = _bootstrap_means(sums, counts, draw)
 
     rows, summary_counts = [], defaultdict(set)
     per_condition_instances = 0
@@ -117,16 +145,20 @@ def analyse(records_csv: Path, out_dir: Path, replicates: int = 2000, seed: int 
                 delta2 = float(series[keys[2]].mean() - series[keys[3]].mean())
                 flips, ties = {}, {}
                 for tol in (TIE_PRIMARY,) + TIE_SENSITIVITY:
-                    s1 = 0 if abs(delta1) <= tol else (1 if delta1 > 0 else -1)
-                    s2 = 0 if abs(delta2) <= tol else (1 if delta2 > 0 else -1)
+                    s1, s2, flipped = flip_signs(delta1, delta2, tol)
                     ties[tol] = int(s1 == 0 or s2 == 0)
-                    flips[tol] = int(s1 != 0 and s2 != 0 and s1 != s2)
+                    flips[tol] = flipped
                 # Paired bootstrap of the two gaps, from the shared resample plan.
                 b1 = boot[keys[0]] - boot[keys[1]]
                 b2 = boot[keys[2]] - boot[keys[3]]
                 ok = ~(np.isnan(b1) | np.isnan(b2))
-                sign_flip_rate = (float(np.mean(np.sign(b1[ok]) != np.sign(b2[ok])))
-                                  if ok.any() else math.nan)
+                # Strictly opposite nonzero signs under the same tolerance as the point estimate,
+                # so a tie versus a non-tie is not counted as a reversal.
+                s1b = np.where(np.abs(b1) <= TIE_PRIMARY, 0, np.sign(b1))
+                s2b = np.where(np.abs(b2) <= TIE_PRIMARY, 0, np.sign(b2))
+                strict = (s1b != 0) & (s2b != 0) & (s1b != s2b)
+                tied_rep = int(((s1b == 0) | (s2b == 0))[ok].sum())
+                sign_flip_rate = float(strict[ok].mean()) if ok.any() else math.nan
                 if flips[TIE_PRIMARY]:
                     summary_counts[ckey].add((mi, mj))
                 rows.append({
@@ -141,7 +173,9 @@ def analyse(records_csv: Path, out_dir: Path, replicates: int = 2000, seed: int 
                     "observed_flip": flips[TIE_PRIMARY],
                     "tie_at_primary_tolerance": ties[TIE_PRIMARY],
                     "observed_flip_tol_1e8": flips[1e-8], "observed_flip_tol_1e6": flips[1e-6],
-                    "bootstrap_sign_disagreement_rate": sign_flip_rate,
+                    "bootstrap_strict_reversal_rate": sign_flip_rate,
+                    "bootstrap_tied_replicates": tied_rep,
+                    "bootstrap_effective_replicates": int(ok.sum()),
                     "uncertainty_qualified_flip": int(flips[TIE_PRIMARY] and
                                                       not math.isnan(sign_flip_rate) and
                                                       sign_flip_rate >= 0.95)})
@@ -184,7 +218,15 @@ def analyse(records_csv: Path, out_dir: Path, replicates: int = 2000, seed: int 
         "per_cell_unique_pairs_available": {"/".join(k): len(v) for k, v in sorted(pairs_total.items())},
         "tie_tolerance": {"primary": TIE_PRIMARY, "sensitivity": list(TIE_SENSITIVITY)},
         "bootstrap": {"replicates": replicates, "seed": seed, "unit": "patient_cluster",
-                      "paired": True},
+                      "paired": True, "estimand": "record_weighted",
+                      "unequal_cluster_sizes": "handled by summing values and counts per drawn "
+                                               "cluster; no truncation",
+                      "reversal_rule": "strictly opposite nonzero signs under the primary tie "
+                                       "tolerance"},
+        "incomplete_cells_excluded": incomplete,
+        "multiplicity_note": ("Bootstrap reversal frequencies are per-contrast and are NOT "
+                              "multiplicity-controlled significance claims across the 2,592 "
+                              "overlapping contrasts."),
     }
     (out_dir / "rank_flip_summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True))
     print(json.dumps(summary, indent=1, sort_keys=True))

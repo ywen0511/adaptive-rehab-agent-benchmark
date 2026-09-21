@@ -58,6 +58,13 @@ except ImportError:
 from balrog.environments import env_wrapper
 
 POLICY = os.environ.get("HA_DEFAULT_POLICY", "benchmark")
+# Per-episode seeding. When HA_EPISODE_SEED_BASE is set, each episode's environment seed is derived
+# deterministically from (base, environment, task, episode index, generation replicate) via
+# SHA-256. It does not depend on worker identity, completion order, wall-clock time or Python's
+# salted hash, so episode i is the same world in every condition and comparisons are paired by
+# true episode identity rather than by file order.
+EPISODE_SEED_BASE = os.environ.get("HA_EPISODE_SEED_BASE")
+GENERATION_REPLICATE = int(os.environ.get("HA_GENERATION_REPLICATE", "0"))
 # Compliance sweep: independently drop a fraction of the model's VALID actions, as if the model had emitted an
 # unparseable string. This varies the valid-action rate v while holding the model, prompts, tasks and seeds fixed,
 # which is exactly the comparison Proposition 2 describes.
@@ -69,35 +76,79 @@ _original_step = env_wrapper.EnvWrapper.step
 
 
 def _rng(self, candidate):
-    key = f"{POLICY}/{SEED}/{getattr(self, 'env_name', '?')}/{getattr(self, 'task_name', '?')}/{len(self.failed_candidates)}/{candidate}"
+    # Episode identity is part of the key so two episodes do not receive the same fallback action
+    # sequence merely because they are at the same substitution index.
+    episode = getattr(self, "_ha_episode_seed", "na")
+    key = (f"{POLICY}/{SEED}/{episode}/{getattr(self, 'env_name', '?')}/"
+           f"{getattr(self, 'task_name', '?')}/{len(self.failed_candidates)}/{candidate}")
     return np.random.default_rng(int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "little"))
+
+
+# Expert fallback accounting. A deliberately chosen expert action and an exception-triggered
+# fallback-of-the-fallback are different events; the previous implementation swallowed exceptions
+# silently, so their frequency could not be recovered afterwards.
+EXPERT_STATS = {"invocations": 0, "exceptions": 0, "types": {}}
+# Negative control for the verifier-corruption claim; see evidence_audit/env_replay.py and
+# reports/.../EXPERT_LIVE_PLANNING.md. Off in every reported run.
+EXPERT_LIVE_PLANNING = os.environ.get("HA_EXPERT_LIVE_PLANNING", "0") == "1"
+# Marking the whole visibility map explored was intended to strengthen the expert. It does the
+# opposite on most states: with nothing left to explore, BabyAIBot's explore subgoal asserts
+# ("nothing left to explore") and the fallback silently degrades to the benchmark default.
+# Default stays 1 so historical runs reproduce; 0 measures the unmodified bot.
+EXPERT_VIS_MASK = os.environ.get("HA_EXPERT_VIS_MASK", "1") == "1"
 
 
 def _expert_action(self, space):
     """BabyAI's built-in bot as a strong default, planned on a COPY of the environment.
 
-    The bot keeps a reference to the environment's own ObjDesc instances and, while planning, calls
-    find_matching_objs(env, use_location=True) on them. On the live environment that re-matches the target object
-    set against the agent's current position and so corrupts the environment's success verifier: episodes the
-    agent had solved stop being recognised as solved. Planning on a deep copy keeps the intervention confined to
-    the substituted action, which is the whole point of the experiment. Because the copy carries the current
-    state, the bot is constructed fresh each time and needs no cross-step synchronisation.
+    Planning on a deep copy keeps the intervention confined to the substituted action, which is the point
+    of the experiment: the fallback must change what the agent does, never the world it acts in or the
+    verifier that scores it.
+
+    WITHDRAWN CLAIM. An earlier version of this docstring asserted that planning on the LIVE environment
+    corrupts the success verifier -- the bot holds the environment's own ObjDesc instances and re-matches
+    them through find_matching_objs(env, use_location=True), so episodes the agent had solved would stop
+    being recognised as solved. That is not reproducible on the minigrid version installed here.
+    evidence_audit/env_replay.py check D plans on the live environment across 40 seeded worlds and
+    observes no change to the instruction descriptors, to the trajectory, or to whether the mission is
+    recognised as solved. The claim is withdrawn.
+
+    The deep copy is kept as defensive isolation: it makes the confinement true by construction rather
+    than by the planner happening to be free of side effects. It is not a fix for a demonstrated fault,
+    and should not be cited as one. Because the copy carries the current state, the bot is constructed
+    fresh each time and needs no cross-step synchronisation.
     """
     import copy
 
     from minigrid.utils.baby_ai_bot import BabyAIBot
 
+    EXPERT_STATS["invocations"] += 1
     try:
-        mirror = copy.deepcopy(self.env.unwrapped)
+        # HA_EXPERT_LIVE_PLANNING reinstates the pre-fix behaviour ON PURPOSE, so the claim that
+        # planning on the live environment inflated the floor can be measured rather than
+        # asserted. It must never be set in a reported run.
+        mirror = (self.env.unwrapped if EXPERT_LIVE_PLANNING
+                  else copy.deepcopy(self.env.unwrapped))
         bot = BabyAIBot(mirror)
         # The bot is rebuilt from the current state on each substitution, so it starts with an empty visibility
         # map and would otherwise re-explore ground it has already seen. A harness author installing an expert
         # fallback would give it the map it already has; marking everything visible does that and makes this the
         # strongest default we can construct from the benchmark's own code.
-        bot.vis_mask[:] = True
+        if EXPERT_VIS_MASK:
+            bot.vis_mask[:] = True
         suggestion = bot.replan(None)
         return space[int(suggestion)]
-    except Exception:  # an impossible or unsupported mission falls back to the benchmark default
+    except Exception as exc:
+        # Record the sanitized exception type so a systematic planner failure cannot masquerade as
+        # a deliberately chosen benchmark action. Only the type name is kept.
+        EXPERT_STATS["exceptions"] += 1
+        name = type(exc).__name__
+        EXPERT_STATS["types"][name] = EXPERT_STATS["types"].get(name, 0) + 1
+        if LOG:
+            with open(LOG, "a") as fh:
+                fh.write(json.dumps({"event": "expert_exception", "exception_type": name,
+                                     "env": getattr(self, "env_name", None),
+                                     "task": getattr(self, "task_name", None)}) + "\n")
         return self.env.default_action
 
 
@@ -130,6 +181,77 @@ def check_action_validity(self, candidate_action):
                                 "policy": POLICY, "candidate": str(candidate_action)[:200], "substituted": str(chosen),
                                 "benchmark_default": str(self.env.default_action), "forced_invalid": forced}) + "\n")
     return chosen
+
+
+def episode_seed(env_name: str, task: str, episode_idx: int, replicate: int, base: str) -> int:
+    """Stable 32-bit environment seed for one episode, independent of worker and wall clock."""
+    key = f"{base}/{env_name}/{task}/{int(episode_idx)}/{int(replicate)}"
+    return int.from_bytes(hashlib.sha256(key.encode()).digest()[:4], "big")
+
+
+if EPISODE_SEED_BASE:
+    from balrog import evaluator as _balrog_evaluator
+
+    _orig_run_episode = _balrog_evaluator.Evaluator.run_episode
+
+    def _seeded_run_episode(self, task, agent, process_num=None, position=0, episode_idx=0):
+        """Force a reproducible per-episode seed before the evaluator reads it.
+
+        BALROG takes the seed from `config.envs.env_kwargs.seed`, falling back to a
+        wall-clock-derived value when it is None: a fixed value makes every episode the same world,
+        and the fallback is irreproducible. Setting it per episode makes episodes both distinct and
+        reproducible, and pairs episode i across conditions.
+        """
+        seed = episode_seed(self.env_name, task, episode_idx, GENERATION_REPLICATE,
+                            EPISODE_SEED_BASE)
+        self.config.envs.env_kwargs.seed = seed
+        before_inv = EXPERT_STATS["invocations"]
+        before_exc = EXPERT_STATS["exceptions"]
+        before_types = dict(EXPERT_STATS["types"])
+        log = _orig_run_episode(self, task, agent, process_num=process_num, position=position,
+                                episode_idx=episode_idx)
+        # The evaluator writes the episode JSON *inside* run_episode, so fields added to the
+        # returned dict never reach disk. Merge them into the written file instead.
+        try:
+            import os.path as _osp
+
+            _jf = _osp.join(self.output_dir, self.env_name, task,
+                            f"{task}_run_{episode_idx:02d}.json")
+            if _osp.exists(_jf):
+                with open(_jf) as _fh:
+                    _saved = json.load(_fh)
+                _saved.update({
+                    "ha_episode_seed": seed,
+                    "ha_episode_idx": episode_idx,
+                    "ha_generation_replicate": GENERATION_REPLICATE,
+                    "ha_seed_base": EPISODE_SEED_BASE,
+                    "ha_default_policy": POLICY,
+                    "ha_expert_invocations": EXPERT_STATS["invocations"] - before_inv,
+                    "ha_expert_exceptions": EXPERT_STATS["exceptions"] - before_exc,
+                    "ha_expert_exception_types": {k: v - before_types.get(k, 0)
+                                                for k, v in EXPERT_STATS["types"].items()
+                                                if v - before_types.get(k, 0) > 0},
+                })
+                with open(_jf, "w") as _fh:
+                    json.dump(_saved, _fh, indent=4)
+        except Exception:
+            pass
+        try:
+            log["ha_episode_seed"] = seed
+            log["ha_episode_idx"] = episode_idx
+            log["ha_generation_replicate"] = GENERATION_REPLICATE
+            log["ha_seed_base"] = EPISODE_SEED_BASE
+            log["ha_default_policy"] = POLICY
+            log["ha_expert_invocations"] = EXPERT_STATS["invocations"] - before_inv
+            log["ha_expert_exceptions"] = EXPERT_STATS["exceptions"] - before_exc
+            log["ha_expert_exception_types"] = {
+                k: v - before_types.get(k, 0) for k, v in EXPERT_STATS["types"].items()
+                if v - before_types.get(k, 0) > 0}
+        except Exception:
+            pass
+        return log
+
+    _balrog_evaluator.Evaluator.run_episode = _seeded_run_episode
 
 
 env_wrapper.EnvWrapper.check_action_validity = check_action_validity
@@ -199,4 +321,15 @@ if os.environ.get("HA_NULL_AGENT", "0") == "1":
             return balrog_client.LLMResponse(model_id="null-agent", completion="zzz no valid action zzz",
                                              stop_reason="stop", input_tokens=0, output_tokens=0, reasoning=None)
 
-    balrog_client.create_llm_client = lambda cfg: (lambda: NullClient())
+    _null_factory = lambda cfg: (lambda: NullClient())  # noqa: E731
+    balrog_client.create_llm_client = _null_factory
+    # `balrog.agents` does `from balrog.client import create_llm_client` at import time, so it
+    # holds its own reference. Any module already imported before this point keeps the original
+    # unless we rebind it there too. This matters because the per-episode seeding block above
+    # imports balrog.evaluator (and therefore balrog.agents) earlier than this patch runs.
+    import sys as _sys
+
+    for _mod_name in ("balrog.agents", "balrog.evaluator"):
+        _mod = _sys.modules.get(_mod_name)
+        if _mod is not None and hasattr(_mod, "create_llm_client"):
+            _mod.create_llm_client = _null_factory

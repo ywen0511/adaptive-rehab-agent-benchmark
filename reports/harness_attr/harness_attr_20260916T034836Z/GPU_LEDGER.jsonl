@@ -153,3 +153,11 @@
 {"event":"job_start","job":"7256272","host":"dcwipphhgc214.edc.nam.gm.com","gpus":1,"walltime_hours":6,"model":"Qwen/Qwen3.5-9B","arm":"balrog","envs":"crafter","policies":"benchmark,random_valid","epoch":1789688565,"utc":"2026-09-17T23:42:45Z","cuda_visible_devices":"0"}
 {"event":"job_end","job":"7256269","epoch":1789688873,"utc":"2026-09-17T23:47:53Z","rc":0,"model":"meta-llama/Llama-3.1-8B-Instruct","arm":"balrog"}
 {"event":"job_end","job":"7256272","epoch":1789688962,"utc":"2026-09-17T23:49:22Z","rc":0,"model":"Qwen/Qwen3.5-9B","arm":"balrog"}
+{"event":"job_start","job":"7331952","host":"dcwipphhgc176.edc.nam.gm.com","gpus":1,"walltime_hours":3,"model":"Qwen/Qwen3.5-9B","arm":"balrog","envs":"babyai","policies":"benchmark,random_valid,expert","epoch":1789965051,"utc":"2026-09-21T04:30:51Z","cuda_visible_devices":"1"}
+{"event":"job_start","job":"7331955","host":"dcwipphhgc172.edc.nam.gm.com","gpus":1,"walltime_hours":3,"model":"meta-llama/Llama-3.1-8B-Instruct","arm":"balrog","envs":"babyai","policies":"benchmark,random_valid,expert","epoch":1789965061,"utc":"2026-09-21T04:31:01Z","cuda_visible_devices":"1"}
+{"event":"job_start","job":"7331957","host":"dcwipphhgc173.edc.nam.gm.com","gpus":1,"walltime_hours":3,"model":"Qwen/Qwen3.5-9B","arm":"balrog","envs":"crafter","policies":"benchmark,random_valid","epoch":1789965087,"utc":"2026-09-21T04:31:27Z","cuda_visible_devices":"1"}
+{"event":"job_start","job":"7331959","host":"dcwipphhgc175.edc.nam.gm.com","gpus":1,"walltime_hours":3,"model":"meta-llama/Llama-3.1-8B-Instruct","arm":"balrog","envs":"crafter","policies":"benchmark,random_valid","epoch":1789965098,"utc":"2026-09-21T04:31:38Z","cuda_visible_devices":"1"}
+{"event":"job_end","job":"7331957","epoch":1789966134,"utc":"2026-09-21T04:48:54Z","rc":0,"model":"Qwen/Qwen3.5-9B","arm":"balrog"}
+{"event":"job_end","job":"7331959","epoch":1789966181,"utc":"2026-09-21T04:49:41Z","rc":0,"model":"meta-llama/Llama-3.1-8B-Instruct","arm":"balrog"}
+{"event":"job_end","job":"7331952","epoch":1789966460,"utc":"2026-09-21T04:54:20Z","rc":0,"model":"Qwen/Qwen3.5-9B","arm":"balrog"}
+{"event":"job_end","job":"7331955","epoch":1789966581,"utc":"2026-09-21T04:56:21Z","rc":0,"model":"meta-llama/Llama-3.1-8B-Instruct","arm":"balrog"}

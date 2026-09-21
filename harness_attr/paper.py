@@ -40,11 +40,27 @@ def fnum(x, digits=2):
     return "--" if math.isnan(v) else f"{v:.{digits}f}"
 
 
+def _escape_cell(cell):
+    """Escape LaTeX specials in a generated table cell.
+
+    Identifiers taken from result CSVs carry underscores (`m1_tool`, `nolist_free_uniform`), which
+    are subscript operators in LaTeX and abort the build. Cells that deliberately contain math or
+    markup are left alone -- detected by a `$` or a backslash -- so escaping cannot corrupt a
+    hand-written column.
+    """
+    cell = str(cell)
+    if "$" in cell or "\\" in cell:
+        return cell
+    for ch in ("_", "%", "#", "&"):
+        cell = cell.replace(ch, "\\" + ch)
+    return cell
+
+
 def tex_table(path, caption, label, header, body, note=None):
     lines = ["\\begin{table}[t]", "\\centering", "\\small", caption and f"\\caption{{{caption}}}" or "",
              f"\\label{{{label}}}", "\\begin{tabular}{" + "l" * 1 + "r" * (len(header) - 1) + "}", "\\toprule",
              " & ".join(header) + " \\\\", "\\midrule"]
-    lines += [" & ".join(r) + " \\\\" for r in body]
+    lines += [" & ".join(_escape_cell(c) for c in r) + " \\\\" for r in body]
     lines += ["\\bottomrule", "\\end{tabular}"]
     if note:
         lines.append("\\vspace{2pt}\\\\ \\footnotesize " + note)

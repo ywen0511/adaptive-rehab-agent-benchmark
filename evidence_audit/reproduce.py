@@ -18,7 +18,8 @@ import tempfile
 from pathlib import Path
 
 from evidence_audit import fixture
-from evidence_audit.guards import apply_single_thread, assert_cpu_only
+from evidence_audit.guards import (Ledger, apply_single_thread, assert_cpu_only,
+                                   supervise)
 
 
 def main(argv=None):
@@ -30,6 +31,10 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--fixture", action="store_true")
     ap.add_argument("--replicates", type=int, default=2000)
+    ap.add_argument("--seconds-limit", type=int, default=1200)
+    ap.add_argument("--mem-gib-limit", type=float, default=4.0)
+    ap.add_argument("--no-reserve", action="store_true",
+                    help="skip the single-job reservation (tests only)")
     a = ap.parse_args(argv)
 
     apply_single_thread()
@@ -49,12 +54,26 @@ def main(argv=None):
 
     a.out.mkdir(parents=True, exist_ok=True)
     out = {"run_id": a.run_id, "mode": "fixture" if a.fixture else "recorded_run"}
-    out["rank_flips"] = rank_flips.analyse(records, a.out, replicates=min(a.replicates, 200)
-                                           if a.fixture else a.replicates)
-    out["selection"] = selection.analyse(records, a.out, replicates=min(a.replicates, 200)
-                                         if a.fixture else a.replicates)
-    if a.production_summary:
-        out["source_accounting"] = source_accounting.analyse(records, a.production_summary, a.out)
+    reps = min(a.replicates, 200) if a.fixture else a.replicates
+
+    # This entry point does the analysis in its own process, so it must supervise itself: without
+    # this it ran with no time cap, no memory cap, no single-job reservation and no ledger entry,
+    # while the phase claimed all four. `supervise` writes a ledger record whatever the outcome.
+    ledger = Ledger(a.repo / "reports" / "evidence_audit" / a.run_id / "RESOURCE_LEDGER.jsonl",
+                    a.run_id)
+    with supervise(ledger, job="reproduce", reserve=not a.no_reserve,
+                   purpose="rerun the full audit analysis path end to end",
+                   question="do the recorded analyses reproduce from the inputs and code alone?",
+                   stopping_rule="single pass over the given records; no retry on an unexpected "
+                                 "result",
+                   expected_seconds=float(a.seconds_limit) / 2,
+                   expected_mem_gib=a.mem_gib_limit,
+                   seconds_limit=a.seconds_limit, mem_gib_limit=a.mem_gib_limit):
+        out["rank_flips"] = rank_flips.analyse(records, a.out, replicates=reps)
+        out["selection"] = selection.analyse(records, a.out, replicates=reps)
+        if a.production_summary:
+            out["source_accounting"] = source_accounting.analyse(records, a.production_summary,
+                                                                 a.out)
     if a.fixture:
         out["disclaimer"] = ("FIXTURE RUN: SOFTWARE VALIDATION ONLY. These outputs exercise the "
                              "analysis path on a synthetic panel and are not research findings.")

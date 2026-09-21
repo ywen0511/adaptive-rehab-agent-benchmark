@@ -1,0 +1,28 @@
+{
+ "arithmetic": {
+  "first_actions_expected": "9 models x 3 conditions x 2 agents x 2 views x 64 records = 6,912",
+  "note": "The reviewed audit reported 20,736 distinct first calls. That figure multiplied the 6,912 first actions by the three protocols, which reuse the same stored first reply rather than issuing new calls. The journal count below is authoritative.",
+  "per_record_row_expansion": "6,912 first actions x 3 protocols x 4 defaults = 82,944 scored rows"
+ },
+ "closed_loop": {
+  "logged_steps": 92160,
+  "step_files": 45
+ },
+ "development_gate": {
+  "journal_rows_total": 72
+ },
+ "fixed_history": {
+  "first_action_requests": 6912,
+  "journal_rows_total": 9642,
+  "not_saved": 0,
+  "repair_requests": 2730,
+  "responses_saved": 9642
+ },
+ "models": 9,
+ "scoring": {
+  "distinct_patients": 16,
+  "distinct_records": 64,
+  "per_record_rows": 82944,
+  "scored_cells": 1296
+ }
+}
