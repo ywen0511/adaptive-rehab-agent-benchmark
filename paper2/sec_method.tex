@@ -145,7 +145,7 @@ affine in $\ell$:
   \label{eq:affine}
 \end{equation}
 
-\begin{proposition}[Rank unidentifiability]
+\begin{proposition}[Rank unidentifiability, under a common constant fallback loss]
 \label{prop:rank}
 For models $A,B$ with $v_A\neq v_B$, the measured gap
 $\Delta(\ell)=R_{\mathrm{meas}}^{(A)}(\ell)-R_{\mathrm{meas}}^{(B)}(\ell)$ is strictly monotone in $\ell$ and
@@ -164,9 +164,16 @@ Subtract two instances of \eqref{eq:affine}: $\Delta(\ell)=\bigl(v_A\mathrm{MAS}
 +(v_B-v_A)\ell$, which is affine with non-zero slope $v_B-v_A$; solve $\Delta(\ell^\star)=0$.
 \end{proof}
 
-Proposition~\ref{prop:rank} converts ``rankings are harness-dependent'' from an anecdote about observed flips into
-a decidable question: compute $\ell^\star_{AB}$ from measured quantities and check whether ordinary defaults
-straddle it. \S\ref{sec:results} does this for all $\binom{9}{2}$ model pairs. Two corollaries are worth stating.
+\paragraph{What Proposition~\ref{prop:rank} does and does not license.} The derivation assumes a single
+admissible fallback whose conditional regret is the \emph{same constant} $\ell$ on the failure states of
+\emph{both} models. Real fallbacks do not satisfy this: two models fail on different states, and a fixed policy
+generally incurs different conditional losses on those two subsets. The proposition is therefore an idealised
+illustration of why the ordering is fallback-dependent, and we do \textbf{not} use it to quantify how often
+rankings actually change. For that we measure the implemented fallbacks directly (\S\ref{sec:results},
+Table~\ref{tab:flips}). An earlier version of this work reported a proportion obtained by comparing
+$\ell^\star$ against a range of \emph{all-state} default means; because $\ell^\star$ is defined in failure-state
+units, that comparison mixed conditionings and the resulting figure has been withdrawn. Two corollaries of the
+idealised statement are still worth noting.
 First, an interface that drives every $v_i\to1$ removes the affine term entirely and restores identifiability ---
 the intervention that removes substitution is also the one that makes the ranking meaningful. Second, because
 $\mathrm{MAS}_i$ in \eqref{eq:affine} carries no $\ell$, it is invariant to the default by construction; we test
@@ -189,8 +196,10 @@ each step to model or harness. What no longer holds is invariance: $\mathrm{MAS}
 $d^{\pi_{\mathrm{exec}}}$, which itself depends on $\pi_{\mathrm{def}}$, so two defaults evaluate the model on
 different states. We report this explicitly in \S\ref{sec:results} --- the attributable ranking is stable in the
 fixed-history setting and is \emph{not} stable in the closed loop --- because it bounds what the protocol of
-\S\ref{sec:protocol} can promise. Telescoping \eqref{eq:closed} against the remaining-horizon oracle is what makes
-the per-step attribution sum to the episode regret; we give the derivation in Appendix~\ref{app:telescope}.
+\S\ref{sec:protocol} can promise. Telescoping \eqref{eq:closed} against the remaining-horizon oracle is what makes the per-step attribution sum to
+the episode regret \emph{in expectation}; the per-step optimal action gaps sum to expected regret under the
+tower property, and an individual sampled residual is not itself a nonnegative action gap. We give the
+derivation, with its assumptions stated, in Appendix~\ref{app:telescope}.
 
 \subsection{The audit procedure}
 \label{sec:procedure}

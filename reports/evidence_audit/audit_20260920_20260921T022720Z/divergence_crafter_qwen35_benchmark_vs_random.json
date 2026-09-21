@@ -1,0 +1,12 @@
+{
+ "causes": {
+  "environment": 9,
+  "observation_and_action": 1
+ },
+ "condition_a": "benchmark",
+ "condition_b": "random_valid",
+ "episodes_with_identical_outcome": 0,
+ "paired_episodes": 10,
+ "tag": "crafter_qwen35_benchmark_vs_random",
+ "zero_substitution_episodes": 10
+}

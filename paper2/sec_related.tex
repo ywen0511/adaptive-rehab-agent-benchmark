@@ -77,6 +77,9 @@ as a \emph{reference} ranking rather than as ground-truth model quality (\S\ref{
 fallback path and decomposes the resulting score. Our contributions relative to the above are (i) the exact
 identification of the harness's contribution \eqref{eq:identity}, verified at $\IdentityErr$ against a
 dynamic-programming oracle; (ii) the closed-form critical default at which any model pair inverts
-\eqref{eq:critical}, together with the finding that $\InvertiblePct\%$ of pairs are invertible within ordinary
-defaults; and (iii) a fallback-invariant estimator that is measurably more informative than the number benchmarks
-report today.
+\eqref{eq:critical} as an idealised statement of why the ordering is fallback-dependent, together with a direct
+measurement on the implemented fallbacks showing that $\FlipObservedPct\%$ of model-pair contrasts change order
+($\FlipQualifiedPct\%$ with bootstrap support) while an interface admitting every output produces none; and
+(iii) an explicit account of what the model-attributable decomposition does \emph{not} deliver --- it is a
+conditional mean over a model-selected subset, its fixed-panel invariance to the fallback is an implementation
+property, and we do not find it to be a better predictor of the substitution-free ranking than the raw score.

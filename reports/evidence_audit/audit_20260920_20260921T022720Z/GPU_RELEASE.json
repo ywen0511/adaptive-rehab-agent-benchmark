@@ -1,0 +1,25 @@
+{
+  "run_id": "audit_20260920_20260921T022720Z",
+  "phase": "completion_v2_20260920 Section 5 C3",
+  "status": "not_needed",
+  "released": false,
+  "reason": "Both candidate diagnostic questions were resolved from saved artefacts on CPU. The public-environment defects are seeding and pairing defects in the harness; additional generation under the existing configuration reproduces the same small set of distinct episodes and would not change any claim.",
+  "global_execution_policy": {
+    "path": "configs/execution_policy.json",
+    "gpu_execution": false,
+    "live_model_calls": false,
+    "modified_by_this_phase": false
+  },
+  "phase_scoped_release_route": {"built": false, "guards_modified": false, "guards_bypassed": false},
+  "usage": {
+    "gpu_hours_allocated": 0.0,
+    "gpu_hours_used": 0.0,
+    "live_model_requests": 0,
+    "tokens_reserved": 0,
+    "tokens_used": 0,
+    "environment_episodes_generated": 0,
+    "monetary_cost_usd": 0.0
+  },
+  "eligible_models_if_released": ["Qwen/Qwen3.5-9B", "meta-llama/Llama-3.1-8B-Instruct"],
+  "consequence_for_claims": "none; no corrected claim depends on evidence a C3 run would supply"
+}

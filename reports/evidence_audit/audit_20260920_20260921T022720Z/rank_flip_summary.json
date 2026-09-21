@@ -1,0 +1,53 @@
+{
+ "bootstrap": {
+  "paired": true,
+  "replicates": 2000,
+  "seed": 20260920,
+  "unit": "patient_cluster"
+ },
+ "contrast_rows": 2592,
+ "denominator_note": "A row is one (condition, agent, view, model pair, default pair) contrast. Rows overlap in models, records and patients and are NOT independent replications.",
+ "panel": {
+  "conditions_agent_view_cells": 12,
+  "defaults": 4,
+  "models": 9,
+  "patient_clusters": 16,
+  "records": 64
+ },
+ "per_cell_unique_pairs_available": {
+  "list_enum/direct/english": 36,
+  "list_enum/direct/json": 36,
+  "list_enum/m1_tool/english": 36,
+  "list_enum/m1_tool/json": 36,
+  "list_free/direct/english": 36,
+  "list_free/direct/json": 36,
+  "list_free/m1_tool/english": 36,
+  "list_free/m1_tool/json": 36,
+  "nolist_free/direct/english": 36,
+  "nolist_free/direct/json": 36,
+  "nolist_free/m1_tool/english": 36,
+  "nolist_free/m1_tool/json": 36
+ },
+ "per_cell_unique_pairs_with_flip": {
+  "list_free/direct/english": 6,
+  "list_free/direct/json": 6,
+  "list_free/m1_tool/english": 8,
+  "list_free/m1_tool/json": 2,
+  "nolist_free/direct/english": 20,
+  "nolist_free/direct/json": 27,
+  "nolist_free/m1_tool/english": 9,
+  "nolist_free/m1_tool/json": 1
+ },
+ "rows_with_observed_flip": 284,
+ "rows_with_tie_at_primary_tolerance": 387,
+ "rows_with_uncertainty_qualified_flip": 115,
+ "tie_tolerance": {
+  "primary": 1e-10,
+  "sensitivity": [
+   1e-08,
+   1e-06
+  ]
+ },
+ "unique_model_pairs_available": 36,
+ "unique_model_pairs_with_a_flip_in_some_cell": 35
+}

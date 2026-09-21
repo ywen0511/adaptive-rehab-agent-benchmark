@@ -1,0 +1,17 @@
+{
+ "coverage_note": "Replay covers stored first actions in the fixed-history journals. Repair turns and closed-loop trajectories are not replayed here.",
+ "first_actions_replayed": 6912,
+ "journals_present": 9,
+ "mismatches": 0,
+ "models_targeted": 9,
+ "replayed_taxonomy_histogram": {
+  "budget:grid_dose_infeasible_now": 74,
+  "conversion:units_instead_of_normalized_dose": 416,
+  "format:code_fence_wrapped_valid_action": 660,
+  "format:invalid_json": 50,
+  "off_grid:other_value": 165,
+  "valid": 5547
+ },
+ "taxonomy_agreement_min": 1.0,
+ "validity_agreement_min": 1.0
+}

@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering\small
+\caption{Cross-interface rank agreement. The enum-constrained interface drives the valid rate to
+one, so the ranking it produces involves no substitution; we ask how well each candidate score
+computed on the \emph{substituting} interface agrees with it. This is agreement between two
+interfaces, \textbf{not} recovery of an unconstrained policy's true ranking. Tie-aware Kendall
+$\tau_b$; differences bootstrapped over patient clusters with the model alignment preserved. Of
+16 cells, 4 have a difference interval excluding zero and 6 have a negative point difference.}
+\label{tab:agreement}
+\begin{tabular}{lllrrrrl}
+\toprule
+Agent & View & Default & Models & $\tau_b$ raw & $\tau_b$ valid-only & Difference & 95\% CI \\
+\midrule
+direct & english & balanced & 7 & -0.048 & -0.143 & -0.095 & [-0.286, +0.095] \\
+direct & english & minimum & 7 & -0.238 & -0.143 & +0.095 & [-0.286, +0.667] \\
+direct & english & random & 7 & -0.333 & -0.143 & +0.190 & [-0.190, +0.476] \\
+direct & english & uniform & 7 & -0.048 & -0.143 & -0.095 & [-0.381, +0.095] \\
+direct & json & balanced & 8 & +0.071 & +0.182 & +0.110 & [-0.106, +0.364] \\
+direct & json & minimum & 8 & -0.143 & +0.182 & +0.325 & [-0.251, +0.538] \\
+direct & json & random & 8 & -0.286 & +0.182 & +0.468 & [-0.253, +0.515] \\
+direct & json & uniform & 8 & +0.109 & +0.182 & +0.073 & [-0.149, +0.291] \\
+m1-tool & english & balanced & 7 & +0.444 & +0.808 & +0.364 & [+0.042, +0.604] \\
+m1-tool & english & minimum & 7 & +0.000 & +0.808 & +0.808 & [+0.225, +1.039] \\
+m1-tool & english & random & 7 & +0.000 & +0.808 & +0.808 & [+0.174, +0.974] \\
+m1-tool & english & uniform & 7 & +0.556 & +0.808 & +0.253 & [+0.018, +0.478] \\
+m1-tool & json & balanced & 8 & +0.355 & -0.118 & -0.473 & [-0.867, +0.092] \\
+m1-tool & json & minimum & 8 & +0.276 & -0.118 & -0.394 & [-0.788, +0.101] \\
+m1-tool & json & random & 8 & +0.276 & -0.118 & -0.394 & [-0.788, +0.101] \\
+m1-tool & json & uniform & 8 & +0.355 & -0.118 & -0.473 & [-0.867, +0.092] \\
+\bottomrule
+\end{tabular}
+\end{table}

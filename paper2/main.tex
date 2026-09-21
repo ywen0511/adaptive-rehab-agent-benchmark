@@ -18,6 +18,7 @@
 \date{}
 
 \input{macros}
+\input{macros_corrected}
 
 \begin{document}
 \maketitle
@@ -36,14 +37,19 @@ find that (i) changing only the default policy moves the same model's measured s
 $\DefaultSpread\times$; (ii) making the interface \emph{better}---showing the feasible-action list, which removes
 all invalid outputs---makes measured scores up to $\InterfaceWorstFactor\times$ \emph{worse}, because the model's
 own decisions replace a default that is already better than any of them; and (iii) measured rankings disagree with
-rankings by the models' own decisions; we further derive the exact default policy at which any given pair of models
-inverts, and find that for $\InvertiblePct\%$ of pairs that critical default lies inside the range spanned by
-ordinary default choices. We then show the same mechanism in a public benchmark, BALROG: swapping only its default action
-for BabyAI's built-in expert bot makes a \emph{null agent}---one that never emits a single valid action---outscore
-every model we test; and sweeping a model's format compliance while holding everything else fixed makes the model's
+rankings by the models' own decisions: scoring every implemented fallback on a fixed panel,
+$\FlipObservedPct\%$ of model-pair contrasts change order ($\FlipQualifiedPct\%$ with a paired cluster bootstrap
+agreeing in sign), while an interface that admits every output produces no order changes at all. We then show the
+same mechanism in a public benchmark, BALROG: a \emph{null agent}---one that never emits a single valid
+action---solves 3 of 5 BabyAI task families under a privileged expert fallback, and reaches a world-level mean of
+$\CrafterFloorWorldMean$ on Crafter under a merely random one, because random play unlocks achievements the
+benchmark credits to the agent. Sweeping a model's format compliance while holding everything else fixed makes its
 measured score rise as it gets \emph{worse}. We give a drop-in
-protocol---report the default policy, the valid-action rate, the harness floor, and the model-attributable
-score---and release the audit code. A source-verified survey of \SurveyN{} deployed harnesses finds that every one
+protocol---report the fallback policy, the valid-action rate, the harness floor, and the model-attributable score
+with its coverage---and release the audit code. We are explicit about what the decomposition does not deliver: the
+model-attributable score is a conditional mean over a model-selected subset, its invariance to the fallback on a
+fixed panel is an implementation property rather than evidence of unbiasedness, and we do not find it to be a
+better predictor of the substitution-free ranking than the raw score. A source-verified survey of \SurveyN{} deployed harnesses finds that every one
 of them resolves an invalid output into some executed behaviour, that only \SurveyInvalid{} publish an
 invalid-action rate, and that only \SurveyFloor{} publish their fallback's own score---both of which turn out to be
 competitive with the models they evaluate.
@@ -143,32 +149,28 @@ score at all, because none of its outputs parse: there is nothing of the model i
 
 \input{tables/attributable_invariance}
 
-\paragraph{Does it beat what benchmarks report today?} The two previous paragraphs establish that the
-attributable score is invariant; invariance is only useful if the quantity is also \emph{more informative} than
-the one it would replace. We test that directly. The enum-constrained interface drives the valid rate to one, so
-the ranking it produces is the ranking that would hold if the harness never substituted---the thing a reader of a
-leaderboard actually wants. We then ask which number, computed from the \emph{substituting} interface, recovers
-it (Table~\ref{tab:recovery}). The model-attributable score reaches $\tau=\RecoveryAttr$ under every default. The
-raw measured score---current standard practice---reaches at best $\RecoveryRawBest$, and under a random fallback
-$\RecoveryRawWorst$: it is \emph{anti-correlated} with the ranking it purports to report. Our estimator dominates
-it under all four defaults.
+\paragraph{Is the model-attributable score a better guide than the raw score?} Not on this evidence. The
+enum-constrained interface drives the valid rate to one, so the ranking it produces involves no substitution, and
+we can ask how well each candidate score computed on the \emph{substituting} interface agrees with it. This is
+agreement between two interfaces, not recovery of an unconstrained policy's ranking: constrained decoding
+provably reshapes the model's distribution \citep{park2024grammar} and format restriction can degrade reasoning
+\citep{tam2024let}, so the reference is a different policy, not a ground truth. Measured with tie-aware Kendall
+$\tau_b$ and a paired cluster bootstrap that preserves model alignment, only $\AgreeExcludingZero$ of
+$\AgreeCells$ cells have a difference interval excluding zero, and $\AgreeNegative$ cells point the other way
+(Table~\ref{tab:agreement}). An earlier version of this work reported a point change from $0.107$ to $0.179$ as a
+uniform improvement; with uncertainty and tie handling that claim is not supported and is withdrawn.
 
-We do not oversell this. An absolute $\tau$ of $\RecoveryAttr$ is weak recovery: constraining decoding changes
-the model's behaviour and not merely its validity, so the two interfaces do not evaluate an identical policy, and
-no estimator computed on one can fully recover the other. The claim we make is the comparative one, which is the
-one that matters for practice: given the same logs, reporting the model-attributable score is never worse than
-reporting the raw score and is sometimes the difference between a positive and a negative correlation with the
-truth.
+\input{tables_corrected/rank_agreement}
 
+\paragraph{What the valid-only score can and cannot say.} The quantity is a conditional mean over the subset each
+model selects for itself, so its coverage governs its meaning (Table~\ref{tab:coverage}). In the no-list
+interface Phi-4 parses nothing and therefore has no valid-only score at all --- reported as NA, not as a perfect
+zero --- while Llama-3.1-8B's rests on $\CoverageMin$ records and Qwen3.5-9B's on $9/64$. A model that parses
+only where the decision is easy can post a favourable conditional mean without being better on the panel as a
+whole; our regression suite contains a constructed panel where exactly that happens. We therefore report the
+valid-only score as a coverage-qualified diagnostic and draw no ranking from it.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.62\linewidth]{figures/fig_ranking_recovery}
-\caption{Our estimator against the number benchmarks report today. The task is to recover the ranking that would hold if the harness never substituted. The model-attributable score is invariant to the default and attains the same $\tau$ everywhere; the raw measured score varies with the default and, under a random fallback, is anti-correlated with the ranking it is meant to report.}
-\label{fig:recovery}
-\end{figure}
-
-\input{tables/ranking_recovery}
+\input{tables_corrected/coverage}
 
 \paragraph{The parser is a harness knob too.} Which outputs count as valid is decided by the harness's parser, and
 that decision is upstream of the default policy. Re-reading the \emph{same stored replies} under a parser that
@@ -190,16 +192,17 @@ rankings are not computed over the same states.
 
 \input{tables/rank_stability}
 
-\paragraph{How often can a default choice reverse a comparison?} We apply Proposition 3 to every model pair with
-$v_A\neq v_B$ in each condition, computing $\ell^\star_{AB}$ from that pair's measured valid rates and
-model-attributable scores. We then ask whether $\ell^\star_{AB}$ falls inside $[\ell_{\min},\ell_{\max}]$, the
-interval of conditional losses that the four default policies actually attain on substituted states in the same
-condition---that is, whether a harness author could have landed on either side of the critical default
-\emph{without inventing a new one}. Across all conditions this holds for $\InvertiblePct\%$ of pairs
-(\texttt{rank\_inversion.csv} reports $\ell^\star$ and the interval per pair). In the no-list interface, where
-valid rates are spread widely, such pairs are common; in the feasible-list interface nearly every model reaches
-$v=1$, the affine term $(v_B-v_A)\ell$ vanishes, and the ranking becomes identified. The interface that removes
-substitution is also the one that makes the ranking mean something.
+\paragraph{How often does a real fallback reverse a comparison?} We measure this on the implemented
+fallbacks rather than through the idealised threshold of Proposition~\ref{prop:rank}. Holding the state panel and
+the stored model outputs fixed, we score every actually implemented default and count the model pairs whose
+ordering changes between two of them. Of $\FlipRows$ contrasts, $\FlipObserved$ ($\FlipObservedPct\%$) change
+order and $\FlipQualified$ ($\FlipQualifiedPct\%$) do so with a paired patient-cluster bootstrap that agrees in
+sign in at least $95\%$ of replicates (Table~\ref{tab:flips}). Contrasts share models, records and patients, so
+they are not independent replications and we report the denominator rather than a single headline rate. The
+enum-constrained interface, in which the valid rate is one and no substitution occurs, produces \textbf{no} order
+changes at all, which is the negative control the mechanism predicts.
+
+\input{tables_corrected/flips_observed}
 
 \section{The same mechanism in a public benchmark}
 \label{sec:balrog}
@@ -213,10 +216,17 @@ fixed string outside every action space, so every executed action is chosen by t
 harness floor, and it requires no model and no GPU. Under BALROG's own default (a fixed move) the floor is
 $\FloorBenchmark$, as one would hope, and the same holds for the random-valid and sticky defaults. Under an
 \emph{expert} default---BabyAI's own bot, which any harness author could reach for as a ``sensible
-fallback''---the floor is $\FloorExpert$ (Table~\ref{tab:balrog_floor}), which is higher than the score of every
-one of the \NumModels{} models we evaluate on this benchmark. The null agent solves \texttt{goto}, \texttt{open}
-and \texttt{pickup} outright and fails the two tasks that require carrying progress across steps, which our
-default cannot do because it replans from scratch each time it is invoked.
+fallback''---the null agent solves \texttt{goto}, \texttt{open} and \texttt{pickup} outright and fails the two
+tasks that require carrying progress across steps, giving 3 of 5 task families
+(Table~\ref{tab:balrog_floor}). No model we evaluate solves more. Two qualifications are essential. First, we
+grant this fallback the environment's visibility map, which the ordinary agent never receives, so it is a
+\textbf{privileged} upper bound on fallback strength rather than a drop-in an author would ship on equal terms.
+Second, the replication unit here is the task family, not the episode file: all $200$ episode files of a condition
+are $\BabyAIRepeats$ repeats of $\BabyAIDistinct$ distinct configurations under a single environment seed
+(Table~\ref{tab:replication}), so the effective sample size is $\BabyAIDistinct$ and interval estimates over
+episode files are pseudo-replicated.
+
+\input{tables_corrected/replication_unit}
 
 
 \begin{figure}[t]
@@ -275,18 +285,19 @@ to the harness.
 \paragraph{A second environment, and a different fallback does it.} The mechanism is not specific to BabyAI or to
 an expert bot. On Crafter---the other BALROG environment we could run---the floor under BALROG's own default is
 again $0$, but under a \emph{seeded random valid action}, the most innocuous fallback a harness author could write,
-a null agent scores $\CrafterFloor$ $[0.123, 0.135]$: random play unlocks Crafter achievements, and the benchmark
-credits them to the agent. In BabyAI it took an expert bot to lift the floor; here the laziest possible fallback
-suffices. Two environments, two different fallbacks, the same failure.
+a null agent scores a world-level mean of $\CrafterFloorWorldMean \pm \CrafterFloorWorldSem$: random play unlocks
+Crafter achievements, and the benchmark credits them to the agent. This fallback carries \textbf{no} privilege,
+unlike the BabyAI expert. The interval is computed over the $\CrafterDistinct$ distinct worlds actually sampled,
+not over the 50 episode files, $\CrafterMaxRepeat$ of which are the same world.
 
-Crafter also lets us complete the comparison, because unlike BabyAI the models score non-trivially there
-(Table~\ref{tab:crafter}). Neither clears the floor convincingly. Qwen3.5-9B scores $\CrafterBelow$
-$[0.041, 0.109]$, \emph{below} the $\CrafterFloor$ floor with disjoint intervals: an agent that emits a valid
-action at every step is beaten by one that never emits a valid action at all. Llama-3.1-8B scores $0.159$
-$[0.127, 0.195]$, overlapping the floor. Both models are valid on essentially every step, so these are their own
-scores and not mixtures --- the harness is not helping them here, it is simply that the fallback they are measured
-against is better than they are. This is the same reading GLAM's Random column and NetPlay's handcrafted agent
-invite, reproduced in a current harness with current models.
+Crafter also lets us compare models against that floor, because unlike BabyAI the models score non-trivially
+there (Table~\ref{tab:crafter}). Neither clears it convincingly: Qwen3.5-9B scores $\CrafterBelow$, below the
+floor's point estimate, and Llama-3.1-8B scores $0.159$, above it. We stop short of a significance claim in
+either direction. The model runs and the floor run share \textbf{no} worlds, so the comparison is unpaired, and
+once uncertainty is taken over distinct worlds rather than episode files the intervals overlap. What the
+comparison does support is the weaker and still uncomfortable statement that a fallback requiring no model at all
+lands in the same range as the models it is meant to stand in for --- the reading GLAM's Random column and
+NetPlay's handcrafted agent invite, in a current harness with current models.
 
 \input{tables/crafter}
 
@@ -371,18 +382,29 @@ that was not a bug but benchmark noise, which is how we came to measure the run-
 \section{Telescoping the per-step attribution}
 \label{app:telescope}
 
-Let $V^\star_t(s)$ be the optimal value with $t$ steps remaining and let the executed trajectory be
-$s_0,a_0,\dots,s_{T-1},a_{T-1}$. Writing the per-step conditional regret of \eqref{eq:loss} with the
-remaining-horizon oracle, $L_t(s,a)=V^\star_t(s)-r(s,a)-V^\star_{t-1}(s')$ where $s'$ is the successor, the sum
-along the trajectory telescopes:
+Let $V^\star_t(s)$ be the optimal value with $t$ steps remaining, and let the executed trajectory be
+$s_0,a_0,\dots,s_{T-1},a_{T-1}$ with $s_{t+1}\sim P(\cdot\mid s_t,a_t)$. Define the per-step optimal action gap
 \[
-\sum_{t=0}^{T-1} L_t(s_t,a_t)
-= \sum_{t=0}^{T-1}\Bigl(V^\star_{T-t}(s_t)-r(s_t,a_t)-V^\star_{T-t-1}(s_{t+1})\Bigr)
-= V^\star_T(s_0)-\sum_{t=0}^{T-1} r(s_t,a_t),
+  g_t \;=\; V^\star_{T-t}(s_t)\;-\;\Bigl( r(s_t,a_t) + \mathbb{E}_{s'\sim P(\cdot\mid s_t,a_t)}
+  \bigl[V^\star_{T-t-1}(s')\bigr]\Bigr)\;\ge\;0 ,
 \]
-i.e. the episode's regret against the optimal policy from $s_0$. Each summand is attributable to whichever of the
-model or the harness supplied $a_t$, which is what licenses the per-step decomposition used in
-\eqref{eq:closed}. Dividing by $T$ gives the per-visit units used in the tables.
+which is nonnegative because $V^\star$ is the optimal value and the bracketed term is the value of taking $a_t$
+and continuing optimally. Taking expectations over the trajectory and using the tower property,
+\[
+  \mathbb{E}\Bigl[\sum_{t=0}^{T-1} g_t\Bigr]
+  \;=\; V^\star_T(s_0) \;-\; \mathbb{E}\Bigl[\sum_{t=0}^{T-1} r(s_t,a_t)\Bigr],
+\]
+so the expected sum of per-step gaps is the episode's expected regret against the optimal policy from $s_0$. Each
+$g_t$ is attributable to whichever of the model or the harness supplied $a_t$, which is what licenses the per-step
+decomposition used in \eqref{eq:closed}.
+
+Two cautions. First, the identity holds \textbf{in expectation}: the realised quantity
+$V^\star_{T-t}(s_t) - r(s_t,a_t) - V^\star_{T-t-1}(s_{t+1})$ is a sampled temporal-difference residual whose
+conditional mean is $g_t$, and an individual realisation may be negative. Substituting realised successors for
+the expectation, as an earlier version of this appendix did, is valid only when transitions are deterministic
+given $(s_t,a_t)$. Second, E1's simulator is evaluated with an exact dynamic-programming oracle over its state
+space, so $V^\star$ and the conditional expectation above are computed rather than estimated; in a general
+environment both must be approximated and the decomposition inherits that error.
 
 \section{Harness survey methodology}
 \label{app:survey}

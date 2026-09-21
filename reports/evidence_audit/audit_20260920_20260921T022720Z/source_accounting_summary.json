@@ -1,0 +1,9 @@
+{
+ "cells": 1296,
+ "independent_vs_production_cells_compared": 1296,
+ "independent_vs_production_measured_max_abs_diff": 0.0,
+ "note": "Recomputed from raw per-record components without calling harness_attr.score. The two-source identity is only asserted for the no-repair protocol; repair cells are checked against the three-source decomposition.",
+ "source_label_agreement_min": 1.0,
+ "three_source_max_abs_error_all_protocols": 8.673617379884035e-19,
+ "two_source_max_abs_error_no_repair": 8.673617379884035e-19
+}

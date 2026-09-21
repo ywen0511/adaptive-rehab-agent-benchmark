@@ -1,0 +1,24 @@
+{
+  "run_id": "audit_20260920_20260921T022720Z",
+  "plan": "completion_v2_20260920",
+  "baseline_commit": "936e627225a040ea99b5d1d655642d848149a535",
+  "branch_point": "bfb3b3b992c24883616ac24438a965d34b500a23",
+  "seeds": {"bootstrap": 20260920},
+  "bootstrap": {"replicates_primary": 2000, "unit": "patient_cluster", "paired": true},
+  "rank_statistic": "kendall_tau_b",
+  "tie_tolerance": {"primary": 1e-10, "sensitivity": [1e-8, 1e-6]},
+  "limits": {
+    "job_seconds": 1200,
+    "job_memory_gib_default": 2.0,
+    "job_memory_gib_max": 8.0,
+    "concurrency": 1,
+    "numeric_threads": 1,
+    "new_disk_gib": 2.0,
+    "gpu_hours_total": 0.0,
+    "live_model_calls": 0,
+    "monetary_cost_usd": 0.0
+  },
+  "gpu_diagnostic_c3": {"status": "not_started", "authorized_conditionally": true,
+                        "global_policy_lock": "closed"},
+  "undefined_conditional_means": "NA_with_counts"
+}

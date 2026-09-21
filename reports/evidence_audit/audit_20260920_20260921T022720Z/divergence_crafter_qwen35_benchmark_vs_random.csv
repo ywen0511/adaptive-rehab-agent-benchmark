@@ -1,0 +1,11 @@
+task,run,seed_a,seed_b,substitutions_a,substitutions_b,steps_a,steps_b,progression_a,progression_b,identical_outcome,first_divergence_step,cause,detail
+default,0,7,7,0,0,242,177,0.045454545454545456,0.0,0,0,environment,"identical action, different observation at the same index"
+default,1,7,7,0,0,298,226,0.0,0.0,0,0,environment,"identical action, different observation at the same index"
+default,2,7,7,0,0,224,154,0.045454545454545456,0.0,0,0,environment,"identical action, different observation at the same index"
+default,3,7,7,0,0,211,184,0.18181818181818182,0.0,0,0,environment,"identical action, different observation at the same index"
+default,4,7,7,0,0,234,7,0.13636363636363635,0.045454545454545456,0,0,observation_and_action,both differ at the first divergent step
+default,5,7,7,0,0,146,161,0.045454545454545456,0.0,0,0,environment,"identical action, different observation at the same index"
+default,6,7,7,0,0,202,225,0.09090909090909091,0.09090909090909091,0,0,environment,"identical action, different observation at the same index"
+default,7,7,7,0,0,188,33,0.0,0.045454545454545456,0,0,environment,"identical action, different observation at the same index"
+default,8,7,7,0,0,37,176,0.045454545454545456,0.09090909090909091,0,9,environment,"identical action, different observation at the same index"
+default,9,7,7,0,0,189,35,0.13636363636363635,0.045454545454545456,0,9,environment,"identical action, different observation at the same index"

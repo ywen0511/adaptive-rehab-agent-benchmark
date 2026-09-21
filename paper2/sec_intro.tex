@@ -19,14 +19,17 @@ pair, not of the model.
 Our contention is that this is not a small correction. We measure it three ways, and in each the harness turns out
 to be capable of dominating the score.
 
-\paragraph{A benchmark can award a perfect-looking score for nothing.} We run a \emph{null agent} --- a client that
+\paragraph{A benchmark can award a substantial score for nothing.} We run a \emph{null agent} --- a client that
 returns a fixed unparseable string, so that every executed action is the harness's --- against unmodified BALROG.
-Under BALROG's own defaults it scores $0$, as it should. Under an \emph{expert} default, BabyAI's own bot, which
-any harness author could reach for as a sensible fallback, it scores $\FloorExpert$ on $200$ episodes, above every
-one of the nine open-weight backbones we evaluate. On Crafter the effect needs nothing so elaborate: under a
-\emph{seeded random valid action}, the laziest fallback anyone might write, the null agent scores $\CrafterFloor$,
-because random play unlocks Crafter achievements and the benchmark credits them to the agent. A real model,
-Qwen3.5-9B, scores $\CrafterBelow$ there --- \emph{below} the no-model floor, with disjoint confidence intervals.
+Under BALROG's own defaults it scores $0$, as it should. Under a \emph{privileged expert} default built from
+BabyAI's own bot it solves $3$ of the $5$ BabyAI task families, more than any of the nine backbones we evaluate
+manages. We label that fallback privileged because we grant it full map knowledge the ordinary agent never
+receives (\S\ref{sec:limitations}); it is an upper bound on fallback strength, not a drop-in a harness author
+would ship on equal terms. On Crafter no privilege is needed: under a \emph{seeded random valid action}, the
+laziest fallback anyone might write, the null agent reaches a world-level mean of
+$\CrafterFloorWorldMean \pm \CrafterFloorWorldSem$, because random play unlocks achievements and the benchmark
+credits them to the agent. Qwen3.5-9B scores $\CrafterBelow$ there, below that point estimate, though on a
+disjoint set of worlds and with overlapping intervals once the correct unit of replication is used.
 
 \paragraph{Improving a model can lower its score, and we can do it on demand.} Proposition~\ref{prop:nonmono}
 predicts that when the default is good, making a model better at emitting executable actions makes its measured
@@ -36,19 +39,24 @@ $\InterfaceWorstFactor\times$ worse; and deliberately discarding a fraction of a
 model, prompts, tasks and seeds fixed, monotonically \emph{improves} its BALROG score under a competent default
 while doing nothing at all under BALROG's own.
 
-\paragraph{The ranking is not determined by the models.} Because the measured gap between two models is affine in
-the default's regret (\S\ref{sec:unident}), there is a computable critical default at which any pair swaps places.
-Across all $\binom{9}{2}$ pairs, $\InvertiblePct\%$ have that critical point inside the range spanned by four
-ordinary default policies: those comparisons are settled by the harness author, not by the models.
+\paragraph{Some rankings are settled by the fallback, not the models.} Holding the state panel and the stored
+model outputs fixed and scoring each \emph{actually implemented} default, $\FlipObserved$ of $\FlipRows$
+contrasts ($\FlipObservedPct\%$) change the order of a model pair, and $\FlipQualified$ ($\FlipQualifiedPct\%$)
+do so with a paired patient-cluster bootstrap that agrees in sign in at least $95\%$ of replicates
+(Table~\ref{tab:flips}). Contrasts overlap in models, records and patients and are not independent
+replications. Under the enum-constrained interface, where the valid rate is one and no substitution occurs,
+\textbf{no} contrast changes order --- an internal negative control.
 
-Against this we give a positive result. The model-attributable score --- the benchmark's own loss restricted to
-the decisions the model actually made --- is identified from per-step logs plus an executable default
-(Proposition~\ref{prop:identify}), and in the fixed-history setting it is invariant to the default \emph{exactly}:
-across nine backbones it moves by $\AttrSpread$ while the measured score moves by a factor of $\MeasRatioFixed$.
-It is also more informative than the number benchmarks report today: asked to recover the ranking that would hold
-if the harness never substituted, it attains Kendall $\tau=\RecoveryAttr$ under every default, whereas the raw
-measured score attains at best $\RecoveryRawBest$ and, under a random fallback, $\RecoveryRawWorst$ --- it is
-anti-correlated with the ranking it purports to report.
+Against this we offer a decomposition rather than a better score. The part of the measurement attributable to the
+model --- the benchmark's own loss restricted to the decisions the model actually made --- is identified from
+per-step logs plus an executable default (Proposition~\ref{prop:identify}). We are deliberate about what this
+quantity is not. It is a conditional mean over a subset each model selects for itself, so it is reported only with
+coverage (Table~\ref{tab:coverage}): in the no-list interface Phi-4 parses nothing at all and has no such score,
+while Llama-3.1-8B's rests on $\CoverageMin$ records. Its invariance to the fallback on a fixed panel is an
+implementation property of rescoring stored outputs, not evidence of unbiasedness. And it is \emph{not}
+established as a better predictor of the substitution-free ranking than the raw measured score: across
+$\AgreeCells$ cells only $\AgreeExcludingZero$ have a difference interval excluding zero, and $\AgreeNegative$
+point in the opposite direction (Table~\ref{tab:agreement}).
 
 \paragraph{Contributions.}
 \begin{enumerate}\itemsep2pt
@@ -58,10 +66,12 @@ in model quality (Proposition~\ref{prop:nonmono}); and the induced ranking is un
 inversion point \eqref{eq:critical}.
 \item \textbf{An audit instrument.} The null-agent floor (Definition~\ref{def:null}) measures what a benchmark
 awards for nothing, using the benchmark's own code, one CPU run, and no model.
-\item \textbf{Measurement at scale.} Nine open-weight backbones across five families on an oracle-exact
-controlled environment ($82{,}944$ scored decisions), with four default policies, three interfaces, two
-observation views, two agent types and two parsers; plus two public BALROG environments with floors, models, a
-compliance sweep and a thinking-mode arm.
+\item \textbf{Measurement.} Nine open-weight backbones across five families on an oracle-exact controlled
+environment, with four default policies, three interfaces, two observation views, two agent types and two
+parsers. The panel is $\FlipPanelRecords$ decision records from $\FlipPanelPatients$ patients and
+$20{,}736$ distinct model calls; the default and protocol axes are counterfactual rescoring of those same stored
+outputs, not additional measurements. Plus two public BALROG environments with floors, models and a compliance
+sweep, reported at their true unit of replication (Table~\ref{tab:replication}).
 \item \textbf{A source-verified survey} of the invalid-action path of \SurveyN{} deployed harnesses, read at
 pinned commits, showing that all of them resolve invalid output into executed behaviour, only \SurveyInvalid{}
 report an invalid-action rate, and only \SurveyFloor{} report a no-model floor.

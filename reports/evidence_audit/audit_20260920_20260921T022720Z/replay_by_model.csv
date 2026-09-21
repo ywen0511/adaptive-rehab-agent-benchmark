@@ -1,0 +1,10 @@
+model_id,journal,compared,validity_agreement,taxonomy_agreement,journal_rows_without_stored_record
+HuggingFaceTB/SmolLM3-3B,present,768,1.0,1.0,0
+Qwen/Qwen3-1.7B,present,768,1.0,1.0,0
+Qwen/Qwen3-14B,present,768,1.0,1.0,0
+Qwen/Qwen3-4B,present,768,1.0,1.0,0
+Qwen/Qwen3-8B,present,768,1.0,1.0,0
+Qwen/Qwen3.5-9B,present,768,1.0,1.0,0
+google/gemma-3-12b-it,present,768,1.0,1.0,0
+meta-llama/Llama-3.1-8B-Instruct,present,768,1.0,1.0,0
+microsoft/phi-4,present,768,1.0,1.0,0
