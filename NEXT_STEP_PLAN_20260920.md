@@ -1,5 +1,10 @@
 # Execute now: zero-cost evidence audit and scientific correction
 
+> Superseded for the owner's new completion task by
+> [PROMPT_RESEARCH_COMPLETION.md](PROMPT_RESEARCH_COMPLETION.md).
+> Preserve this plan as history. Its numerical budgets and narrower GPU scope
+> are not the current task's limits; read the new prompt's zero-cost safeguards.
+
 Version: `completion_v2_20260920` (supersedes `audit24_v1_20260920`).
 Repository: https://github.com/ywen0511/adaptive-rehab-agent-benchmark
 Delivery branch: `zt_0917`.

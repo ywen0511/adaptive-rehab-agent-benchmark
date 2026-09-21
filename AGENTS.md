@@ -2,6 +2,16 @@
 
 These instructions apply to the entire repository.
 
+CURRENT OWNER TASK — RESEARCH COMPLETION (supersedes the routing below): read and
+execute `PROMPT_RESEARCH_COMPLETION.md` when assigned this task. No artificial
+deadline or cumulative CPU/GPU/call/token/episode ceiling applies to that phase.
+It explicitly includes statistics, seed/pairing/logging fixes, actual replay,
+necessary fresh evaluations on verified zero-charge resources, and full manuscript
+revision. Older fixed budgets and receiving-only instructions are historical, not
+stop conditions for this task. Privacy, frozen evidence, zero additional monetary
+cost and tested phase-specific execution guards remain mandatory. Do not globally
+unlock live routes, infer result-upload authority or resurrect old study queues.
+
 CURRENT TASK ROUTING (2026-09-20): when the owner sends the new audit task, read
 `NEXT_STEP_PLAN_20260920.md` (completion_v2) and execute its completion-driven,
 CPU-first evidence correction without another ordinary confirmation. There is no

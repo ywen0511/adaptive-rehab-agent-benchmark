@@ -1,5 +1,8 @@
 # Next-step execution plan: a 24-hour, zero-additional-cost follow-up
 
+> Latest task: [PROMPT_RESEARCH_COMPLETION.md](PROMPT_RESEARCH_COMPLETION.md).
+> Both this plan and the intermediate 20260920 plan below are historical.
+
 > Historical plan for the earlier follow-up. The current owner-directed task is
 > [NEXT_STEP_PLAN_20260920.md](NEXT_STEP_PLAN_20260920.md): completion-driven,
 > CPU-first correction with a narrowly gated zero-charge GPU diagnostic. It has
