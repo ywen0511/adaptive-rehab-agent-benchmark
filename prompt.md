@@ -1,7 +1,7 @@
 # Receiving-environment verification prompt
 
 > **Current task:** read and execute
-> [PROMPT_RESEARCH_COMPLETION.md](PROMPT_RESEARCH_COMPLETION.md) on branch `zt_0920`.
+> [PROMPT_FINAL_VALIDATION_20260921.md](PROMPT_FINAL_VALIDATION_20260921.md) on branch `zt_0921`.
 > It replaces the receiving-only task below when the owner assigns research
 > completion. The following instructions are preserved as historical onboarding,
 > not a requirement to stop after verification or ask again before authorized work.

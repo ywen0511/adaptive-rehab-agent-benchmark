@@ -2,6 +2,16 @@
 
 These instructions apply to the entire repository.
 
+LATEST OWNER TASK (validation_completion_v1): execute
+`PROMPT_FINAL_VALIDATION_20260921.md` first and carry forward every unfinished
+requirement of `PROMPT_RESEARCH_COMPLETION.md`. No arbitrary time/compute ceilings
+are restored. Actual zero incremental cost must be established before GPU work;
+absence of a scheduler chargeback field is not sufficient. Complete wrapper RNG
+binding, divergence diagnosis, both environments' replay, repair/closed-loop
+validation, and whole-paper evidence reconciliation. Earlier "complete" statuses
+are not acceptance evidence. Preserve privacy, frozen history and fail-closed
+release gates. Result publication still requires applicable separate authority.
+
 CURRENT OWNER TASK — RESEARCH COMPLETION (supersedes the routing below): read and
 execute `PROMPT_RESEARCH_COMPLETION.md` when assigned this task. No artificial
 deadline or cumulative CPU/GPU/call/token/episode ceiling applies to that phase.

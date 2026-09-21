@@ -1,5 +1,10 @@
 # Execute to completion: repair, validate, rerun where necessary, and revise the paper
 
+> Latest continuation: read
+> [PROMPT_FINAL_VALIDATION_20260921.md](PROMPT_FINAL_VALIDATION_20260921.md) first.
+> It addresses the `zt_0921` review and governs conflicting instructions. All
+> unfinished acceptance requirements here remain part of the new task.
+
 Version: `research_completion_v1`.
 Repository: https://github.com/ywen0511/adaptive-rehab-agent-benchmark
 Delivery branch: `zt_0920`.
