@@ -2,17 +2,16 @@
 
 Run `completion_20260921T035501Z`. Open items only; everything else in the prompt was executed.
 
-## 1. Publication of results is not authorized (BLOCKING — needs the owner)
+## 1. Publication of results — RESOLVED 2026-09-21
 
-`PROMPT_RESEARCH_COMPLETION.md` authorizes publishing *the prompt itself*. It explicitly does not
-authorize pushing results: "result pushes need separately applicable authorization."
+`PROMPT_RESEARCH_COMPLETION.md` authorizes publishing *the prompt itself* and explicitly does not
+authorize pushing results: "result pushes need separately applicable authorization." That
+authorization was given separately by the owner, naming the branch and account.
 
-**Nothing has been committed or pushed.** All outputs are on the cluster under
-`reports/research_completion/completion_20260921T035501Z/` and `paper2/`. A previous phase was
-pushed to branch `zt_0920` on the owner's instruction; no equivalent instruction covers this phase.
-
-*To unblock:* the owner says where this should go (branch name, account). The work is complete and
-ready.
+**Pushed** to `zt_0921` on `github.com:ywen0511/adaptive-rehab-agent-benchmark` as
+`zhengtaoyao <chhwss698@gmail.com>`, commit `f11f7d2`. The branch carries the code, the reports in
+this directory, the revised manuscript sources and the compiled `paper2/main.pdf`. Bulk episode
+records under `outputs/` remain gitignored and stay on the cluster.
 
 ## 2. The manuscript retracts three claims (NOT blocking, but needs a human decision)
 

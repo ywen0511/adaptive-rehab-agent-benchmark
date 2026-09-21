@@ -109,4 +109,6 @@ states plainly what internal inspection cannot establish.
   rather than smoothed over.
 - `ENV_REPLAY.md` check C passes but its negative control does not fire, so it establishes "no
   leakage was observed", not "leakage would have been caught". This is stated in the report.
-- Nothing has been pushed. Publication of results requires separate authorization; see `BLOCKERS.md`.
+- Published to branch `zt_0921` (commit `f11f7d2`) under separate owner authorization, after the
+  work was complete. The retractions and the corrected description of the expert fallback are in
+  the pushed manuscript and should be read by an author before submission (`BLOCKERS.md` #2).
