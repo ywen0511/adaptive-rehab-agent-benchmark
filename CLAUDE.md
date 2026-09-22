@@ -1,5 +1,15 @@
 # Instructions for Claude Code
 
+**Current assigned task (2026-09-22):** follow `AGENTS.md` and execute
+`PROMPT_EVIDENCE_CLOSURE_20260922.md` on `zt_0922`. It supersedes the historical
+receiving/offline-only routing below for this continuation and includes all
+unfinished earlier research/validation requirements. Complete implementation,
+necessary verified-free experiments, full manuscript revision and handoff without
+repeated ordinary confirmation or arbitrary time caps. Zero additional monetary
+cost, privacy, immutable evidence and scoped execution gates remain mandatory.
+Result publication requires independently applicable authority; no paid route,
+public release or credential disclosure is authorized.
+
 The owner also authorized the private HF organization copy and corresponding GitHub
 handoff update. Read `docs/ORGANIZATION_ACCESS.md`; use the verified current registry,
 not personal-source IDs inside historical snapshots. This grants no model/GPU execution,

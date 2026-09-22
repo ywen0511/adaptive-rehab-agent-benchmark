@@ -2,6 +2,16 @@
 
 These instructions apply to the entire repository.
 
+LATEST OWNER TASK (`evidence_closure_v1`, 2026-09-22): read and execute
+`PROMPT_EVIDENCE_CLOSURE_20260922.md` first on `zt_0922`. It supersedes older
+task routing and carries forward all unfinished predecessor requirements.
+Complete real closed-loop input recovery and strict replay, public-panel identity
+and uncertainty validation, necessary verified-free follow-ups, whole-paper
+revision, and reproducible delivery. No arbitrary time/compute ceiling or repeated
+ordinary confirmation applies. Reuse applicable recorded no-charge authority;
+never bypass cost/privacy/release gates. Unavailable evidence remains explicit,
+not a pass. Result publication still needs independently applicable authority.
+
 LATEST OWNER TASK (validation_completion_v1): execute
 `PROMPT_FINAL_VALIDATION_20260921.md` first and carry forward every unfinished
 requirement of `PROMPT_RESEARCH_COMPLETION.md`. No arbitrary time/compute ceilings

@@ -1,5 +1,18 @@
 # Adaptive Rehab Agent Benchmark
 
+> **Current execution task (2026-09-22, branch `zt_0922`):** read and execute
+> [PROMPT_EVIDENCE_CLOSURE_20260922.md](PROMPT_EVIDENCE_CLOSURE_20260922.md).
+> It carries forward all unfinished prior tasks: real closed-loop validation,
+> statistical/identity checks, necessary verified-free experiments, full manuscript
+> revision, and reproducible delivery. There is no arbitrary deadline or compute
+> cap; zero additional monetary cost and privacy remain mandatory. Latest reviewed
+> evidence: [validation report](reports/research_validation/validation_20260921T232827Z/FINAL_REPORT.md)
+> and [current status](reports/research_validation/validation_20260921T232827Z/STATUS_CURRENT.md).
+> That phase remains `partial_with_blockers`, not submission-ready. Historical
+> receiving-only/CPU-only and no-live-run descriptions below describe earlier
+> phases; the current prompt governs this assigned continuation, not public release
+> or blanket future result-publication authority.
+
 **START HERE — private publication and receiving instructions:** [Private release](docs/PRIVATE_RELEASE.md).
 The owner authorized initial private upload, official authentication, and later private
 HF organization copies with the corresponding GitHub handoff update. Consult
