@@ -1,0 +1,241 @@
+{
+ "environment": "crafter",
+ "seeds": [
+  424242,
+  11,
+  12345,
+  777,
+  20260921,
+  314159
+ ],
+ "steps": 40,
+ "cases": [
+  {
+   "seed": 424242,
+   "checks": {
+    "A_unused_fallback_invariance": {
+     "pass": false,
+     "substitutions_triggered": 0,
+     "steps": 40
+    },
+    "B_divergence_timing": {
+     "pass": true,
+     "substituted_step": 3,
+     "substituted_actions": {
+      "benchmark": "Noop",
+      "random_valid": "Make Wood Sword",
+      "sticky": "Noop"
+     },
+     "policies_chose_differently": true
+    },
+    "C_reset_determinism": {
+     "pass": true,
+     "fingerprint": "6ad4acd623dfc6e0"
+    },
+    "D_fallback_replay_is_deterministic": {
+     "pass": false,
+     "substituted_action": "Make Wood Sword"
+    },
+    "E_identity_bound": {
+     "pass": true,
+     "substituted_action": "Make Wood Sword",
+     "distinct_actions_across_seeds": 4,
+     "note": "with the unbound legacy stream every seed received the same action here"
+    }
+   }
+  },
+  {
+   "seed": 11,
+   "checks": {
+    "A_unused_fallback_invariance": {
+     "pass": false,
+     "substitutions_triggered": 0,
+     "steps": 40
+    },
+    "B_divergence_timing": {
+     "pass": true,
+     "substituted_step": 3,
+     "substituted_actions": {
+      "benchmark": "Noop",
+      "random_valid": "Make Stone Pickaxe",
+      "sticky": "Noop"
+     },
+     "policies_chose_differently": true
+    },
+    "C_reset_determinism": {
+     "pass": true,
+     "fingerprint": "cc1bc1d63477f3d0"
+    },
+    "D_fallback_replay_is_deterministic": {
+     "pass": false,
+     "substituted_action": "Make Stone Pickaxe"
+    },
+    "E_identity_bound": {
+     "pass": true,
+     "substituted_action": "Make Stone Pickaxe",
+     "distinct_actions_across_seeds": 4,
+     "note": "with the unbound legacy stream every seed received the same action here"
+    }
+   }
+  },
+  {
+   "seed": 12345,
+   "checks": {
+    "A_unused_fallback_invariance": {
+     "pass": false,
+     "substitutions_triggered": 0,
+     "steps": 40
+    },
+    "B_divergence_timing": {
+     "pass": true,
+     "substituted_step": 3,
+     "substituted_actions": {
+      "benchmark": "Noop",
+      "random_valid": "Place Table",
+      "sticky": "Noop"
+     },
+     "policies_chose_differently": true
+    },
+    "C_reset_determinism": {
+     "pass": true,
+     "fingerprint": "09f4b1e4b233eaa6"
+    },
+    "D_fallback_replay_is_deterministic": {
+     "pass": false,
+     "substituted_action": "Place Table"
+    },
+    "E_identity_bound": {
+     "pass": true,
+     "substituted_action": "Place Table",
+     "distinct_actions_across_seeds": 4,
+     "note": "with the unbound legacy stream every seed received the same action here"
+    }
+   }
+  },
+  {
+   "seed": 777,
+   "checks": {
+    "A_unused_fallback_invariance": {
+     "pass": false,
+     "substitutions_triggered": 0,
+     "steps": 40
+    },
+    "B_divergence_timing": {
+     "pass": true,
+     "substituted_step": 3,
+     "substituted_actions": {
+      "benchmark": "Noop",
+      "random_valid": "Sleep",
+      "sticky": "Noop"
+     },
+     "policies_chose_differently": true
+    },
+    "C_reset_determinism": {
+     "pass": true,
+     "fingerprint": "e084bc5cc0c0568e"
+    },
+    "D_fallback_replay_is_deterministic": {
+     "pass": false,
+     "substituted_action": "Sleep"
+    },
+    "E_identity_bound": {
+     "pass": true,
+     "substituted_action": "Sleep",
+     "distinct_actions_across_seeds": 4,
+     "note": "with the unbound legacy stream every seed received the same action here"
+    }
+   }
+  },
+  {
+   "seed": 20260921,
+   "checks": {
+    "A_unused_fallback_invariance": {
+     "pass": false,
+     "substitutions_triggered": 0,
+     "steps": 40
+    },
+    "B_divergence_timing": {
+     "pass": true,
+     "substituted_step": 3,
+     "substituted_actions": {
+      "benchmark": "Noop",
+      "random_valid": "Sleep",
+      "sticky": "Noop"
+     },
+     "policies_chose_differently": true
+    },
+    "C_reset_determinism": {
+     "pass": true,
+     "fingerprint": "24086cbb26e8ad23"
+    },
+    "D_fallback_replay_is_deterministic": {
+     "pass": false,
+     "substituted_action": "Sleep"
+    },
+    "E_identity_bound": {
+     "pass": true,
+     "substituted_action": "Sleep",
+     "distinct_actions_across_seeds": 4,
+     "note": "with the unbound legacy stream every seed received the same action here"
+    }
+   }
+  },
+  {
+   "seed": 314159,
+   "checks": {
+    "A_unused_fallback_invariance": {
+     "pass": false,
+     "substitutions_triggered": 0,
+     "steps": 40
+    },
+    "B_divergence_timing": {
+     "pass": true,
+     "substituted_step": 3,
+     "substituted_actions": {
+      "benchmark": "Noop",
+      "random_valid": "Place Table",
+      "sticky": "Noop"
+     },
+     "policies_chose_differently": true
+    },
+    "C_reset_determinism": {
+     "pass": true,
+     "fingerprint": "5d06073a6a50b150"
+    },
+    "D_fallback_replay_is_deterministic": {
+     "pass": false,
+     "substituted_action": "Place Table"
+    },
+    "E_identity_bound": {
+     "pass": true,
+     "substituted_action": "Place Table",
+     "distinct_actions_across_seeds": 4,
+     "note": "with the unbound legacy stream every seed received the same action here"
+    }
+   }
+  }
+ ],
+ "summary": {
+  "A_unused_fallback_invariance": {
+   "passed": 0,
+   "evaluated": 6
+  },
+  "B_divergence_timing": {
+   "passed": 6,
+   "evaluated": 6
+  },
+  "C_reset_determinism": {
+   "passed": 6,
+   "evaluated": 6
+  },
+  "D_fallback_replay_is_deterministic": {
+   "passed": 0,
+   "evaluated": 6
+  },
+  "E_identity_bound": {
+   "passed": 6,
+   "evaluated": 6
+  }
+ },
+ "all_pass": false
+}

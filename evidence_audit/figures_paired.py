@@ -21,6 +21,9 @@ FLOOR = "#B8452F"
 MODEL = "#2D6E8E"
 GREY = "#5A5A5A"
 SEEDBASE = "c20260921"
+FLOOR_TAG = "__ep32__seedc20260921r0__rngv2__cfix"          # BabyAI, 160 worlds
+CRAFT_TAG = "__ep128__seedc20260921r0__rngv2__cfix"         # Crafter, 128 worlds
+MODEL_TAG = "__ep32__seedc20260921r0__rngv2__cfix"   # corrected harness
 LABEL = {"Qwen-Qwen3.5-9B": "Qwen3.5-9B",
          "meta-llama-Llama-3.1-8B-Instruct": "Llama-3.1-8B"}
 
@@ -64,17 +67,20 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
 
-    panels = [("babyai", a.root, "expert", "BabyAI"),
-              ("crafter", a.root / "crafter", "random_valid", "Crafter")]
+    # Both panels again. The Crafter panel was removed while its conditions were unpaired; the
+    # seed is now delivered to the environment and both models were re-measured at the
+    # preregistered size, so a paired floor-versus-model chart is meaningful there.
+    panels = [("babyai", a.root, "expert", "BabyAI", FLOOR_TAG),
+              ("crafter", a.root / "crafter", "random_valid", "Crafter", CRAFT_TAG)]
     fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.2))
-    for ax, (env, base, default, envlabel) in zip(axes, panels):
-        floor_dir = base / f"results_null-agent__ep32__seed{SEEDBASE}r0_{default}"
+    for ax, (env, base, default, envlabel, tag) in zip(axes, panels):
+        floor_dir = base / f"results_null-agent{tag}_{default}"
         floor = load(floor_dir)
         fmu, flo, fhi = mean_ci(list(floor.values()))
 
         names, vals, los, his = [], [], [], []
         for model, label in LABEL.items():
-            d = base / f"results_{model}__ep32__seed{SEEDBASE}r0_benchmark"
+            d = base / f"results_{model}{tag}_{default}"
             if not d.exists():
                 continue
             m = load(d)
@@ -96,7 +102,7 @@ def main(argv=None):
                 color=FLOOR, fontsize=8, va="bottom", ha="right")
         style(ax)
         dname = {"expert": "expert", "random_valid": "random-valid"}[default]
-        ax.set_title("%s  (%d paired seeded worlds, %s default)" % (envlabel, len(floor), dname),
+        ax.set_title("%s  (%d paired worlds, %s default)" % (envlabel, len(floor), dname),
                      fontsize=9, color="#222222", loc="left", pad=8)
         ax.set_xlabel("mean progression", fontsize=8, color=GREY)
         ax.set_ylim(-0.8, len(vals) - 0.2)

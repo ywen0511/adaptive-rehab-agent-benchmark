@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import time as _time
 
 import numpy as np
 
@@ -75,12 +76,44 @@ _original = env_wrapper.EnvWrapper.check_action_validity
 _original_step = env_wrapper.EnvWrapper.step
 
 
+class MissingEpisodeIdentity(RuntimeError):
+    """A seeded run reached a fallback without a bound episode identity."""
+
+
+# Fallback RNG stream version. v1 is the legacy stream, retained ONLY to replay pre-existing
+# artifacts; it read an attribute that was never assigned, so every episode keyed on the literal
+# string "na" and two episodes of the same task received the same fallback action at the same
+# substitution index. v2 binds the identity the environment was actually constructed with.
+FALLBACK_RNG_VERSION = os.environ.get("HA_FALLBACK_RNG_VERSION", "v2")
+
+
+def episode_identity(self):
+    """The environment seed this wrapper was actually built with, or None if unbound.
+
+    Read from the attribute stamped in `_stamp_identity` at construction, so it cannot drift from
+    the seed the environment used: both come from the same config object at the same moment.
+    """
+    return getattr(self, "_ha_episode_seed", None)
+
+
 def _rng(self, candidate):
     # Episode identity is part of the key so two episodes do not receive the same fallback action
     # sequence merely because they are at the same substitution index.
-    episode = getattr(self, "_ha_episode_seed", "na")
-    key = (f"{POLICY}/{SEED}/{episode}/{getattr(self, 'env_name', '?')}/"
-           f"{getattr(self, 'task_name', '?')}/{len(self.failed_candidates)}/{candidate}")
+    episode = episode_identity(self)
+    if FALLBACK_RNG_VERSION == "v1":
+        episode = "na"                      # reproduce the legacy stream exactly, on request only
+    elif episode is None:
+        if EPISODE_SEED_BASE:
+            # Fail rather than silently fall back to a shared stream: a seeded measurement whose
+            # fallback randomness does not vary by episode is not the measurement it claims to be.
+            raise MissingEpisodeIdentity(
+                f"seeded run ({EPISODE_SEED_BASE}) reached a {POLICY} fallback on "
+                f"{getattr(self, 'env_name', '?')}/{getattr(self, 'task_name', '?')} with no bound "
+                "episode identity; refusing to draw from an episode-independent stream")
+        episode = "unseeded"                # historical fixed-seed runs never had an identity
+    key = (f"{FALLBACK_RNG_VERSION}/{POLICY}/{SEED}/{episode}/{GENERATION_REPLICATE}/"
+           f"{getattr(self, 'env_name', '?')}/{getattr(self, 'task_name', '?')}/"
+           f"{len(self.failed_candidates)}/{candidate}")
     return np.random.default_rng(int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "little"))
 
 
@@ -88,6 +121,11 @@ def _rng(self, candidate):
 # fallback-of-the-fallback are different events; the previous implementation swallowed exceptions
 # silently, so their frequency could not be recovered afterwards.
 EXPERT_STATS = {"invocations": 0, "exceptions": 0, "types": {}}
+# Serving order. Greedy decoding did not reproduce across nominally identical runs, and the
+# saved artifacts recorded nothing about the order episodes were dispatched in, so the
+# hypothesis that batch composition drives it could not be examined. These fields make the
+# per-worker dispatch order and wall-clock span recoverable from the episode records.
+_DISPATCH = {"n": 0}
 # Negative control for the verifier-corruption claim; see evidence_audit/env_replay.py and
 # reports/.../EXPERT_LIVE_PLANNING.md. Off in every reported run.
 EXPERT_LIVE_PLANNING = os.environ.get("HA_EXPERT_LIVE_PLANNING", "0") == "1"
@@ -208,6 +246,10 @@ if EPISODE_SEED_BASE:
         before_inv = EXPERT_STATS["invocations"]
         before_exc = EXPERT_STATS["exceptions"]
         before_types = dict(EXPERT_STATS["types"])
+        _DISPATCH["n"] += 1
+        _dispatch_index = _DISPATCH["n"]
+        _started = _time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime())
+        _t0 = _time.time()
         log = _orig_run_episode(self, task, agent, process_num=process_num, position=position,
                                 episode_idx=episode_idx)
         # The evaluator writes the episode JSON *inside* run_episode, so fields added to the
@@ -221,6 +263,10 @@ if EPISODE_SEED_BASE:
                 with open(_jf) as _fh:
                     _saved = json.load(_fh)
                 _saved.update({
+                    "ha_dispatch_index": _dispatch_index,
+                    "ha_worker_pid": os.getpid(),
+                    "ha_started_utc": _started,
+                    "ha_wall_seconds": round(_time.time() - _t0, 3),
                     "ha_episode_seed": seed,
                     "ha_episode_idx": episode_idx,
                     "ha_generation_replicate": GENERATION_REPLICATE,
@@ -237,6 +283,10 @@ if EPISODE_SEED_BASE:
         except Exception:
             pass
         try:
+            log["ha_dispatch_index"] = _dispatch_index
+            log["ha_worker_pid"] = os.getpid()
+            log["ha_started_utc"] = _started
+            log["ha_wall_seconds"] = round(_time.time() - _t0, 3)
             log["ha_episode_seed"] = seed
             log["ha_episode_idx"] = episode_idx
             log["ha_generation_replicate"] = GENERATION_REPLICATE
@@ -255,6 +305,81 @@ if EPISODE_SEED_BASE:
 
 
 env_wrapper.EnvWrapper.check_action_validity = check_action_validity
+
+
+# --------------------------------------------------------------------------- episode identity
+# The fallback RNG needs the identity of the episode it is acting in. Binding it here -- at the
+# moment the environment is constructed, from the same config object the environment reads its
+# seed from -- means the identity cannot drift from the seed actually used: there is no second
+# source to disagree with. Stamping it in `run_episode` instead would leave the window between
+# construction and the first substitution unbound, and stamping it from the result record would
+# bind it after the fact, which is what the previous version effectively failed to do at all.
+
+def _stamp_identity(env, config):
+    """Attach the environment's own seed to the wrapper (and to any wrapper it nests)."""
+    seed = None
+    try:
+        seed = config.envs.env_kwargs.seed
+    except Exception:
+        seed = None
+    seed = int(seed) if seed is not None else None
+    node, depth = env, 0
+    while node is not None and depth < 16:
+        try:
+            node._ha_episode_seed = seed
+        except Exception:
+            pass
+        node = getattr(node, "env", None)
+        depth += 1
+    return env
+
+
+from balrog import evaluator as _balrog_evaluator  # noqa: E402
+
+_orig_make_env = _balrog_evaluator.make_env
+
+
+# Crafter does not take its episode seed from the evaluator. `crafter.Env.__init__` draws
+#   seed = np.random.randint(0, 2**31 - 1) if seed is None else seed
+# and BALROG constructs it without a seed, so the world is keyed on whatever the GLOBAL numpy
+# stream happened to hold at construction -- which the evaluator only seeds afterwards. Every
+# condition runs in its own process, so that draw differs per process and Crafter conditions never
+# shared worlds, however carefully the harness recorded an episode seed. `env.reset(seed=...)` does
+# not help: crafter's own `reset()` takes no seed and re-keys from `hash((self._seed, self._episode))`.
+#
+# Injecting the configured seed at construction makes the recorded identity the world's real
+# identity. Without this, per-episode seeding is bookkeeping that the environment ignores.
+_CURRENT_ENV_SEED = [None]
+
+try:
+    import crafter as _crafter
+
+    _orig_crafter_init = _crafter.Env.__init__
+
+    def _seeded_crafter_init(self, *args, **kwargs):
+        if kwargs.get("seed") is None and _CURRENT_ENV_SEED[0] is not None:
+            kwargs["seed"] = int(_CURRENT_ENV_SEED[0])
+        return _orig_crafter_init(self, *args, **kwargs)
+
+    _crafter.Env.__init__ = _seeded_crafter_init
+    CRAFTER_SEED_PATCHED = True
+except Exception:  # pragma: no cover - crafter absent in some environments
+    CRAFTER_SEED_PATCHED = False
+
+
+def _make_env_with_identity(env_name, task, config, *args, **kwargs):
+    try:
+        _CURRENT_ENV_SEED[0] = config.envs.env_kwargs.seed
+    except Exception:
+        _CURRENT_ENV_SEED[0] = None
+    try:
+        env = _orig_make_env(env_name, task, config, *args, **kwargs)
+    finally:
+        _CURRENT_ENV_SEED[0] = None
+    return _stamp_identity(env, config)
+
+
+_balrog_evaluator.make_env = _make_env_with_identity
 
 
 # --------------------------------------------------------------------------- non-thinking decoding

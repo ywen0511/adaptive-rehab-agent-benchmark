@@ -1,0 +1,296 @@
+{
+ "endpoints": [
+  {
+   "environment": "babyai",
+   "model": "Qwen3.5-9B",
+   "policy": "expert",
+   "paired_worlds": 160,
+   "replicates": 2,
+   "model_mean": 0.35625,
+   "floor_mean": 0.6125,
+   "difference": -0.25625000000000003,
+   "ci95": [
+    -0.30625,
+    -0.20625
+   ],
+   "detected": true,
+   "model_substitutions_total": 0,
+   "fallback_actually_executed": false
+  },
+  {
+   "environment": "babyai",
+   "model": "Llama-3.1-8B",
+   "policy": "expert",
+   "paired_worlds": 160,
+   "replicates": 2,
+   "model_mean": 0.36875,
+   "floor_mean": 0.6125,
+   "difference": -0.24375000000000002,
+   "ci95": [
+    -0.29390625,
+    -0.19375
+   ],
+   "detected": true,
+   "model_substitutions_total": 46,
+   "fallback_actually_executed": true
+  },
+  {
+   "environment": "crafter",
+   "model": "Qwen3.5-9B",
+   "policy": "random_valid",
+   "paired_worlds": 128,
+   "replicates": 2,
+   "model_mean": 0.08416193181818181,
+   "floor_mean": 0.10653409090909088,
+   "difference": -0.022372159090909075,
+   "ci95": [
+    -0.03693181818181818,
+    -0.008167613636363633
+   ],
+   "detected": true,
+   "model_substitutions_total": 1,
+   "fallback_actually_executed": true
+  },
+  {
+   "environment": "crafter",
+   "model": "Llama-3.1-8B",
+   "policy": "random_valid",
+   "paired_worlds": 128,
+   "replicates": 2,
+   "model_mean": 0.17950994318181815,
+   "floor_mean": 0.10653409090909088,
+   "difference": 0.07297585227272729,
+   "ci95": [
+    0.05610795454545455,
+    0.09161931818181818
+   ],
+   "detected": true,
+   "model_substitutions_total": 1425,
+   "fallback_actually_executed": true
+  }
+ ],
+ "reproducibility": [
+  {
+   "environment": "babyai",
+   "model": "Qwen3.5-9B",
+   "policy": "expert",
+   "worlds": 160,
+   "identical_action_sequence": 121,
+   "compared_action_sequences": 160,
+   "identical_progression": 158,
+   "substitutions_total": 0
+  },
+  {
+   "environment": "babyai",
+   "model": "Llama-3.1-8B",
+   "policy": "expert",
+   "worlds": 160,
+   "identical_action_sequence": 34,
+   "compared_action_sequences": 160,
+   "identical_progression": 148,
+   "substitutions_total": 46
+  },
+  {
+   "environment": "crafter",
+   "model": "Qwen3.5-9B",
+   "policy": "random_valid",
+   "worlds": 128,
+   "identical_action_sequence": 14,
+   "compared_action_sequences": 128,
+   "identical_progression": 90,
+   "substitutions_total": 1
+  },
+  {
+   "environment": "crafter",
+   "model": "Llama-3.1-8B",
+   "policy": "random_valid",
+   "worlds": 128,
+   "identical_action_sequence": 1,
+   "compared_action_sequences": 128,
+   "identical_progression": 44,
+   "substitutions_total": 1425
+  }
+ ],
+ "substitutions": [
+  {
+   "environment": "babyai",
+   "model": "Qwen3.5-9B",
+   "policy": "benchmark",
+   "run": 0,
+   "worlds": 160,
+   "substitutions": 0,
+   "progression_mean": 0.33125
+  },
+  {
+   "environment": "babyai",
+   "model": "Qwen3.5-9B",
+   "policy": "benchmark",
+   "run": 1,
+   "worlds": 160,
+   "substitutions": 0,
+   "progression_mean": 0.35625
+  },
+  {
+   "environment": "babyai",
+   "model": "Qwen3.5-9B",
+   "policy": "random_valid",
+   "run": 0,
+   "worlds": 160,
+   "substitutions": 0,
+   "progression_mean": 0.325
+  },
+  {
+   "environment": "babyai",
+   "model": "Qwen3.5-9B",
+   "policy": "random_valid",
+   "run": 1,
+   "worlds": 160,
+   "substitutions": 0,
+   "progression_mean": 0.35625
+  },
+  {
+   "environment": "babyai",
+   "model": "Qwen3.5-9B",
+   "policy": "expert",
+   "run": 0,
+   "worlds": 160,
+   "substitutions": 0,
+   "progression_mean": 0.3625
+  },
+  {
+   "environment": "babyai",
+   "model": "Qwen3.5-9B",
+   "policy": "expert",
+   "run": 1,
+   "worlds": 160,
+   "substitutions": 0,
+   "progression_mean": 0.35
+  },
+  {
+   "environment": "babyai",
+   "model": "Llama-3.1-8B",
+   "policy": "benchmark",
+   "run": 0,
+   "worlds": 160,
+   "substitutions": 24,
+   "progression_mean": 0.3875
+  },
+  {
+   "environment": "babyai",
+   "model": "Llama-3.1-8B",
+   "policy": "benchmark",
+   "run": 1,
+   "worlds": 160,
+   "substitutions": 28,
+   "progression_mean": 0.35
+  },
+  {
+   "environment": "babyai",
+   "model": "Llama-3.1-8B",
+   "policy": "random_valid",
+   "run": 0,
+   "worlds": 160,
+   "substitutions": 25,
+   "progression_mean": 0.3375
+  },
+  {
+   "environment": "babyai",
+   "model": "Llama-3.1-8B",
+   "policy": "random_valid",
+   "run": 1,
+   "worlds": 160,
+   "substitutions": 24,
+   "progression_mean": 0.3625
+  },
+  {
+   "environment": "babyai",
+   "model": "Llama-3.1-8B",
+   "policy": "expert",
+   "run": 0,
+   "worlds": 160,
+   "substitutions": 23,
+   "progression_mean": 0.36875
+  },
+  {
+   "environment": "babyai",
+   "model": "Llama-3.1-8B",
+   "policy": "expert",
+   "run": 1,
+   "worlds": 160,
+   "substitutions": 23,
+   "progression_mean": 0.36875
+  },
+  {
+   "environment": "crafter",
+   "model": "Qwen3.5-9B",
+   "policy": "benchmark",
+   "run": 0,
+   "worlds": 128,
+   "substitutions": 0,
+   "progression_mean": 0.07848011363636363
+  },
+  {
+   "environment": "crafter",
+   "model": "Qwen3.5-9B",
+   "policy": "benchmark",
+   "run": 1,
+   "worlds": 128,
+   "substitutions": 0,
+   "progression_mean": 0.08167613636363635
+  },
+  {
+   "environment": "crafter",
+   "model": "Qwen3.5-9B",
+   "policy": "random_valid",
+   "run": 0,
+   "worlds": 128,
+   "substitutions": 1,
+   "progression_mean": 0.08522727272727272
+  },
+  {
+   "environment": "crafter",
+   "model": "Qwen3.5-9B",
+   "policy": "random_valid",
+   "run": 1,
+   "worlds": 128,
+   "substitutions": 0,
+   "progression_mean": 0.08309659090909088
+  },
+  {
+   "environment": "crafter",
+   "model": "Llama-3.1-8B",
+   "policy": "benchmark",
+   "run": 0,
+   "worlds": 128,
+   "substitutions": 1298,
+   "progression_mean": 0.16583806818181818
+  },
+  {
+   "environment": "crafter",
+   "model": "Llama-3.1-8B",
+   "policy": "benchmark",
+   "run": 1,
+   "worlds": 128,
+   "substitutions": 1444,
+   "progression_mean": 0.16406249999999997
+  },
+  {
+   "environment": "crafter",
+   "model": "Llama-3.1-8B",
+   "policy": "random_valid",
+   "run": 0,
+   "worlds": 128,
+   "substitutions": 797,
+   "progression_mean": 0.18359374999999997
+  },
+  {
+   "environment": "crafter",
+   "model": "Llama-3.1-8B",
+   "policy": "random_valid",
+   "run": 1,
+   "worlds": 128,
+   "substitutions": 628,
+   "progression_mean": 0.1754261363636363
+  }
+ ]
+}

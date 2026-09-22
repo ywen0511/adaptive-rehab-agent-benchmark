@@ -127,6 +127,57 @@ selected route; it takes precedence over the older optional Git LFS instructions
 > treatment to real patients. Its environment is a model-conditional simulation of
 > recorded rehabilitation performance, not a validated model of clinical benefit.
 
+## 0. CURRENT STATUS — read before regenerating anything
+
+Several public-environment conclusions from earlier phases have been **withdrawn**, and some
+generators are **superseded**. Running an old command can silently reproduce a retracted number.
+Current status lives in `reports/research_validation/<latest run>/`; start with `FINAL_REPORT.md`,
+`ACCEPTANCE_MATRIX.md` and `BLOCKERS.md`.
+
+### Withdrawn — do not restate these
+
+| Claim | Why |
+| --- | --- |
+| "32 paired Crafter worlds" | `crafter.Env` is built without a seed and draws its world from the global RNG at construction, so the recorded episode seeds never reached it; each condition ran in its own process and on its own worlds |
+| A model scores below the Crafter random-valid floor | the comparison was unpaired, and the fallback RNG defect had inflated the floor |
+| Per-episode seeding makes the public runs "exactly reproducible" | that was measured on the **null agent**; the live pipeline does not reproduce |
+| Logs plus an executable default identify the oracle-based regret | `L = V* - Q*` needs the oracle; see the remark in `paper2/sec_method.tex` |
+| The privileged expert is an upper bound / the memoryless expert a lower bound | neither is established; observed scores and information permissions are reported instead |
+
+### Superseded generators
+
+- `harness_attr/ops/finalise.sh` covers the **controlled** arm only. Public-environment assets now
+  come from `evidence_audit/paper_assets.py`, `evidence_audit/figures_paired.py` and
+  `evidence_audit/corrected_assets.py`, which read the episode records directly and emit
+  `ASSET_LINEAGE.json`.
+- `paper2/tables/crafter.tex` is a stub marked `SUPERSEDED`; `tables/balrog_floor.tex` is retired
+  from the build. `evidence_audit/gpu_release_v1_superseded.py.txt` and
+  `evidence_audit/paired_analysis_v1_superseded.py.txt` are kept for provenance and must not be
+  imported.
+- `evidence_audit/tests/test_generated_assets.py` fails if a committed table or macro differs from
+  a fresh generation, and the manuscript build fails on a macro that no longer exists. **Regenerate
+  assets, then run the tests, before trusting any number in the PDF.**
+
+### Harness flags that change what a measurement means
+
+All of these tag their own result directory, so runs made under different settings can never pool.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `HA_EPISODE_SEED_BASE` | unset | per-episode seeding; unset reproduces the historical fixed-seed runs |
+| `HA_FALLBACK_RNG_VERSION` | `v2` | `v1` is the legacy stream in which episode identity was never bound — replay only |
+| `HA_ENV_SEED_FIX` | `1` | deliver the configured seed to `crafter.Env`; `0` reproduces the unseeded-Crafter artifacts |
+| `HA_EXPERT_VIS_MASK` | `1` | `0` measures the unmodified BabyAI bot |
+| `HA_EXPERT_LIVE_PLANNING` | `0` | `1` reinstates the pre-fix planner (withdrawn-claim control only) |
+
+### Before any GPU dispatch
+
+`evidence_audit/request_release.py` must grant. It fails closed and requires a **positive,
+applicable** no-charge authority — an allocation policy, an administrative statement, or an
+allocation-specific confirmation. Absence of scheduler chargeback fields, absence of an external
+paid API, and prior execution on the same cluster are each refused by name. `configs/execution_policy.json`
+stays locked and a test asserts it.
+
 ## 1. What the coding agent must accomplish
 
 The coding agent receiving this repository must implement a reproducible benchmark that

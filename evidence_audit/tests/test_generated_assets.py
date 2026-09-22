@@ -28,7 +28,8 @@ def regenerated(tmp_path_factory):
         [sys.executable, str(REPO / "evidence_audit" / "paper_assets.py"),
          "--root", str(RUN_ROOT),
          "--out-macros", str(out / "macros_paired.tex"),
-         "--out-tables", str(out)],
+         "--out-tables", str(out),
+         "--lineage", str(out / "lineage.json")],
         capture_output=True, text=True, cwd=str(REPO))
     assert r.returncode == 0, r.stderr[-2000:]
     return out

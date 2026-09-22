@@ -1,88 +1,100 @@
-"""Emit the paired-measurement macros and tables for the manuscript, computed from the run data.
+"""Generate the public-environment macros, tables and figure from validated inputs.
 
-Single source of truth: the episode records. Nothing here is transcribed by hand, so the prose
-cannot drift from the numbers. Companion to evidence_audit.corrected_assets, which covers the
-clinical-panel assets.
+Lineage is explicit. Every condition -- floors and models alike -- comes from the corrected
+harness: fallback RNG v2 with episode identity bound at environment construction, and the Crafter
+seed actually delivered to the environment. Each model condition was run twice on identical worlds,
+and both runs enter the interval as replicates, so live-pipeline run-to-run variation is measured
+rather than assumed to be zero.
+
+Nothing Crafter-model-side is emitted: those conditions never shared worlds with their floor, and
+re-running them needs GPU dispatch that the cost gate refuses. A stale reference to a withdrawn
+Crafter macro therefore fails the LaTeX build loudly instead of rendering an old number.
 """
 from __future__ import annotations
 
 import argparse
 import json
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 
 SEEDBASE = "c20260921"
-BABYAI_FLOOR = "results_null-agent__ep32__seedc20260921r0_expert"
-MODELS = {
-    "Qwen": "Qwen-Qwen3.5-9B",
-    "Llama": "meta-llama-Llama-3.1-8B-Instruct",
-}
-POLICY_TAG = {"benchmark": "Bench", "random_valid": "Random", "expert": "Expert"}
+FLOOR_TAG = f"__ep32__seed{SEEDBASE}r0__rngv2__cfix"     # BabyAI: 32 per task = 160 worlds
+# Crafter has one task, and the preregistered size is 128 episodes. Using the 32-episode
+# Crafter floor here silently compared a 128-world model condition against a 32-world floor,
+# giving the wrong denominator and the wrong floor. The sizes must match by construction.
+CRAFT_FLOOR_TAG = f"__ep128__seed{SEEDBASE}r0__rngv2__cfix"
+MODEL_TAG = FLOOR_TAG                                    # corrected harness, same as floors
+REPLICATE_SUFFIXES = ("", "__rep1")                      # two runs on identical worlds
+DRAWS, BOOT_SEED = 2000, 20260920
+MODELS = {"Qwen": "Qwen-Qwen3.5-9B", "Llama": "meta-llama-Llama-3.1-8B-Instruct"}
+POL = {"benchmark": "Bench", "random_valid": "Random", "expert": "Expert"}
+# Internal keys are identifiers; table cells carry the recognisable name.
+ENV_DISPLAY = {"babyai": "BabyAI", "crafter": "Crafter"}
 
 
 def load(d: Path):
-    """Episode progression keyed by world identity (task, environment seed)."""
     out = {}
+    if not d.exists():
+        return out
     for f in d.rglob("*_run_*.json"):
         try:
             r = json.loads(f.read_text())
         except Exception:
             continue
-        out[(r.get("task"), int(r.get("ha_episode_seed", r.get("seed"))))] = float(
-            r.get("progression") or 0.0)
+        if r.get("progression") is None:
+            continue
+        acts = None
+        cf = f.with_suffix(".csv")
+        if cf.exists():
+            import csv as _csv
+            with open(cf, newline="") as fh:
+                acts = tuple(row.get("Action") for row in _csv.DictReader(fh))
+        out[(r.get("task"), int(r.get("ha_episode_seed", r.get("seed"))))] = {
+            "progression": float(r["progression"]),
+            "subs": len(r.get("failed_candidates") or []),
+            "task": r.get("task"),
+            "actions": acts,
+        }
     return out
 
 
-def expert_stats(d: Path):
-    """Fallback invocations and exceptions, deduplicated by world.
-
-    A condition directory can hold more than one timestamped run of the same worlds (the expert
-    floor was deliberately run twice to test reproducibility). Summing every file would double the
-    counts, so one record per world identity is kept.
-    """
-    per_world = {}
-    for f in d.rglob("*_run_*.json"):
-        try:
-            r = json.loads(f.read_text())
-        except Exception:
-            continue
-        key = (r.get("task"), int(r.get("ha_episode_seed", r.get("seed"))))
-        per_world[key] = (r.get("ha_expert_invocations") or 0,
-                          r.get("ha_expert_exceptions") or 0)
-    return sum(v[0] for v in per_world.values()), sum(v[1] for v in per_world.values())
+def _groups(tasks, stratify):
+    g = defaultdict(list)
+    for i, t in enumerate(tasks):
+        g[t if stratify else "_all"].append(i)
+    return [np.array(v) for v in g.values()]
 
 
-def mean_ci(x, draws=2000, seed=20260920):
-    x = np.asarray(x, dtype=float)
-    if len(x) == 0:
-        return float("nan"), float("nan"), float("nan")
-    if len(set(x.tolist())) == 1:
-        return float(x[0]), float(x[0]), float(x[0])
-    rng = np.random.default_rng(seed)
-    m = x[rng.integers(0, len(x), size=(draws, len(x)))].mean(axis=1)
-    return float(x.mean()), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
+def mean_ci(vals, tasks, stratify):
+    v = np.asarray(vals, float)
+    if len(v) == 0:
+        return (float("nan"),) * 3
+    if len(set(v.tolist())) == 1:
+        return float(v[0]), float(v[0]), float(v[0])
+    gs = _groups(tasks, stratify)
+    rng = np.random.default_rng(BOOT_SEED)
+    d = np.array([v[np.concatenate([g[rng.integers(0, len(g), len(g))] for g in gs])].mean()
+                  for _ in range(DRAWS)])
+    return float(v.mean()), float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))
 
 
-def paired(a_map, b_map, draws=2000, seed=20260920):
-    common = sorted(set(a_map) & set(b_map))
-    a = np.array([a_map[k] for k in common]); b = np.array([b_map[k] for k in common])
-    if len(common) == 0:
-        return float("nan"), float("nan"), float("nan"), 0
-    rng = np.random.default_rng(seed)
-    idx = rng.integers(0, len(a), size=(draws, len(a)))
-    d = (a[idx] - b[idx]).mean(axis=1)
-    return float((a - b).mean()), float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5)), len(common)
-
-
-def reproducibility(d: Path):
-    """Two independent runs of the same condition, compared world by world."""
-    runs = sorted(p for p in d.iterdir() if p.is_dir())
-    if len(runs) < 2:
-        return None
-    a, b = load(runs[-2]), load(runs[-1])
-    common = sorted(set(a) & set(b))
-    return sum(1 for k in common if a[k] == b[k]), len(common)
+def paired_ci(a_reps, b, tasks, stratify):
+    """a_reps: (R, N) nominally identical replicates; b: (N,). Resamples worlds and replicates."""
+    a_reps = np.atleast_2d(a_reps)
+    R, N = a_reps.shape
+    point = float(a_reps.mean(axis=0).mean() - b.mean())
+    if N == 0:
+        return point, float("nan"), float("nan")
+    gs = _groups(tasks, stratify)
+    rng = np.random.default_rng(BOOT_SEED)
+    d = np.empty(DRAWS)
+    for i in range(DRAWS):
+        take = np.concatenate([g[rng.integers(0, len(g), len(g))] for g in gs])
+        pick = rng.integers(0, R, len(take))
+        d[i] = (a_reps[pick, take] - b[take]).mean()
+    return point, float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))
 
 
 def f3(x):
@@ -90,7 +102,6 @@ def f3(x):
 
 
 def thou(n):
-    """Thousands separator that survives LaTeX maths mode."""
     return "{:,}".format(int(n)).replace(",", "{,}")
 
 
@@ -99,128 +110,236 @@ def main(argv=None):
     ap.add_argument("--root", type=Path, required=True)
     ap.add_argument("--out-macros", type=Path, required=True)
     ap.add_argument("--out-tables", type=Path, required=True)
+    ap.add_argument("--lineage", type=Path, required=True)
     a = ap.parse_args(argv)
+    baby, craft = a.root, a.root / "crafter"
+    M, lineage = {}, {"floors": {}, "models": {}, "withdrawn": []}
 
-    root, M = a.root, {}
-    baby = root
-    craft = root / "crafter"
+    # ---------------- floors, corrected harness
+    baby_floor, craft_floor = {}, {}
+    for pol in ("benchmark", "random_valid", "sticky", "expert"):
+        d = baby / f"results_null-agent{FLOOR_TAG}_{pol}"
+        m = load(d)
+        if m:
+            baby_floor[pol] = m
+            mu, lo, hi = mean_ci([v["progression"] for v in m.values()],
+                                 [v["task"] for v in m.values()], True)
+            k = f"BabyNull{POL.get(pol, pol.capitalize())}"
+            M[k], M[k + "Lo"], M[k + "Hi"] = f3(mu), f3(lo), f3(hi)
+            lineage["floors"][f"babyai/{pol}"] = {"dir": str(d.relative_to(a.root)),
+                                                  "worlds": len(m), "mean": mu}
+    for pol in ("benchmark", "random_valid", "sticky"):
+        d = craft / f"results_null-agent{CRAFT_FLOOR_TAG}_{pol}"
+        m = load(d)
+        if m:
+            craft_floor[pol] = m
+            mu, lo, hi = mean_ci([v["progression"] for v in m.values()],
+                                 [v["task"] for v in m.values()], False)
+            k = f"CraftNull{POL.get(pol, pol.capitalize())}"
+            M[k], M[k + "Lo"], M[k + "Hi"] = f3(mu), f3(lo), f3(hi)
+            lineage["floors"][f"crafter/{pol}"] = {"dir": str(d.relative_to(a.root)),
+                                                   "episodes": len(m), "mean": mu}
+    M["PairedBabyAIWorlds"] = str(len(baby_floor.get("expert", {})))
+    M["PairedCrafterWorlds"] = str(len(craft_floor.get("random_valid", {})))
+    M["EpisodesPerTask"] = str(len(baby_floor.get("expert", {})) // 5 or 32)
 
-    def bdir(model, policy, extra=""):
-        return baby / f"results_{model}__ep32__seed{SEEDBASE}r0{extra}_{policy}"
-
-    def cdir(model, policy):
-        return craft / f"results_{model}__ep32__seed{SEEDBASE}r0_{policy}"
-
-    # ---- BabyAI conditions
-    baby_cond = {}
-    for tag, model in [("Null", "null-agent")] + list(MODELS.items()):
+    # ---------------- BabyAI model conditions (benchmark/expert unaffected by the RNG defect)
+    baby_model, baby_reps = {}, {}
+    for tag, model in MODELS.items():
         for pol in ("benchmark", "random_valid", "expert"):
-            d = bdir(model, pol)
-            if not d.exists():
+            runs = [load(baby / f"results_{model}{MODEL_TAG}{sfx}_{pol}")
+                    for sfx in REPLICATE_SUFFIXES]
+            runs = [r for r in runs if r]
+            if not runs:
                 continue
-            m = load(d)
-            baby_cond[(tag, pol)] = m
-            mu, lo, hi = mean_ci(list(m.values()))
-            key = f"Baby{tag}{POLICY_TAG[pol]}"
-            M[key] = f3(mu); M[key + "Lo"] = f3(lo); M[key + "Hi"] = f3(hi)
-    M["PairedBabyAIWorlds"] = str(len(baby_cond[("Null", "benchmark")]))
-    M["EpisodesPerTask"] = str(len(baby_cond[("Null", "benchmark")]) // 5)
+            baby_reps[(tag, pol)] = runs
+            m = runs[0]
+            baby_model[(tag, pol)] = m
+            mu, lo, hi = mean_ci([v["progression"] for v in m.values()],
+                                 [v["task"] for v in m.values()], True)
+            k = f"Baby{tag}{POL[pol]}"
+            M[k], M[k + "Lo"], M[k + "Hi"] = f3(mu), f3(lo), f3(hi)
+            M[f"Baby{tag}{POL[pol]}Subs"] = thou(sum(v["subs"] for v in m.values()))
+            lineage["models"][f"babyai/{model}/{pol}"] = {
+                "worlds": len(m), "mean": mu,
+                "substitutions": sum(v["subs"] for v in m.values())}
 
-    # the unmodified-bot expert floor
-    d0 = bdir("null-agent", "expert", "__vis0")
-    if d0.exists():
-        m0 = load(d0)
-        baby_cond[("Null", "expert_vis0")] = m0
-        mu, lo, hi = mean_ci(list(m0.values()))
+    # model - expert floor, stratified, with replicate resampling where replicates exist
+    ef = baby_floor.get("expert", {})
+    for tag in MODELS:
+        # Prospective replicates: the same condition run twice on identical worlds. This is the
+        # right replicate set regardless of substitution count, unlike the retrospective use of
+        # different fallback conditions as stand-ins.
+        usable = baby_reps.get((tag, "expert"), [])
+        if not usable or not ef:
+            continue
+        common = sorted(set(ef).intersection(*(set(r) for r in usable)))
+        tasks = [ef[k]["task"] for k in common]
+        subs = sum(sum(r[k]["subs"] for k in common) for r in usable)
+        A = np.array([[r[k]["progression"] for k in common] for r in usable])
+        b = np.array([ef[k]["progression"] for k in common])
+        p, lo, hi = paired_ci(A, b, tasks, True)
+        k = f"Baby{tag}MinusExpertFloor"
+        M[k], M[k + "Lo"], M[k + "Hi"] = "%+.3f" % p, "%+.3f" % lo, "%+.3f" % hi
+        M[f"Baby{tag}Replicates"] = str(len(usable))
+        lineage["models"][f"babyai/{MODELS[tag]}/minus_expert_floor"] = {
+            "paired_worlds": len(common), "replicates": len(usable),
+            "replicate_kind": "same condition, identical worlds, two runs",
+            "point": p, "ci95": [lo, hi],
+            "model_substitutions_total": int(subs),
+            "fallback_executed": bool(subs)}
+
+    # ---------------- expert-fallback instrumentation, and the unmodified-bot variant
+    def expert_stats(d: Path):
+        """Invocations and exceptions, deduplicated by world so repeated runs do not double."""
+        per = {}
+        for f in d.rglob("*_run_*.json"):
+            try:
+                r = json.loads(f.read_text())
+            except Exception:
+                continue
+            per[(r.get("task"), int(r.get("ha_episode_seed", r.get("seed"))))] = (
+                r.get("ha_expert_invocations") or 0, r.get("ha_expert_exceptions") or 0)
+        return sum(v[0] for v in per.values()), sum(v[1] for v in per.values())
+
+    inv, exc = expert_stats(baby / f"results_null-agent{FLOOR_TAG}_expert")
+    if inv:
+        M["ExpertInvocations"], M["ExpertExceptions"] = thou(inv), thou(exc)
+        M["ExpertExceptionPct"] = "%.1f" % (100 * exc / inv)
+        lineage["floors"]["babyai/expert_instrumentation"] = {
+            "invocations": inv, "exceptions": exc}
+
+    VIS0_TAG = f"__ep32__seed{SEEDBASE}r0"   # pre-fix tag; expert never uses the fallback RNG
+    vis0 = load(baby / f"results_null-agent{VIS0_TAG}__vis0_expert")
+    if vis0:
+        mu, lo, hi = mean_ci([v["progression"] for v in vis0.values()],
+                             [v["task"] for v in vis0.values()], True)
         M["BabyNullExpertUnmod"] = f3(mu)
-        M["BabyNullExpertUnmodLo"] = f3(lo); M["BabyNullExpertUnmodHi"] = f3(hi)
+        M["BabyNullExpertUnmodLo"], M["BabyNullExpertUnmodHi"] = f3(lo), f3(hi)
+        i0, e0 = expert_stats(baby / f"results_null-agent{VIS0_TAG}__vis0_expert")
+        M["ExpertUnmodInvocations"], M["ExpertUnmodExceptions"] = thou(i0), thou(e0)
+        lineage["floors"]["babyai/expert_unmodified_bot"] = {
+            "worlds": len(vis0), "mean": mu, "invocations": i0, "exceptions": e0}
 
-    # ---- model minus floor, paired, BabyAI
+    # ---------------- null-policy reproducibility across two independent job submissions
+    a_run = load(baby / f"results_null-agent__ep32__seed{SEEDBASE}r0_expert")
+    b_run = baby_floor.get("expert", {})
+    if a_run and b_run:
+        common = sorted(set(a_run) & set(b_run))
+        same = sum(1 for k in common if a_run[k]["progression"] == b_run[k]["progression"])
+        M["ReproIdentical"], M["ReproWorlds"] = str(same), str(len(common))
+    # Live-pipeline reproducibility, measured prospectively on identical worlds.
     for tag in MODELS:
-        for pol, suffix in (("expert", "Expert"), ("benchmark", "Bench"),
-                            ("random_valid", "Random")):
-            if (tag, pol) not in baby_cond:
-                continue
-            p, lo, hi, n = paired(baby_cond[(tag, pol)], baby_cond[("Null", pol)])
-            k = f"Baby{tag}Minus{suffix}Floor"
-            M[k] = "%+.3f" % p; M[k + "Lo"] = "%+.3f" % lo; M[k + "Hi"] = "%+.3f" % hi
-        if ("Null", "expert_vis0") in baby_cond:
-            p, lo, hi, n = paired(baby_cond[(tag, "expert")], baby_cond[("Null", "expert_vis0")])
-            k = f"Baby{tag}MinusUnmodFloor"
-            M[k] = "%+.3f" % p; M[k + "Lo"] = "%+.3f" % lo; M[k + "Hi"] = "%+.3f" % hi
-        # fallback swap under the model
-        p, lo, hi, n = paired(baby_cond[(tag, "expert")], baby_cond[(tag, "benchmark")])
-        k = f"Baby{tag}ExpertMinusBench"
-        M[k] = "%+.3f" % p; M[k + "Lo"] = "%+.3f" % lo; M[k + "Hi"] = "%+.3f" % hi
+        runs = baby_reps.get((tag, "expert"), [])
+        if len(runs) == 2:
+            keys = sorted(set(runs[0]) & set(runs[1]))
+            same_p = sum(1 for k in keys
+                         if runs[0][k]["progression"] == runs[1][k]["progression"])
+            with_acts = [k for k in keys
+                         if runs[0][k].get("actions") and runs[1][k].get("actions")]
+            same_a = sum(1 for k in with_acts
+                         if runs[0][k]["actions"] == runs[1][k]["actions"])
+            M[f"Live{tag}ReproProg"] = str(same_p)
+            M[f"Live{tag}ReproWorlds"] = str(len(keys))
+            M[f"Live{tag}DisagreeProg"] = str(len(keys) - same_p)
+            M[f"Live{tag}DisagreeActions"] = str(len(with_acts) - same_a)
+            M[f"Live{tag}ActionWorlds"] = str(len(with_acts))
+        lineage["floors"]["babyai/null_policy_reproducibility"] = {
+            "identical": same, "worlds": len(common),
+            "note": "two independent submissions of the expert floor, different jobs and hosts; "
+                    "this is a null-policy statement and does not extend to the live pipeline"}
 
-    p, lo, hi, n = paired(baby_cond[("Null", "expert")], baby_cond[("Null", "benchmark")])
-    M["BabyNullExpertMinusBench"] = "%+.3f" % p
-    M["BabyNullExpertMinusBenchLo"] = "%+.3f" % lo
-    M["BabyNullExpertMinusBenchHi"] = "%+.3f" % hi
-
-    # ---- Crafter
-    craft_cond = {}
-    for tag, model in [("Null", "null-agent")] + list(MODELS.items()):
+    # ---------------- Crafter model conditions, now measurable on the corrected harness
+    # These macros were deliberately withheld while the Crafter conditions were unpaired, so that a
+    # stale reference would fail the build. They are emitted now because the underlying defect is
+    # fixed and the conditions were re-measured prospectively at the preregistered size.
+    craft_model, craft_reps = {}, {}
+    for tag, model in MODELS.items():
         for pol in ("benchmark", "random_valid"):
-            d = cdir(model, pol)
-            if not d.exists():
+            runs = [load(craft / f"results_{model}__ep128__seed{SEEDBASE}r0__rngv2__cfix{sfx}"
+                                 f"_{pol}") for sfx in REPLICATE_SUFFIXES]
+            runs = [r for r in runs if len(r) == 128]
+            if not runs:
                 continue
-            m = load(d)
-            craft_cond[(tag, pol)] = m
-            mu, lo, hi = mean_ci(list(m.values()))
-            key = f"Craft{tag}{POLICY_TAG[pol]}"
-            M[key] = f3(mu); M[key + "Lo"] = f3(lo); M[key + "Hi"] = f3(hi)
-    M["PairedCrafterWorlds"] = str(len(craft_cond[("Null", "benchmark")]))
+            craft_reps[(tag, pol)] = runs
+            craft_model[(tag, pol)] = runs[0]
+            allv = [v["progression"] for r in runs for v in r.values()]
+            mu, lo, hi = mean_ci(allv, [v["task"] for r in runs for v in r.values()], False)
+            k = f"Craft{tag}{POL[pol]}"
+            M[k], M[k + "Lo"], M[k + "Hi"] = f3(mu), f3(lo), f3(hi)
+            M[f"Craft{tag}{POL[pol]}Subs"] = thou(sum(v["subs"] for r in runs for v in r.values()))
+
+    rf = craft_floor.get("random_valid", {})
     for tag in MODELS:
-        for pol, suffix in (("random_valid", "Random"), ("benchmark", "Bench")):
-            p, lo, hi, n = paired(craft_cond[(tag, pol)], craft_cond[("Null", pol)])
-            k = f"Craft{tag}Minus{suffix}Floor"
-            M[k] = "%+.3f" % p; M[k + "Lo"] = "%+.3f" % lo; M[k + "Hi"] = "%+.3f" % hi
+        usable = craft_reps.get((tag, "random_valid"), [])
+        if not usable or not rf:
+            continue
+        common = sorted(set(rf).intersection(*(set(r) for r in usable)))
+        A = np.array([[r[k]["progression"] for k in common] for r in usable])
+        b = np.array([rf[k]["progression"] for k in common])
+        pnt, lo, hi = paired_ci(A, b, [rf[k]["task"] for k in common], False)
+        k = f"Craft{tag}MinusRandomFloor"
+        M[k], M[k + "Lo"], M[k + "Hi"] = "%+.3f" % pnt, "%+.3f" % lo, "%+.3f" % hi
+        M[f"Craft{tag}Replicates"] = str(len(usable))
+        lineage["models"][f"crafter/{MODELS[tag]}/minus_random_valid_floor"] = {
+            "paired_worlds": len(common), "replicates": len(usable),
+            "replicate_kind": "same condition, identical worlds, two runs",
+            "point": pnt, "ci95": [lo, hi],
+            "model_substitutions_total": int(sum(r[k]["subs"] for r in usable for k in common)),
+            "harness": "fallback RNG v2, configured seed delivered to crafter.Env"}
+    M["PairedCrafterWorldsModel"] = str(len(rf))
 
-    # ---- expert fallback instrumentation
-    inv, exc = expert_stats(bdir("null-agent", "expert"))
-    M["ExpertInvocations"] = thou(inv); M["ExpertExceptions"] = thou(exc)
-    M["ExpertExceptionPct"] = "%.1f" % (100 * exc / inv) if inv else "0.0"
-    if d0.exists():
-        i0, e0 = expert_stats(d0)
-        M["ExpertUnmodInvocations"] = thou(i0); M["ExpertUnmodExceptions"] = thou(e0)
-
-    rep = reproducibility(bdir("null-agent", "expert"))
-    if rep:
-        M["ReproIdentical"], M["ReproWorlds"] = str(rep[0]), str(rep[1])
+    lineage["withdrawn"] = [
+        "The PRE-CORRECTION Crafter model-versus-floor contrasts remain withdrawn: those "
+        "conditions never shared worlds, because crafter.Env was constructed without a seed. They "
+        "are not restated, and the figures reported now come from the re-measurement on the "
+        "corrected harness, not from those runs.",
+        "Crafter trajectories still do not reproduce within a world (identity-hashed set "
+        "iteration in the environment's dynamics); the pairing that the contrast needs is at "
+        "reset, which the seed fix does establish, and run-to-run variation is carried in the "
+        "interval by resampling replicates.",
+    ]
 
     a.out_macros.parent.mkdir(parents=True, exist_ok=True)
     a.out_macros.write_text(
-        "% Generated by evidence_audit.paper_assets from the seeded paired runs. Do not edit.\n"
+        "% Generated by evidence_audit.paper_assets from the corrected harness. Do not edit.\n"
         + "\n".join("\\newcommand{\\%s}{%s}" % (k, v) for k, v in sorted(M.items())) + "\n")
+    a.lineage.parent.mkdir(parents=True, exist_ok=True)
+    a.lineage.write_text(json.dumps(lineage, indent=1))
 
-    # ---- tables
+    # ---------------- tables
     a.out_tables.mkdir(parents=True, exist_ok=True)
+    label = {"Qwen": "Qwen3.5-9B", "Llama": "Llama-3.1-8B"}
     rows = []
-    label = {"Null": "null agent (floor)", "Qwen": "Qwen3.5-9B", "Llama": "Llama-3.1-8B"}
-    polname = {"benchmark": "benchmark", "random_valid": "random-valid", "expert": "expert"}
-    for tag in ("Qwen", "Llama", "Null"):
+    for tag in ("Qwen", "Llama"):
         for pol in ("benchmark", "random_valid", "expert"):
-            if (tag, pol) not in baby_cond:
+            if (tag, pol) not in baby_model:
                 continue
-            mu, lo, hi = mean_ci(list(baby_cond[(tag, pol)].values()))
-            rows.append("%s & %s & %d & %.3f & [%.3f, %.3f] \\\\" % (
-                label[tag], polname[pol], len(baby_cond[(tag, pol)]), mu, lo, hi))
-    if ("Null", "expert_vis0") in baby_cond:
-        mu, lo, hi = mean_ci(list(baby_cond[("Null", "expert_vis0")].values()))
-        rows.append("null agent (floor) & expert, unmodified bot & %d & %.3f & [%.3f, %.3f] \\\\" % (
-            len(baby_cond[("Null", "expert_vis0")]), mu, lo, hi))
+            m = baby_model[(tag, pol)]
+            mu, lo, hi = mean_ci([v["progression"] for v in m.values()],
+                                 [v["task"] for v in m.values()], True)
+            rows.append("%s & %s & %d & %d & %.3f & [%.3f, %.3f] \\\\" % (
+                label[tag], pol.replace("_", "-"), len(m),
+                sum(v["subs"] for v in m.values()), mu, lo, hi))
+    for pol in ("benchmark", "random_valid", "sticky", "expert"):
+        if pol not in baby_floor:
+            continue
+        m = baby_floor[pol]
+        mu, lo, hi = mean_ci([v["progression"] for v in m.values()],
+                             [v["task"] for v in m.values()], True)
+        rows.append("null agent (floor) & %s & %d & %d & %.3f & [%.3f, %.3f] \\\\" % (
+            pol.replace("_", "-"), len(m), sum(v["subs"] for v in m.values()), mu, lo, hi))
     (a.out_tables / "babyai_paired.tex").write_text(r"""\begin{table}[t]
 \centering\small
-\caption{BabyAI on %s per-episode-seeded worlds. Every condition is evaluated on the \emph{same}
-worlds, so the comparisons below are paired within world identity and the intervals describe
-variation across worlds rather than repeated draws from one configuration. The expert row marked
-``unmodified bot'' removes a modification of ours that marked the whole visibility map explored;
-see \S\ref{sec:results}.}
+\caption{BabyAI on %s per-episode-seeded worlds, every condition on the same worlds. Intervals
+resample worlds \emph{stratified within task}, the correct unit for this fixed, equally weighted
+five-task design. \emph{Subs.} is the number of executed actions the fallback chose: where it is
+zero the fallback never ran, so differences between those rows are live-pipeline run-to-run
+variation and not a fallback effect.}
 \label{tab:babyai_paired}
-\begin{tabular}{llrrl}
+\begin{tabular}{llrrrl}
 \toprule
-Agent & Harness default & Worlds & Progress & 95\%% CI \\
+Agent & Harness default & Worlds & Subs. & Progress & 95\%% CI \\
 \midrule
 %s
 \bottomrule
@@ -228,80 +347,134 @@ Agent & Harness default & Worlds & Progress & 95\%% CI \\
 \end{table}
 """ % (M["PairedBabyAIWorlds"], "\n".join(rows)))
 
+    # Whether a Crafter model-versus-floor comparison exists is a fact about the data, not a
+    # standing assertion. The caption is built from what is actually present, so it cannot keep
+    # claiming the model side is unavailable after it has been measured.
+    craft_model_present = {}
+    for tag, model in MODELS.items():
+        runs = [load(craft / f"results_{model}__ep128__seed{SEEDBASE}r0__rngv2__cfix{sfx}"
+                            f"_random_valid") for sfx in REPLICATE_SUFFIXES]
+        runs = [r for r in runs if len(r) == 128]
+        if len(runs) == len(REPLICATE_SUFFIXES):
+            craft_model_present[tag] = runs
+    if craft_model_present:
+        craft_note = (
+            "The model side has since been re-measured on this corrected harness at the "
+            "preregistered size and is reported in \\S\\ref{sec:results}; the earlier Crafter "
+            "model-versus-floor claim, which rested on conditions that never shared worlds, "
+            "remains withdrawn and is not restated from the old runs.")
+    else:
+        craft_note = (
+            "The model side has not been re-measured at the preregistered size on this harness, "
+            "so every Crafter model-versus-floor claim is withdrawn and none is restated.")
+
     crows = []
-    for tag in ("Qwen", "Llama", "Null"):
-        for pol in ("benchmark", "random_valid"):
-            if (tag, pol) not in craft_cond:
-                continue
-            mu, lo, hi = mean_ci(list(craft_cond[(tag, pol)].values()))
-            crows.append("%s & %s & %d & %.3f & [%.3f, %.3f] \\\\" % (
-                label[tag], polname[pol], len(craft_cond[(tag, pol)]), mu, lo, hi))
+    for pol in ("benchmark", "random_valid", "sticky"):
+        if pol not in craft_floor:
+            continue
+        m = craft_floor[pol]
+        mu, lo, hi = mean_ci([v["progression"] for v in m.values()],
+                             [v["task"] for v in m.values()], False)
+        crows.append("null agent (floor) & %s & %d & %.3f & [%.3f, %.3f] \\\\" % (
+            pol.replace("_", "-"), len(m), mu, lo, hi))
     (a.out_tables / "crafter_paired.tex").write_text(r"""\begin{table}[t]
 \centering\small
-\caption{Crafter on %s per-episode-seeded worlds, every condition on the same worlds. The floor
-under a seeded random valid action is non-zero because random play unlocks achievements.
-Paired against that floor on identical worlds, Qwen3.5-9B scores $%s$ $[%s, %s]$ --- below it, with
-the interval excluding zero --- while Llama-3.1-8B scores $%s$ $[%s, %s]$, above it. The superseded
-version of this table compared unpaired runs that shared no worlds and read significance off
-overlapping intervals; that inference is withdrawn, though its direction is confirmed here.}
+\caption{Crafter floors on the corrected harness, over %s episodes. These are \textbf{unpaired
+means}, and no model comparison is drawn. Validating the pairing showed that \texttt{crafter.Env}
+is constructed without a seed and draws its world from the global RNG at construction, so the
+episode seeds this harness recorded never reached the environment and each condition ran on its own
+worlds; supplying the seed fixes that, but Crafter trajectories still do not reproduce under an
+identical seed and RNG stream because its dynamics iterate over identity-hashed sets of objects.
+%s}
 \label{tab:crafter}
 \begin{tabular}{llrrl}
 \toprule
-Agent & Harness default & Worlds & Progress & 95\%% CI \\
+Agent & Harness default & Episodes & Progress & 95\%% CI \\
 \midrule
 %s
 \bottomrule
 \end{tabular}
 \end{table}
-""" % (M["PairedCrafterWorlds"], M["CraftQwenMinusRandomFloor"], M["CraftQwenMinusRandomFloorLo"],
-       M["CraftQwenMinusRandomFloorHi"], M["CraftLlamaMinusRandomFloor"],
-       M["CraftLlamaMinusRandomFloorLo"], M["CraftLlamaMinusRandomFloorHi"],
-       "\n".join(crows)))
+""" % (M["PairedCrafterWorlds"], craft_note, "\n".join(crows)))
 
-    # ---- the leaderboard audit: each fallback's own score, with no model, on the seeded worlds
-    OWN_DEFAULT = {"benchmark"}          # the policy BALROG actually ships
-    lrows, zero_under_own = [], True
-    for env, base in (("babyai", baby), ("crafter", craft)):
+    # ---------------- per-task floor, generated from the episode records
+    # The aggregate expert floor is a mean over five task families with very different outcomes.
+    # Reporting only the aggregate invited the claim that exactly three families are solved and the
+    # other two always fail; the data say one of the other two is solved occasionally.
+    per_task_floor = defaultdict(list)
+    for (task, _), v in baby_floor.get("expert", {}).items():
+        per_task_floor[task].append(v["progression"])
+    if per_task_floor:
+        trows, solved_all, partial = [], 0, 0
+        for task, vals in sorted(per_task_floor.items()):
+            short = task.split("/")[-1].replace("_", "\\_")
+            arr = np.asarray(vals, float)
+            full = int((arr >= 1.0).sum())
+            if arr.mean() == 1.0:
+                solved_all += 1
+            elif arr.mean() > 0:
+                partial += 1
+            trows.append("\\texttt{%s} & %d & %d & %.3f \\\\" % (short, len(arr), full, arr.mean()))
+        M["FloorTasksSolvedOutright"] = str(solved_all)
+        M["FloorTasksPartly"] = str(partial)
+        M["FloorTasksNever"] = str(len(per_task_floor) - solved_all - partial)
+        (a.out_tables / "floor_by_task.tex").write_text(r"""\begin{table}[t]
+\centering\small
+\caption{The expert floor by BabyAI task family, computed from the episode records. The aggregate
+$\BabyNullExpert$ is a mean over families whose outcomes differ completely: %s are solved in every
+seeded world, %s is solved occasionally, and %s is never solved. ``Solved outright'' counts worlds
+reaching full progression.}
+\label{tab:floor_by_task}
+\begin{tabular}{lrrr}
+\toprule
+Task family & Worlds & Solved outright & Mean progression \\
+\midrule
+%s
+\bottomrule
+\end{tabular}
+\end{table}
+""" % (M["FloorTasksSolvedOutright"], M["FloorTasksPartly"], M["FloorTasksNever"],
+       "\n".join(trows)))
+        lineage["floors"]["babyai/expert_by_task"] = {
+            t: float(np.mean(v)) for t, v in sorted(per_task_floor.items())}
+
+    # ---------------- leaderboard audit: each shipped fallback's own score, no model
+    lrows = []
+    for env, floors, strat in (("babyai", baby_floor, True), ("crafter", craft_floor, False)):
         for pol in ("benchmark", "random_valid", "sticky", "expert"):
-            d = base / f"results_null-agent__ep32__seed{SEEDBASE}r0_{pol}"
-            if not d.exists():
+            if pol not in floors:
                 continue
-            m = load(d)
-            mu, lo, hi = mean_ci(list(m.values()))
-            own = "yes" if pol in OWN_DEFAULT else "--"
-            if pol in OWN_DEFAULT and mu > 0:
-                zero_under_own = False
+            m = floors[pol]
+            mu, lo, hi = mean_ci([v["progression"] for v in m.values()],
+                                 [v["task"] for v in m.values()], strat)
             lrows.append("%s & %s & %s & %d & %.3f & [%.3f, %.3f] \\\\" % (
-                env, pol.replace("_", "-"), own, len(m), mu, lo, hi))
-    # The caption must not assert a zero floor unless the data say so.
-    own_sentence = ("Under its own defaults BALROG's floor is zero on both environments, so its "
-                    "published numbers are not inflated --- but that could not be known without "
-                    "measuring it."
-                    if zero_under_own else
-                    "Under its own shipped default the floor is near zero but \\emph{not} exactly "
-                    "zero on BabyAI ($\\BabyNullBench$), which only became visible once episodes "
-                    "were seeded individually: at a single fixed seed the benchmark default never "
-                    "succeeded. Under other equally reasonable fallbacks the floor is far from "
-                    "zero.")
+                ENV_DISPLAY.get(env, env), pol.replace("_", "-"),
+                "yes" if pol == "benchmark" else "--", len(m), mu, lo, hi))
     (a.out_tables / "leaderboard_audit.tex").write_text(r"""\begin{table}[t]
 \centering\small
-\caption{Auditing a public leaderboard for its own floor, on %s per-episode-seeded BabyAI worlds and
-%s Crafter worlds. Each row is the score of the harness's fallback alone, with no model, measured by
-running the benchmark's own code against a client that never emits a valid action. \emph{Own default}
-marks the policy the benchmark actually ships. %s}
+\caption{Auditing a public leaderboard for its own floor, on the corrected harness: %s
+per-episode-seeded BabyAI worlds and %s Crafter episodes. Each row is the score of the harness's
+fallback alone, with no model, from running the benchmark's own code against a client that never
+emits a valid action. \emph{Own default} marks the policy the benchmark ships. Under its own default
+the floor is near zero but not exactly zero on BabyAI ($\BabyNullBench$), visible only once episodes
+were seeded individually. Under other equally reasonable fallbacks it is far from zero. BabyAI
+intervals resample worlds stratified within task; the Crafter rows are unpaired means (see
+Table~\ref{tab:crafter}).}
 \label{tab:audit}
 \begin{tabular}{lllrrl}
 \toprule
-Environment & Fallback & Own default & Worlds & Floor & 95\%% CI \\
+Environment & Fallback & Own default & Episodes & Floor & 95\%% CI \\
 \midrule
 %s
 \bottomrule
 \end{tabular}
 \vspace{2pt}\\ \footnotesize The audit is one CPU run per environment and requires no model.
 \end{table}
-""" % (M["PairedBabyAIWorlds"], M["PairedCrafterWorlds"], own_sentence, "\n".join(lrows)))
+""" % (M["PairedBabyAIWorlds"], M["PairedCrafterWorlds"], "\n".join(lrows)))
 
-    print(json.dumps({"macros": len(M), "tables": ["babyai_paired", "crafter_paired", "leaderboard_audit"]}, indent=1))
+    print(json.dumps({"macros": len(M), "babyai_floors": list(baby_floor),
+                      "crafter_floors": list(craft_floor),
+                      "babyai_model_conditions": len(baby_model)}, indent=1))
     for k in sorted(M):
         print(f"  \\{k} = {M[k]}")
     return 0

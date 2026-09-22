@@ -12,13 +12,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 BASE = "c20260921"
-ROOT = Path("/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark"
-            "/outputs/runs/harness_attr_20260916T034836Z/balrog")
+ROOT = Path(os.environ.get(
+    "ARB_RUN_ROOT",
+    str(Path(__file__).resolve().parents[1]
+        / "outputs/runs/harness_attr_20260916T034836Z/balrog")))
 DIRS = {p.name.rsplit("_", 1)[-1]: p for p in ROOT.glob("results_null-agent__ep8__seedc20260921r0_*")}
 
 

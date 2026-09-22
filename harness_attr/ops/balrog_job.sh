@@ -27,7 +27,18 @@ export TOKENIZERS_PARALLELISM=false OPENAI_API_KEY=EMPTY
 # replicate), which makes episode i the SAME world in every condition and different across episodes.
 export HA_EPISODE_SEED_BASE="${HA_EPISODE_SEED_BASE:-}"
 export HA_GENERATION_REPLICATE="${HA_GENERATION_REPLICATE:-0}"
+# Fallback RNG stream version. v1 is the legacy stream, in which the episode identity was
+# never bound and every episode keyed on "na"; it exists only to replay old artifacts.
+export HA_FALLBACK_RNG_VERSION="${HA_FALLBACK_RNG_VERSION:-v2}"
+# Crafter ignored the configured seed: crafter.Env draws its world seed from the global
+# numpy stream at construction. harness_attr.balrog_patch injects the configured seed.
+# Tagged so corrected runs never pool with the earlier unseeded-Crafter artifacts.
+export HA_ENV_SEED_FIX="${HA_ENV_SEED_FIX:-1}"
 case "$HA_EPISODE_SEED_BASE" in "") STAG="" ;; *) STAG="__seed${HA_EPISODE_SEED_BASE}r${HA_GENERATION_REPLICATE}" ;; esac
+# The RNG version is part of the condition identity: a v2 run must never pool with the
+# v1 artifacts, which were produced by the unbound-identity stream.
+case "$HA_EPISODE_SEED_BASE" in "") ;; *) STAG="${STAG}__rng${HA_FALLBACK_RNG_VERSION}" ;; esac
+case "$HA_ENV_SEED_FIX" in 1) STAG="${STAG}__cfix" ;; esac
 if [ "$THINK" = 1 ]; then export HA_DISABLE_THINKING=0; TAG="__think"; else
   case "$MODEL" in Qwen/Qwen3*|HuggingFaceTB/SmolLM3*) export HA_DISABLE_THINKING=1 ;; *) export HA_DISABLE_THINKING=0 ;; esac
   TAG=""

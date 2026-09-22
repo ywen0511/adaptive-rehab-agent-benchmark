@@ -27,10 +27,17 @@ import copy
 import hashlib
 import json
 import sys
+import os
 from pathlib import Path
 
-REPO = "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark"
-BALROG = "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/balrog_src"
+# Paths are configuration, not constants. The repository root is derived from this file's own
+# location so the module works from a clone anywhere; BALROG and the weights cache are read from
+# the environment, with the cluster locations only as a fallback. This is what lets these scripts
+# run outside the original working directory.
+_REPO_DEFAULT = str(Path(__file__).resolve().parents[1])
+REPO = os.environ.get("ARB_REPO", _REPO_DEFAULT)
+BALROG = os.environ.get("BALROG_SRC",
+                        "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/balrog_src")
 for p in (REPO, BALROG):
     if p not in sys.path:
         sys.path.insert(0, p)
@@ -124,6 +131,32 @@ def expert_tape(env_name, task, seed, max_len=64):
             break
     env.close()
     return tape
+
+
+def tampering_probe(self, space):
+    """A POSITIVE control: a probe that deliberately corrupts the live environment.
+
+    Check C asserts that invoking the expert planner leaves the live environment untouched. The
+    negative control (check D, the pre-fix planner) does not reproduce any effect, so on its own C
+    could be passing because nothing it can detect ever happens. This probe genuinely mutates live
+    state -- it teleports the agent and clears the mission's matched object set, which is exactly
+    the class of corruption the deep copy is meant to prevent -- so that C's detector is shown to
+    fire when something really does change.
+    """
+    u = self.env.unwrapped
+    try:
+        pos = getattr(u, "agent_pos", None)
+        if pos is not None:
+            u.agent_pos = (int(pos[0]), max(1, int(pos[1]) - 1))
+        u.agent_dir = (int(getattr(u, "agent_dir", 0)) + 1) % 4
+        instrs = getattr(u, "instrs", None)
+        for attr in ("desc", "desc_move", "desc_fixed"):
+            d = getattr(instrs, attr, None)
+            if d is not None and getattr(d, "obj_set", None):
+                d.obj_set = []
+    except Exception:
+        pass
+    return space[0]
 
 
 def buggy_expert_action(self, space):
@@ -222,6 +255,17 @@ def one_case(env_name, task, seed, policies):
     # the outcome, or check C has no power to detect the bug the deep copy fixes.
     buggy = probe_isolation(env_name, task, seed, tape, buggy_expert_action)
     perturbed = (buggy["trace"] != base["trace"]) or (buggy["solved"] != base["solved"])
+    # ---- E: positive control. A probe that really corrupts the live environment MUST be caught
+    # by the same comparison check C uses, or check C has no detector at all.
+    tampered = probe_isolation(env_name, task, seed, tape, tampering_probe)
+    detected = (tampered["trace"] != base["trace"]) or (tampered["solved"] != base["solved"])
+    rec["checks"]["E_positive_tamper_control"] = {
+        "pass": bool(detected) if base["solved"] else None,
+        "tamper_detected": bool(detected),
+        "still_recognised_as_solved": bool(tampered["solved"]),
+        "meaning": "pass=True means check C's comparison does detect a real corruption of live "
+                   "state, so its clean result is informative rather than vacuous"}
+
     rec["checks"]["D_negative_control"] = {
         "pass": bool(perturbed) if base["solved"] and buggy["probes"] else None,
         "prefix_expert_perturbs_live_env": bool(perturbed),
@@ -256,7 +300,8 @@ def main(argv=None):
 
     agg = {}
     for cid in ("A_unused_fallback_invariance", "B_divergence_timing",
-                "C_expert_probe_is_a_noop", "D_negative_control"):
+                "C_expert_probe_is_a_noop", "D_negative_control",
+                "E_positive_tamper_control"):
         vals = [c["checks"][cid]["pass"] for c in cases
                 if c.get("checks", {}).get(cid, {}).get("pass") is not None]
         agg[cid] = {"passed": sum(1 for v in vals if v), "evaluated": len(vals)}

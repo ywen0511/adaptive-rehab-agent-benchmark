@@ -1,0 +1,284 @@
+{
+ "model": "Qwen-Qwen3.5-9B",
+ "conditions": [
+  "benchmark",
+  "random_valid"
+ ],
+ "paired_worlds": 32,
+ "substitutions_by_condition": {
+  "benchmark": 0,
+  "random_valid": 0
+ },
+ "cases": [
+  {
+   "task": "default",
+   "seed": 35994909,
+   "first_divergent_step": 5,
+   "actions_at_that_step": [
+    "Do",
+    "Move West"
+   ],
+   "steps_by_condition": {
+    "benchmark": 186,
+    "random_valid": 208
+   },
+   "progression_by_condition": {
+    "benchmark": 0.13636363636363635,
+    "random_valid": 0.045454545454545456
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0
+   }
+  },
+  {
+   "task": "default",
+   "seed": 206489320,
+   "first_divergent_step": 5,
+   "actions_at_that_step": [
+    "Do",
+    "Move West"
+   ],
+   "steps_by_condition": {
+    "benchmark": 174,
+    "random_valid": 179
+   },
+   "progression_by_condition": {
+    "benchmark": 0.22727272727272727,
+    "random_valid": 0.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0
+   }
+  },
+  {
+   "task": "default",
+   "seed": 288317492,
+   "first_divergent_step": 1,
+   "actions_at_that_step": [
+    "Do",
+    "Move West"
+   ],
+   "steps_by_condition": {
+    "benchmark": 234,
+    "random_valid": 63
+   },
+   "progression_by_condition": {
+    "benchmark": 0.13636363636363635,
+    "random_valid": 0.045454545454545456
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0
+   }
+  },
+  {
+   "task": "default",
+   "seed": 436414562,
+   "first_divergent_step": 1,
+   "actions_at_that_step": [
+    "Do",
+    "Move West"
+   ],
+   "steps_by_condition": {
+    "benchmark": 160,
+    "random_valid": 183
+   },
+   "progression_by_condition": {
+    "benchmark": 0.0,
+    "random_valid": 0.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0
+   }
+  },
+  {
+   "task": "default",
+   "seed": 471636318,
+   "first_divergent_step": 1,
+   "actions_at_that_step": [
+    "Do",
+    "Move West"
+   ],
+   "steps_by_condition": {
+    "benchmark": 47,
+    "random_valid": 229
+   },
+   "progression_by_condition": {
+    "benchmark": 0.0,
+    "random_valid": 0.18181818181818182
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0
+   }
+  },
+  {
+   "task": "default",
+   "seed": 597049836,
+   "first_divergent_step": 0,
+   "actions_at_that_step": [
+    "Move South",
+    "Move West"
+   ],
+   "steps_by_condition": {
+    "benchmark": 162,
+    "random_valid": 183
+   },
+   "progression_by_condition": {
+    "benchmark": 0.09090909090909091,
+    "random_valid": 0.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0
+   }
+  },
+  {
+   "task": "default",
+   "seed": 722931460,
+   "first_divergent_step": 3,
+   "actions_at_that_step": [
+    "Do",
+    "Move West"
+   ],
+   "steps_by_condition": {
+    "benchmark": 255,
+    "random_valid": 184
+   },
+   "progression_by_condition": {
+    "benchmark": 0.09090909090909091,
+    "random_valid": 0.13636363636363635
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0
+   }
+  },
+  {
+   "task": "default",
+   "seed": 937753058,
+   "first_divergent_step": 3,
+   "actions_at_that_step": [
+    "Do",
+    "Move West"
+   ],
+   "steps_by_condition": {
+    "benchmark": 182,
+    "random_valid": 49
+   },
+   "progression_by_condition": {
+    "benchmark": 0.045454545454545456,
+    "random_valid": 0.18181818181818182
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0
+   }
+  },
+  {
+   "task": "default",
+   "seed": 1250399477,
+   "first_divergent_step": 27,
+   "actions_at_that_step": [
+    "Do",
+    "Move West"
+   ],
+   "steps_by_condition": {
+    "benchmark": 134,
+    "random_valid": 134
+   },
+   "progression_by_condition": {
+    "benchmark": 0.0,
+    "random_valid": 0.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0
+   }
+  },
+  {
+   "task": "default",
+   "seed": 1266323382,
+   "first_divergent_step": 8,
+   "actions_at_that_step": [
+    "Do",
+    "Move West"
+   ],
+   "steps_by_condition": {
+    "benchmark": 225,
+    "random_valid": 196
+   },
+   "progression_by_condition": {
+    "benchmark": 0.36363636363636365,
+    "random_valid": 0.13636363636363635
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0
+   }
+  },
+  {
+   "task": "default",
+   "seed": 1373725552,
+   "first_divergent_step": 1,
+   "actions_at_that_step": [
+    "Do",
+    "Move West"
+   ],
+   "steps_by_condition": {
+    "benchmark": 46,
+    "random_valid": 385
+   },
+   "progression_by_condition": {
+    "benchmark": 0.09090909090909091,
+    "random_valid": 0.09090909090909091
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0
+   }
+  },
+  {
+   "task": "default",
+   "seed": 1501841427,
+   "first_divergent_step": 3,
+   "actions_at_that_step": [
+    "Do",
+    "Move West"
+   ],
+   "steps_by_condition": {
+    "benchmark": 27,
+    "random_valid": 35
+   },
+   "progression_by_condition": {
+    "benchmark": 0.09090909090909091,
+    "random_valid": 0.09090909090909091
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0
+   }
+  }
+ ],
+ "summary": {
+  "worlds_with_identical_action_sequences": 0,
+  "worlds_that_diverge": 32,
+  "worlds_with_differing_progression": 25,
+  "first_divergence_step_histogram": {
+   "0": 5,
+   "1": 13,
+   "3": 3,
+   "4": 1,
+   "5": 5,
+   "7": 1,
+   "8": 1,
+   "9": 1,
+   "23": 1,
+   "27": 1
+  },
+  "diverged_at_step_0": 5
+ }
+}

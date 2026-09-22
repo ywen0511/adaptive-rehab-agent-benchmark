@@ -1,25 +1,25 @@
 \begin{table}[t]
 \centering\small
-\caption{BabyAI on 160 per-episode-seeded worlds. Every condition is evaluated on the \emph{same}
-worlds, so the comparisons below are paired within world identity and the intervals describe
-variation across worlds rather than repeated draws from one configuration. The expert row marked
-``unmodified bot'' removes a modification of ours that marked the whole visibility map explored;
-see \S\ref{sec:results}.}
+\caption{BabyAI on 160 per-episode-seeded worlds, every condition on the same worlds. Intervals
+resample worlds \emph{stratified within task}, the correct unit for this fixed, equally weighted
+five-task design. \emph{Subs.} is the number of executed actions the fallback chose: where it is
+zero the fallback never ran, so differences between those rows are live-pipeline run-to-run
+variation and not a fallback effect.}
 \label{tab:babyai_paired}
-\begin{tabular}{llrrl}
+\begin{tabular}{llrrrl}
 \toprule
-Agent & Harness default & Worlds & Progress & 95\% CI \\
+Agent & Harness default & Worlds & Subs. & Progress & 95\% CI \\
 \midrule
-Qwen3.5-9B & benchmark & 160 & 0.350 & [0.281, 0.425] \\
-Qwen3.5-9B & random-valid & 160 & 0.344 & [0.275, 0.419] \\
-Qwen3.5-9B & expert & 160 & 0.338 & [0.269, 0.412] \\
-Llama-3.1-8B & benchmark & 160 & 0.369 & [0.287, 0.444] \\
-Llama-3.1-8B & random-valid & 160 & 0.331 & [0.256, 0.400] \\
-Llama-3.1-8B & expert & 160 & 0.338 & [0.263, 0.412] \\
-null agent (floor) & benchmark & 160 & 0.013 & [0.000, 0.031] \\
-null agent (floor) & random-valid & 160 & 0.075 & [0.037, 0.119] \\
-null agent (floor) & expert & 160 & 0.613 & [0.531, 0.688] \\
-null agent (floor) & expert, unmodified bot & 160 & 0.444 & [0.362, 0.519] \\
+Qwen3.5-9B & benchmark & 160 & 0 & 0.331 & [0.281, 0.381] \\
+Qwen3.5-9B & random-valid & 160 & 0 & 0.325 & [0.275, 0.375] \\
+Qwen3.5-9B & expert & 160 & 0 & 0.362 & [0.312, 0.412] \\
+Llama-3.1-8B & benchmark & 160 & 24 & 0.388 & [0.331, 0.444] \\
+Llama-3.1-8B & random-valid & 160 & 25 & 0.338 & [0.287, 0.394] \\
+Llama-3.1-8B & expert & 160 & 23 & 0.369 & [0.312, 0.425] \\
+null agent (floor) & benchmark & 160 & 16260 & 0.013 & [0.000, 0.031] \\
+null agent (floor) & random-valid & 160 & 15558 & 0.100 & [0.056, 0.144] \\
+null agent (floor) & sticky & 160 & 16260 & 0.013 & [0.000, 0.031] \\
+null agent (floor) & expert & 160 & 8693 & 0.613 & [0.600, 0.631] \\
 \bottomrule
 \end{tabular}
 \end{table}

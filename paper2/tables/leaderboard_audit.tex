@@ -1,21 +1,25 @@
 \begin{table}[t]
 \centering\small
-\caption{Auditing a public leaderboard for its own floor, on 160 per-episode-seeded BabyAI worlds and
-32 Crafter worlds. Each row is the score of the harness's fallback alone, with no model, measured by
-running the benchmark's own code against a client that never emits a valid action. \emph{Own default}
-marks the policy the benchmark actually ships. Under its own shipped default the floor is near zero but \emph{not} exactly zero on BabyAI ($\BabyNullBench$), which only became visible once episodes were seeded individually: at a single fixed seed the benchmark default never succeeded. Under other equally reasonable fallbacks the floor is far from zero.}
+\caption{Auditing a public leaderboard for its own floor, on the corrected harness: 160
+per-episode-seeded BabyAI worlds and 128 Crafter episodes. Each row is the score of the harness's
+fallback alone, with no model, from running the benchmark's own code against a client that never
+emits a valid action. \emph{Own default} marks the policy the benchmark ships. Under its own default
+the floor is near zero but not exactly zero on BabyAI ($\BabyNullBench$), visible only once episodes
+were seeded individually. Under other equally reasonable fallbacks it is far from zero. BabyAI
+intervals resample worlds stratified within task; the Crafter rows are unpaired means (see
+Table~\ref{tab:crafter}).}
 \label{tab:audit}
 \begin{tabular}{lllrrl}
 \toprule
-Environment & Fallback & Own default & Worlds & Floor & 95\% CI \\
+Environment & Fallback & Own default & Episodes & Floor & 95\% CI \\
 \midrule
-babyai & benchmark & yes & 160 & 0.013 & [0.000, 0.031] \\
-babyai & random-valid & -- & 160 & 0.075 & [0.037, 0.119] \\
-babyai & sticky & -- & 160 & 0.013 & [0.000, 0.031] \\
-babyai & expert & -- & 160 & 0.613 & [0.531, 0.688] \\
-crafter & benchmark & yes & 32 & 0.000 & [0.000, 0.000] \\
-crafter & random-valid & -- & 32 & 0.119 & [0.099, 0.139] \\
-crafter & sticky & -- & 32 & 0.000 & [0.000, 0.000] \\
+BabyAI & benchmark & yes & 160 & 0.013 & [0.000, 0.031] \\
+BabyAI & random-valid & -- & 160 & 0.100 & [0.056, 0.144] \\
+BabyAI & sticky & -- & 160 & 0.013 & [0.000, 0.031] \\
+BabyAI & expert & -- & 160 & 0.613 & [0.600, 0.631] \\
+Crafter & benchmark & yes & 128 & 0.000 & [0.000, 0.000] \\
+Crafter & random-valid & -- & 128 & 0.107 & [0.097, 0.116] \\
+Crafter & sticky & -- & 128 & 0.000 & [0.000, 0.000] \\
 \bottomrule
 \end{tabular}
 \vspace{2pt}\\ \footnotesize The audit is one CPU run per environment and requires no model.

@@ -26,6 +26,7 @@
 
 \newtheorem{proposition}{Proposition}
 \newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
 
 \title{Who Chose That Action? Default-Action Substitution Makes\\ Agent Benchmarks Measure a Mixture Policy}
 \author{Anonymous submission}
@@ -57,8 +58,11 @@ $\FlipObservedPct\%$ of model-pair contrasts change order ($\FlipQualifiedPct\%$
 agreeing in sign), while an interface that admits every output produces no order changes at all. We then show the
 same mechanism in a public benchmark, BALROG: a \emph{null agent}---one that never emits a single valid
 action---solves 3 of 5 BabyAI task families outright under a privileged expert fallback, on
-$\PairedCrafterWorlds$ distinct seeded worlds per family, and reaches a mean of $\CraftNullRandom$ on Crafter
-under a merely random one, because random play unlocks achievements the benchmark credits to the agent. Sweeping a model's format compliance while holding everything else fixed makes its
+$\EpisodesPerTask$ distinct seeded worlds per family, and on Crafter reaches $\CraftNullRandom$ under a merely
+random one, because random play unlocks achievements the benchmark credits to the agent, and one of the two
+models scores below that fallback. Getting there required finding that Crafter never received this study's
+episode seeds --- so its conditions never shared worlds --- fixing that, and re-running both models
+prospectively at four times the original size. Sweeping a model's format compliance while holding everything else fixed makes its
 measured score rise as it gets \emph{worse}. We give a drop-in
 protocol---report the fallback policy, the valid-action rate, the harness floor, and the model-attributable score
 with its coverage---and release the audit code. We are explicit about what the decomposition does not deliver: the
@@ -88,9 +92,16 @@ decision states (16 patients $\times$ 4 visits) and 32 closed-loop episodes (32 
 
 \paragraph{Models.} Nine local open-weight backbones spanning five families and 1.7B--14B parameters: Qwen3-1.7B,
 Qwen3-4B, Qwen3-8B, Qwen3-14B, Qwen3.5-9B, Llama-3.1-8B-Instruct, Gemma-3-12B-IT, Phi-4 and SmolLM3-3B. All are
-served locally with pinned revisions and SHA-256-verified weights, greedy decoding and a 160-token budget. In E1
-all models run in non-thinking mode; in E2 we report both non-thinking mode and each model's \emph{own default}
-configuration, since that is what a user who runs the benchmark out of the box measures.
+served locally with pinned revisions and SHA-256-verified weights and greedy decoding. The generation budget
+differs by experiment and we state it per experiment rather than once: **E1 uses 160 generated tokens** and
+\textbf{E2 uses 512}. Both are verified from the recorded runs rather than from configuration files --- across the
+9{,}642 saved E1 replies the largest output is exactly 160 tokens and the only \texttt{finish\_reason} of
+\texttt{length} occurs there, while the E2 jobs pass \texttt{max\_tokens=512}. The budget is therefore a
+\emph{factor that differs between the two experiments}, not a matched setting, and E1 and E2 numbers are not
+replications of one another. (An earlier version of this paragraph applied the 160-token figure to all nine
+models in both experiments; that was wrong.) In E1 all models run in non-thinking mode; in E2 we report both
+non-thinking mode and each model's \emph{own default} configuration, since that is what a user who runs the
+benchmark out of the box measures.
 
 \paragraph{Factors.} Interface $\in$ \{no feasible list, feasible list\}; decoding $\in$ \{free, enum-constrained\};
 repair $\in$ \{none, generic, feasible-list\}; default policy $\in$ \{uniform, minimum, random feasible,
@@ -111,7 +122,9 @@ unsupported or the planner raises. The deep copy is defensive isolation: we veri
 planner leaves the live environment's state and success verifier untouched. (An earlier version of this paper
 claimed the copy was necessary because live planning corrupted the verifier; we could not reproduce that and have
 withdrawn it --- see \S\ref{sec:repro}.) Our expert default is memoryless---it holds no plan across steps---and
-is a lower bound on what a stateful expert fallback would achieve. Because it is rebuilt from the current state
+holds no plan across steps. We do not claim this makes it a lower bound for every stateful fallback: a stateful
+planner could also carry stale or wrong plans, so the comparison is not ordered in general. Because it is rebuilt
+from the current state
 at every substitution and handed a fully-explored visibility map, its planner frequently has no exploration
 subgoal left and raises; we count those failures explicitly rather than scoring them as expert actions
 (\S\ref{sec:limitations}). A null agent that returns a fixed string outside every
@@ -241,15 +254,31 @@ occasional world where a fixed move happens to satisfy the mission. The sticky d
 random-valid default already does better, at $\BabyNullRandom$ $[\BabyNullRandomLo, \BabyNullRandomHi]$. Under an
 \emph{expert} default---BabyAI's own bot, which any harness author could reach for as a ``sensible
 fallback''---the null agent solves \texttt{goto}, \texttt{open} and \texttt{pickup} outright, in all
-$\EpisodesPerTask$ seeded worlds of each, and fails the two tasks that require carrying progress across
-steps, giving 3 of 5 task families (Table~\ref{tab:audit}). No model we evaluate solves more. Two qualifications are essential. First, we
+$\EpisodesPerTask$ seeded worlds of each. It is not true that it always fails the other two: it solves
+\texttt{pick\_up\_seq\_go\_to} occasionally and \texttt{putnext} never, so the aggregate
+$\BabyNullExpert$ is a mean over families with quite different outcomes rather than a uniform score
+(Table~\ref{tab:floor_by_task}). No model we evaluate solves more. Two qualifications are essential. First, we
 grant this fallback the environment's visibility map, which the ordinary agent never receives, so it is a
-\textbf{privileged} upper bound on fallback strength rather than a drop-in an author would ship on equal terms.
+\textbf{privileged} comparator --- it acts on information the ordinary agent never receives --- rather than a
+drop-in an author would ship on equal terms. We report its observed score and its information permissions, and do
+not claim it upper-bounds what a fallback can achieve: a better-engineered fallback with the same permissions
+could score higher, and this one in fact fails on most of its invocations (\S\ref{sec:limitations}).
 Second, the replication unit: in the original runs all $\BabyaiFixedFiles$ episode files of a condition were
 $\BabyaiFixedMaxRepeat$ repeats of $\BabyaiFixedDistinct$ distinct configurations under a single environment
 seed, so intervals over episode files were pseudo-replicated by that factor. The conditions reported here are
 re-run with per-episode seeding, giving $\PairedBabyAIWorlds$ distinct worlds per condition, all shared across
 conditions (Table~\ref{tab:replication}); the effective sample size is now the number of episodes.
+Third, and most easily misread: this is a comparison between a model's score and the score of a
+\emph{different} policy run separately. It is \textbf{not} evidence that the fallback changed
+anything inside the model's own execution. On these worlds Qwen3.5-9B executed
+$\BabyQwenExpertSubs$ substitutions and Llama-3.1-8B $\BabyLlamaExpertSubs$ out of tens of
+thousands of steps, so within their runs the fallback was almost never invoked and, for Qwen3.5-9B,
+never at all. What the contrast establishes is that a benchmark which substitutes a competent
+default reports, for an agent contributing nothing, a score these models do not reach --- a
+statement about what the published number can mean, not a causal claim about either model. The
+causal evidence that the default policy moves a measured score comes from the controlled
+fixed-output interventions of E1, where the substituted fraction is set deliberately; it is a
+separate evidence source and we do not merge the two.
 
 \input{tables_corrected/replication_unit}
 
@@ -257,7 +286,7 @@ conditions (Table~\ref{tab:replication}); the effective sample size is now the n
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_floor_vs_models}
-\caption{The harness floor against the models, on both public environments. Bars are the models' measured progression with 95\% bootstrap intervals; the vertical line is the score of the harness's fallback alone, measured by running the benchmark's own code against a client that never emits a valid action (Definition~\ref{def:null}). \textbf{Left:} BabyAI under an expert default. \textbf{Right:} Crafter under a seeded random valid action. Both panels are now measured on per-episode-seeded worlds ($\PairedBabyAIWorlds$ BabyAI, $\PairedCrafterWorlds$ Crafter), with every condition evaluated on the \emph{same} worlds, so the floor-versus-model comparison is paired within world identity: BabyAI $\BabyQwenMinusExpertFloor$ $[\BabyQwenMinusExpertFloorLo, \BabyQwenMinusExpertFloorHi]$ for Qwen3.5-9B and $\BabyLlamaMinusExpertFloor$ $[\BabyLlamaMinusExpertFloorLo, \BabyLlamaMinusExpertFloorHi]$ for Llama-3.1-8B; Crafter $\CraftQwenMinusRandomFloor$ $[\CraftQwenMinusRandomFloorLo, \CraftQwenMinusRandomFloorHi]$ for Qwen3.5-9B. An earlier version of this caption read significance off \emph{disjoint unpaired} intervals computed over episode files that were all the same world; that reasoning is withdrawn, and the conclusion is restated here on paired evidence that supports it.}
+\caption{The harness floor against the models, on both public environments. Bars are the models' measured progression with 95\% bootstrap intervals; the vertical line is the score of the harness's fallback alone, measured by running the benchmark's own code against a client that never emits a valid action (Definition~\ref{def:null}). \textbf{Left:} BabyAI under an expert default, $\PairedBabyAIWorlds$ worlds. \textbf{Right:} Crafter under a seeded random valid action, $\PairedCrafterWorlds$ worlds. Every condition is evaluated on the \emph{same} per-episode-seeded worlds, so each comparison is paired within world identity: $\BabyQwenMinusExpertFloor$ $[\BabyQwenMinusExpertFloorLo, \BabyQwenMinusExpertFloorHi]$ and $\BabyLlamaMinusExpertFloor$ $[\BabyLlamaMinusExpertFloorLo, \BabyLlamaMinusExpertFloorHi]$ on BabyAI; $\CraftQwenMinusRandomFloor$ $[\CraftQwenMinusRandomFloorLo, \CraftQwenMinusRandomFloorHi]$ and $\CraftLlamaMinusRandomFloor$ $[\CraftLlamaMinusRandomFloorLo, \CraftLlamaMinusRandomFloorHi]$ on Crafter. BabyAI worlds are resampled stratified within task, and in both panels replicate choice is resampled so live-pipeline run-to-run variation enters the interval. This figure has been wrong twice, in opposite directions: its first version read significance off \emph{disjoint unpaired} intervals over episode files that were all the same world, and its second dropped the Crafter panel once we found those conditions had never shared worlds at all. It is drawn here from conditions re-measured on a harness where the episode seed reaches the environment.}
 \label{fig:floor}
 \end{figure}
 
@@ -265,6 +294,7 @@ conditions (Table~\ref{tab:replication}); the effective sample size is now the n
 % single fixed seed, so its per-condition rows are one world repeated, and its random-valid
 % floor of 0.000 is an artefact of that single world rather than a property of the fallback.
 \input{tables/babyai_paired}
+\input{tables/floor_by_task}
 
 \paragraph{How much does the benchmark move on its own?} Before interpreting any contrast we measured the
 benchmark's own run-to-run variation, by evaluating an identical condition repeatedly---same model, same default,
@@ -322,26 +352,46 @@ groups recovered by clustering trajectory text; that grouping was invalid --- BA
 the harness actually recorded, all 50 of those episode files were one world.
 
 Crafter also lets us compare models against that floor, because unlike BabyAI the models score non-trivially
-there (Table~\ref{tab:crafter}). Model and floor are now run on the same $\PairedCrafterWorlds$ seeded worlds,
-so the comparison is paired within world identity and we can state it directly: Qwen3.5-9B scores
-$\CraftQwenMinusRandomFloor$ $[\CraftQwenMinusRandomFloorLo, \CraftQwenMinusRandomFloorHi]$ relative to the floor
---- \emph{below} a fallback that requires no model at all, with the interval excluding zero --- while
-Llama-3.1-8B is above it at $\CraftLlamaMinusRandomFloor$ $[\CraftLlamaMinusRandomFloorLo,
-\CraftLlamaMinusRandomFloorHi]$. In the superseded version the model runs and the floor run shared no worlds, the
-comparison was unpaired, and we declined to make a claim in either direction; the pairing, not the conclusion, is
-what was missing. A fallback requiring no model at all lands in the same range as the models it is meant to stand
-in for --- the reading GLAM's Random column and NetPlay's handcrafted agent invite, in a current harness with
-current models.
+there (Table~\ref{tab:crafter}). Reporting that comparison took two corrections and a re-run.
+Validating the pairing revealed that \texttt{crafter.Env} draws its world seed from the global RNG
+at construction and is built without a seed, so the episode seeds this harness recorded never
+reached the environment: each condition ran in its own process and therefore on its own worlds. We
+withdrew the comparison, fixed the seeding, and re-ran both models prospectively at
+$\PairedCrafterWorlds$ episodes --- four times the original size, chosen from precision before any
+outcome was seen --- twice each on identical worlds.
+
+On that evidence Qwen3.5-9B scores $\CraftQwenMinusRandomFloor$ $[\CraftQwenMinusRandomFloorLo,
+\CraftQwenMinusRandomFloorHi]$ relative to the seeded-random-valid floor: \emph{below} a fallback
+that requires no model at all, with the interval excluding zero. Llama-3.1-8B is above it, at
+$\CraftLlamaMinusRandomFloor$ $[\CraftLlamaMinusRandomFloorLo, \CraftLlamaMinusRandomFloorHi]$. The
+effect for Qwen3.5-9B is about half what we first reported, which is what we should expect: the
+earlier figure was inflated by a fallback-RNG defect that had raised the floor.
+
+Two caveats travel with it. Crafter trajectories still do not reproduce within a world --- under an
+identical seed, identical initial state and an identical world RNG stream, replaying one action tape
+twice diverges, because the environment's dynamics iterate over sets of objects whose order follows
+identity-based hashes (\S\ref{sec:limitations}). The pairing the contrast needs is at \emph{reset},
+which the seed fix does establish; the within-world variation is carried in the interval by
+resampling the two runs. And Qwen3.5-9B executed $\CraftQwenRandomSubs$ substitutions across
+$\PairedCrafterWorlds$ episodes, so on its side this is a comparison against a fallback-only policy
+rather than a fallback effect within its own execution.
 
 \input{tables/crafter_paired}
 
 \paragraph{Auditing the leaderboard.} Because the floor needs no model, we can run it against a public benchmark's
-own code and ask what its published numbers inherit from its fallback (Table~\ref{tab:audit}). For BALROG the
-answer is reassuring: under the defaults it actually ships, the floor is $0$ on both environments, so its
-published BabyAI and Crafter numbers are not inflated. We stress that this is a \emph{result of measuring}, not a
-property anyone could have assumed---the same harness scores $\AuditWorstFloor$ on
-\AuditWorstEnv{} if its fallback is changed to \AuditWorstPolicy, a one-line edit---and that the audit cost one
-CPU run per environment.
+own code and ask what its shipped fallback earns on its own (Table~\ref{tab:audit}). For BALROG the answer is
+close to reassuring: under the default it actually ships, the fallback alone scores $\CraftNullBench$ on Crafter
+and $\BabyNullBench$ $[\BabyNullBenchLo, \BabyNullBenchHi]$ on BabyAI --- near zero, but \emph{not} exactly zero
+on BabyAI, which only became visible once episodes were seeded individually. At a single fixed seed the benchmark
+default never succeeded, and we would have reported a clean $0$.
+
+We deliberately stop short of the inference that invites itself here. A near-zero floor does \textbf{not}
+establish that BALROG's published numbers are uninflated. It establishes something narrower: that on these worlds,
+under this metric, \emph{this} default earns almost nothing. Published leaderboard numbers come from different
+episode counts and seeds, and a fallback is only one of the ways a reported score can exceed what a model
+contributed. What the audit does show is that the property cannot be assumed --- the same harness scores
+$\AuditWorstFloor$ on \AuditWorstEnv{} if its fallback is changed to \AuditWorstPolicy, a one-line edit --- and
+that establishing it cost one CPU run per environment.
 
 \input{tables/leaderboard_audit}
 
@@ -404,10 +454,20 @@ algebra behave as claimed.
 Three pieces of run hygiene are worth recording. First, an invariant we now run automatically: two defaults
 compared on the same model with \emph{zero} substitutions must report identical traces. We verify it by replaying
 scripted action tapes through the real environments under all four defaults, comparing environment state rather
-than logged text, and it holds on all $\PairedBabyAIWorlds$ seeded worlds. Per-episode seeding also makes the
-public-environment runs exactly reproducible, which the fixed-seed runs were not (Table~\ref{tab:noise}):
-re-running the expert floor condition four and a half hours later on a different allocation returned identical
-progression and identical step counts on $\ReproIdentical$ of $\ReproWorlds$ worlds. Second, that check once flagged a
+than logged text, and it holds on all $\PairedBabyAIWorlds$ seeded worlds. Per-episode seeding makes the \emph{null-policy} BabyAI panel exactly reproducible: re-running the expert floor
+four and a half hours later on a different allocation returned identical progression and step counts on
+$\ReproIdentical$ of $\ReproWorlds$ worlds. That is a statement about the environment and the fallback policies,
+with no model and no server in the loop, and it does \textbf{not} extend to the live pipeline. Re-running the
+same model configuration does not reproduce, and we now measure that prospectively rather than inferring it:
+each model condition was run \emph{twice on identical worlds}, and the two runs disagree on the outcome in
+$\LiveQwenDisagreeProg$ of $\LiveQwenReproWorlds$ worlds for Qwen3.5-9B and $\LiveLlamaDisagreeProg$ of
+$\LiveLlamaReproWorlds$ for Llama-3.1-8B, and on the executed \emph{action sequence} far more often --- in
+$\LiveQwenDisagreeActions$ and $\LiveLlamaDisagreeActions$ of $\LiveLlamaActionWorlds$ worlds respectively.
+Qwen3.5-9B executed \emph{zero} substitutions in all six of its conditions, so
+none of this can be attributed to the fallback. An earlier version of this paper generalised the null-policy result
+to the whole seeded pipeline; that generalisation is withdrawn, and the three claims --- deterministic
+environment under a fixed action tape, reproducible null policy, reproducible live system --- are kept separate
+(\S\ref{sec:limitations}). Second, that check once flagged a
 discrepancy that was not a bug but benchmark noise, which is how we came to measure the run-to-run variation
 reported in \S\ref{sec:results}. Third, a \textbf{retraction}: an earlier version of this paper reported that
 building the expert bot on the live environment corrupted the success verifier and inflated the floor to a

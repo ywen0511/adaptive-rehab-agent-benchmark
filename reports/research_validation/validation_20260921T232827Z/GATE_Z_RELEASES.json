@@ -1,0 +1,85 @@
+{
+ "run_id": "validation_20260921T232827Z",
+ "evaluated_utc": "2026-09-22T02:58:58.098849+00:00",
+ "granted": [
+  {
+   "granted": true,
+   "model_id": "Qwen/Qwen3.5-9B",
+   "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+   "environment": "babyai",
+   "host": "dcwipphhgc176",
+   "queue": "gpu_large_shared",
+   "account": "kztrgg",
+   "endpoint_host": "127.0.0.1",
+   "episodes": 32,
+   "purpose": "Gate R re-measurement: the fallback RNG was not bound to episode identity, so the random-valid conditions must be re-run on the corrected stream.",
+   "job_manifest": {
+    "script_sha256": "unbuilt",
+    "policies": "benchmark,random_valid",
+    "episodes_per_task": 32,
+    "seed_base": "c20260921"
+   },
+   "authority_kind": "human_confirmation"
+  },
+  {
+   "granted": true,
+   "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "environment": "babyai",
+   "host": "dcwipphhgc172",
+   "queue": "gpu_large_shared",
+   "account": "kztrgg",
+   "endpoint_host": "127.0.0.1",
+   "episodes": 32,
+   "purpose": "Gate R re-measurement: the fallback RNG was not bound to episode identity, so the random-valid conditions must be re-run on the corrected stream.",
+   "job_manifest": {
+    "script_sha256": "unbuilt",
+    "policies": "benchmark,random_valid",
+    "episodes_per_task": 32,
+    "seed_base": "c20260921"
+   },
+   "authority_kind": "human_confirmation"
+  },
+  {
+   "granted": true,
+   "model_id": "Qwen/Qwen3.5-9B",
+   "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+   "environment": "crafter",
+   "host": "dcwipphhgc173",
+   "queue": "gpu_large_shared",
+   "account": "kztrgg",
+   "endpoint_host": "127.0.0.1",
+   "episodes": 32,
+   "purpose": "Gate R re-measurement: the fallback RNG was not bound to episode identity, so the random-valid conditions must be re-run on the corrected stream.",
+   "job_manifest": {
+    "script_sha256": "unbuilt",
+    "policies": "benchmark,random_valid",
+    "episodes_per_task": 32,
+    "seed_base": "c20260921"
+   },
+   "authority_kind": "human_confirmation"
+  },
+  {
+   "granted": true,
+   "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "environment": "crafter",
+   "host": "dcwipphhgc175",
+   "queue": "gpu_large_shared",
+   "account": "kztrgg",
+   "endpoint_host": "127.0.0.1",
+   "episodes": 32,
+   "purpose": "Gate R re-measurement: the fallback RNG was not bound to episode identity, so the random-valid conditions must be re-run on the corrected stream.",
+   "job_manifest": {
+    "script_sha256": "unbuilt",
+    "policies": "benchmark,random_valid",
+    "episodes_per_task": 32,
+    "seed_base": "c20260921"
+   },
+   "authority_kind": "human_confirmation"
+  }
+ ],
+ "denied": [],
+ "gpu_status": "released",
+ "note": "A denial here is the correct outcome when no applicable no-charge authority exists. It is not an assertion that past jobs were charged, only that zero charge is not established for new dispatch."
+}

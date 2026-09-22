@@ -1,0 +1,355 @@
+{
+ "model": "meta-llama-Llama-3.1-8B-Instruct",
+ "conditions": [
+  "benchmark",
+  "random_valid",
+  "expert"
+ ],
+ "paired_worlds": 160,
+ "substitutions_by_condition": {
+  "benchmark": 31,
+  "random_valid": 39,
+  "expert": 25
+ },
+ "cases": [
+  {
+   "task": "goto",
+   "seed": 743534517,
+   "first_divergent_step": 5,
+   "actions_at_that_step": [
+    "go forward",
+    "turn right"
+   ],
+   "steps_by_condition": {
+    "benchmark": 20,
+    "random_valid": 19,
+    "expert": 20
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "goto",
+   "seed": 804391277,
+   "first_divergent_step": 28,
+   "actions_at_that_step": [
+    "go forward",
+    "turn right"
+   ],
+   "steps_by_condition": {
+    "benchmark": 64,
+    "random_valid": 64,
+    "expert": 64
+   },
+   "progression_by_condition": {
+    "benchmark": 0.0,
+    "random_valid": 0.0,
+    "expert": 0.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "goto",
+   "seed": 1036722046,
+   "first_divergent_step": 52,
+   "actions_at_that_step": [
+    "go forward",
+    "turn left"
+   ],
+   "steps_by_condition": {
+    "benchmark": 64,
+    "random_valid": 64,
+    "expert": 64
+   },
+   "progression_by_condition": {
+    "benchmark": 0.0,
+    "random_valid": 0.0,
+    "expert": 0.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "goto",
+   "seed": 1065167893,
+   "first_divergent_step": 0,
+   "actions_at_that_step": [
+    "go forward",
+    "turn right"
+   ],
+   "steps_by_condition": {
+    "benchmark": 9,
+    "random_valid": 9,
+    "expert": 2
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "goto",
+   "seed": 1161870672,
+   "first_divergent_step": 5,
+   "actions_at_that_step": [
+    "go forward",
+    "turn left"
+   ],
+   "steps_by_condition": {
+    "benchmark": 25,
+    "random_valid": 22,
+    "expert": 28
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "goto",
+   "seed": 1866624926,
+   "first_divergent_step": 0,
+   "actions_at_that_step": [
+    "go forward",
+    "turn right"
+   ],
+   "steps_by_condition": {
+    "benchmark": 41,
+    "random_valid": 41,
+    "expert": 18
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "goto",
+   "seed": 2487787044,
+   "first_divergent_step": 19,
+   "actions_at_that_step": [
+    "turn left",
+    "turn right"
+   ],
+   "steps_by_condition": {
+    "benchmark": 64,
+    "random_valid": 64,
+    "expert": 64
+   },
+   "progression_by_condition": {
+    "benchmark": 0.0,
+    "random_valid": 0.0,
+    "expert": 0.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "goto",
+   "seed": 2588491888,
+   "first_divergent_step": 5,
+   "actions_at_that_step": [
+    "go forward",
+    "turn right"
+   ],
+   "steps_by_condition": {
+    "benchmark": 19,
+    "random_valid": 19,
+    "expert": 20
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "goto",
+   "seed": 2856707709,
+   "first_divergent_step": 16,
+   "actions_at_that_step": [
+    "toggle",
+    "turn left"
+   ],
+   "steps_by_condition": {
+    "benchmark": 64,
+    "random_valid": 64,
+    "expert": 64
+   },
+   "progression_by_condition": {
+    "benchmark": 0.0,
+    "random_valid": 0.0,
+    "expert": 0.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "goto",
+   "seed": 2920598338,
+   "first_divergent_step": 5,
+   "actions_at_that_step": [
+    "go forward",
+    "turn right"
+   ],
+   "steps_by_condition": {
+    "benchmark": 27,
+    "random_valid": 15,
+    "expert": 27
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "goto",
+   "seed": 2927885690,
+   "first_divergent_step": 10,
+   "actions_at_that_step": [
+    "go forward",
+    "toggle",
+    "turn right"
+   ],
+   "steps_by_condition": {
+    "benchmark": 21,
+    "random_valid": 64,
+    "expert": 41
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 0.0,
+    "expert": 1.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "goto",
+   "seed": 2932537338,
+   "first_divergent_step": 8,
+   "actions_at_that_step": [
+    "go forward",
+    "turn left"
+   ],
+   "steps_by_condition": {
+    "benchmark": 64,
+    "random_valid": 64,
+    "expert": 17
+   },
+   "progression_by_condition": {
+    "benchmark": 0.0,
+    "random_valid": 0.0,
+    "expert": 1.0
+   },
+   "substitutions_total": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  }
+ ],
+ "summary": {
+  "worlds_with_identical_action_sequences": 27,
+  "worlds_that_diverge": 133,
+  "worlds_with_differing_progression": 23,
+  "first_divergence_step_histogram": {
+   "0": 5,
+   "1": 6,
+   "2": 8,
+   "3": 2,
+   "4": 7,
+   "5": 9,
+   "6": 2,
+   "7": 6,
+   "8": 7,
+   "9": 11,
+   "10": 2,
+   "11": 4,
+   "12": 3,
+   "13": 7,
+   "14": 4,
+   "15": 2,
+   "16": 2,
+   "17": 3,
+   "18": 4,
+   "19": 2,
+   "20": 3,
+   "21": 3,
+   "22": 3,
+   "24": 1,
+   "26": 3,
+   "27": 2,
+   "28": 2,
+   "29": 1,
+   "30": 2,
+   "31": 2,
+   "32": 3,
+   "36": 1,
+   "37": 1,
+   "38": 1,
+   "42": 1,
+   "44": 1,
+   "46": 1,
+   "47": 1,
+   "52": 3,
+   "64": 1,
+   "73": 1,
+   "identical": 27
+  },
+  "diverged_at_step_0": 5
+ }
+}

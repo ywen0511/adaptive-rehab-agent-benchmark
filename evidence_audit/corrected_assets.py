@@ -181,7 +181,8 @@ Model & Valid records & Valid rate & Valid-only regret \\
         if pick is None:
             continue
         (_, name), v = pick
-        label = ("%s (fixed seed)" if not seeded else "%s (per-episode seeds)") % env.capitalize()
+        label = (("%s (fixed seed)" if not seeded else "%s (per-episode seeds)")
+                 % {"babyai": "BabyAI", "crafter": "Crafter"}.get(env, env.capitalize()))
         rows_tex.append("%s & %d & %d & %d & %d \\\\" % (
             label, v["files"], v["distinct"], v["max_repeat"], v["distinct"]))
         seen[(env, seeded)] = v

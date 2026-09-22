@@ -1,0 +1,138 @@
+{
+ "floors": {
+  "babyai/benchmark": {
+   "dir": "results_null-agent__ep32__seedc20260921r0__rngv2__cfix_benchmark",
+   "worlds": 160,
+   "mean": 0.0125
+  },
+  "babyai/random_valid": {
+   "dir": "results_null-agent__ep32__seedc20260921r0__rngv2__cfix_random_valid",
+   "worlds": 160,
+   "mean": 0.1
+  },
+  "babyai/sticky": {
+   "dir": "results_null-agent__ep32__seedc20260921r0__rngv2__cfix_sticky",
+   "worlds": 160,
+   "mean": 0.0125
+  },
+  "babyai/expert": {
+   "dir": "results_null-agent__ep32__seedc20260921r0__rngv2__cfix_expert",
+   "worlds": 160,
+   "mean": 0.6125
+  },
+  "crafter/benchmark": {
+   "dir": "crafter/results_null-agent__ep128__seedc20260921r0__rngv2__cfix_benchmark",
+   "episodes": 128,
+   "mean": 0.0
+  },
+  "crafter/random_valid": {
+   "dir": "crafter/results_null-agent__ep128__seedc20260921r0__rngv2__cfix_random_valid",
+   "episodes": 128,
+   "mean": 0.10653409090909088
+  },
+  "crafter/sticky": {
+   "dir": "crafter/results_null-agent__ep128__seedc20260921r0__rngv2__cfix_sticky",
+   "episodes": 128,
+   "mean": 0.0
+  },
+  "babyai/expert_instrumentation": {
+   "invocations": 8693,
+   "exceptions": 7597
+  },
+  "babyai/expert_unmodified_bot": {
+   "worlds": 160,
+   "mean": 0.44375,
+   "invocations": 11554,
+   "exceptions": 0
+  },
+  "babyai/null_policy_reproducibility": {
+   "identical": 160,
+   "worlds": 160,
+   "note": "two independent submissions of the expert floor, different jobs and hosts; this is a null-policy statement and does not extend to the live pipeline"
+  }
+ },
+ "models": {
+  "babyai/Qwen-Qwen3.5-9B/benchmark": {
+   "worlds": 160,
+   "mean": 0.33125,
+   "substitutions": 0
+  },
+  "babyai/Qwen-Qwen3.5-9B/random_valid": {
+   "worlds": 160,
+   "mean": 0.325,
+   "substitutions": 0
+  },
+  "babyai/Qwen-Qwen3.5-9B/expert": {
+   "worlds": 160,
+   "mean": 0.3625,
+   "substitutions": 0
+  },
+  "babyai/meta-llama-Llama-3.1-8B-Instruct/benchmark": {
+   "worlds": 160,
+   "mean": 0.3875,
+   "substitutions": 24
+  },
+  "babyai/meta-llama-Llama-3.1-8B-Instruct/random_valid": {
+   "worlds": 160,
+   "mean": 0.3375,
+   "substitutions": 25
+  },
+  "babyai/meta-llama-Llama-3.1-8B-Instruct/expert": {
+   "worlds": 160,
+   "mean": 0.36875,
+   "substitutions": 23
+  },
+  "babyai/Qwen-Qwen3.5-9B/minus_expert_floor": {
+   "paired_worlds": 160,
+   "replicates": 2,
+   "replicate_kind": "same condition, identical worlds, two runs",
+   "point": -0.25625000000000003,
+   "ci95": [
+    -0.30625,
+    -0.20625
+   ],
+   "model_substitutions_total": 0,
+   "fallback_executed": false
+  },
+  "babyai/meta-llama-Llama-3.1-8B-Instruct/minus_expert_floor": {
+   "paired_worlds": 160,
+   "replicates": 2,
+   "replicate_kind": "same condition, identical worlds, two runs",
+   "point": -0.24375000000000002,
+   "ci95": [
+    -0.29390625,
+    -0.19375
+   ],
+   "model_substitutions_total": 46,
+   "fallback_executed": true
+  },
+  "crafter/Qwen-Qwen3.5-9B/minus_random_valid_floor": {
+   "paired_worlds": 128,
+   "replicates": 2,
+   "replicate_kind": "same condition, identical worlds, two runs",
+   "point": -0.022372159090909075,
+   "ci95": [
+    -0.03693181818181818,
+    -0.008167613636363633
+   ],
+   "model_substitutions_total": 1,
+   "harness": "fallback RNG v2, configured seed delivered to crafter.Env"
+  },
+  "crafter/meta-llama-Llama-3.1-8B-Instruct/minus_random_valid_floor": {
+   "paired_worlds": 128,
+   "replicates": 2,
+   "replicate_kind": "same condition, identical worlds, two runs",
+   "point": 0.07297585227272729,
+   "ci95": [
+    0.05610795454545455,
+    0.09161931818181818
+   ],
+   "model_substitutions_total": 1425,
+   "harness": "fallback RNG v2, configured seed delivered to crafter.Env"
+  }
+ },
+ "withdrawn": [
+  "The PRE-CORRECTION Crafter model-versus-floor contrasts remain withdrawn: those conditions never shared worlds, because crafter.Env was constructed without a seed. They are not restated, and the figures reported now come from the re-measurement on the corrected harness, not from those runs.",
+  "Crafter trajectories still do not reproduce within a world (identity-hashed set iteration in the environment's dynamics); the pairing that the contrast needs is at reset, which the seed fix does establish, and run-to-run variation is carried in the interval by resampling replicates."
+ ]
+}

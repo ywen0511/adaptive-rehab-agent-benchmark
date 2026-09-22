@@ -1,0 +1,340 @@
+{
+ "model": "Qwen-Qwen3.5-9B",
+ "conditions": [
+  "benchmark",
+  "random_valid",
+  "expert"
+ ],
+ "paired_worlds": 160,
+ "substitutions_by_condition": {
+  "benchmark": 0,
+  "random_valid": 0,
+  "expert": 0
+ },
+ "cases": [
+  {
+   "task": "goto",
+   "seed": 1036722046,
+   "first_divergent_step": 13,
+   "actions_at_that_step": [
+    "go forward",
+    "turn left"
+   ],
+   "steps_by_condition": {
+    "benchmark": 64,
+    "random_valid": 64,
+    "expert": 64
+   },
+   "progression_by_condition": {
+    "benchmark": 0.0,
+    "random_valid": 0.0,
+    "expert": 0.0
+   },
+   "substitutions_before_divergence": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "goto",
+   "seed": 2588491888,
+   "first_divergent_step": 1,
+   "actions_at_that_step": [
+    "go forward",
+    "turn left"
+   ],
+   "steps_by_condition": {
+    "benchmark": 9,
+    "random_valid": 9,
+    "expert": 11
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_before_divergence": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "open",
+   "seed": 540589090,
+   "first_divergent_step": 0,
+   "actions_at_that_step": [
+    "go forward",
+    "turn left"
+   ],
+   "steps_by_condition": {
+    "benchmark": 28,
+    "random_valid": 42,
+    "expert": 30
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_before_divergence": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "open",
+   "seed": 659390614,
+   "first_divergent_step": 16,
+   "actions_at_that_step": [
+    "go forward",
+    "pick up"
+   ],
+   "steps_by_condition": {
+    "benchmark": 46,
+    "random_valid": 44,
+    "expert": 46
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_before_divergence": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "open",
+   "seed": 1052939714,
+   "first_divergent_step": 38,
+   "actions_at_that_step": [
+    "go forward",
+    "turn right"
+   ],
+   "steps_by_condition": {
+    "benchmark": 59,
+    "random_valid": 59,
+    "expert": 77
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_before_divergence": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "open",
+   "seed": 1180315077,
+   "first_divergent_step": 32,
+   "actions_at_that_step": [
+    "go forward",
+    "pick up"
+   ],
+   "steps_by_condition": {
+    "benchmark": 128,
+    "random_valid": 128,
+    "expert": 128
+   },
+   "progression_by_condition": {
+    "benchmark": 0.0,
+    "random_valid": 0.0,
+    "expert": 0.0
+   },
+   "substitutions_before_divergence": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "open",
+   "seed": 1201462739,
+   "first_divergent_step": 17,
+   "actions_at_that_step": [
+    "go forward",
+    "toggle"
+   ],
+   "steps_by_condition": {
+    "benchmark": 87,
+    "random_valid": 128,
+    "expert": 41
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 0.0,
+    "expert": 1.0
+   },
+   "substitutions_before_divergence": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "open",
+   "seed": 1275613720,
+   "first_divergent_step": 34,
+   "actions_at_that_step": [
+    "go forward",
+    "pick up"
+   ],
+   "steps_by_condition": {
+    "benchmark": 101,
+    "random_valid": 111,
+    "expert": 102
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_before_divergence": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "open",
+   "seed": 1540138303,
+   "first_divergent_step": 1,
+   "actions_at_that_step": [
+    "go forward",
+    "turn left"
+   ],
+   "steps_by_condition": {
+    "benchmark": 87,
+    "random_valid": 27,
+    "expert": 72
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_before_divergence": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "open",
+   "seed": 1560617970,
+   "first_divergent_step": 87,
+   "actions_at_that_step": [
+    "go forward",
+    "toggle"
+   ],
+   "steps_by_condition": {
+    "benchmark": 89,
+    "random_valid": 88,
+    "expert": 89
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_before_divergence": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "open",
+   "seed": 1886040792,
+   "first_divergent_step": 9,
+   "actions_at_that_step": [
+    "go forward",
+    "pick up"
+   ],
+   "steps_by_condition": {
+    "benchmark": 65,
+    "random_valid": 40,
+    "expert": 46
+   },
+   "progression_by_condition": {
+    "benchmark": 1.0,
+    "random_valid": 1.0,
+    "expert": 1.0
+   },
+   "substitutions_before_divergence": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  },
+  {
+   "task": "open",
+   "seed": 2181115291,
+   "first_divergent_step": 25,
+   "actions_at_that_step": [
+    "go forward",
+    "turn right"
+   ],
+   "steps_by_condition": {
+    "benchmark": 128,
+    "random_valid": 128,
+    "expert": 128
+   },
+   "progression_by_condition": {
+    "benchmark": 0.0,
+    "random_valid": 0.0,
+    "expert": 0.0
+   },
+   "substitutions_before_divergence": {
+    "benchmark": 0,
+    "random_valid": 0,
+    "expert": 0
+   }
+  }
+ ],
+ "summary": {
+  "worlds_with_identical_action_sequences": 114,
+  "worlds_that_diverge": 46,
+  "worlds_with_differing_progression": 11,
+  "first_divergence_step_histogram": {
+   "0": 3,
+   "1": 5,
+   "2": 5,
+   "3": 1,
+   "5": 1,
+   "6": 1,
+   "8": 2,
+   "9": 1,
+   "10": 1,
+   "13": 1,
+   "15": 1,
+   "16": 3,
+   "17": 2,
+   "18": 1,
+   "19": 2,
+   "20": 1,
+   "21": 1,
+   "24": 2,
+   "25": 2,
+   "30": 2,
+   "32": 1,
+   "34": 1,
+   "36": 1,
+   "38": 1,
+   "43": 2,
+   "53": 1,
+   "87": 1,
+   "identical": 114
+  },
+  "diverged_at_step_0": 3
+ }
+}

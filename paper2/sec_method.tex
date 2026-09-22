@@ -81,9 +81,27 @@ For any $\mathcal{D}$ with $0<v<1$,
   \mathrm{FLOOR}} .
   \label{eq:identity}
 \end{equation}
-Both terms on the right are computable from per-step logs together with an executable copy of
-$\pi_{\mathrm{def}}$. Hence the model-attributable score $\mathrm{MAS}$ is identified.
+Given $L$, both terms on the right are computable from per-step logs together with an executable copy of
+$\pi_{\mathrm{def}}$: the logs supply the parse outcome and the executed action, and the executable default
+supplies $\pi_{\mathrm{def}}(s)$ on the substituted steps. Hence the decomposition separates $\mathrm{MAS}$ from
+$\mathrm{FLOOR}$ \emph{whenever $L$ is available}.
 \end{proposition}
+
+\begin{remark}[What identification requires, and where it holds]
+\label{rem:identify}
+Equation~\eqref{eq:identity} is an accounting identity about \emph{which policy chose the executed action}. It is
+not self-contained: $L(s,a)=V^\star(s)-Q^\star(s,a)$ is defined by the optimal value functions, so per-step logs
+and an executable default are \textbf{not} sufficient on their own. Identification additionally requires either
+(i) exact $V^\star,Q^\star$, as in our controlled environment, where $\mathcal{M}$ admits an exact
+dynamic-programming solution and $L$ is computed rather than estimated; or (ii) a consistent estimator of $L$
+together with its own assumptions and error, in which case every quantity below inherits that error. In the
+public environments we have neither, so there we report \emph{observed scores and the share of executed actions
+each policy contributed}, and make no regret decomposition. An earlier version of this proposition asserted
+sufficiency from logs and a default alone; that claim was wrong and is withdrawn.
+
+Separately, the decomposition attributes \emph{authorship} of executed actions. It is not a causal statement
+about what the model would have achieved under a different interface, and not a measure of intrinsic ability.
+\end{remark}
 
 \begin{proof}
 Partition the event space on $\mathrm{valid}(o,s)$ and apply the law of total expectation to

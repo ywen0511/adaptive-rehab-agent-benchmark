@@ -24,13 +24,17 @@ returns a fixed unparseable string, so that every executed action is the harness
 Under BALROG's own defaults it scores $0$, as it should. Under a \emph{privileged expert} default built from
 BabyAI's own bot it solves $3$ of the $5$ BabyAI task families, more than any of the nine backbones we evaluate
 manages. We label that fallback privileged because we grant it full map knowledge the ordinary agent never
-receives (\S\ref{sec:limitations}); it is an upper bound on fallback strength, not a drop-in a harness author
+receives (\S\ref{sec:limitations}); we report its observed score and its permissions rather than treating it as
+a bound on fallback strength, and it is not a drop-in a harness author
 would ship on equal terms. On Crafter no privilege is needed: under a \emph{seeded random valid action}, the
 laziest fallback anyone might write, the null agent reaches $\CraftNullRandom$ $[\CraftNullRandomLo,
-\CraftNullRandomHi]$ over $\PairedCrafterWorlds$ seeded worlds, because random play unlocks achievements and the
-benchmark credits them to the agent. Evaluated on those same worlds, Qwen3.5-9B scores
-$\CraftQwenMinusRandomFloor$ $[\CraftQwenMinusRandomFloorLo, \CraftQwenMinusRandomFloorHi]$ relative to that
-fallback --- below it, paired, with the interval excluding zero.
+\CraftNullRandomHi]$ over $\PairedCrafterWorlds$ paired worlds, because random play unlocks achievements and the
+benchmark credits them to the agent. Qwen3.5-9B scores $\CraftQwenMinusRandomFloor$
+$[\CraftQwenMinusRandomFloorLo, \CraftQwenMinusRandomFloorHi]$ relative to that fallback --- below it, with the
+interval excluding zero --- while Llama-3.1-8B is above it. We withdrew this comparison once: Crafter never
+received the episode seeds the harness recorded, so its conditions never shared worlds. It is restated here only
+because we fixed the seeding and re-ran both models prospectively at four times the original size
+(\S\ref{sec:limitations}).
 
 \paragraph{Improving a model can lower its score, and we can do it on demand.} Proposition~\ref{prop:nonmono}
 predicts that when the default is good, making a model better at emitting executable actions makes its measured

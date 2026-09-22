@@ -1,0 +1,48 @@
+{
+ "run_id": "validation_20260921T232827Z",
+ "seed_base": "c20260921",
+ "generation_replicate": 0,
+ "episodes_per_task": 32,
+ "fallback_rng_version": "v2",
+ "env_seed_fix": true,
+ "bootstrap": {
+  "draws": 2000,
+  "seed": 20260920,
+  "world_resampling": "stratified within task (BabyAI); unstratified (Crafter)",
+  "replicate_resampling": "enabled where nominally identical replicates exist"
+ },
+ "gpu": {
+  "status": "blocked",
+  "reason": "Gate Z: no applicable no-charge authority",
+  "granted": 0,
+  "denied": 4
+ },
+ "execution_policy": {
+  "version": "zero_incremental_cost_handoff_v1",
+  "incremental_cost_limit_usd": 0,
+  "mode": "offline_preparation_only",
+  "allowed_backends": [
+   "offline_fake",
+   "saved_response_replay"
+  ],
+  "live_model_calls": false,
+  "gpu_execution": false,
+  "uploads": false,
+  "credential_access": false,
+  "paid_api_fallback": false,
+  "automatic_model_switching": false,
+  "automatic_credit_purchase": false,
+  "hosted_ci": false,
+  "on_uncertain_billing_or_quota": "stop",
+  "future_backends": {
+   "local_gpu": "implemented_offline_tested_not_released",
+   "subscription_cli": "implemented_offline_tested_not_released"
+  }
+ },
+ "controls": {
+  "HA_FALLBACK_RNG_VERSION": "v2 (v1 = legacy episode-independent stream)",
+  "HA_ENV_SEED_FIX": "1 (0 reproduces unseeded-Crafter artifacts)",
+  "HA_EXPERT_VIS_MASK": "1 (0 = unmodified bot)",
+  "HA_EXPERT_LIVE_PLANNING": "0 (1 = withdrawn-claim control only)"
+ }
+}

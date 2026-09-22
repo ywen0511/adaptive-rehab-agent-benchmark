@@ -62,7 +62,8 @@ worlds within a task family are distinct.
 
 \paragraph{The expert fallback is privileged, and weaker than it looks.} Our BabyAI expert fallback is given the
 environment's visibility map, so it plans with knowledge of cells the ordinary agent has never observed. It is an
-upper bound on what a fallback can achieve, not a fallback available on equal terms, and we label it as such
+privileged comparator, not a fallback available on equal terms, and not a bound on what a fallback can achieve
+--- we report its observed score and its permissions, and we label it as such
 throughout. The Crafter random-valid fallback carries no such asymmetry. Instrumenting the fallback revealed that
 granting the visibility map is also what breaks it: with the whole map marked explored, BabyAI's bot has no
 exploration subgoal left and raises an assertion on $\ExpertExceptionPct\%$ of its $\ExpertInvocations$
@@ -78,6 +79,56 @@ returns the benchmark default. That path was not counted in the saved logs, so a
 have been scored silently as a deliberate expert action --- and, as the previous paragraph reports, that is
 exactly what was happening. Every episode record now carries the fallback's invocation count, exception count and
 sanitised exception types.
+
+\paragraph{Crafter never received our episode seeds, and does not reproduce.} Two defects, found while
+validating the pairing rather than by reading logs. First, \texttt{crafter.Env.\_\_init\_\_} takes
+\texttt{seed=None} and then draws \texttt{np.random.randint(0, 2**31-1)}; BALROG constructs it without a seed, so
+the world is keyed on whatever the global numpy stream held at construction, which the evaluator seeds only
+afterwards. \texttt{reset(seed=\ldots)} does not help --- Crafter's own \texttt{reset()} takes no seed and re-keys
+from \texttt{hash((self.\_seed, self.\_episode))}. Each condition ran in its own process, so each drew its own
+worlds: our Crafter conditions were never paired, however faithfully the harness recorded an episode seed. We now
+inject the configured seed at construction, verified identical across separate processes. Second, even correctly
+seeded, Crafter trajectories do not reproduce: with an identical seed, identical initial state and an identical
+world RNG stream, replaying one action tape twice diverges, because its dynamics iterate over \emph{sets} of
+objects whose order follows identity-based hashes. Canonically ordering one such call site moves the first
+divergence from step 8 to step 28 without removing it. This is a property of Crafter, not of our harness, and we
+report it rather than work around it. The pairing a floor comparison needs is at \emph{reset}, which the seed fix
+does establish, so after fixing the seeding we re-ran both models prospectively at
+$\PairedCrafterWorlds$ episodes, twice each on identical worlds, and carry the within-world variation in the
+interval by resampling the two runs. The comparison we withdrew is therefore restated --- but only on that
+evidence, and with a point estimate about half the original, the earlier figure having been inflated by the
+fallback-RNG defect. The pre-correction Crafter numbers are not restated at all.
+
+\paragraph{The live pipeline is not reproducible, and our intervals now say so.} Per-episode seeding makes the
+\emph{null-policy} panel exactly reproducible, and we previously generalised that to the whole seeded pipeline.
+That was wrong. In conditions where Qwen3.5-9B executed \emph{zero} substitutions --- so the fallback cannot be
+responsible for any difference --- 46 of 160 BabyAI worlds and 32 of 32 Crafter worlds differ in their action
+sequences, 3 and 5 of them at the very first action from an identical initial state. Two consequences. Our earlier
+``paired fallback contrasts'' for that model measured run-to-run variation of the serving stack, not a fallback
+effect, because the fallback never executed. And every model-versus-floor interval that resampled worlds alone
+understated uncertainty; those intervals now resample nominally identical replicates as well. The BabyAI result
+is large enough to be unaffected; the Crafter one was not, which is one of the reasons it is withdrawn. Why the
+serving stack is nondeterministic under greedy decoding is not identifiable from what we saved: raw requests,
+responses and batch composition were not recorded. We state that as an open uncertainty rather than asserting a
+cause.
+
+\paragraph{The fallback RNG was not bound to the episode.} \texttt{\_rng()} read an attribute that was never
+assigned, so every episode keyed on the same literal string and two episodes of a task received the same
+substituted action at the same substitution index --- the ``seeded random valid action'' was one sequence
+replayed across worlds. Episode identity is now bound at environment construction, from the same configuration
+object the environment reads its seed from, and a seeded run that reaches a fallback without one fails rather
+than drawing from a shared stream. Only \texttt{random-valid} draws from this stream; benchmark, sticky and
+expert are unaffected, as is any condition in which the fallback never fired. The corrected BabyAI random-valid
+floor moves from $0.075$ to $\BabyNullRandom$ and the Crafter one from $0.119$ to $\CraftNullRandom$.
+
+\paragraph{Re-measurement is blocked on cost evidence.} Our own release gate previously accepted the absence of
+scheduler chargeback fields as evidence that GPU hours are free. It is not: an allocation that bills silently
+looks identical from inside, and ``no external API is billed'' is a statement about vendors, not about whether an
+institution books a cost. The gate now requires a positive, applicable statement --- an allocation policy, an
+administrative statement, or an allocation-specific confirmation --- and we hold none, so it refuses. Every
+conclusion whose repair needs fresh model inference is therefore reported as withdrawn or narrowed with the
+blocker named, rather than left standing on superseded evidence. This does not assert that our earlier jobs were
+charged; it asserts that we cannot establish they were not.
 
 \paragraph{Experiments we would run next.} In descending order of what we think they would change: (i) \textbf{per-episode seeding with paired
 assignment} in the public environments, which is a precondition for any powered public-environment claim and

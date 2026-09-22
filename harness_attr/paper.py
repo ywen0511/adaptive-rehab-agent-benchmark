@@ -40,6 +40,16 @@ def fnum(x, digits=2):
     return "--" if math.isnan(v) else f"{v:.{digits}f}"
 
 
+# Internal environment keys ("babyai") are identifiers; prose and table cells should carry
+# the name a reader recognises. Mapping here keeps the value data-derived.
+ENV_DISPLAY = {"babyai": "BabyAI", "crafter": "Crafter", "nle": "NetHack",
+               "minihack": "MiniHack", "textworld": "TextWorld", "babaisai": "BabaIsAI"}
+
+
+def env_display(name):
+    return ENV_DISPLAY.get(str(name), str(name))
+
+
 def _escape_cell(cell):
     """Escape LaTeX specials in a generated table cell.
 
@@ -510,7 +520,7 @@ def build(report: Path, out: Path):
                    ["  %-10s %-14s own_default=%-4s floor=%s" % tuple(r) for r in abody] + [""]
             worst = max(floors.items(), key=lambda kv: kv[1])
             macros["AuditWorstFloor"] = fnum(worst[1], 3)
-            macros["AuditWorstEnv"] = worst[0][0]
+            macros["AuditWorstEnv"] = env_display(worst[0][0])
             macros["AuditWorstPolicy"] = worst[0][1].replace("_", "-")
     if pub.exists():
         pb = [r for r in rows(pub) if r.get("value")]

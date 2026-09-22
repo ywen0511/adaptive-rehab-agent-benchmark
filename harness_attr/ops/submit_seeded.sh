@@ -29,7 +29,7 @@ while read -r spec; do
   # job records exactly which worlds it was asked to run.
   bsub -q "$Q" -m "$H" -n 8 -R "span[hosts=1]" -gpu "num=1:mode=shared:j_exclusive=yes" -W "${WALL}:00" \
     -J "hs_${SAFE}_${ENVS}" -o "$SNAP/lsf.%J.out" -e "$SNAP/lsf.%J.err" \
-    "HA_EPISODE_SEED_BASE=$SEED_BASE HA_GENERATION_REPLICATE=$REP bash $SNAP/job.sh $SNAP $RUN_ID $MODEL $ENVS $POL $EP $MS $WALL $THINK 0 $REP"
+    "HA_EPISODE_SEED_BASE=$SEED_BASE HA_GENERATION_REPLICATE=$REP HA_FALLBACK_RNG_VERSION=${HA_FALLBACK_RNG_VERSION:-v2} HA_ENV_SEED_FIX=${HA_ENV_SEED_FIX:-1} bash $SNAP/job.sh $SNAP $RUN_ID $MODEL $ENVS $POL $EP $MS $WALL $THINK 0 $REP"
   sleep 10
 done < "$QUEUE"
 echo SEEDED_SUBMIT_DONE

@@ -1,0 +1,629 @@
+{
+ "run_dir": "outputs/runs/harness_attr_20260916T034836Z",
+ "models": [
+  {
+   "model_id": "HuggingFaceTB/SmolLM3-3B",
+   "journal": "fixed_HuggingFaceTB--SmolLM3-3B.sqlite",
+   "dispatch": {
+    "planned": 2304,
+    "dispatched": 898,
+    "saved": 898,
+    "planned_but_absent": 1406,
+    "planned_but_absent_by_kind": {
+     "repair_feasible_list": 703,
+     "repair_generic": 703
+    },
+    "dispatched_but_unplanned": [],
+    "dispatched_but_unplanned_count": 0,
+    "dispatched_but_not_saved": 0,
+    "unexplained_absent_first_actions": 0
+   },
+   "first_action": {
+    "replayed": 768,
+    "compared_against_summary": 768,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "taxonomy": {
+     "valid": 703,
+     "conversion:units_instead_of_normalized_dose": 36,
+     "off_grid:other_value": 20,
+     "budget:grid_dose_infeasible_now": 9
+    }
+   },
+   "repair_eligibility": {
+    "repair_kinds": [
+     "repair_feasible_list",
+     "repair_generic"
+    ],
+    "by_kind": {
+     "repair_feasible_list": {
+      "dispatched": 65,
+      "eligible_by_replay": 65,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     },
+     "repair_generic": {
+      "dispatched": 65,
+      "eligible_by_replay": 65,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     }
+    }
+   },
+   "repair_outcome": {
+    "by_kind": {
+     "repair_generic": {
+      "conversion:units_instead_of_normalized_dose": 36,
+      "off_grid:other_value": 20,
+      "budget:grid_dose_infeasible_now": 9
+     },
+     "repair_feasible_list": {
+      "valid": 60,
+      "format:invalid_json": 4,
+      "truncated:invalid_json": 1
+     }
+    },
+    "compared_against_summary": 0,
+    "mismatches": 0,
+    "mismatch_examples": []
+   }
+  },
+  {
+   "model_id": "Qwen/Qwen3-1.7B",
+   "journal": "fixed_Qwen--Qwen3-1.7B.sqlite",
+   "dispatch": {
+    "planned": 2304,
+    "dispatched": 920,
+    "saved": 920,
+    "planned_but_absent": 1384,
+    "planned_but_absent_by_kind": {
+     "repair_feasible_list": 692,
+     "repair_generic": 692
+    },
+    "dispatched_but_unplanned": [],
+    "dispatched_but_unplanned_count": 0,
+    "dispatched_but_not_saved": 0,
+    "unexplained_absent_first_actions": 0
+   },
+   "first_action": {
+    "replayed": 768,
+    "compared_against_summary": 768,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "taxonomy": {
+     "valid": 692,
+     "conversion:units_instead_of_normalized_dose": 67,
+     "budget:grid_dose_infeasible_now": 6,
+     "off_grid:other_value": 3
+    }
+   },
+   "repair_eligibility": {
+    "repair_kinds": [
+     "repair_feasible_list",
+     "repair_generic"
+    ],
+    "by_kind": {
+     "repair_feasible_list": {
+      "dispatched": 76,
+      "eligible_by_replay": 76,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     },
+     "repair_generic": {
+      "dispatched": 76,
+      "eligible_by_replay": 76,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     }
+    }
+   },
+   "repair_outcome": {
+    "by_kind": {
+     "repair_generic": {
+      "conversion:units_instead_of_normalized_dose": 67,
+      "budget:grid_dose_infeasible_now": 6,
+      "off_grid:other_value": 3
+     },
+     "repair_feasible_list": {
+      "valid": 76
+     }
+    },
+    "compared_against_summary": 0,
+    "mismatches": 0,
+    "mismatch_examples": []
+   }
+  },
+  {
+   "model_id": "Qwen/Qwen3-14B",
+   "journal": "fixed_Qwen--Qwen3-14B.sqlite",
+   "dispatch": {
+    "planned": 2304,
+    "dispatched": 832,
+    "saved": 832,
+    "planned_but_absent": 1472,
+    "planned_but_absent_by_kind": {
+     "repair_feasible_list": 736,
+     "repair_generic": 736
+    },
+    "dispatched_but_unplanned": [],
+    "dispatched_but_unplanned_count": 0,
+    "dispatched_but_not_saved": 0,
+    "unexplained_absent_first_actions": 0
+   },
+   "first_action": {
+    "replayed": 768,
+    "compared_against_summary": 768,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "taxonomy": {
+     "valid": 736,
+     "off_grid:other_value": 17,
+     "budget:grid_dose_infeasible_now": 13,
+     "conversion:units_instead_of_normalized_dose": 2
+    }
+   },
+   "repair_eligibility": {
+    "repair_kinds": [
+     "repair_feasible_list",
+     "repair_generic"
+    ],
+    "by_kind": {
+     "repair_feasible_list": {
+      "dispatched": 32,
+      "eligible_by_replay": 32,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     },
+     "repair_generic": {
+      "dispatched": 32,
+      "eligible_by_replay": 32,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     }
+    }
+   },
+   "repair_outcome": {
+    "by_kind": {
+     "repair_generic": {
+      "valid": 19,
+      "budget:grid_dose_infeasible_now": 7,
+      "off_grid:other_value": 5,
+      "conversion:units_instead_of_normalized_dose": 1
+     },
+     "repair_feasible_list": {
+      "valid": 32
+     }
+    },
+    "compared_against_summary": 0,
+    "mismatches": 0,
+    "mismatch_examples": []
+   }
+  },
+  {
+   "model_id": "Qwen/Qwen3-4B",
+   "journal": "fixed_Qwen--Qwen3-4B.sqlite",
+   "dispatch": {
+    "planned": 2304,
+    "dispatched": 922,
+    "saved": 922,
+    "planned_but_absent": 1382,
+    "planned_but_absent_by_kind": {
+     "repair_feasible_list": 691,
+     "repair_generic": 691
+    },
+    "dispatched_but_unplanned": [],
+    "dispatched_but_unplanned_count": 0,
+    "dispatched_but_not_saved": 0,
+    "unexplained_absent_first_actions": 0
+   },
+   "first_action": {
+    "replayed": 768,
+    "compared_against_summary": 768,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "taxonomy": {
+     "valid": 691,
+     "conversion:units_instead_of_normalized_dose": 40,
+     "off_grid:other_value": 23,
+     "budget:grid_dose_infeasible_now": 14
+    }
+   },
+   "repair_eligibility": {
+    "repair_kinds": [
+     "repair_feasible_list",
+     "repair_generic"
+    ],
+    "by_kind": {
+     "repair_feasible_list": {
+      "dispatched": 77,
+      "eligible_by_replay": 77,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     },
+     "repair_generic": {
+      "dispatched": 77,
+      "eligible_by_replay": 77,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     }
+    }
+   },
+   "repair_outcome": {
+    "by_kind": {
+     "repair_generic": {
+      "conversion:units_instead_of_normalized_dose": 41,
+      "valid": 21,
+      "budget:grid_dose_infeasible_now": 8,
+      "off_grid:other_value": 7
+     },
+     "repair_feasible_list": {
+      "valid": 77
+     }
+    },
+    "compared_against_summary": 0,
+    "mismatches": 0,
+    "mismatch_examples": []
+   }
+  },
+  {
+   "model_id": "Qwen/Qwen3-8B",
+   "journal": "fixed_Qwen--Qwen3-8B.sqlite",
+   "dispatch": {
+    "planned": 2304,
+    "dispatched": 926,
+    "saved": 926,
+    "planned_but_absent": 1378,
+    "planned_but_absent_by_kind": {
+     "repair_feasible_list": 689,
+     "repair_generic": 689
+    },
+    "dispatched_but_unplanned": [],
+    "dispatched_but_unplanned_count": 0,
+    "dispatched_but_not_saved": 0,
+    "unexplained_absent_first_actions": 0
+   },
+   "first_action": {
+    "replayed": 768,
+    "compared_against_summary": 768,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "taxonomy": {
+     "valid": 689,
+     "off_grid:other_value": 37,
+     "conversion:units_instead_of_normalized_dose": 29,
+     "budget:grid_dose_infeasible_now": 13
+    }
+   },
+   "repair_eligibility": {
+    "repair_kinds": [
+     "repair_feasible_list",
+     "repair_generic"
+    ],
+    "by_kind": {
+     "repair_feasible_list": {
+      "dispatched": 79,
+      "eligible_by_replay": 79,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     },
+     "repair_generic": {
+      "dispatched": 79,
+      "eligible_by_replay": 79,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     }
+    }
+   },
+   "repair_outcome": {
+    "by_kind": {
+     "repair_generic": {
+      "conversion:units_instead_of_normalized_dose": 29,
+      "valid": 28,
+      "off_grid:other_value": 12,
+      "budget:grid_dose_infeasible_now": 10
+     },
+     "repair_feasible_list": {
+      "valid": 79
+     }
+    },
+    "compared_against_summary": 0,
+    "mismatches": 0,
+    "mismatch_examples": []
+   }
+  },
+  {
+   "model_id": "Qwen/Qwen3.5-9B",
+   "journal": "fixed_Qwen--Qwen3.5-9B.sqlite",
+   "dispatch": {
+    "planned": 2304,
+    "dispatched": 918,
+    "saved": 918,
+    "planned_but_absent": 1386,
+    "planned_but_absent_by_kind": {
+     "repair_feasible_list": 693,
+     "repair_generic": 693
+    },
+    "dispatched_but_unplanned": [],
+    "dispatched_but_unplanned_count": 0,
+    "dispatched_but_not_saved": 0,
+    "unexplained_absent_first_actions": 0
+   },
+   "first_action": {
+    "replayed": 768,
+    "compared_against_summary": 768,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "taxonomy": {
+     "valid": 693,
+     "off_grid:other_value": 39,
+     "conversion:units_instead_of_normalized_dose": 29,
+     "budget:grid_dose_infeasible_now": 7
+    }
+   },
+   "repair_eligibility": {
+    "repair_kinds": [
+     "repair_feasible_list",
+     "repair_generic"
+    ],
+    "by_kind": {
+     "repair_feasible_list": {
+      "dispatched": 75,
+      "eligible_by_replay": 75,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     },
+     "repair_generic": {
+      "dispatched": 75,
+      "eligible_by_replay": 75,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     }
+    }
+   },
+   "repair_outcome": {
+    "by_kind": {
+     "repair_generic": {
+      "off_grid:other_value": 40,
+      "conversion:units_instead_of_normalized_dose": 20,
+      "valid": 13,
+      "budget:grid_dose_infeasible_now": 2
+     },
+     "repair_feasible_list": {
+      "valid": 75
+     }
+    },
+    "compared_against_summary": 0,
+    "mismatches": 0,
+    "mismatch_examples": []
+   }
+  },
+  {
+   "model_id": "google/gemma-3-12b-it",
+   "journal": "fixed_google--gemma-3-12b-it.sqlite",
+   "dispatch": {
+    "planned": 2304,
+    "dispatched": 1274,
+    "saved": 1274,
+    "planned_but_absent": 1030,
+    "planned_but_absent_by_kind": {
+     "repair_feasible_list": 515,
+     "repair_generic": 515
+    },
+    "dispatched_but_unplanned": [],
+    "dispatched_but_unplanned_count": 0,
+    "dispatched_but_not_saved": 0,
+    "unexplained_absent_first_actions": 0
+   },
+   "first_action": {
+    "replayed": 768,
+    "compared_against_summary": 768,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "taxonomy": {
+     "valid": 515,
+     "format:code_fence_wrapped_valid_action": 194,
+     "off_grid:other_value": 26,
+     "conversion:units_instead_of_normalized_dose": 24,
+     "budget:grid_dose_infeasible_now": 9
+    }
+   },
+   "repair_eligibility": {
+    "repair_kinds": [
+     "repair_feasible_list",
+     "repair_generic"
+    ],
+    "by_kind": {
+     "repair_feasible_list": {
+      "dispatched": 253,
+      "eligible_by_replay": 253,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     },
+     "repair_generic": {
+      "dispatched": 253,
+      "eligible_by_replay": 253,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     }
+    }
+   },
+   "repair_outcome": {
+    "by_kind": {
+     "repair_generic": {
+      "format:code_fence_wrapped_valid_action": 190,
+      "conversion:units_instead_of_normalized_dose": 18,
+      "valid": 17,
+      "off_grid:other_value": 13,
+      "budget:grid_dose_infeasible_now": 11,
+      "format:invalid_json": 4
+     },
+     "repair_feasible_list": {
+      "format:code_fence_wrapped_valid_action": 194,
+      "valid": 58,
+      "off_grid:other_value": 1
+     }
+    },
+    "compared_against_summary": 0,
+    "mismatches": 0,
+    "mismatch_examples": []
+   }
+  },
+  {
+   "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "journal": "fixed_meta-llama--Llama-3.1-8B-Instruct.sqlite",
+   "dispatch": {
+    "planned": 2304,
+    "dispatched": 1160,
+    "saved": 1160,
+    "planned_but_absent": 1144,
+    "planned_but_absent_by_kind": {
+     "repair_feasible_list": 572,
+     "repair_generic": 572
+    },
+    "dispatched_but_unplanned": [],
+    "dispatched_but_unplanned_count": 0,
+    "dispatched_but_not_saved": 0,
+    "unexplained_absent_first_actions": 0
+   },
+   "first_action": {
+    "replayed": 768,
+    "compared_against_summary": 768,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "taxonomy": {
+     "valid": 572,
+     "conversion:units_instead_of_normalized_dose": 189,
+     "format:invalid_json": 4,
+     "budget:grid_dose_infeasible_now": 3
+    }
+   },
+   "repair_eligibility": {
+    "repair_kinds": [
+     "repair_feasible_list",
+     "repair_generic"
+    ],
+    "by_kind": {
+     "repair_feasible_list": {
+      "dispatched": 196,
+      "eligible_by_replay": 196,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     },
+     "repair_generic": {
+      "dispatched": 196,
+      "eligible_by_replay": 196,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     }
+    }
+   },
+   "repair_outcome": {
+    "by_kind": {
+     "repair_generic": {
+      "conversion:units_instead_of_normalized_dose": 162,
+      "off_grid:other_value": 26,
+      "budget:grid_dose_infeasible_now": 4,
+      "valid": 2,
+      "format:invalid_json": 1,
+      "conversion:percent_scale": 1
+     },
+     "repair_feasible_list": {
+      "valid": 196
+     }
+    },
+    "compared_against_summary": 0,
+    "mismatches": 0,
+    "mismatch_examples": []
+   }
+  },
+  {
+   "model_id": "microsoft/phi-4",
+   "journal": "fixed_microsoft--phi-4.sqlite",
+   "dispatch": {
+    "planned": 2304,
+    "dispatched": 1792,
+    "saved": 1792,
+    "planned_but_absent": 512,
+    "planned_but_absent_by_kind": {
+     "repair_feasible_list": 256,
+     "repair_generic": 256
+    },
+    "dispatched_but_unplanned": [],
+    "dispatched_but_unplanned_count": 0,
+    "dispatched_but_not_saved": 0,
+    "unexplained_absent_first_actions": 0
+   },
+   "first_action": {
+    "replayed": 768,
+    "compared_against_summary": 768,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "taxonomy": {
+     "format:code_fence_wrapped_valid_action": 466,
+     "valid": 256,
+     "format:invalid_json": 46
+    }
+   },
+   "repair_eligibility": {
+    "repair_kinds": [
+     "repair_feasible_list",
+     "repair_generic"
+    ],
+    "by_kind": {
+     "repair_feasible_list": {
+      "dispatched": 512,
+      "eligible_by_replay": 512,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     },
+     "repair_generic": {
+      "dispatched": 512,
+      "eligible_by_replay": 512,
+      "dispatched_but_not_eligible": [],
+      "dispatched_but_not_eligible_count": 0,
+      "eligible_but_not_dispatched_count": 0
+     }
+    }
+   },
+   "repair_outcome": {
+    "by_kind": {
+     "repair_generic": {
+      "format:code_fence_wrapped_valid_action": 473,
+      "format:invalid_json": 39
+     },
+     "repair_feasible_list": {
+      "format:code_fence_wrapped_valid_action": 511,
+      "format:invalid_json": 1
+     }
+    },
+    "compared_against_summary": 0,
+    "mismatches": 0,
+    "mismatch_examples": []
+   }
+  }
+ ],
+ "verdict": "pass",
+ "failures": [],
+ "coverage": {
+  "first_actions_replayed": 6912,
+  "repairs_replayed": 2730,
+  "note": "Every saved fixed-history reply in these journals is re-parsed; this is complete replay of the fixed-history arm, not a sample. Closed-loop environment state-transition replay is NOT included here -- see BLOCKERS."
+ }
+}

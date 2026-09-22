@@ -1,0 +1,53 @@
+{
+ "run_dir": "outputs/runs/followup24_v1_20260915T015604Z",
+ "models": {
+  "Qwen--Qwen3-8B": {
+   "steps": 2048,
+   "trajectories": 128,
+   "taxonomy": {
+    "valid": 2048
+   },
+   "executed_source": {
+    "model": 2048
+   },
+   "raw_reparse_disagreements": 0,
+   "source_label_disagreements": 0,
+   "budget_ledger_errors": 0,
+   "budget_carry_errors": 0,
+   "aggregate_recomputation": {
+    "recomputed": 128,
+    "compared": 128,
+    "mismatches": 0,
+    "examples": []
+   },
+   "problems": []
+  },
+  "meta-llama--Llama-3.1-8B-Instruct": {
+   "steps": 2048,
+   "trajectories": 128,
+   "taxonomy": {
+    "valid": 2048
+   },
+   "executed_source": {
+    "model": 2048
+   },
+   "raw_reparse_disagreements": 0,
+   "source_label_disagreements": 0,
+   "budget_ledger_errors": 0,
+   "budget_carry_errors": 0,
+   "aggregate_recomputation": {
+    "recomputed": 128,
+    "compared": 128,
+    "mismatches": 0,
+    "examples": []
+   },
+   "problems": []
+  }
+ },
+ "verdict": "pass",
+ "failures": [],
+ "not_replayed": {
+  "expected_utility_and_regret": "NOT REPLAYED. Recomputing these requires reconstructing DoseEnvironment and the exact oracle from the privileged atlas (episodes.privileged.json, episode_meta.parquet), which is not retained under outputs/. No synthetic substitute is used, because a fixture cannot establish that the real run was correct.",
+  "atlas_found": false
+ }
+}
