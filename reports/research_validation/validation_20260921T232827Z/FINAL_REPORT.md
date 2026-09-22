@@ -92,6 +92,9 @@ from validated inputs with machine-readable lineage, and stale references fail t
 caught 7 withdrawn macros during this run, and a mismatched Crafter floor size that two independent
 analyses disagreed about.
 
+Published to `zt_0922` (commit `446d3dc`) under separate owner authorization, after the work was
+complete.
+
 **This is not submission readiness.** Closed-loop expected utility and regret are not independently
 verified and cannot be from what is retained; the cause of the live-pipeline nondeterminism is
 unidentified; the nine-model historical panels were not re-run; and a claim that was withdrawn and

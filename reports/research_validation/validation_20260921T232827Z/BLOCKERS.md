@@ -1,7 +1,7 @@
 # BLOCKERS — validation_20260921T232827Z
 
-> **Superseded in part.** Items 1 and 2 are resolved; see `STATUS_CURRENT.md` for the
-> current position. This file is kept as written so the pre-Gate-Z state stays on record.
+> **Superseded in part.** Items 1, 2 and 5 are resolved; see `STATUS_CURRENT.md` for the current
+> position. This file is kept as written so the pre-Gate-Z state stays on record.
 
 This supersedes the status recorded in `reports/research_completion/completion_20260921T035501Z/`,
 which is left unedited. Where the two disagree, this file is current.
@@ -50,7 +50,7 @@ Raw requests, responses and batch composition were never saved. Divergence at th
 greedy decoding is consistent with batching changing floating-point reduction order, but nothing we
 hold evidences that. Recorded as an open uncertainty, in neither direction.
 
-## 5. Publication of this run's results — PENDING
+## 5. Publication of this run's results — RESOLVED 2026-09-22
 
 The prompt states that the previous branch's publication approval is not automatically a new one.
 Nothing from this run has been committed or pushed. Local delivery is complete and the tree is

@@ -48,6 +48,12 @@ refused as insufficient. That lifted the GPU block and started the re-measuremen
 3. **Cause of live-pipeline nondeterminism** — not identifiable from preserved evidence; raw
    requests, responses and batch composition were never saved for the affected runs. Newly
    instrumented for future runs.
-4. **Publication of this run** — pending its own authorization. The `zt_0921` approval does not
-   carry over.
+4. ~~Publication of this run~~ — **done.** Authorized separately by the owner and pushed to
+   `zt_0922` on `github.com:ywen0511/adaptive-rehab-agent-benchmark` as
+   `zhengtaoyao <chhwss698@gmail.com>`, commit `446d3dc`. The branch carries the code, the reports
+   in this directory, the manuscript sources and the compiled `paper2/main.pdf`. Raw episode
+   records under `outputs/` remain gitignored and on the cluster; `outputs/research_validation/`
+   was added to `.gitignore` before the push. No restricted material was uploaded: the one report
+   flagged by the pre-push scan (`GATE_T_REPLAY.json`) was inspected and contains only counts,
+   agreement rates and taxonomy category names.
 5. **Nine-model historical panels** — not re-run; presented with their own settings and captions.
