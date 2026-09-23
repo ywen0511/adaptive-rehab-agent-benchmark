@@ -1,0 +1,120 @@
+{
+ "macros": 105,
+ "babyai_floors": [
+  "benchmark",
+  "random_valid",
+  "sticky",
+  "expert"
+ ],
+ "crafter_floors": [
+  "benchmark",
+  "random_valid",
+  "sticky"
+ ],
+ "babyai_model_conditions": 6
+}
+  \BabyLlamaBench = 0.388
+  \BabyLlamaBenchHi = 0.444
+  \BabyLlamaBenchLo = 0.338
+  \BabyLlamaBenchSubs = 24
+  \BabyLlamaExpert = 0.369
+  \BabyLlamaExpertHi = 0.419
+  \BabyLlamaExpertLo = 0.312
+  \BabyLlamaExpertSubs = 23
+  \BabyLlamaMinusExpertFloor = -0.244
+  \BabyLlamaMinusExpertFloorHi = -0.194
+  \BabyLlamaMinusExpertFloorLo = -0.294
+  \BabyLlamaRandom = 0.338
+  \BabyLlamaRandomHi = 0.388
+  \BabyLlamaRandomLo = 0.287
+  \BabyLlamaRandomSubs = 25
+  \BabyLlamaReplicates = 2
+  \BabyNullBench = 0.013
+  \BabyNullBenchHi = 0.031
+  \BabyNullBenchLo = 0.000
+  \BabyNullExpert = 0.613
+  \BabyNullExpertHi = 0.631
+  \BabyNullExpertLo = 0.600
+  \BabyNullExpertUnmod = 0.444
+  \BabyNullExpertUnmodHi = 0.481
+  \BabyNullExpertUnmodLo = 0.400
+  \BabyNullRandom = 0.100
+  \BabyNullRandomHi = 0.144
+  \BabyNullRandomLo = 0.056
+  \BabyNullSticky = 0.013
+  \BabyNullStickyHi = 0.031
+  \BabyNullStickyLo = 0.000
+  \BabyQwenBench = 0.331
+  \BabyQwenBenchHi = 0.381
+  \BabyQwenBenchLo = 0.281
+  \BabyQwenBenchSubs = 0
+  \BabyQwenExpert = 0.362
+  \BabyQwenExpertHi = 0.412
+  \BabyQwenExpertLo = 0.312
+  \BabyQwenExpertSubs = 0
+  \BabyQwenMinusExpertFloor = -0.256
+  \BabyQwenMinusExpertFloorHi = -0.203
+  \BabyQwenMinusExpertFloorLo = -0.306
+  \BabyQwenRandom = 0.325
+  \BabyQwenRandomHi = 0.375
+  \BabyQwenRandomLo = 0.281
+  \BabyQwenRandomSubs = 0
+  \BabyQwenReplicates = 2
+  \CraftFloorReplicates = 5
+  \CraftLlamaBench = 0.165
+  \CraftLlamaBenchHi = 0.174
+  \CraftLlamaBenchLo = 0.155
+  \CraftLlamaBenchSubs = 2{,}742
+  \CraftLlamaMinusRandomFloor = +0.072
+  \CraftLlamaMinusRandomFloorHi = +0.090
+  \CraftLlamaMinusRandomFloorLo = +0.057
+  \CraftLlamaRandom = 0.180
+  \CraftLlamaRandomHi = 0.191
+  \CraftLlamaRandomLo = 0.169
+  \CraftLlamaRandomSubs = 1{,}425
+  \CraftLlamaReplicates = 2
+  \CraftNullBench = 0.000
+  \CraftNullBenchHi = 0.000
+  \CraftNullBenchLo = 0.000
+  \CraftNullRandom = 0.107
+  \CraftNullRandomHi = 0.116
+  \CraftNullRandomLo = 0.097
+  \CraftNullSticky = 0.000
+  \CraftNullStickyHi = 0.000
+  \CraftNullStickyLo = 0.000
+  \CraftQwenBench = 0.080
+  \CraftQwenBenchHi = 0.088
+  \CraftQwenBenchLo = 0.073
+  \CraftQwenBenchSubs = 0
+  \CraftQwenMinusRandomFloor = -0.023
+  \CraftQwenMinusRandomFloorHi = -0.009
+  \CraftQwenMinusRandomFloorLo = -0.037
+  \CraftQwenRandom = 0.084
+  \CraftQwenRandomHi = 0.093
+  \CraftQwenRandomLo = 0.076
+  \CraftQwenRandomSubs = 1
+  \CraftQwenReplicates = 2
+  \EpisodesPerTask = 32
+  \ExpertExceptionPct = 87.4
+  \ExpertExceptions = 7{,}597
+  \ExpertInvocations = 8{,}693
+  \ExpertUnmodExceptions = 0
+  \ExpertUnmodInvocations = 11{,}554
+  \FloorTasksNever = 1
+  \FloorTasksPartly = 1
+  \FloorTasksSolvedOutright = 3
+  \LiveLlamaActionWorlds = 160
+  \LiveLlamaDisagreeActions = 126
+  \LiveLlamaDisagreeProg = 12
+  \LiveLlamaReproProg = 148
+  \LiveLlamaReproWorlds = 160
+  \LiveQwenActionWorlds = 160
+  \LiveQwenDisagreeActions = 39
+  \LiveQwenDisagreeProg = 2
+  \LiveQwenReproProg = 158
+  \LiveQwenReproWorlds = 160
+  \PairedBabyAIWorlds = 160
+  \PairedCrafterWorlds = 128
+  \PairedCrafterWorldsModel = 128
+  \ReproIdentical = 160
+  \ReproWorlds = 160

@@ -1,0 +1,34 @@
+{
+ "agreement_rows": 16,
+ "agreement_rows_with_interval_excluding_zero": 2,
+ "bootstrap": {
+  "estimand": "record_weighted",
+  "replicates": 2000,
+  "seed": 20260920,
+  "unequal_cluster_sizes": "records resampled within drawn clusters; no truncation",
+  "unit": "patient_cluster"
+ },
+ "coverage_rows": 108,
+ "multiplicity_note": "Intervals are per-cell and are not corrected for the 16 cells examined.",
+ "panel": {
+  "patient_clusters": 16,
+  "records": 64
+ },
+ "tau_implementation": "scipy.stats.kendalltau(variant='b'); undefined -> NaN"
+}
+  direct   english  balanced  eff_models=7  tau_raw=-0.048 tau_valid_only=-0.143  diff=-0.095 CI[-0.286, +0.095] excl0=0
+  direct   english  minimum   eff_models=7  tau_raw=-0.238 tau_valid_only=-0.143  diff=+0.095 CI[-0.286, +0.667] excl0=0
+  direct   english  random    eff_models=7  tau_raw=-0.333 tau_valid_only=-0.143  diff=+0.190 CI[-0.190, +0.476] excl0=0
+  direct   english  uniform   eff_models=7  tau_raw=-0.048 tau_valid_only=-0.143  diff=-0.095 CI[-0.381, +0.095] excl0=0
+  direct   json     balanced  eff_models=8  tau_raw=+0.071 tau_valid_only=+0.182  diff=+0.110 CI[-0.106, +0.364] excl0=0
+  direct   json     minimum   eff_models=8  tau_raw=-0.143 tau_valid_only=+0.182  diff=+0.325 CI[-0.251, +0.538] excl0=0
+  direct   json     random    eff_models=8  tau_raw=-0.286 tau_valid_only=+0.182  diff=+0.468 CI[-0.253, +0.515] excl0=0
+  direct   json     uniform   eff_models=8  tau_raw=+0.109 tau_valid_only=+0.182  diff=+0.073 CI[-0.149, +0.291] excl0=0
+  m1_tool  english  balanced  eff_models=7  tau_raw=+0.533 tau_valid_only=+0.808  diff=+0.275 CI[-0.099, +0.575] excl0=0
+  m1_tool  english  minimum   eff_models=7  tau_raw=+0.000 tau_valid_only=+0.808  diff=+0.808 CI[+0.270, +1.039] excl0=1
+  m1_tool  english  random    eff_models=7  tau_raw=+0.000 tau_valid_only=+0.808  diff=+0.808 CI[+0.187, +0.974] excl0=1
+  m1_tool  english  uniform   eff_models=7  tau_raw=+0.667 tau_valid_only=+0.808  diff=+0.142 CI[-0.115, +0.419] excl0=0
+  m1_tool  json     balanced  eff_models=8  tau_raw=+0.588 tau_valid_only=-0.196  diff=-0.784 CI[-1.438, +0.178] excl0=0
+  m1_tool  json     minimum   eff_models=8  tau_raw=+0.458 tau_valid_only=-0.196  diff=-0.654 CI[-1.307, +0.210] excl0=0
+  m1_tool  json     random    eff_models=8  tau_raw=+0.458 tau_valid_only=-0.196  diff=-0.654 CI[-1.307, +0.210] excl0=0
+  m1_tool  json     uniform   eff_models=8  tau_raw=+0.588 tau_valid_only=-0.196  diff=-0.784 CI[-1.438, +0.178] excl0=0

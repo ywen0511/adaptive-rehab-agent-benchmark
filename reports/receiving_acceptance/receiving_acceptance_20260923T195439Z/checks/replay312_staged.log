@@ -1,0 +1,23 @@
+verdict: PASS
+  coverage: released=['Qwen/Qwen3-8B'] artifacts=['Qwen/Qwen3-8B', 'meta-llama/Llama-3.1-8B-Instruct']
+    note: artifacts exist for ['meta-llama/Llama-3.1-8B-Instruct'] which the release omits; validated anyway
+  oracle DP vs brute force: PASS (3 cases)
+  Qwen/Qwen3-8B
+    identities expected/observed : 2048/2048 (dup 0, missing 0, unexpected 0, uncertain 0)
+    rows missing fields/source   : 0/0
+    states verified              : 2048
+    actions re-derived           : 2048
+    source labels re-derived     : 2048
+    dose mappings verified       : 2048
+    replay mismatches            : 0
+    metric join recomputed/mismatched: 128/0
+  meta-llama/Llama-3.1-8B-Instruct
+    identities expected/observed : 2048/2048 (dup 0, missing 0, unexpected 0, uncertain 0)
+    rows missing fields/source   : 0/0
+    states verified              : 2048
+    actions re-derived           : 2048
+    source labels re-derived     : 2048
+    dose mappings verified       : 2048
+    replay mismatches            : 0
+    metric join recomputed/mismatched: 128/0
+wrote /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_real_evidence_finish/outputs/receiving_acceptance/receiving_acceptance_20260923T195439Z/stage_d_312.json

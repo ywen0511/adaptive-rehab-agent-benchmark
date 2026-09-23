@@ -1,0 +1,35 @@
+=== ENDPOINT 1/2: model - floor, paired, stratified, replicate-resampled ===
+  babyai   Qwen3.5-9B     vs expert       worlds= 160 reps=2 diff=-0.2563 [-0.3063, -0.2031] detected=True  [fallback never executed]
+  babyai   Llama-3.1-8B   vs expert       worlds= 160 reps=2 diff=-0.2438 [-0.2938, -0.1938] detected=True
+  crafter  Qwen3.5-9B     vs random_valid worlds= 128 reps=2 diff=-0.0230 [-0.0368, -0.0089] detected=True
+  crafter  Llama-3.1-8B   vs random_valid worlds= 128 reps=2 diff=+0.0723 [+0.0566, +0.0900] detected=True
+
+=== ENDPOINT 3: same-condition reproducibility (two runs, identical worlds) ===
+  babyai   Qwen3.5-9B     expert       identical actions 121/160   identical progression 158/160
+  babyai   Llama-3.1-8B   expert       identical actions 34/160   identical progression 148/160
+  crafter  Qwen3.5-9B     random_valid identical actions 14/128   identical progression 90/128
+  crafter  Llama-3.1-8B   random_valid identical actions 1/128   identical progression 44/128
+
+=== ENDPOINT 4: substitutions by condition ===
+  babyai   Qwen3.5-9B     benchmark    run0 worlds= 160 subs=     0 prog=0.3312
+  babyai   Qwen3.5-9B     benchmark    run1 worlds= 160 subs=     0 prog=0.3563
+  babyai   Qwen3.5-9B     random_valid run0 worlds= 160 subs=     0 prog=0.3250
+  babyai   Qwen3.5-9B     random_valid run1 worlds= 160 subs=     0 prog=0.3563
+  babyai   Qwen3.5-9B     expert       run0 worlds= 160 subs=     0 prog=0.3625
+  babyai   Qwen3.5-9B     expert       run1 worlds= 160 subs=     0 prog=0.3500
+  babyai   Llama-3.1-8B   benchmark    run0 worlds= 160 subs=    24 prog=0.3875
+  babyai   Llama-3.1-8B   benchmark    run1 worlds= 160 subs=    28 prog=0.3500
+  babyai   Llama-3.1-8B   random_valid run0 worlds= 160 subs=    25 prog=0.3375
+  babyai   Llama-3.1-8B   random_valid run1 worlds= 160 subs=    24 prog=0.3625
+  babyai   Llama-3.1-8B   expert       run0 worlds= 160 subs=    23 prog=0.3688
+  babyai   Llama-3.1-8B   expert       run1 worlds= 160 subs=    23 prog=0.3688
+  crafter  Qwen3.5-9B     benchmark    run0 worlds= 128 subs=     0 prog=0.0785
+  crafter  Qwen3.5-9B     benchmark    run1 worlds= 128 subs=     0 prog=0.0817
+  crafter  Qwen3.5-9B     random_valid run0 worlds= 128 subs=     1 prog=0.0852
+  crafter  Qwen3.5-9B     random_valid run1 worlds= 128 subs=     0 prog=0.0831
+  crafter  Llama-3.1-8B   benchmark    run0 worlds= 128 subs=  1298 prog=0.1658
+  crafter  Llama-3.1-8B   benchmark    run1 worlds= 128 subs=  1444 prog=0.1641
+  crafter  Llama-3.1-8B   random_valid run0 worlds= 128 subs=   797 prog=0.1836
+  crafter  Llama-3.1-8B   random_valid run1 worlds= 128 subs=   628 prog=0.1754
+
+wrote /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_real_evidence_finish/outputs/receiving_acceptance/receiving_acceptance_20260923T195439Z/endpoints.json
