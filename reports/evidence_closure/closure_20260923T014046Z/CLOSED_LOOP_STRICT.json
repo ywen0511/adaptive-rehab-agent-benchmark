@@ -1,0 +1,178 @@
+{
+ "run_dir": "outputs/runs/followup24_v1_20260915T015604Z",
+ "atlas_run": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/20260912T221315Z_atlas_build_1f070f",
+ "model_coverage": {
+  "released": [
+   "Qwen/Qwen3-8B"
+  ],
+  "omitted_from_release": [
+   "meta-llama/Llama-3.1-8B-Instruct"
+  ],
+  "models_with_stage_d_artifacts": [
+   "Qwen/Qwen3-8B",
+   "meta-llama/Llama-3.1-8B-Instruct"
+  ],
+  "validated": [
+   "Qwen/Qwen3-8B",
+   "meta-llama/Llama-3.1-8B-Instruct"
+  ],
+  "artifacts_present_but_not_released": [
+   "meta-llama/Llama-3.1-8B-Instruct"
+  ],
+  "note": "a model omitted from the release whose artifacts exist is still evidence that must be validated or explicitly excluded; it is not silently out of scope"
+ },
+ "models": [
+  {
+   "model_id": "Qwen/Qwen3-8B",
+   "checks": {
+    "identity_completeness": {
+     "pass": true,
+     "expected": 2048,
+     "observed": 2048,
+     "duplicates": [],
+     "missing": [],
+     "unexpected": [],
+     "duplicate_count": 0,
+     "missing_count": 0,
+     "unexpected_count": 0,
+     "uncertain_dispatches": [],
+     "uncertain_count": 0
+    },
+    "required_fields": {
+     "pass": true,
+     "missing_field_rows": [],
+     "missing_field_count": 0,
+     "missing_source_label_rows": [],
+     "missing_source_label_count": 0
+    },
+    "trajectory_replay": {
+     "pass": true,
+     "states_verified": 2048,
+     "actions_rederived": 2048,
+     "source_labels_rederived": 2048,
+     "dose_mappings_verified": 2048,
+     "mismatches": 0,
+     "examples": [],
+     "parse_taxonomy": {
+      "valid": 2048
+     }
+    },
+    "metric_join": {
+     "pass": true,
+     "recomputed": 128,
+     "exported_llm_rows": 256,
+     "only_recomputed": [],
+     "only_exported": [],
+     "field_mismatches": 0,
+     "examples": []
+    }
+   },
+   "coverage": {
+    "model": "Qwen/Qwen3-8B",
+    "trajectories": 128,
+    "steps": 2048,
+    "episodes": 32,
+    "systems": [
+     "llm/direct/english",
+     "llm/direct/json",
+     "llm/m1_tool/english",
+     "llm/m1_tool/json"
+    ],
+    "note": "coverage is for this study and model only; it says nothing about the nine-model harness_attr closed loops or the public-environment panels"
+   },
+   "failures": []
+  },
+  {
+   "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "checks": {
+    "identity_completeness": {
+     "pass": true,
+     "expected": 2048,
+     "observed": 2048,
+     "duplicates": [],
+     "missing": [],
+     "unexpected": [],
+     "duplicate_count": 0,
+     "missing_count": 0,
+     "unexpected_count": 0,
+     "uncertain_dispatches": [],
+     "uncertain_count": 0
+    },
+    "required_fields": {
+     "pass": true,
+     "missing_field_rows": [],
+     "missing_field_count": 0,
+     "missing_source_label_rows": [],
+     "missing_source_label_count": 0
+    },
+    "trajectory_replay": {
+     "pass": true,
+     "states_verified": 2048,
+     "actions_rederived": 2048,
+     "source_labels_rederived": 2048,
+     "dose_mappings_verified": 2048,
+     "mismatches": 0,
+     "examples": [],
+     "parse_taxonomy": {
+      "valid": 2048
+     }
+    },
+    "metric_join": {
+     "pass": true,
+     "recomputed": 128,
+     "exported_llm_rows": 256,
+     "only_recomputed": [],
+     "only_exported": [],
+     "field_mismatches": 0,
+     "examples": []
+    }
+   },
+   "coverage": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "trajectories": 128,
+    "steps": 2048,
+    "episodes": 32,
+    "systems": [
+     "llm/direct/english",
+     "llm/direct/json",
+     "llm/m1_tool/english",
+     "llm/m1_tool/json"
+    ],
+    "note": "coverage is for this study and model only; it says nothing about the nine-model harness_attr closed loops or the public-environment panels"
+   },
+   "failures": []
+  }
+ ],
+ "verdict": "pass",
+ "failures": [],
+ "oracle_verification": {
+  "pass": true,
+  "cases": [
+   {
+    "episode": "atlas_04419",
+    "horizon": 3,
+    "budget_units": 42,
+    "dp_value": 3.053616817091806,
+    "brute_force_value": 3.0536168170918065,
+    "match": true
+   },
+   {
+    "episode": "atlas_00880",
+    "horizon": 3,
+    "budget_units": 42,
+    "dp_value": 2.1797018884700208,
+    "brute_force_value": 2.1797018884700208,
+    "match": true
+   },
+   {
+    "episode": "atlas_07870",
+    "horizon": 3,
+    "budget_units": 39,
+    "dp_value": 1.8044122190223777,
+    "brute_force_value": 1.8044122190223777,
+    "match": true
+   }
+  ],
+  "method": "the dynamic program is re-implemented from the episode parameters and checked against exhaustive enumeration of every feasible action sequence on a truncated horizon with the real action grid"
+ }
+}

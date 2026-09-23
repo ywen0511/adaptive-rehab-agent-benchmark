@@ -160,3 +160,28 @@ this local authorized goal does not imply clinical validity or a remotely delive
 Passing unit tests alone is insufficient. All completion gates in `README.md` and
 `docs/IMPLEMENTATION_PLAN.md` must pass, the output bundle must validate, and durable
 artifacts must be independently retrievable.
+
+## Receiving agent — evidence closure (closure_20260923T014046Z)
+
+Read `reports/evidence_closure/closure_20260923T014046Z/RESUME.md` before touching anything. It carries the paths,
+the environments, the exact reproduce commands and the harness flags.
+
+Four rules specific to the current state of this repository:
+
+1. **Regenerate assets before running the tests.** `test_generated_assets.py` compares committed
+   tables and macros against a fresh generation, and the LaTeX build fails on a stale macro.
+2. **Never correct one analysis path alone.** `evidence_audit/endpoints_v2.py` and
+   `evidence_audit/paper_assets.py` must compute the same estimator; `test_cross_check.py` enforces
+   it. They were once divergent and produced two different published-looking numbers.
+3. **Set `HA_FLOOR_REPLICATE` before running a floor replicate.** Without it the replicate writes
+   into the public-panel directory and silently corrupts the panel. This happened; the partial
+   writes are quarantined under `outputs/evidence_closure/closure_20260923T014046Z/quarantine_floor_mistagged/`.
+4. **`evidence_audit/gate_t_closed_loop.py` is not an acceptance instrument.** Use
+   `evidence_audit/closed_loop_validator.py`, which fails closed on empty input, re-derives the
+   executed action independently of the code under test, checks the dose mapping, and computes the
+   oracle two independent ways.
+
+Two items remain open: the cause of live-pipeline nondeterminism is
+`not_identifiable_from_preserved_evidence` and needs a fresh run under the richer logging, not a
+decision; and publication of this run is unauthorized — a past single-run approval is not blanket
+future authority. See `BLOCKERS.md`.

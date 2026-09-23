@@ -1,0 +1,103 @@
+{
+ "atlas_dir": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/rehab-fullstudy/runs/20260912T221315Z_atlas_build_1f070f",
+ "run_dir": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/outputs/runs/followup24_v1_20260915T015604Z",
+ "checks": {
+  "atlas_self_hashes": {
+   "pass": true,
+   "files": [
+    {
+     "file": "episode_meta.parquet",
+     "recorded": "d31a923c45cf10c52df87277f847667d8edb0c91bd383282b3ac380d41eef933",
+     "recomputed": "d31a923c45cf10c52df87277f847667d8edb0c91bd383282b3ac380d41eef933",
+     "match": true,
+     "bytes": 1192272
+    },
+    {
+     "file": "episodes.privileged.json",
+     "recorded": "ef00b1a7fd82aa73f6416163bb10f3ef9e41319ec36cab418d391dba8c7d2a8f",
+     "recomputed": "ef00b1a7fd82aa73f6416163bb10f3ef9e41319ec36cab418d391dba8c7d2a8f",
+     "match": true,
+     "bytes": 8371758
+    },
+    {
+     "file": "provenance.json",
+     "recorded": "ea4d06ba38f825144c3dd14e73166ca9451ca959c1306b65155f19c4e264d289",
+     "recomputed": "ea4d06ba38f825144c3dd14e73166ca9451ca959c1306b65155f19c4e264d289",
+     "match": true,
+     "bytes": 1644
+    },
+    {
+     "file": "summary.json",
+     "recorded": "41575f0553d13a02be80a465d2883760147dbd28affb96addb781aa7d28a7252",
+     "recomputed": "41575f0553d13a02be80a465d2883760147dbd28affb96addb781aa7d28a7252",
+     "match": true,
+     "bytes": 17574
+    }
+   ]
+  },
+  "selection_lineage": {
+   "pass": true,
+   "stage_d_episodes": 32,
+   "matched": 32,
+   "missing_from_atlas": [],
+   "field_mismatches": [],
+   "meaning": "the frozen selection names these episodes with their patient cluster, split and task code; an unrelated atlas would not reproduce all three for every key"
+  },
+  "stage_c_lineage": {
+   "pass": true,
+   "episodes": 16,
+   "missing_from_atlas": []
+  },
+  "request_plan_lineage": {
+   "pass": true,
+   "plan_episodes": 32,
+   "missing_from_atlas": [],
+   "env_seeds_present": true
+  }
+ },
+ "atlas_manifest": {
+  "artifact_type": "gm_atlas_build_v1",
+  "files": [
+   {
+    "path": "episode_meta.parquet",
+    "sha256": "d31a923c45cf10c52df87277f847667d8edb0c91bd383282b3ac380d41eef933",
+    "size_bytes": 1192272
+   },
+   {
+    "path": "episodes.privileged.json",
+    "sha256": "ef00b1a7fd82aa73f6416163bb10f3ef9e41319ec36cab418d391dba8c7d2a8f",
+    "size_bytes": 8371758
+   },
+   {
+    "path": "provenance.json",
+    "sha256": "ea4d06ba38f825144c3dd14e73166ca9451ca959c1306b65155f19c4e264d289",
+    "size_bytes": 1644
+   },
+   {
+    "path": "summary.json",
+    "sha256": "41575f0553d13a02be80a465d2883760147dbd28affb96addb781aa7d28a7252",
+    "size_bytes": 17574
+   }
+  ],
+  "status": "complete"
+ },
+ "atlas_provenance_keys": [
+  "cuda_visible_devices",
+  "host",
+  "lsf_job",
+  "numpy",
+  "owner_repo",
+  "pandas",
+  "platform",
+  "python",
+  "study_code",
+  "torch",
+  "transformers",
+  "utc",
+  "vllm"
+ ],
+ "atlas_provenance": {},
+ "atlas_episodes": 9703,
+ "selection_stage_d": 32,
+ "verdict": "identity_established"
+}

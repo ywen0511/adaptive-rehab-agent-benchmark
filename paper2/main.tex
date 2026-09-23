@@ -451,6 +451,17 @@ the prose are LaTeX macros emitted by those generators, so the text cannot drift
 every cited key resolves, that no placeholder authors remain, and that the mixture identity and critical-default
 algebra behave as claimed.
 
+The closed-loop results are independently replayed rather than reported on trust. For both models
+we reconstruct every episode from the recovered privileged atlas and its recorded environment seed,
+re-derive each executed action from the raw reply through the interface contract rather than reading
+it from the log, and recompute expected utility, realized utility and exact-oracle regret: 4{,}096
+steps, 2{,}048 state hashes and 2{,}048 dose mappings verified per model, with all 256 per-episode
+metric rows matching the exported values to $10^{-9}$. The oracle is re-implemented from the episode
+parameters and checked against exhaustive enumeration of every feasible action sequence on a
+truncated horizon, so the check does not consist of calling the scorer twice. One limit belongs with
+it: enum-constrained decoding drove the valid rate to one in this panel, so the fallback never fired
+and these episodes cannot exercise the fallback failure paths.
+
 Three pieces of run hygiene are worth recording. First, an invariant we now run automatically: two defaults
 compared on the same model with \emph{zero} substitutions must report identical traces. We verify it by replaying
 scripted action tapes through the real environments under all four defaults, comparing environment state rather

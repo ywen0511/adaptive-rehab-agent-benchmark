@@ -1,0 +1,94 @@
+{
+  "run_id": "closure_20260923T014046Z",
+  "generated_utc": "2026-09-23T02:20:03Z",
+  "git": {
+    "commit": "ec9a26be34ab5ee7e140dfa8a8ca31ebf9342376",
+    "base_branch": "zt_0922",
+    "work_branch": "closure_20260923T014046Z",
+    "dirty": true
+  },
+  "hosts": {
+    "gate": "gc211 (no compute)",
+    "compute": "gc172/173/175/176/177/213/214",
+    "off_limits": "gc219-222 (B200), gc211 compute"
+  },
+  "python": {
+    "analysis": {
+      "path": "/data/rtxw01/nbak/robot_intel/kztrgg/envs/rehab_gpu/bin/python",
+      "version": "Python 3.12.14",
+      "packages": {
+        "matplotlib": "3.10.9",
+        "numpy": "2.3.5",
+        "pandas": "2.3.3",
+        "pytest": "9.1.1",
+        "scipy": "1.18.1",
+        "tokenizers": "0.23.2",
+        "torch": "2.13.0",
+        "transformers": "5.17.0",
+        "vllm": "0.29.0"
+      }
+    },
+    "harness": {
+      "path": "/data/rtxw01/nbak/robot_intel/kztrgg/envs/balrog/bin/python",
+      "version": "Python 3.11.16",
+      "packages": {
+        "crafter": "1.8.3",
+        "gym": "0.23.0",
+        "gymnasium": "1.3.0",
+        "minigrid": "2.3.1",
+        "numpy": "1.26.4",
+        "pytest": "9.1.1",
+        "scipy": "1.17.1"
+      }
+    }
+  },
+  "latex": {
+    "engine": "",
+    "root": "/data/rtxw01/nbak/robot_intel/kztrgg/texlive2025"
+  },
+  "harness_flags": {
+    "HA_EPISODE_SEED_BASE": "per-episode seeding; tags __seed<base>r<rep>",
+    "HA_FALLBACK_RNG_VERSION": "v2 (bound stream); v1 retained as the legacy defect; tags __rng<v>",
+    "HA_ENV_SEED_FIX": "1 \u2014 delivers the configured seed to crafter.Env; tags __cfix",
+    "HA_FLOOR_REPLICATE": "tags __fr<N>; prespecified floor realisations",
+    "HA_EXPERT_VIS_MASK": "0 tags __vis0",
+    "HA_EXPERT_LIVE_PLANNING": "tags __liveplan",
+    "invariant": "every flag tags its own result directory, so runs under different settings cannot pool"
+  },
+  "statistics": {
+    "estimator": "evidence_audit.paired_inference.two_stage",
+    "cluster": "world",
+    "unit": "replicate",
+    "stratification": "task",
+    "draws": 10000,
+    "seed": 20260923
+  },
+  "execution_policy": {
+    "version": "zero_incremental_cost_handoff_v1",
+    "incremental_cost_limit_usd": 0,
+    "mode": "offline_preparation_only",
+    "allowed_backends": [
+      "offline_fake",
+      "saved_response_replay"
+    ],
+    "live_model_calls": false,
+    "gpu_execution": false,
+    "uploads": false,
+    "credential_access": false,
+    "paid_api_fallback": false,
+    "automatic_model_switching": false,
+    "automatic_credit_purchase": false,
+    "hosted_ci": false,
+    "on_uncertain_billing_or_quota": "stop",
+    "future_backends": {
+      "local_gpu": "implemented_offline_tested_not_released",
+      "subscription_cli": "implemented_offline_tested_not_released"
+    }
+  },
+  "cost_authority": {
+    "document": "NO_CHARGE_AUTHORITY.md",
+    "reuse": "reused per closure prompt \u00a73; not re-manufactured as a blocker",
+    "actual_monetary_cost": "unknown \u2014 not self-recorded as zero",
+    "paid_apis_used": false
+  }
+}

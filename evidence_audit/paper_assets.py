@@ -19,6 +19,11 @@ from pathlib import Path
 
 import numpy as np
 
+# Runnable both as a script and as a module: the repo root must be importable either way.
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.environ.get("ARB_REPO", str(Path(__file__).resolve().parents[1])))
+from evidence_audit.paired_inference import two_stage  # noqa: E402
+
 SEEDBASE = "c20260921"
 FLOOR_TAG = f"__ep32__seed{SEEDBASE}r0__rngv2__cfix"     # BabyAI: 32 per task = 160 worlds
 # Crafter has one task, and the preregistered size is 128 episodes. Using the 32-episode
@@ -177,8 +182,11 @@ def main(argv=None):
         tasks = [ef[k]["task"] for k in common]
         subs = sum(sum(r[k]["subs"] for k in common) for r in usable)
         A = np.array([[r[k]["progression"] for k in common] for r in usable])
-        b = np.array([ef[k]["progression"] for k in common])
-        p, lo, hi = paired_ci(A, b, tasks, True)
+        # One floor realisation, and that is sufficient here: the BabyAI null-agent floor is
+        # exactly reproducible (160/160 identical across independent submissions), so its
+        # run-to-run variance is measured rather than assumed.
+        B = np.array([[ef[k]["progression"] for k in common]])
+        p, lo, hi, _info = two_stage(A, B, tasks, stratify=True)
         k = f"Baby{tag}MinusExpertFloor"
         M[k], M[k + "Lo"], M[k + "Hi"] = "%+.3f" % p, "%+.3f" % lo, "%+.3f" % hi
         M[f"Baby{tag}Replicates"] = str(len(usable))
@@ -269,15 +277,25 @@ def main(argv=None):
             M[k], M[k + "Lo"], M[k + "Hi"] = f3(mu), f3(lo), f3(hi)
             M[f"Craft{tag}{POL[pol]}Subs"] = thou(sum(v["subs"] for r in runs for v in r.values()))
 
-    rf = craft_floor.get("random_valid", {})
+    # Floor replicates, so the interval can carry floor variance instead of assuming it is zero.
+    floor_runs = [craft_floor.get("random_valid", {})]
+    for i in (1, 2, 3, 4):
+        extra = load(craft / f"results_null-agent__ep128__seed{SEEDBASE}r0__rngv2__cfix__fr{i}"
+                             f"_random_valid")
+        if len(extra) == 128:
+            floor_runs.append(extra)
+    floor_runs = [f for f in floor_runs if f]
+    rf = floor_runs[0] if floor_runs else {}
+    M["CraftFloorReplicates"] = str(len(floor_runs))
     for tag in MODELS:
         usable = craft_reps.get((tag, "random_valid"), [])
         if not usable or not rf:
             continue
         common = sorted(set(rf).intersection(*(set(r) for r in usable)))
         A = np.array([[r[k]["progression"] for k in common] for r in usable])
-        b = np.array([rf[k]["progression"] for k in common])
-        pnt, lo, hi = paired_ci(A, b, [rf[k]["task"] for k in common], False)
+        B = np.array([[f[k]["progression"] for k in common] for f in floor_runs
+                      if set(common) <= set(f)])
+        pnt, lo, hi, _info = two_stage(A, B, [rf[k]["task"] for k in common], stratify=False)
         k = f"Craft{tag}MinusRandomFloor"
         M[k], M[k + "Lo"], M[k + "Hi"] = "%+.3f" % pnt, "%+.3f" % lo, "%+.3f" % hi
         M[f"Craft{tag}Replicates"] = str(len(usable))

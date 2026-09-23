@@ -1,0 +1,107 @@
+{
+ "estimand": "difference in expected progression over worlds and run-level generation randomness; see STATISTICAL_SPECIFICATION.md",
+ "contrasts": [
+  {
+   "environment": "crafter",
+   "model": "Qwen3.5-9B",
+   "worlds": 128,
+   "model_replicates": 2,
+   "floor_replicates": 5,
+   "legacy_reported": {
+    "point": -0.022372159090909075,
+    "ci95": [
+     -0.03693181818181818,
+     -0.008167613636363633
+    ]
+   },
+   "corrected_single_floor": {
+    "point": -0.022372159090909075,
+    "ci95": [
+     -0.036576704545454544,
+     -0.008167613636363636
+    ],
+    "info": {
+     "worlds": 128,
+     "model_replicates": 2,
+     "floor_replicates": 1,
+     "stratified": false,
+     "strata": 1,
+     "floor_variance_identified": false,
+     "conditional_on_single_floor_realisation": true,
+     "within_world_model_sd": 0.013559576059685215,
+     "within_world_floor_sd": null
+    }
+   },
+   "corrected_five_floors": {
+    "point": -0.02301136363636362,
+    "ci95": [
+     -0.036791548295454536,
+     -0.008948863636363637
+    ],
+    "info": {
+     "worlds": 128,
+     "model_replicates": 2,
+     "floor_replicates": 5,
+     "stratified": false,
+     "strata": 1,
+     "floor_variance_identified": true,
+     "conditional_on_single_floor_realisation": false,
+     "within_world_model_sd": 0.013559576059685215,
+     "within_world_floor_sd": 0.01349226027638428
+    }
+   },
+   "detected_with_floor_variance": true
+  },
+  {
+   "environment": "crafter",
+   "model": "Llama-3.1-8B",
+   "worlds": 128,
+   "model_replicates": 2,
+   "floor_replicates": 5,
+   "legacy_reported": {
+    "point": 0.07297585227272729,
+    "ci95": [
+     0.05610795454545455,
+     0.09161931818181818
+    ]
+   },
+   "corrected_single_floor": {
+    "point": 0.07297585227272729,
+    "ci95": [
+     0.05628107244318181,
+     0.09055397727272727
+    ],
+    "info": {
+     "worlds": 128,
+     "model_replicates": 2,
+     "floor_replicates": 1,
+     "stratified": false,
+     "strata": 1,
+     "floor_variance_identified": false,
+     "conditional_on_single_floor_realisation": true,
+     "within_world_model_sd": 0.04595189664671101,
+     "within_world_floor_sd": null
+    }
+   },
+   "corrected_five_floors": {
+    "point": 0.07233664772727275,
+    "ci95": [
+     0.056567826704545465,
+     0.0899538352272727
+    ],
+    "info": {
+     "worlds": 128,
+     "model_replicates": 2,
+     "floor_replicates": 5,
+     "stratified": false,
+     "strata": 1,
+     "floor_variance_identified": true,
+     "conditional_on_single_floor_realisation": false,
+     "within_world_model_sd": 0.04595189664671101,
+     "within_world_floor_sd": 0.01349226027638428
+    }
+   },
+   "detected_with_floor_variance": true
+  }
+ ]
+}

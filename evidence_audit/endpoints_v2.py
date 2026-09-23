@@ -14,10 +14,17 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+
+# Both production paths must use one estimator: two copies of the same intention
+# drift, and the cross-implementation test exists to catch exactly that.
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.environ.get("ARB_REPO", str(Path(__file__).resolve().parents[1])))
+from evidence_audit.paired_inference import two_stage  # noqa: E402
 
 DRAWS, SEED = 2000, 20260920
 TAG = "__seedc20260921r0__rngv2__cfix"
@@ -25,49 +32,100 @@ MODELS = {"Qwen3.5-9B": "Qwen-Qwen3.5-9B",
           "Llama-3.1-8B": "meta-llama-Llama-3.1-8B-Instruct"}
 
 
-def load(d: Path):
-    out = {}
+class PanelInvalid(RuntimeError):
+    """A condition directory cannot be turned into a trustworthy panel."""
+
+
+def load(d: Path, strict: bool = True):
+    """Episodes keyed by world identity, failing closed on anything it cannot account for.
+
+    The superseded version silently skipped records with no progression and records whose JSON
+    would not parse, and silently overwrote duplicate world identities -- five files produced two
+    records with no report. Absence looked exactly like success. Nothing is dropped quietly now:
+    every anomaly is either raised or returned for the caller to fail on.
+    """
+    out, problems = {}, []
     if not d.exists():
-        return out
-    for f in d.rglob("*_run_*.json"):
+        if strict:
+            raise PanelInvalid(f"condition directory does not exist: {d}")
+        return out, [f"missing directory: {d}"]
+    files = sorted(d.rglob("*_run_*.json"))
+    if not files:
+        if strict:
+            raise PanelInvalid(f"condition directory contains no episode records: {d}")
+        return out, [f"no episode records: {d}"]
+    for f in files:
         try:
             r = json.loads(f.read_text())
-        except Exception:
+        except Exception as exc:
+            problems.append(f"corrupt JSON {f.name}: {type(exc).__name__}")
             continue
-        if r.get("progression") is None:
+        prog = r.get("progression")
+        if prog is None:
+            problems.append(f"no progression field in {f.name}")
+            continue
+        try:
+            prog = float(prog)
+        except (TypeError, ValueError):
+            problems.append(f"non-numeric progression in {f.name}: {prog!r}")
+            continue
+        if not math.isfinite(prog):
+            problems.append(f"non-finite progression in {f.name}: {prog!r}")
+            continue
+        seed = r.get("ha_episode_seed", r.get("seed"))
+        if seed is None:
+            problems.append(f"no episode seed in {f.name}")
+            continue
+        key = (r.get("task"), int(seed))
+        if key in out:
+            problems.append(f"duplicate world identity {key} ({f.name}); a later record would "
+                            "have silently replaced an earlier one")
             continue
         csvf = f.with_suffix(".csv")
         acts = None
         if csvf.exists():
             with open(csvf, newline="") as fh:
                 acts = tuple(row.get("Action") for row in csv.DictReader(fh))
-        out[(r.get("task"), int(r.get("ha_episode_seed", r.get("seed"))))] = {
-            "progression": float(r["progression"]),
-            "subs": len(r.get("failed_candidates") or []),
-            "task": r.get("task"),
-            "actions": acts,
-            "dispatch": r.get("ha_dispatch_index"),
-        }
-    return out
+        out[key] = {"progression": prog,
+                    "subs": len(r.get("failed_candidates") or []),
+                    "task": r.get("task"), "actions": acts,
+                    "dispatch": r.get("ha_dispatch_index")}
+    if problems and strict:
+        raise PanelInvalid(f"{d.name}: {len(problems)} unusable record(s); first: {problems[0]}")
+    return (out, problems) if not strict else out
 
 
-def paired(a_reps, b, tasks, stratify):
-    a_reps = np.atleast_2d(a_reps)
-    R, N = a_reps.shape
-    point = float(a_reps.mean(axis=0).mean() - b.mean())
-    if N == 0:
-        return point, float("nan"), float("nan")
-    groups = defaultdict(list)
-    for i, t in enumerate(tasks):
-        groups[t if stratify else "_all"].append(i)
-    gs = [np.array(v) for v in groups.values()]
-    rng = np.random.default_rng(SEED)
-    d = np.empty(DRAWS)
-    for i in range(DRAWS):
-        take = np.concatenate([g[rng.integers(0, len(g), len(g))] for g in gs])
-        pick = rng.integers(0, R, len(take))
-        d[i] = (a_reps[pick, take] - b[take]).mean()
-    return point, float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))
+def require_identity_match(name, panel, reference, expected):
+    """Equal counts are not equal sets. Compare the identity sets themselves."""
+    if len(panel) != expected:
+        raise PanelInvalid(f"{name}: {len(panel)} worlds, expected {expected}")
+    if reference is not None and set(panel) != set(reference):
+        only_a = sorted(set(panel) - set(reference))[:3]
+        only_b = sorted(set(reference) - set(panel))[:3]
+        raise PanelInvalid(f"{name}: world identity sets differ despite equal counts; "
+                           f"only here {only_a}, only in reference {only_b}")
+    return True
+
+
+def paired(a_reps, b_reps, tasks, stratify):
+    """Delegate to the shared, tested estimator. `b_reps` may be one or many floor realisations."""
+    point, lo, hi, _info = two_stage(a_reps, np.atleast_2d(b_reps), tasks, stratify=stratify)
+    return point, lo, hi
+
+
+def floor_replicates(base: Path, ep: int, tag: str, policy: str, keys):
+    """Every floor realisation of this condition, as (R, N) over the given world keys."""
+    runs = [base / f"results_null-agent__ep{ep}{tag}_{policy}"]
+    for i in (1, 2, 3, 4):
+        d = base / f"results_null-agent__ep{ep}{tag}__fr{i}_{policy}"
+        if d.exists():
+            runs.append(d)
+    out = []
+    for d in runs:
+        panel = load(d)
+        if set(keys) <= set(panel):
+            out.append([panel[k]["progression"] for k in keys])
+    return np.array(out)
 
 
 def main(argv=None):
@@ -112,16 +170,28 @@ def main(argv=None):
                     "reason": "the preregistered size is not yet present; an estimate from a "
                               "partial condition would report a run in progress as a finding"})
                 continue
+            # Equal counts are not equal sets. Intersecting here would quietly analyse whatever
+            # the panels happen to share; require the identity sets themselves to agree.
+            try:
+                for i, r in enumerate(runs):
+                    require_identity_match(f"{env}/{label}/{floor_pol}/run{i}", r, floor, expected)
+            except PanelInvalid as exc:
+                rep["endpoints"].append({
+                    "environment": env, "model": label, "policy": floor_pol,
+                    "status": "IDENTITY MISMATCH - not estimated", "identity_mismatch": str(exc)})
+                continue
             common = sorted(set(floor).intersection(*(set(r) for r in runs)))
+            assert len(common) == expected, "identity check passed but the join is short"
             tasks = [floor[k]["task"] for k in common]
             A = np.array([[r[k]["progression"] for k in common] for r in runs])
-            b = np.array([floor[k]["progression"] for k in common])
-            point, lo, hi = paired(A, b, tasks, strat)
+            B = floor_replicates(base, ep, TAG, floor_pol, common)
+            point, lo, hi = paired(A, B, tasks, strat)
             subs = int(sum(sum(r[k]["subs"] for k in common) for r in runs))
             rep["endpoints"].append({
                 "environment": env, "model": label, "policy": floor_pol,
                 "paired_worlds": len(common), "replicates": len(runs),
-                "model_mean": float(A.mean()), "floor_mean": float(b.mean()),
+                "model_mean": float(A.mean()), "floor_mean": float(B.mean()),
+                "floor_replicates": int(B.shape[0]),
                 "difference": point, "ci95": [lo, hi],
                 "detected": bool(hi < 0 or lo > 0),
                 "model_substitutions_total": subs,

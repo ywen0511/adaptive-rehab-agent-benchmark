@@ -18,6 +18,10 @@ export HA_FALLBACK_RNG_VERSION="${HA_FALLBACK_RNG_VERSION:-v2}"
 # numpy stream at construction. harness_attr.balrog_patch injects the configured seed.
 # Tagged so corrected runs never pool with the earlier unseeded-Crafter artifacts.
 export HA_ENV_SEED_FIX="${HA_ENV_SEED_FIX:-1}"
+# Floor replicate index. Replicates of one condition must land in DISTINCT directories: a
+# strict panel loader cannot distinguish a second realisation from a duplicate identity, and
+# should not have to guess.
+export HA_FLOOR_REPLICATE="${HA_FLOOR_REPLICATE:-0}"
 # Negative control only; tags its own output so it can never pool with a reported run.
 export HA_EXPERT_LIVE_PLANNING="${HA_EXPERT_LIVE_PLANNING:-0}"
 export HA_EXPERT_VIS_MASK="${HA_EXPERT_VIS_MASK:-1}"
@@ -33,6 +37,7 @@ case "$HA_EPISODE_SEED_BASE" in "") STAG="" ;; *) STAG="__seed${HA_EPISODE_SEED_
 # v1 artifacts, which were produced by the unbound-identity stream.
 case "$HA_EPISODE_SEED_BASE" in "") ;; *) STAG="${STAG}__rng${HA_FALLBACK_RNG_VERSION}" ;; esac
 case "$HA_ENV_SEED_FIX" in 1) STAG="${STAG}__cfix" ;; esac
+case "$HA_FLOOR_REPLICATE" in 0) ;; *) STAG="${STAG}__fr${HA_FLOOR_REPLICATE}" ;; esac
 case "$HA_EXPERT_LIVE_PLANNING" in 1) STAG="${STAG}__liveplan" ;; esac
 case "$HA_EXPERT_VIS_MASK" in 0) STAG="${STAG}__vis0" ;; esac
 for POLICY in $(echo "$POLICIES" | tr ',' ' '); do

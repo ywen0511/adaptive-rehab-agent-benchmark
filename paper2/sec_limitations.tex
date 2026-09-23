@@ -130,6 +130,20 @@ conclusion whose repair needs fresh model inference is therefore reported as wit
 blocker named, rather than left standing on superseded evidence. This does not assert that our earlier jobs were
 charged; it asserts that we cannot establish they were not.
 
+\paragraph{The Crafter floor is now replicated, and the contrast survives it.} A single floor
+realisation cannot identify the floor's own run-to-run variance, and Crafter varies within a world.
+Because the Crafter contrast is the one marginal claim, we specified in advance that four additional
+null-agent floor replicates would be run on the same worlds --- a CPU measurement with no model and
+no GPU --- and that if the widened interval covered zero the claim would be narrowed to no detected
+difference. Across $\CraftFloorReplicates$ realisations the per-world floor noise is real (mean
+within-world standard deviation $0.0135$) but the floor \emph{mean} over $\PairedCrafterWorlds$
+worlds is stable, so the contrast moves only from $-0.022$ to $\CraftQwenMinusRandomFloor$
+$[\CraftQwenMinusRandomFloorLo, \CraftQwenMinusRandomFloorHi]$ and still excludes zero. Our intervals
+also now target a stated estimand --- the difference in \emph{expected} progression over worlds and
+run-level randomness --- with a two-stage bootstrap whose inner stage matches the point estimator.
+The previous procedure centred on a two-run mean while resampling a single run, so its centre and
+spread described different quantities.
+
 \paragraph{Experiments we would run next.} In descending order of what we think they would change: (i) \textbf{per-episode seeding with paired
 assignment} in the public environments, which is a precondition for any powered public-environment claim and
 would replace every interval in \S\ref{sec:balrog} with one at a meaningful sample size --- \textbf{done}, and

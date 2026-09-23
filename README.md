@@ -6,9 +6,11 @@
 > statistical/identity checks, necessary verified-free experiments, full manuscript
 > revision, and reproducible delivery. There is no arbitrary deadline or compute
 > cap; zero additional monetary cost and privacy remain mandatory. Latest reviewed
-> evidence: [validation report](reports/research_validation/validation_20260921T232827Z/FINAL_REPORT.md)
-> and [current status](reports/research_validation/validation_20260921T232827Z/STATUS_CURRENT.md).
-> That phase remains `partial_with_blockers`, not submission-ready. Historical
+> evidence: [closure report](reports/evidence_closure/closure_20260923T014046Z/FINAL_REPORT.md), [current status](reports/evidence_closure/closure_20260923T014046Z/STATUS_CURRENT.md)
+> and [blockers](reports/evidence_closure/closure_20260923T014046Z/BLOCKERS.md); the superseded validation phase is preserved at
+> `reports/research_validation/validation_20260921T232827Z/`.
+> The closure run is `partial_with_blockers`: the manuscript is technically ready but
+> requires author scientific judgement, and publication of this run is unauthorized. Historical
 > receiving-only/CPU-only and no-live-run descriptions below describe earlier
 > phases; the current prompt governs this assigned continuation, not public release
 > or blanket future result-publication authority.
@@ -144,15 +146,20 @@ selected route; it takes precedence over the older optional Git LFS instructions
 
 Several public-environment conclusions from earlier phases have been **withdrawn**, and some
 generators are **superseded**. Running an old command can silently reproduce a retracted number.
-Current status lives in `reports/research_validation/<latest run>/`; start with `FINAL_REPORT.md`,
-`ACCEPTANCE_MATRIX.md` and `BLOCKERS.md`.
+Current status lives in `reports/evidence_closure/closure_20260923T014046Z/`; start with `FINAL_REPORT.md`,
+`ACCEPTANCE_MATRIX.md` and `BLOCKERS.md`, then `RESUME.md` for the commands. `STATUS_CURRENT.md`
+lists, line by line, which earlier statements it supersedes — including the withdrawn Gate T
+acceptance and the false "atlas not retained" finding. Earlier run directories are preserved
+unedited and must not be read as current.
 
 ### Withdrawn — do not restate these
 
 | Claim | Why |
 | --- | --- |
 | "32 paired Crafter worlds" | `crafter.Env` is built without a seed and draws its world from the global RNG at construction, so the recorded episode seeds never reached it; each condition ran in its own process and on its own worlds |
-| A model scores below the Crafter random-valid floor | the comparison was unpaired, and the fallback RNG defect had inflated the floor |
+| ~~A model scores below the Crafter random-valid floor~~ | **no longer withdrawn.** Re-measured prospectively on 128 paired worlds and replicated across 5 floor realisations: Qwen3.5-9B -0.023 [-0.037, -0.009], Llama-3.1-8B +0.072 [+0.057, +0.090]. The original *fixed-seed* comparison stays withdrawn; cite `reports/evidence_closure/closure_20260923T014046Z/CORRECTED_CONTRASTS.json` |
+| Gate T "PASS" as a closed-loop acceptance | that validator passed on an empty directory, on a missing source label, and never checked the dose mapping; re-established by `evidence_audit/closed_loop_validator.py` |
+| The closed-loop atlas is unavailable | it was present outside this repository; the earlier search covered one directory. See `reports/evidence_closure/closure_20260923T014046Z/CLOSED_LOOP_INPUT_RECOVERY.md` |
 | Per-episode seeding makes the public runs "exactly reproducible" | that was measured on the **null agent**; the live pipeline does not reproduce |
 | Logs plus an executable default identify the oracle-based regret | `L = V* - Q*` needs the oracle; see the remark in `paper2/sec_method.tex` |
 | The privileged expert is an upper bound / the memoryless expert a lower bound | neither is established; observed scores and information permissions are reported instead |
@@ -167,6 +174,9 @@ Current status lives in `reports/research_validation/<latest run>/`; start with 
   from the build. `evidence_audit/gpu_release_v1_superseded.py.txt` and
   `evidence_audit/paired_analysis_v1_superseded.py.txt` are kept for provenance and must not be
   imported.
+- `evidence_audit/gate_t_closed_loop.py` is **superseded** by `evidence_audit/closed_loop_validator.py`
+  and must not be used as an acceptance instrument; `evidence_audit/tests/test_cross_check.py` pins
+  `endpoints_v2.py` and `paper_assets.py` to the same estimator, so neither may be corrected alone.
 - `evidence_audit/tests/test_generated_assets.py` fails if a committed table or macro differs from
   a fresh generation, and the manuscript build fails on a macro that no longer exists. **Regenerate
   assets, then run the tests, before trusting any number in the PDF.**
@@ -182,6 +192,7 @@ All of these tag their own result directory, so runs made under different settin
 | `HA_ENV_SEED_FIX` | `1` | deliver the configured seed to `crafter.Env`; `0` reproduces the unseeded-Crafter artifacts |
 | `HA_EXPERT_VIS_MASK` | `1` | `0` measures the unmodified BabyAI bot |
 | `HA_EXPERT_LIVE_PLANNING` | `0` | `1` reinstates the pre-fix planner (withdrawn-claim control only) |
+| `HA_FLOOR_REPLICATE` | unset | tags `__fr<N>`; prespecified floor realisations. **Set it before running a floor replicate** — without it the replicate writes into the panel directory |
 
 ### Before any GPU dispatch
 

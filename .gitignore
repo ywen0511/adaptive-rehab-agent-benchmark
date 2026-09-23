@@ -48,3 +48,4 @@ paper2/*.log
 paper2/*.out
 reports/evidence_audit/supervision_smoke/
 outputs/research_validation/
+outputs/evidence_closure/
