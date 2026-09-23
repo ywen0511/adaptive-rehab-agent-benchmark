@@ -1,5 +1,34 @@
 # Adaptive Rehab Agent Benchmark
 
+> **Private branch handoff:** the owner subsequently authorized this verified bundle
+> for `fix/offline_acceptance_20260924`, without merging into another branch or
+> transferring HF evidence. On that branch, start with
+> [PROMPT_REAL_EVIDENCE_FINISH_20260924.md](PROMPT_REAL_EVIDENCE_FINISH_20260924.md).
+> The local reports and receipts retain their pre-publication status/source snapshots.
+> This publication grants no new model/GPU, paid-service or result-upload authority.
+
+> **Latest local extension:** [aggregate acceptance commands](docs/AGGREGATE_ACCEPTANCE_20260924.md)
+> and [current report](reports/local_acceptance_extension_20260924/FINAL_REPORT.md).
+> Closed aggregates/rankings, parser sensitivity and six default/reference policies now
+> have raw-to-table offline reconciliation. See the
+> [manuscript claim map](reports/local_acceptance_extension_20260924/CLAIM_EVIDENCE_MAP.md).
+> Local synthetic verification is NOT real-data acceptance or a remote delivery.
+> Use `PROMPT_REAL_EVIDENCE_FINISH_20260924.md` for the remaining producer-side work;
+> no new model/GPU run, fee, commit or upload is authorized by these instructions.
+
+> **Current local completion (based on `zt_0924` / `a58aa55`):** read
+> [the offline completion handoff](docs/OFFLINE_COMPLETION_20260924.md),
+> [local verification report](reports/local_completion_20260924/FINAL_REPORT.md), and
+> [source-checked errata](reports/local_completion_20260924/ERRATA.md).
+> A separate fixed-history validator and stricter manuscript instrumentation now exist.
+> Their local synthetic acceptance is NOT real nine-model acceptance. The receiving
+> audit reports producer-environment closed-loop passes but default-lock replay still
+> fails; real fixed-history validation and empirical asset regeneration remain pending.
+> Owner-authorized local work is CPU/offline/free only. No new model/GPU work, upload,
+> commit, push, tolerance relaxation or estimand change is authorized by this update.
+> [Receiving prompt](PROMPT_REAL_EVIDENCE_FINISH_20260924.md) is the next task **only
+> when assigned by the owner**. Older status blocks below are phase history.
+
 > **Local audit update (23 September 2026):** first read
 > [docs/LOCAL_AUDIT_HANDOFF_20260923.md](docs/LOCAL_AUDIT_HANDOFF_20260923.md)
 > and [the local report](reports/local_review_20260923/FINAL_REPORT.md).

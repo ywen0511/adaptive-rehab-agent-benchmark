@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "files_copied": 716,
+  "checks": [
+    {
+      "label": "install",
+      "returncode": 0,
+      "expected_returncode": 0
+    },
+    {
+      "label": "imports",
+      "returncode": 0,
+      "expected_returncode": 0
+    },
+    {
+      "label": "regressions",
+      "returncode": 0,
+      "expected_returncode": 0
+    },
+    {
+      "label": "missing_inputs",
+      "returncode": 1,
+      "expected_returncode": 1
+    },
+    {
+      "label": "unlocked_revision_refused",
+      "returncode": 1,
+      "expected_returncode": 1
+    },
+    {
+      "label": "no_git_rollout_replay",
+      "returncode": 0,
+      "expected_returncode": 0
+    }
+  ],
+  "scope": "same-Mac copied checkout, separate venv, cached packages, unrelated cwd; not Linux or remote delivery",
+  "gpu_jobs": 0,
+  "model_calls": 0,
+  "uploads": 0,
+  "private_inputs_hydrated": false
+}

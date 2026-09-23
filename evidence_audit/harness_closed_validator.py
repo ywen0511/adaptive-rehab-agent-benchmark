@@ -177,7 +177,8 @@ def replay_condition(run, model, condition, items, episodes, meta, priors):
     return output
 
 
-def validate(run, atlas):
+def reconstruct(run, atlas):
+    """Return a receipt and restricted reconstructed rows after complete replay."""
     run = Path(run)
     release = read_json(run / "release.json")
     models = release.get("planned_models")
@@ -250,7 +251,7 @@ def validate(run, atlas):
                     abs(got - value) <= (0 if field in counts else 1e-9),
                     f"metric mismatch: {field}",
                 )
-    return dict(
+    receipt = dict(
         verdict="pass",
         models=models,
         conditions=list(CLOSED_CONDITIONS),
@@ -258,6 +259,11 @@ def validate(run, atlas):
         scope="main-study raw requests, actions, trajectories and episode metrics",
         limitation="Not a new model run, fixed-history audit, aggregate table/rank verification or original atlas authentication.",
     )
+    return receipt, results
+
+
+def validate(run, atlas):
+    return reconstruct(run, atlas)[0]
 
 
 def main():

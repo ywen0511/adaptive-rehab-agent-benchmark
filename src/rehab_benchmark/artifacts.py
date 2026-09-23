@@ -54,12 +54,21 @@ def write_jsonl(path: Path, rows: list[dict], compressed: bool = False) -> None:
 
 def environment_provenance() -> dict:
     def git(*args):
-        result = subprocess.run(
-            ["git", *args], cwd=ROOT, capture_output=True, text=True, check=False
-        )
+        try:
+            result = subprocess.run(
+                ["git", *args],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=10,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            return None
         return result.stdout.strip() if result.returncode == 0 else None
 
     commit = git("rev-parse", "HEAD")
+    status = git("status", "--porcelain") if commit else None
     source_files = []
     for directory in ("src", "scripts", "schemas"):
         for path in sorted((ROOT / directory).rglob("*")):
@@ -73,7 +82,8 @@ def environment_provenance() -> dict:
     return {
         "git": {
             "commit": commit or "UNCOMMITTED_NO_GIT",
-            "dirty": commit is None or bool(git("status", "--porcelain")),
+            "dirty": commit is None or status is None or bool(status),
+            "status_available": status is not None,
         },
         "source_files": source_files,
         "source_tree_sha256": json_hash(source_files),

@@ -54,4 +54,5 @@ outputs/evidence_closure/
 outputs/local_review_20260923/
 reports/**/supervisor.lock
 outputs/receiving_acceptance/
+outputs/local_completion_20260924/
 outputs/runs

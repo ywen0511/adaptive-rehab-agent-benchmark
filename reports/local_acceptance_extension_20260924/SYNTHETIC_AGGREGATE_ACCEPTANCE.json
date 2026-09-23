@@ -1,0 +1,1152 @@
+{
+  "schema": "aggregate_acceptance_v1",
+  "verdict": "pass",
+  "scope": "all",
+  "raw_acceptance": {
+    "closed": {
+      "verdict": "pass",
+      "models": [
+        "fixture-valid",
+        "fixture-mixed",
+        "fixture-invalid"
+      ],
+      "conditions": [
+        "nolist_free_uniform",
+        "list_enum_uniform",
+        "nolist_free_minimum",
+        "nolist_free_random",
+        "nolist_free_balanced"
+      ],
+      "episode_metric_rows": 60,
+      "scope": "main-study raw requests, actions, trajectories and episode metrics",
+      "limitation": "Not a new model run, fixed-history audit, aggregate table/rank verification or original atlas authentication."
+    },
+    "fixed": {
+      "verdict": "pass",
+      "schema": "fixed_history_acceptance_v1",
+      "models": {
+        "fixture-valid": {
+          "first_attempts": 24,
+          "first_valid": 24,
+          "conditional_repairs": 0,
+          "repairs_valid": 0,
+          "journal_rows": 24,
+          "unscheduled_or_uncertain": 0
+        },
+        "fixture-mixed": {
+          "first_attempts": 24,
+          "first_valid": 12,
+          "conditional_repairs": 16,
+          "repairs_valid": 8,
+          "journal_rows": 40,
+          "unscheduled_or_uncertain": 0
+        },
+        "fixture-invalid": {
+          "first_attempts": 24,
+          "first_valid": 0,
+          "conditional_repairs": 32,
+          "repairs_valid": 16,
+          "journal_rows": 56,
+          "unscheduled_or_uncertain": 0
+        }
+      },
+      "fixed_records": 2,
+      "exported_metric_rows": 864,
+      "summary_groups": 432,
+      "input_sha256": {
+        "release.json": "b87ab319dbc675d7b9c5a0029c671e173c43b5620ec9169e49319fbe9018eebe",
+        "fixed_history_plan.restricted.json": "edff9a80a6cc3082d9105f279da23b40b69df5eaf303f7f5b0c0259f176096e9",
+        "records.restricted.json": "63bb0742596206c63cac51ca7865b13da57d0857799ad4a40e1155ee56a59e72",
+        "priors.restricted.json": "3d644f99d6f73bf1085d62f564868c2bf714da5f3176e48a700691c46e7c804f",
+        "journals/fixed_fixture-valid.sqlite": "ba1c3fc8afeaaa6a1f703627c2e35b6f1c4d11f925d76ceca31811931d19ed00",
+        "journals/fixed_fixture-mixed.sqlite": "dff98748099ba93b7942e9ad583b08414377f7ca4f7ff72317f030ab00478d78",
+        "journals/fixed_fixture-invalid.sqlite": "dfb8283896173bfc53e6256b362888db465b24a072aea61699f035fcf41b7b44",
+        "fixed_records.restricted.csv": "ffc26d9d60ebc98ee2babad92aca4c91d800b946a266ee8e3f6a6762e3228de4"
+      },
+      "aggregate_checks": {
+        "fixed_history_summary": {
+          "rows": 432,
+          "sha256": "9514cd1fa7643996a95d25f87d45da4dc0de2036cf44ea331d1eece403043c3a"
+        },
+        "ranking_recovery": {
+          "rows": 1,
+          "sha256": "f32c3d6cd2777a2f05caf6e0bce6a4a8f457f3b84925863aeaaf72c0475faa4d"
+        }
+      },
+      "exploratory_observed_default_reversals": [
+        {
+          "condition": "list_enum",
+          "protocol": "feasible_list_repair",
+          "agent": "direct",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_enum",
+          "protocol": "feasible_list_repair",
+          "agent": "direct",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_enum",
+          "protocol": "feasible_list_repair",
+          "agent": "m1_tool",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_enum",
+          "protocol": "feasible_list_repair",
+          "agent": "m1_tool",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_enum",
+          "protocol": "generic_repair",
+          "agent": "direct",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_enum",
+          "protocol": "generic_repair",
+          "agent": "direct",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_enum",
+          "protocol": "generic_repair",
+          "agent": "m1_tool",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_enum",
+          "protocol": "generic_repair",
+          "agent": "m1_tool",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_enum",
+          "protocol": "no_repair",
+          "agent": "direct",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_enum",
+          "protocol": "no_repair",
+          "agent": "direct",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_enum",
+          "protocol": "no_repair",
+          "agent": "m1_tool",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_enum",
+          "protocol": "no_repair",
+          "agent": "m1_tool",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_free",
+          "protocol": "feasible_list_repair",
+          "agent": "direct",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_free",
+          "protocol": "feasible_list_repair",
+          "agent": "direct",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_free",
+          "protocol": "feasible_list_repair",
+          "agent": "m1_tool",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_free",
+          "protocol": "feasible_list_repair",
+          "agent": "m1_tool",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_free",
+          "protocol": "generic_repair",
+          "agent": "direct",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_free",
+          "protocol": "generic_repair",
+          "agent": "direct",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_free",
+          "protocol": "generic_repair",
+          "agent": "m1_tool",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_free",
+          "protocol": "generic_repair",
+          "agent": "m1_tool",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_free",
+          "protocol": "no_repair",
+          "agent": "direct",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_free",
+          "protocol": "no_repair",
+          "agent": "direct",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_free",
+          "protocol": "no_repair",
+          "agent": "m1_tool",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "list_free",
+          "protocol": "no_repair",
+          "agent": "m1_tool",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "nolist_free",
+          "protocol": "feasible_list_repair",
+          "agent": "direct",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "nolist_free",
+          "protocol": "feasible_list_repair",
+          "agent": "direct",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "nolist_free",
+          "protocol": "feasible_list_repair",
+          "agent": "m1_tool",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "nolist_free",
+          "protocol": "feasible_list_repair",
+          "agent": "m1_tool",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "nolist_free",
+          "protocol": "generic_repair",
+          "agent": "direct",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "nolist_free",
+          "protocol": "generic_repair",
+          "agent": "direct",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "nolist_free",
+          "protocol": "generic_repair",
+          "agent": "m1_tool",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "nolist_free",
+          "protocol": "generic_repair",
+          "agent": "m1_tool",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "nolist_free",
+          "protocol": "no_repair",
+          "agent": "direct",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "nolist_free",
+          "protocol": "no_repair",
+          "agent": "direct",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "nolist_free",
+          "protocol": "no_repair",
+          "agent": "m1_tool",
+          "view": "english",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        },
+        {
+          "condition": "nolist_free",
+          "protocol": "no_repair",
+          "agent": "m1_tool",
+          "view": "json",
+          "models": 3,
+          "pair_default_comparisons": 18,
+          "exact_sign_reversals": 0,
+          "reversals_exceeding_1e_9": 0
+        }
+      ],
+      "limitations": [
+        "Exact replay is environment-bound until producer-environment acceptance is delivered.",
+        "Byte hashes do not authenticate the original selection or atlas without a trusted prior anchor.",
+        "Historical ranking recovery is descriptive; enum decoding changes the evaluated system.",
+        "Does not validate rank_inversion, closed-loop rank tables, parser sensitivity or the full paper.",
+        "Shared simulator/interface/defaults; independent scoring DP, not fully independent implementation."
+      ]
+    }
+  },
+  "checked_tables": {
+    "closed_loop_summary": {
+      "rows": 60,
+      "sha256": "587d5d63193c9a98b41d7f615bee9e94132802b57438def2fbd2dedaf92ba907"
+    },
+    "rank_stability": {
+      "rows": 60,
+      "sha256": "a7941790f36679357d94c85a8e13cf93ad0de10236285b7cf5871d71b695c942"
+    },
+    "rank_flips": {
+      "rows": 1,
+      "sha256": "f32c3d6cd2777a2f05caf6e0bce6a4a8f457f3b84925863aeaaf72c0475faa4d"
+    },
+    "parser_sensitivity": {
+      "rows": 72,
+      "sha256": "f954dfa2e3bdee6080e4d078b98d7136a11142c534e492c1e40562b37fac6ca7"
+    },
+    "parser_shift": {
+      "rows": 36,
+      "sha256": "1fdefd140793d081debeecf24cfc195edd339e8b5a29bbfbdf660fd845bdce84"
+    },
+    "attributable_invariance": {
+      "rows": 108,
+      "sha256": "659cb3d941ec490ce4f61cf7cd8be3aefe150fb2cd7f97e27103869d46a58d80"
+    },
+    "rank_inversion": {
+      "rows": 36,
+      "sha256": "e0275346439f1c197ae815a5e861bc6b61f9cf16a7b71c9c33fae37d3bd28b38"
+    },
+    "harness_floor": {
+      "rows": 6,
+      "sha256": "470a000ab470e32b788a1e35c2ab25e77be9832628637661a10b2597694c542a"
+    },
+    "analysis_summary": {
+      "sha256": "0fc2b3e8bcd5182484f33752c9812832c6151d4e56e2502f1f1afd4fbb62a770",
+      "interpretation": "legacy_arithmetic_only"
+    }
+  },
+  "diagnostics": {
+    "rank_coverage": [
+      {
+        "agent": "direct",
+        "view": "english",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_balanced",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "english",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_minimum",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "english",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_random",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "english",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "json",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_balanced",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "json",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_minimum",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "json",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_random",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "json",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "english",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_balanced",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "english",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_minimum",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "english",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_random",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "english",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "json",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_balanced",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "json",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_minimum",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "json",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_random",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "json",
+        "condition_a": "list_enum_uniform",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "english",
+        "condition_a": "nolist_free_balanced",
+        "condition_b": "nolist_free_minimum",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "english",
+        "condition_a": "nolist_free_balanced",
+        "condition_b": "nolist_free_random",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "english",
+        "condition_a": "nolist_free_balanced",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "json",
+        "condition_a": "nolist_free_balanced",
+        "condition_b": "nolist_free_minimum",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "json",
+        "condition_a": "nolist_free_balanced",
+        "condition_b": "nolist_free_random",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "json",
+        "condition_a": "nolist_free_balanced",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "english",
+        "condition_a": "nolist_free_balanced",
+        "condition_b": "nolist_free_minimum",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "english",
+        "condition_a": "nolist_free_balanced",
+        "condition_b": "nolist_free_random",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "english",
+        "condition_a": "nolist_free_balanced",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "json",
+        "condition_a": "nolist_free_balanced",
+        "condition_b": "nolist_free_minimum",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "json",
+        "condition_a": "nolist_free_balanced",
+        "condition_b": "nolist_free_random",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "json",
+        "condition_a": "nolist_free_balanced",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "english",
+        "condition_a": "nolist_free_minimum",
+        "condition_b": "nolist_free_random",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "english",
+        "condition_a": "nolist_free_minimum",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "json",
+        "condition_a": "nolist_free_minimum",
+        "condition_b": "nolist_free_random",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "json",
+        "condition_a": "nolist_free_minimum",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "english",
+        "condition_a": "nolist_free_minimum",
+        "condition_b": "nolist_free_random",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "english",
+        "condition_a": "nolist_free_minimum",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "json",
+        "condition_a": "nolist_free_minimum",
+        "condition_b": "nolist_free_random",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "json",
+        "condition_a": "nolist_free_minimum",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "english",
+        "condition_a": "nolist_free_random",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "direct",
+        "view": "json",
+        "condition_a": "nolist_free_random",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "english",
+        "condition_a": "nolist_free_random",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      },
+      {
+        "agent": "m1_tool",
+        "view": "json",
+        "condition_a": "nolist_free_random",
+        "condition_b": "nolist_free_uniform",
+        "measured_models": [
+          "fixture-invalid",
+          "fixture-mixed",
+          "fixture-valid"
+        ],
+        "conditional_models": [
+          "fixture-mixed",
+          "fixture-valid"
+        ]
+      }
+    ],
+    "rank_inversion_interpretation": "arithmetic_only_not_observed_reachability"
+  },
+  "input_sha256": {
+    "run/closed_episodes.restricted.csv": "473c2471f4737a1bacdb14f9d887f001368542ab7b7d521408c20ef1058b98aa",
+    "run/closed_loop_plan.restricted.json": "f8fa7809686b80a87141f482adf5503e9a7504e8c3b4a0a838fa001b24c2d152",
+    "run/episodes.restricted.json": "9a9f2ab163d5b18ead1ed6f18f563a58168ffd749b54c1947e190825e6f52dfb",
+    "run/fixed_history_plan.restricted.json": "edff9a80a6cc3082d9105f279da23b40b69df5eaf303f7f5b0c0259f176096e9",
+    "run/fixed_records.restricted.csv": "ffc26d9d60ebc98ee2babad92aca4c91d800b946a266ee8e3f6a6762e3228de4",
+    "run/journals/closed_list_enum_uniform_fixture-invalid.sqlite": "1478ee329f70538a9917ebc749f69bee1db85bcb6d820b294e46cb50f97b1199",
+    "run/journals/closed_list_enum_uniform_fixture-mixed.sqlite": "4280545b594ff81402a51b7118f012c3dff3f4b9a429ad4e326d4d12b499c47b",
+    "run/journals/closed_list_enum_uniform_fixture-valid.sqlite": "d4a3817b6738314ba1f23ec21b637dcf399a993f1d7e1ebaf2f28a8a7280909f",
+    "run/journals/closed_nolist_free_balanced_fixture-invalid.sqlite": "6cb77b663d662d9739cb82a756d1018c2ff689d5feba7e6a0308c5cc4fed6ca7",
+    "run/journals/closed_nolist_free_balanced_fixture-mixed.sqlite": "14e519958f2d09af55827f6b7545d51c2f45278dc2f5b3a2f348fac43decac60",
+    "run/journals/closed_nolist_free_balanced_fixture-valid.sqlite": "82e36076d3e05e0f437109db63a36745c90e67c6dcc8705882bd9285e749b181",
+    "run/journals/closed_nolist_free_minimum_fixture-invalid.sqlite": "471e8afd1a76bce5138f20ee52b1ebdafb330e9cb06de5594645ca0b4c824300",
+    "run/journals/closed_nolist_free_minimum_fixture-mixed.sqlite": "9730f88edb9221533e4bfc3e0b63a6d4b299c72878fe1156f600fb20aa5a32b1",
+    "run/journals/closed_nolist_free_minimum_fixture-valid.sqlite": "8b2dbd5637c7304bd3bcfd6f43189ae655471d469477aa983c1c67be1f012f67",
+    "run/journals/closed_nolist_free_random_fixture-invalid.sqlite": "b4aa605390530e98b0ed23cad21539bc7b626042e510f25dbb95045237f3259d",
+    "run/journals/closed_nolist_free_random_fixture-mixed.sqlite": "0107345f24ce31382d9bf54ecb3e653390166f786c42662c89c435d639c2c737",
+    "run/journals/closed_nolist_free_random_fixture-valid.sqlite": "bf29c8ce5c9f2b6c1d29a1e747bc84d81d1fb149b089b85f7fca616aecb8efd7",
+    "run/journals/closed_nolist_free_uniform_fixture-invalid.sqlite": "48ed2c244445254711aadf74890064276e27176c7d64016404dbc515cc043b95",
+    "run/journals/closed_nolist_free_uniform_fixture-mixed.sqlite": "908c8561a2841ae7165914b82fe81afec5a3c656344aa3bd73110d41b962be09",
+    "run/journals/closed_nolist_free_uniform_fixture-valid.sqlite": "30be84982ca954236af4bbf06712c3413ec629c6195873190df6f7d4eb2abfa5",
+    "run/journals/fixed_fixture-invalid.sqlite": "dfb8283896173bfc53e6256b362888db465b24a072aea61699f035fcf41b7b44",
+    "run/journals/fixed_fixture-mixed.sqlite": "dff98748099ba93b7942e9ad583b08414377f7ca4f7ff72317f030ab00478d78",
+    "run/journals/fixed_fixture-valid.sqlite": "ba1c3fc8afeaaa6a1f703627c2e35b6f1c4d11f925d76ceca31811931d19ed00",
+    "run/priors.restricted.json": "3d644f99d6f73bf1085d62f564868c2bf714da5f3176e48a700691c46e7c804f",
+    "run/records.restricted.json": "63bb0742596206c63cac51ca7865b13da57d0857799ad4a40e1155ee56a59e72",
+    "run/release.json": "b87ab319dbc675d7b9c5a0029c671e173c43b5620ec9169e49319fbe9018eebe",
+    "run/steps/list_enum_uniform_fixture-invalid.jsonl": "8e1c71efd317756851ead34a0cc645ae228d79da761245de8b0aac52f469ed85",
+    "run/steps/list_enum_uniform_fixture-mixed.jsonl": "b874077ad335ca57836a1c25ad356c9da97d2a51b98a397d649ecc1420913e39",
+    "run/steps/list_enum_uniform_fixture-valid.jsonl": "439821c2b52600361ccfb2597179fee437dc9f006d9e21b0c30c5343fa1f6c59",
+    "run/steps/nolist_free_balanced_fixture-invalid.jsonl": "5a8f52215f99fb0c639c0896ad49fb56dd44915a4acf0ea1579e1967825d44de",
+    "run/steps/nolist_free_balanced_fixture-mixed.jsonl": "fd5755b5fc3bb5d5ba23a817ace6e885901ce020cc775d51f7816e7c16388cf3",
+    "run/steps/nolist_free_balanced_fixture-valid.jsonl": "d04909e23fd77a7c8876f7185c816f5636ae49fff416d2d33f725cbefa6126cb",
+    "run/steps/nolist_free_minimum_fixture-invalid.jsonl": "c2c416d0a74cb24b89e855e67c3c0d3611db094385b59f74b623c9043c7e0e17",
+    "run/steps/nolist_free_minimum_fixture-mixed.jsonl": "838bcba8e4a8b8263680f65c36bc4003bd33973ca508f508b1a0b558e212cc96",
+    "run/steps/nolist_free_minimum_fixture-valid.jsonl": "c4f3145b9e7b188436833c2e6599b2d80b2df2efdae4a5416ebc76139b8e7ad8",
+    "run/steps/nolist_free_random_fixture-invalid.jsonl": "6cd40dc3a0f68aa59e34e8ca3e2f403fe5e6339e8e94be7e05d6b03fdcb6bbe9",
+    "run/steps/nolist_free_random_fixture-mixed.jsonl": "8a8e76b601806ff7f40de07a4a26f0de4eef845b17789010a17d2a919c29ca44",
+    "run/steps/nolist_free_random_fixture-valid.jsonl": "43958f33938c9634b2a1dda3b7904463796da3780f125ca1cc298ab5c89af74e",
+    "run/steps/nolist_free_uniform_fixture-invalid.jsonl": "86b8b3b0039fce649490d5e1ac7187999005c8235b369b2616ba98db7a414cff",
+    "run/steps/nolist_free_uniform_fixture-mixed.jsonl": "83d74452b1ebc5f6a45e09369d8cfbbceeb889ed14b6fb66dfbae79cc9a053a2",
+    "run/steps/nolist_free_uniform_fixture-valid.jsonl": "debe940fc7badd96510609e37b6df9f32c84ca72d72a0a40af8506c53b066300",
+    "atlas/episode_meta.parquet": "46183b1277f5de678223727b37f5d1b388cd0088386270e00d82c6860dced02a",
+    "atlas/episodes.privileged.json": "8cb2ef20d67b775b26bc895e61ab93f7cbfe4f0e03c70423f58a38a58a92796f"
+  },
+  "not_checked": [
+    "corrected selection/rank-agreement and observed-flip bootstrap outputs",
+    "paper tables/figures/numerical macros",
+    "original atlas authenticity",
+    "original selection provenance",
+    "bootstrap coverage validity"
+  ],
+  "limitations": [
+    "Reconciliation is not clinical validity, causal attribution or whole-paper acceptance.",
+    "Conditional-valid means compare selected decisions; enum is a different system, not ground truth.",
+    "Historical patient bootstrap pools sampled patient episodes; its uncertainty is not across runs.",
+    "Historical rank statistic counts ties as zero over all common-model pairs, not tau-b.",
+    "Parser harness_floor_regret is conditional on invalid replies, unlike fixed-summary unconditional floor.",
+    "Critical-loss table is only hypothetical common-scalar arithmetic, especially invalid for general repaired/default-specific conclusions.",
+    "Simulator, parsers, default rules and approximate finite-prior planner are shared; scoring DP is independent.",
+    "Only supplied scopes passed; omitted scopes remain not_requested. No source files were regenerated."
+  ]
+}

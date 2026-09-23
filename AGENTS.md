@@ -1,5 +1,30 @@
 # Coding-agent contract
 
+> **Subsequent publication authority:** the owner approved committing and pushing
+> this verified local bundle ONLY to private branch `fix/offline_acceptance_20260924`.
+> No merge, force-push, HF transfer, hosted CI, paid service or model/GPU execution
+> is authorized. The reports' no-push statements describe their completed local phases.
+> Their integrity receipts are preserved source snapshots, predating this routing note.
+> Receiving work remains governed by `PROMPT_REAL_EVIDENCE_FINISH_20260924.md`;
+> this one-time bundle publication does not authorize the receiver's future uploads.
+
+> **Latest local extension:** first read `docs/AGGREGATE_ACCEPTANCE_20260924.md`,
+> `reports/local_acceptance_extension_20260924/FINAL_REPORT.md` and its claim map.
+> This continues the same free offline local scope. Preserve previous report/receipt
+> snapshots, protected inputs and historical paper. New aggregate tools do not accept
+> corrected tau-b/observed-flip bootstrap outputs or empirical paper assets by proxy.
+> Current task routing is `PROMPT_REAL_EVIDENCE_FINISH_20260924.md`, not older live queues.
+
+> **Current local task based on `zt_0924` (`a58aa55`):** owner requested all locally
+> feasible fixes. Read `docs/OFFLINE_COMPLETION_20260924.md` and
+> `reports/local_completion_20260924/FINAL_REPORT.md`, including `ERRATA.md`.
+> Only local code/docs changes and bounded free CPU checks are authorized this phase.
+> No GPU/model generation, fees, remote publication, commits/pushes or source-evidence
+> edits. Existing reference manifests, locks and policy gates remain unchanged.
+> New receiving instructions are `PROMPT_REAL_EVIDENCE_FINISH_20260924.md`; execution
+> by the receiving agent requires the owner's assignment. Historical prompts below
+> are NOT automatic work queues. Do not call a synthetic pass real-data acceptance.
+
 > **Local audit update (23 September 2026):** first read
 > [docs/LOCAL_AUDIT_HANDOFF_20260923.md](docs/LOCAL_AUDIT_HANDOFF_20260923.md)
 > and [the local report](reports/local_review_20260923/FINAL_REPORT.md).

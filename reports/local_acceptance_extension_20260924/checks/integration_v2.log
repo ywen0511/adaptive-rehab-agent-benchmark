@@ -1,0 +1,63 @@
+F...................                                                     [100%]
+=================================== FAILURES ===================================
+________ test_all_scopes_against_historical_exporter_on_synthetic_data _________
+
+fixed_run = (PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-67/test_all_scopes_agains...r/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-67/test_all_scopes_against_histor0/ranking.csv'))
+
+    def test_all_scopes_against_historical_exporter_on_synthetic_data(fixed_run):  # noqa: F811
+        from harness_attr.score import analyse
+    
+        run, atlas, *_ = fixed_run
+        add_synthetic_closed_panel(run, atlas)
+        report = run.parent / "full_report"
+        # ONLY synthetic fixtures: historical analyse overwrites source CSV exports.
+>       analyse(run, atlas, report)
+
+evidence_audit/tests/test_aggregate_acceptance.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+harness_attr/score.py:524: in analyse
+    write_json(report / "analysis_summary.json", summary)
+followup24/audit_evidence.py:45: in write_json
+    tmp.write_text(json.dumps(value, indent=1, sort_keys=True, allow_nan=False, default=str))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/json/encoder.py:202: in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/json/encoder.py:432: in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/json/encoder.py:398: in _iterencode_dict
+    yield _floatstr(value)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+o = nan, allow_nan = False, _repr = <slot wrapper '__repr__' of 'float' objects>
+_inf = inf, _neginf = -inf
+
+    def floatstr(o, allow_nan=self.allow_nan,
+            _repr=float.__repr__, _inf=INFINITY, _neginf=-INFINITY):
+        # Check for specials.  Note that this type of test is processor
+        # and/or platform-specific, so do tests which don't depend on the
+        # internals.
+    
+        if o != o:
+            text = 'NaN'
+        elif o == _inf:
+            text = 'Infinity'
+        elif o == _neginf:
+            text = '-Infinity'
+        else:
+            return _repr(o)
+    
+        if not allow_nan:
+>           raise ValueError(
+                "Out of range float values are not JSON compliant: " +
+                repr(o))
+E           ValueError: Out of range float values are not JSON compliant: nan
+
+/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/json/encoder.py:240: ValueError
+=========================== short test summary info ============================
+FAILED evidence_audit/tests/test_aggregate_acceptance.py::test_all_scopes_against_historical_exporter_on_synthetic_data
+1 failed, 19 passed in 3.21s

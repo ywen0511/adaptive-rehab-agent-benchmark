@@ -1,5 +1,11 @@
 # Documentation index
 
+- [AGGREGATE_ACCEPTANCE_20260924.md](AGGREGATE_ACCEPTANCE_20260924.md) — latest raw-to-table
+  acceptance, parser/default checks, corrected-rank distinction and manuscript evidence map
+
+- [OFFLINE_COMPLETION_20260924.md](OFFLINE_COMPLETION_20260924.md) — current local
+  fixes, fixed-history validator, environment inventory, evidence limits and next commands
+
 - [ORGANIZATION_ACCESS.md](ORGANIZATION_ACCESS.md) — private HF organization membership,
   account versus OAuth grants, read-only receipt and separately approved future writes
 

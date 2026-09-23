@@ -248,6 +248,13 @@ def input_files(root):
 
 def code_files(root):
     files = list(TOP_FILES) + list(MANIFESTS)
+    # Root-level owner handoff instructions are part of a usable code-only copy.
+    # They undergo the same size/path/secret scan as every other selected file.
+    files += [
+        p.name
+        for p in sorted(root.glob("*.md"))
+        if p.name.startswith(("PROMPT_", "NEXT_STEP_PLAN")) or p.name == "prompt.md"
+    ]
     for directory in CODE_DIRS:
         for p in sorted((root / directory).rglob("*")):
             if any(part in SKIP_NAMES for part in p.relative_to(root).parts):

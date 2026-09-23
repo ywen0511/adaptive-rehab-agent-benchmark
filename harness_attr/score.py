@@ -510,17 +510,17 @@ def analyse(run_dir: Path, atlas_run: Path, report: Path):
     summary = {"models": models, "fixed_rows": len(fixed_all), "closed_rows": len(closed_all),
                "integrity": integrity, "rank_flips": len(flips),
                "pairs_analysed": len(inversions), "pairs_invertible_by_default_choice": len(reachable),
-               "ranking_recovery_raw_min": min((r["kendall_tau_raw_measured"] for r in recovery), default=math.nan),
+               "ranking_recovery_raw_min": min((r["kendall_tau_raw_measured"] for r in recovery), default=None),
                "ranking_recovery_attributable": (recovery[0]["kendall_tau_model_attributable"]
-                                                 if recovery else math.nan),
+                                                 if recovery else None),
                "max_attributable_spread_fixed": max((r["model_attributable_spread"] for r in invariance
-                                                     if not math.isnan(r["model_attributable_spread"])), default=math.nan),
+                                                     if not math.isnan(r["model_attributable_spread"])), default=None),
                "max_measured_ratio_fixed": max((r["measured_ratio"] for r in invariance
-                                                if not math.isnan(r["measured_ratio"])), default=math.nan),
-               "max_valid_rate_shift_from_parser": max((r["valid_rate_delta"] for r in parser_shift), default=math.nan),
-               "pairs_invertible_share": (len(reachable) / len(inversions)) if inversions else math.nan,
+                                                if not math.isnan(r["measured_ratio"])), default=None),
+               "max_valid_rate_shift_from_parser": max((r["valid_rate_delta"] for r in parser_shift), default=None),
+               "pairs_invertible_share": (len(reachable) / len(inversions)) if inversions else None,
                "mixture_identity_max_abs_error": max((r["mixture_identity_abs_error"] for r in fsum
-                                                      if not math.isnan(r["mixture_identity_abs_error"])), default=math.nan)}
+                                                      if not math.isnan(r["mixture_identity_abs_error"])), default=None)}
     write_json(report / "analysis_summary.json", summary)
     print(json.dumps({k: summary[k] for k in ("models", "fixed_rows", "closed_rows", "rank_flips",
                                               "pairs_analysed", "pairs_invertible_by_default_choice",

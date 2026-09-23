@@ -41,7 +41,33 @@ POL = {"benchmark": "Bench", "random_valid": "Random", "expert": "Expert"}
 ENV_DISPLAY = {"babyai": "BabyAI", "crafter": "Crafter"}
 
 
-from evidence_audit.public_panel import PublicStudy  # noqa: E402
+from evidence_audit.public_panel import (  # noqa: E402
+    PanelInvalid,
+    PublicStudy,
+    require_identity_match,
+)
+
+
+def matched_keys(reference, *panels):
+    """Never silently intersect panels, including secondary manuscript contrasts."""
+    if not reference:
+        raise PanelInvalid("empty manuscript reference panel")
+    for panel in panels:
+        require_identity_match("manuscript contrast", panel, reference, len(reference))
+    return sorted(reference)
+
+
+def expert_stats(panel):
+    """Read instrumentation only from the already validated, unique-world panel."""
+    invocations = exceptions = 0
+    for value in panel.values():
+        meta = value["metadata"]
+        counts = [meta.get(k) for k in ("ha_expert_invocations", "ha_expert_exceptions")]
+        if any(type(n) is not int or n < 0 for n in counts) or counts[1] > counts[0]:
+            raise PanelInvalid("missing or invalid expert instrumentation; absent is not zero")
+        invocations += counts[0]
+        exceptions += counts[1]
+    return invocations, exceptions
 
 
 def _groups(tasks, stratify):
@@ -129,7 +155,22 @@ def main(argv=None):
             expected_replicates=5 if env == "crafter" else 1,
         )
     baby, craft = a.root, a.root / "crafter"
-    M, lineage = {}, {"validation": study.receipt(), "floors": {}, "models": {}, "withdrawn": []}
+    M, lineage = (
+        {},
+        {
+            "validation": study.receipt(),
+            "floors": {},
+            "models": {},
+            "withdrawn": [],
+            "uncertainty_scope": {
+                "headline_contrasts": "historical two_stage; not calibration-certified",
+                "babyai_descriptive_means": "first observed model run; task-stratified world bootstrap",
+                "crafter_model_descriptive_means": "pooled observed run/world rows; historical descriptive intervals",
+                "general_run_population_coverage": "not established",
+                "babyai_floor_realisations": 1,
+            },
+        },
+    )
 
     # ---------------- floors, corrected harness
     baby_floor, craft_floor = {}, {}
@@ -201,13 +242,12 @@ def main(argv=None):
         usable = baby_reps.get((tag, "expert"), [])
         if not usable or not ef:
             continue
-        common = sorted(set(ef).intersection(*(set(r) for r in usable)))
+        common = matched_keys(ef, *usable)
         tasks = [ef[k]["task"] for k in common]
         subs = sum(sum(r[k]["subs"] for k in common) for r in usable)
         A = np.array([[r[k]["progression"] for k in common] for r in usable])
-        # One floor realisation, and that is sufficient here: the BabyAI null-agent floor is
-        # exactly reproducible (160/160 identical across independent submissions), so its
-        # run-to-run variance is measured rather than assumed.
+        # One floor realisation: intervals are conditional on that observed floor.
+        # Agreement on a second submission does not identify population run variance.
         B = np.array([[ef[k]["progression"] for k in common]])
         p, lo, hi, _info = two_stage(A, B, tasks, stratify=True)
         k = f"Baby{tag}MinusExpertFloor"
@@ -224,21 +264,7 @@ def main(argv=None):
         }
 
     # ---------------- expert-fallback instrumentation, and the unmodified-bot variant
-    def expert_stats(d: Path):
-        """Invocations and exceptions, deduplicated by world so repeated runs do not double."""
-        per = {}
-        for f in d.rglob("*_run_*.json"):
-            try:
-                r = json.loads(f.read_text())
-            except Exception:
-                continue
-            per[(r.get("task"), int(r.get("ha_episode_seed", r.get("seed"))))] = (
-                r.get("ha_expert_invocations") or 0,
-                r.get("ha_expert_exceptions") or 0,
-            )
-        return sum(v[0] for v in per.values()), sum(v[1] for v in per.values())
-
-    inv, exc = expert_stats(baby / f"results_null-agent{FLOOR_TAG}_expert")
+    inv, exc = expert_stats(baby_floor["expert"])
     if inv:
         M["ExpertInvocations"], M["ExpertExceptions"] = thou(inv), thou(exc)
         M["ExpertExceptionPct"] = "%.1f" % (100 * exc / inv)
@@ -252,7 +278,7 @@ def main(argv=None):
         )
         M["BabyNullExpertUnmod"] = f3(mu)
         M["BabyNullExpertUnmodLo"], M["BabyNullExpertUnmodHi"] = f3(lo), f3(hi)
-        i0, e0 = expert_stats(baby / f"results_null-agent{VIS0_TAG}__vis0_expert")
+        i0, e0 = expert_stats(vis0)
         M["ExpertUnmodInvocations"], M["ExpertUnmodExceptions"] = thou(i0), thou(e0)
         lineage["floors"]["babyai/expert_unmodified_bot"] = {
             "worlds": len(vis0),
@@ -265,14 +291,14 @@ def main(argv=None):
     a_run = load(baby / f"results_null-agent__ep32__seed{SEEDBASE}r0_expert")
     b_run = baby_floor.get("expert", {})
     if a_run and b_run:
-        common = sorted(set(a_run) & set(b_run))
+        common = matched_keys(a_run, b_run)
         same = sum(1 for k in common if a_run[k]["progression"] == b_run[k]["progression"])
         M["ReproIdentical"], M["ReproWorlds"] = str(same), str(len(common))
     # Live-pipeline reproducibility, measured prospectively on identical worlds.
     for tag in MODELS:
         runs = baby_reps.get((tag, "expert"), [])
         if len(runs) == 2:
-            keys = sorted(set(runs[0]) & set(runs[1]))
+            keys = matched_keys(runs[0], runs[1])
             same_p = sum(1 for k in keys if runs[0][k]["progression"] == runs[1][k]["progression"])
             with_acts = [k for k in keys if runs[0][k].get("actions") and runs[1][k].get("actions")]
             same_a = sum(1 for k in with_acts if runs[0][k]["actions"] == runs[1][k]["actions"])
@@ -325,7 +351,7 @@ def main(argv=None):
         usable = craft_reps.get((tag, "random_valid"), [])
         if not usable or not rf:
             continue
-        common = sorted(set(rf).intersection(*(set(r) for r in usable)))
+        common = matched_keys(rf, *usable, *floor_runs)
         A = np.array([[r[k]["progression"] for k in common] for r in usable])
         B = np.array(
             [[f[k]["progression"] for k in common] for f in floor_runs if set(common) <= set(f)]

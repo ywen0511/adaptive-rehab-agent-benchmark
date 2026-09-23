@@ -529,6 +529,7 @@ def test_address_space_hard_limit_is_preserved(tmp_path):
 def test_public_endpoints_and_figure_use_complete_manifest(tmp_path, monkeypatch):
     from evidence_audit.endpoints_v2 import MODELS, TAG
     from evidence_audit.endpoints_v2 import main as endpoints
+    from evidence_audit.paper_assets import main as assets
     from evidence_audit.recompute_contrasts import main as sensitivity
 
     monkeypatch.setenv("MPLCONFIGDIR", str(tmp_path / "mplcache"))
@@ -553,6 +554,18 @@ def test_public_endpoints_and_figure_use_complete_manifest(tmp_path, monkeypatch
             (f"results_null-agent__ep{ep}{TAG}{suffix}_{policies[0]}", 0.2)
             for suffix in ([""] if env == "babyai" else ["", "__fr1", "__fr2", "__fr3", "__fr4"])
         ]
+        # Full manuscript path, not only headline endpoints. All secondary
+        # conditions must be present in the same trusted synthetic manifest.
+        specs += [
+            (f"results_null-agent__ep{ep}{TAG}_{policy}", 0.2)
+            for policy in ("benchmark", "random_valid", "sticky")
+            if policy != policies[0]
+        ]
+        if env == "babyai":
+            specs += [
+                ("results_null-agent__ep32__seedc20260921r0_expert", 0.2),
+                ("results_null-agent__ep32__seedc20260921r0__vis0_expert", 0.2),
+            ]
         for name, value in specs:
             rel = prefix + name
             directory = tmp_path / rel
@@ -566,6 +579,8 @@ def test_public_endpoints_and_figure_use_complete_manifest(tmp_path, monkeypatch
                             ha_episode_seed=w["seed"],
                             progression=value,
                             failed_candidates=[],
+                            ha_expert_invocations=1,
+                            ha_expert_exceptions=0,
                             fixture=True,
                         )
                     )
@@ -586,6 +601,26 @@ def test_public_endpoints_and_figure_use_complete_manifest(tmp_path, monkeypatch
     assert endpoints(args + ["--out", str(tmp_path / "endpoints.json")]) == 0
     assert sensitivity(args + ["--out", str(tmp_path / "sensitivity.json")]) == 0
     assert figure(args + ["--out", str(tmp_path / "figure.pdf")]) == 0
+    assert (
+        assets(
+            args
+            + [
+                "--out-macros",
+                str(tmp_path / "macros.tex"),
+                "--out-tables",
+                str(tmp_path / "tables"),
+                "--lineage",
+                str(tmp_path / "assets_lineage.json"),
+            ]
+        )
+        == 0
+    )
+    asset_lineage = json.loads((tmp_path / "assets_lineage.json").read_text())
+    assert asset_lineage["validation"]["conditions"] == 33
+    assert asset_lineage["validation"]["rows"] == 4800
+    assert (
+        asset_lineage["uncertainty_scope"]["general_run_population_coverage"] == "not established"
+    )
     result = json.loads((tmp_path / "endpoints.json").read_text())
     assert len(result["endpoints"]) == 4
     assert {r["floor_replicates"] for r in result["endpoints"]} == {1, 5}

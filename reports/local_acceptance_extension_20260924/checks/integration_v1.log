@@ -1,0 +1,44 @@
+F...................                                                     [100%]
+=================================== FAILURES ===================================
+________ test_all_scopes_against_historical_exporter_on_synthetic_data _________
+
+fixed_run = (PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-66/test_all_scopes_agains...r/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-66/test_all_scopes_against_histor0/ranking.csv'))
+
+    def test_all_scopes_against_historical_exporter_on_synthetic_data(fixed_run):  # noqa: F811
+        from harness_attr.score import analyse
+    
+        run, atlas, *_ = fixed_run
+        add_synthetic_closed_panel(run, atlas)
+        report = run.parent / "full_report"
+        # ONLY synthetic fixtures: historical analyse overwrites source CSV exports.
+>       analyse(run, atlas, report)
+
+evidence_audit/tests/test_aggregate_acceptance.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+harness_attr/score.py:338: in analyse
+    cr, ci = closed_rows(run_dir, atlas_run, m)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+harness_attr/score.py:233: in closed_rows
+    jrows, _ = read_journal(jpath)
+               ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-66/test_all_scopes_against_histor0/run/journals/closed_nolist_free_uniform_fixture-invalid.sqlite')
+
+    def read_journal(path):
+        import sqlite3
+    
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "j.sqlite"
+            shutil.copyfile(path, copy)
+            db = sqlite3.connect(copy)
+            rows = {r[0]: {"request": json.loads(r[1]), "state": r[2], "reply": json.loads(r[3]) if r[3] else None,
+                           "reserve": r[4], "batch": r[5]}
+>                   for r in db.execute("SELECT id, request, state, reply, reserve, batch FROM calls")}
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           sqlite3.OperationalError: no such column: batch
+
+followup24/stage_c.py:398: OperationalError
+=========================== short test summary info ============================
+FAILED evidence_audit/tests/test_aggregate_acceptance.py::test_all_scopes_against_historical_exporter_on_synthetic_data
+1 failed, 19 passed in 2.60s
