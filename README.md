@@ -1,6 +1,20 @@
 # Adaptive Rehab Agent Benchmark
 
-> **Current execution task (2026-09-22, branch `zt_0922`):** read and execute
+> **Local audit update (23 September 2026):** first read
+> [docs/LOCAL_AUDIT_HANDOFF_20260923.md](docs/LOCAL_AUDIT_HANDOFF_20260923.md)
+> and [the local report](reports/local_review_20260923/FINAL_REPORT.md).
+> Based on `zt_0923` at `a61309a`. The owner subsequently authorized committing
+> and pushing this reviewed code/docs/audit bundle ONLY to the private independent
+> branch `fix/local_closure_20260923`; no merge into `main` or `zt_0923`, no HF
+> transfer, automated CI, live-model/GPU run or public release is authorized.
+> The paper is an internal audit draft, NOT technically/scientifically submission-ready.
+> Real nine-model replay, original artifact delivery and uncertainty acceptance remain open.
+> The audit itself was local and free; the subsequent branch-publication authority
+> does not release additional research execution. Earlier broader prompts are historical context.
+> If raw inputs are absent, do not regenerate empirical assets or report their tests
+> as passing. Run labeled synthetic tests, record skips, and report missing access.
+
+> **Historical remote execution task (2026-09-22, branch `zt_0922`):**
 > [PROMPT_EVIDENCE_CLOSURE_20260922.md](PROMPT_EVIDENCE_CLOSURE_20260922.md).
 > It carries forward all unfinished prior tasks: real closed-loop validation,
 > statistical/identity checks, necessary verified-free experiments, full manuscript
@@ -9,8 +23,9 @@
 > evidence: [closure report](reports/evidence_closure/closure_20260923T014046Z/FINAL_REPORT.md), [current status](reports/evidence_closure/closure_20260923T014046Z/STATUS_CURRENT.md)
 > and [blockers](reports/evidence_closure/closure_20260923T014046Z/BLOCKERS.md); the superseded validation phase is preserved at
 > `reports/research_validation/validation_20260921T232827Z/`.
-> The closure run is `partial_with_blockers`: the manuscript is technically ready but
-> requires author scientific judgement, and publication of this run is unauthorized. Historical
+> That closure run was `partial_with_blockers`. Its description of the manuscript as
+> technically ready is superseded by the local audit above; scientific acceptance and
+> raw-evidence delivery are still incomplete. Publication remains unauthorized. Historical
 > receiving-only/CPU-only and no-live-run descriptions below describe earlier
 > phases; the current prompt governs this assigned continuation, not public release
 > or blanket future result-publication authority.

@@ -1,0 +1,254 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-06-18>
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/size11.clo)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/mathtools/mathtools.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/tools/calc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/mathtools/mhsetup.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/natbib/natbib.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amscls/amsthm.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/float/float.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/placeins/placeins.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/url/url.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (./macros.tex) (./macros_corrected.tex) (./macros_paired.tex) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def) (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.out) (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.out) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (./sec_intro.tex [1{/Users/yanwen/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2]) (./sec_related.tex [3] (./tables/harness_survey.tex
+Underfull \hbox (badness 10000) in paragraph at lines 19--20
+[]|\OT1/cmr/m/n/9 src (par-
+
+Underfull \hbox (badness 1721) in paragraph at lines 23--23
+[]|\OT1/cmr/m/n/9 AgentLab Gener-icA-gent [[]Drouin et al.[],
+) [4] [5]) (./sec_method.tex [6] [7] [8]) [9] (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/omscmr.fd) [10] (./tables/closed_loop_main.tex) (./tables/harness_floor.tex) (./tables/fixed_identity.tex) (./tables/default_swap.tex) (./tables/attributable_invariance.tex) [11] (./tables_corrected/rank_agreement.tex) (./tables_corrected/coverage.tex) [12] (./tables/parser_sensitivity.tex) (./tables/rank_stability.tex [13]
+
+Package longtable Warning: Column widths have changed
+(longtable)                in table 10 on input line 74.
+
+[14 <./figures/fig_default_swap.pdf>]) [15] [16] (./tables_corrected/flips_observed.tex) [17] (./tables_corrected/replication_unit.tex) (./tables/babyai_paired.tex) (./tables/floor_by_task.tex) [18] (./tables/run_order_control.tex) (./tables/balrog_models.tex [19 <./figures/fig_floor_vs_models.pdf>]
+
+Package longtable Warning: Column widths have changed
+(longtable)                in table 16 on input line 79.
+
+[20] [21]) (./tables/balrog_sweep.tex
+
+Package longtable Warning: Column widths have changed
+(longtable)                in table 17 on input line 70.
+
+[22]) [23] (./tables/crafter_paired.tex) [24 <./figures/fig_compliance_sweep.pdf>] (./tables/leaderboard_audit.tex) (./tables/published_rates.tex
+Underfull \hbox (badness 10000) in paragraph at lines 16--17
+[]|\OT1/cmr/m/n/9 Table 4 col-umn
+
+Underfull \hbox (badness 10000) in paragraph at lines 18--19
+[]|\OT1/cmr/m/n/9 Table 4 House
+
+Underfull \hbox (badness 2197) in paragraph at lines 19--19
+[]|\OT1/cmr/m/n/9 early exit from mal-
+
+Underfull \hbox (badness 6910) in paragraph at lines 20--21
+[]|\OT1/cmr/m/n/9 Table 3 Ran-dom
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--22
+[]|\OT1/cmr/m/n/9 BabyAI-Text Mix
+
+Underfull \hbox (badness 6910) in paragraph at lines 22--23
+[]|\OT1/cmr/m/n/9 Table 3 Ran-dom
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+[]|\OT1/cmr/m/n/9 BabyAI-Text Mix
+
+Underfull \hbox (badness 10000) in paragraph at lines 24--24
+[]|\OT1/cmr/m/n/9 handcrafted 7-rule
+[25]) (./sec_qualitative.tex [26]
+Underfull \hbox (badness 10000) in paragraph at lines 35--41
+\OT1/cmtt/m/n/10 observation = ``Your previous output did not contain a valid action. Defaulted
+
+Underfull \hbox (badness 10000) in paragraph at lines 35--41
+\OT1/cmtt/m/n/10 observation = ``Your previous output did not contain a valid action. Defaulted
+) [27] (./sec_limitations.tex [28] [29] [30]) [31] (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.bbl [32]
+Underfull \hbox (badness 10000) in paragraph at lines 69--73
+[]\OT1/cmr/m/n/10.95 Farama Foun-da-tion.  Mini-WoB++.  []$\OT1/cmtt/m/n/10.95 https : / / github . com / Farama-[]Foundation /
+[33] [34] [35] [36]) [37]
+
+Package longtable Warning: Table widths have changed. Rerun LaTeX.
+
+[38] (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information) </Users/yanwen/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm0900.600pk> </Users/yanwen/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on /Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.pdf (38 pages, 498220 bytes).
+Transcript written on /Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.log.
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: main.aux
+The style file: plainnat.bst
+Database file #1: refs.bib
+Warning--empty year in miniwobpp
+(There was 1 warning)
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-06-18>
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/size11.clo)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/mathtools/mathtools.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/tools/calc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/mathtools/mhsetup.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/natbib/natbib.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amscls/amsthm.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/float/float.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/placeins/placeins.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/url/url.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (./macros.tex) (./macros_corrected.tex) (./macros_paired.tex) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def) (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.out) (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.out) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (./sec_intro.tex [1{/Users/yanwen/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2]) (./sec_related.tex [3] (./tables/harness_survey.tex
+Underfull \hbox (badness 10000) in paragraph at lines 19--20
+[]|\OT1/cmr/m/n/9 src (par-
+
+Underfull \hbox (badness 1721) in paragraph at lines 23--23
+[]|\OT1/cmr/m/n/9 AgentLab Gener-icA-gent [[]Drouin et al.[],
+) [4] [5]) (./sec_method.tex [6] [7] [8]) [9] (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/omscmr.fd) [10] (./tables/closed_loop_main.tex) (./tables/harness_floor.tex) (./tables/fixed_identity.tex) (./tables/default_swap.tex) (./tables/attributable_invariance.tex) [11] (./tables_corrected/rank_agreement.tex) (./tables_corrected/coverage.tex) [12] (./tables/parser_sensitivity.tex) (./tables/rank_stability.tex [13] [14 <./figures/fig_default_swap.pdf>]) [15] [16] (./tables_corrected/flips_observed.tex) [17] (./tables_corrected/replication_unit.tex) (./tables/babyai_paired.tex) (./tables/floor_by_task.tex) [18] (./tables/run_order_control.tex) (./tables/balrog_models.tex [19 <./figures/fig_floor_vs_models.pdf>] [20] [21]) (./tables/balrog_sweep.tex [22]) [23] (./tables/crafter_paired.tex) [24 <./figures/fig_compliance_sweep.pdf>] (./tables/leaderboard_audit.tex) (./tables/published_rates.tex
+Underfull \hbox (badness 10000) in paragraph at lines 16--17
+[]|\OT1/cmr/m/n/9 Table 4 col-umn
+
+Underfull \hbox (badness 10000) in paragraph at lines 18--19
+[]|\OT1/cmr/m/n/9 Table 4 House
+
+Underfull \hbox (badness 2197) in paragraph at lines 19--19
+[]|\OT1/cmr/m/n/9 early exit from mal-
+
+Underfull \hbox (badness 6910) in paragraph at lines 20--21
+[]|\OT1/cmr/m/n/9 Table 3 Ran-dom
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--22
+[]|\OT1/cmr/m/n/9 BabyAI-Text Mix
+
+Underfull \hbox (badness 6910) in paragraph at lines 22--23
+[]|\OT1/cmr/m/n/9 Table 3 Ran-dom
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+[]|\OT1/cmr/m/n/9 BabyAI-Text Mix
+
+Underfull \hbox (badness 10000) in paragraph at lines 24--24
+[]|\OT1/cmr/m/n/9 handcrafted 7-rule
+[25]) (./sec_qualitative.tex [26]
+Underfull \hbox (badness 10000) in paragraph at lines 35--41
+\OT1/cmtt/m/n/10 observation = ``Your previous output did not contain a valid action. Defaulted
+
+Underfull \hbox (badness 10000) in paragraph at lines 35--41
+\OT1/cmtt/m/n/10 observation = ``Your previous output did not contain a valid action. Defaulted
+) [27] (./sec_limitations.tex [28] [29] [30]) [31] (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.bbl [32]
+Underfull \hbox (badness 10000) in paragraph at lines 69--73
+[]\OT1/cmr/m/n/10.95 Farama Foun-da-tion.  Mini-WoB++.  []$\OT1/cmtt/m/n/10.95 https : / / github . com / Farama-[]Foundation /
+[33] [34] [35] [36]) [37] [38] (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.aux) )
+(see the transcript file for additional information) </Users/yanwen/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm0900.600pk> </Users/yanwen/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on /Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.pdf (38 pages, 498188 bytes).
+Transcript written on /Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.log.
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-06-18>
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/size11.clo)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/mathtools/mathtools.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/tools/calc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/mathtools/mhsetup.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/natbib/natbib.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amscls/amsthm.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/float/float.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/placeins/placeins.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/url/url.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (./macros.tex) (./macros_corrected.tex) (./macros_paired.tex) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def) (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.out) (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.out) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (./sec_intro.tex [1{/Users/yanwen/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2]) (./sec_related.tex [3] (./tables/harness_survey.tex
+Underfull \hbox (badness 10000) in paragraph at lines 19--20
+[]|\OT1/cmr/m/n/9 src (par-
+
+Underfull \hbox (badness 1721) in paragraph at lines 23--23
+[]|\OT1/cmr/m/n/9 AgentLab Gener-icA-gent [[]Drouin et al.[],
+) [4] [5]) (./sec_method.tex [6] [7] [8]) [9] (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/omscmr.fd) [10] (./tables/closed_loop_main.tex) (./tables/harness_floor.tex) (./tables/fixed_identity.tex) (./tables/default_swap.tex) (./tables/attributable_invariance.tex) [11] (./tables_corrected/rank_agreement.tex) (./tables_corrected/coverage.tex) [12] (./tables/parser_sensitivity.tex) (./tables/rank_stability.tex [13] [14 <./figures/fig_default_swap.pdf>]) [15] [16] (./tables_corrected/flips_observed.tex) [17] (./tables_corrected/replication_unit.tex) (./tables/babyai_paired.tex) (./tables/floor_by_task.tex) [18] (./tables/run_order_control.tex) (./tables/balrog_models.tex [19 <./figures/fig_floor_vs_models.pdf>] [20] [21]) (./tables/balrog_sweep.tex [22]) [23] (./tables/crafter_paired.tex) [24 <./figures/fig_compliance_sweep.pdf>] (./tables/leaderboard_audit.tex) (./tables/published_rates.tex
+Underfull \hbox (badness 10000) in paragraph at lines 16--17
+[]|\OT1/cmr/m/n/9 Table 4 col-umn
+
+Underfull \hbox (badness 10000) in paragraph at lines 18--19
+[]|\OT1/cmr/m/n/9 Table 4 House
+
+Underfull \hbox (badness 2197) in paragraph at lines 19--19
+[]|\OT1/cmr/m/n/9 early exit from mal-
+
+Underfull \hbox (badness 6910) in paragraph at lines 20--21
+[]|\OT1/cmr/m/n/9 Table 3 Ran-dom
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--22
+[]|\OT1/cmr/m/n/9 BabyAI-Text Mix
+
+Underfull \hbox (badness 6910) in paragraph at lines 22--23
+[]|\OT1/cmr/m/n/9 Table 3 Ran-dom
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+[]|\OT1/cmr/m/n/9 BabyAI-Text Mix
+
+Underfull \hbox (badness 10000) in paragraph at lines 24--24
+[]|\OT1/cmr/m/n/9 handcrafted 7-rule
+[25]) (./sec_qualitative.tex [26]
+Underfull \hbox (badness 10000) in paragraph at lines 35--41
+\OT1/cmtt/m/n/10 observation = ``Your previous output did not contain a valid action. Defaulted
+
+Underfull \hbox (badness 10000) in paragraph at lines 35--41
+\OT1/cmtt/m/n/10 observation = ``Your previous output did not contain a valid action. Defaulted
+) [27] (./sec_limitations.tex [28] [29] [30]) [31] (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.bbl [32]
+Underfull \hbox (badness 10000) in paragraph at lines 69--73
+[]\OT1/cmr/m/n/10.95 Farama Foun-da-tion.  Mini-WoB++.  []$\OT1/cmtt/m/n/10.95 https : / / github . com / Farama-[]Foundation /
+[33] [34] [35] [36]) [37] [38] (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.aux) )
+(see the transcript file for additional information) </Users/yanwen/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm0900.600pk> </Users/yanwen/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on /Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.pdf (38 pages, 498188 bytes).
+Transcript written on /Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.log.
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-06-18>
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/size11.clo)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/mathtools/mathtools.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/tools/calc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/mathtools/mhsetup.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/natbib/natbib.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amscls/amsthm.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/float/float.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/placeins/placeins.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/tools/longtable.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/url/url.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (./macros.tex) (./macros_corrected.tex) (./macros_paired.tex) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def) (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.out) (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.out) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (./sec_intro.tex [1{/Users/yanwen/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2]) (./sec_related.tex [3] (./tables/harness_survey.tex
+Underfull \hbox (badness 10000) in paragraph at lines 19--20
+[]|\OT1/cmr/m/n/9 src (par-
+
+Underfull \hbox (badness 1721) in paragraph at lines 23--23
+[]|\OT1/cmr/m/n/9 AgentLab Gener-icA-gent [[]Drouin et al.[],
+) [4] [5]) (./sec_method.tex [6] [7] [8]) [9] (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/omscmr.fd) [10] (./tables/closed_loop_main.tex) (./tables/harness_floor.tex) (./tables/fixed_identity.tex) (./tables/default_swap.tex) (./tables/attributable_invariance.tex) [11] (./tables_corrected/rank_agreement.tex) (./tables_corrected/coverage.tex) [12] (./tables/parser_sensitivity.tex) (./tables/rank_stability.tex [13] [14 <./figures/fig_default_swap.pdf>]) [15] [16] (./tables_corrected/flips_observed.tex) [17] (./tables_corrected/replication_unit.tex) (./tables/babyai_paired.tex) (./tables/floor_by_task.tex) [18] (./tables/run_order_control.tex) (./tables/balrog_models.tex [19 <./figures/fig_floor_vs_models.pdf>] [20] [21]) (./tables/balrog_sweep.tex [22]) [23] (./tables/crafter_paired.tex) [24 <./figures/fig_compliance_sweep.pdf>] (./tables/leaderboard_audit.tex) (./tables/published_rates.tex
+Underfull \hbox (badness 10000) in paragraph at lines 16--17
+[]|\OT1/cmr/m/n/9 Table 4 col-umn
+
+Underfull \hbox (badness 10000) in paragraph at lines 18--19
+[]|\OT1/cmr/m/n/9 Table 4 House
+
+Underfull \hbox (badness 2197) in paragraph at lines 19--19
+[]|\OT1/cmr/m/n/9 early exit from mal-
+
+Underfull \hbox (badness 6910) in paragraph at lines 20--21
+[]|\OT1/cmr/m/n/9 Table 3 Ran-dom
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--22
+[]|\OT1/cmr/m/n/9 BabyAI-Text Mix
+
+Underfull \hbox (badness 6910) in paragraph at lines 22--23
+[]|\OT1/cmr/m/n/9 Table 3 Ran-dom
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+[]|\OT1/cmr/m/n/9 BabyAI-Text Mix
+
+Underfull \hbox (badness 10000) in paragraph at lines 24--24
+[]|\OT1/cmr/m/n/9 handcrafted 7-rule
+[25]) (./sec_qualitative.tex [26]
+Underfull \hbox (badness 10000) in paragraph at lines 35--41
+\OT1/cmtt/m/n/10 observation = ``Your previous output did not contain a valid action. Defaulted
+
+Underfull \hbox (badness 10000) in paragraph at lines 35--41
+\OT1/cmtt/m/n/10 observation = ``Your previous output did not contain a valid action. Defaulted
+) [27] (./sec_limitations.tex [28] [29] [30]) [31] (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.bbl [32]
+Underfull \hbox (badness 10000) in paragraph at lines 69--73
+[]\OT1/cmr/m/n/10.95 Farama Foun-da-tion.  Mini-WoB++.  []$\OT1/cmtt/m/n/10.95 https : / / github . com / Farama-[]Foundation /
+[33] [34] [35] [36]) [37] [38] (/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.aux) )
+(see the transcript file for additional information) </Users/yanwen/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm0900.600pk> </Users/yanwen/Library/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></Users/yanwen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on /Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.pdf (38 pages, 498188 bytes).
+Transcript written on /Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.log.
+/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/reports/local_review_20260923/paper/main.pdf

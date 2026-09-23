@@ -1,0 +1,20 @@
+{
+  "inspection": "Read-only official HfApi repository metadata and complete file lists; no upload or payload download",
+  "recorded_on_utc": "2026-09-23",
+  "inputs": {
+    "repo_id": "adaptive-rehab-research/adaptive-rehab-inputs",
+    "private": true,
+    "revision": "ba9e1b0b9551f31f19f8ca5a54a3a675bc06a9bd",
+    "file_count": 633,
+    "later_atlas_or_model_journals_found": false
+  },
+  "runs": {
+    "repo_id": "adaptive-rehab-research/adaptive-rehab-runs",
+    "private": true,
+    "revision": "01850577ba60388cd5e76da8428129dd69b2bb4b",
+    "file_count": 309,
+    "later_atlas_or_model_journals_found": false
+  },
+  "scope": "Configured organization snapshots only, not every account or external cluster",
+  "credentials": "No credential values recorded"
+}

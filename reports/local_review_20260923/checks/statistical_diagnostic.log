@@ -1,0 +1,46 @@
+{
+  "kind": "synthetic_statistical_diagnostic_not_empirical_results",
+  "seed": 20260923,
+  "trials": 160,
+  "worlds": 64,
+  "draws": 399,
+  "model_replicates": 2,
+  "floor_replicates": 5,
+  "cases": {
+    "independent_cells": {
+      "historical_two_stage": {
+        "null_coverage": 0.975,
+        "coverage_monte_carlo_se": 0.012342761036332193,
+        "mean_width": 0.5027666045094146
+      },
+      "world_cluster": {
+        "null_coverage": 0.925,
+        "coverage_monte_carlo_se": 0.020822914061197097,
+        "mean_width": 0.39580798302905223
+      },
+      "crossed_run": {
+        "null_coverage": 1.0,
+        "coverage_monte_carlo_se": 0.0,
+        "mean_width": 0.5901083503247107
+      }
+    },
+    "shared_run_effect": {
+      "historical_two_stage": {
+        "null_coverage": 0.29375,
+        "coverage_monte_carlo_se": 0.03600876086975224,
+        "mean_width": 0.5879273251934383
+      },
+      "world_cluster": {
+        "null_coverage": 0.2375,
+        "coverage_monte_carlo_se": 0.03364276946834193,
+        "mean_width": 0.4000467848777867
+      },
+      "crossed_run": {
+        "null_coverage": 0.81875,
+        "coverage_monte_carlo_se": 0.03045472433588917,
+        "mean_width": 2.208229491339277
+      }
+    }
+  },
+  "interpretation": "The unconditional target in the shared-run case differs from world_cluster's conditional estimand. No method is certified by this small simulation; two model runs cannot robustly identify general run-effect uncertainty."
+}

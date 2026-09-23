@@ -15,6 +15,7 @@ dependencies = [
 
 [project.optional-dependencies]
 hub = ["huggingface-hub>=0.34,<2"]
+audit = ["scipy>=1.14,<2", "matplotlib>=3.9,<4", "pillow>=11,<13"]
 # Future learning backends are intentionally not installed in the CPU foundation.
 # Add and lock them when that separate implementation phase is authorized.
 

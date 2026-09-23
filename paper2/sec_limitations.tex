@@ -37,7 +37,8 @@ identifies the harness's contribution but does not, on its own, restore a stable
 \paragraph{Benchmark noise bounds what can be claimed.} Repeated evaluations of an identical condition differ by
 up to $\NoiseSpread$ absolute progression on BabyAI (\S\ref{sec:results}). We interpret only effects far larger
 than this, and we explicitly decline to interpret differences among the three weak defaults for models whose valid
-rate is near one. Null-agent floors involve no model and are exactly reproducible.
+rate is near one. Null-agent floors involve no model, but only the tested BabyAI floor agreed exactly;
+Crafter remains stochastic across realizations.
 
 \paragraph{The public-environment replication unit was very small, and has been repaired.} The original BALROG
 runs used a single fixed environment seed throughout. Every 200-episode BabyAI condition was $\BabyaiFixedMaxRepeat$
@@ -46,9 +47,9 @@ Crafter floor were \emph{one} world. Intervals computed over episode files were 
 withdrew the claims that rested on them. We have since re-run the affected conditions with per-episode seeding,
 which makes each episode a distinct, reproducible world and pins episode $i$ to the same world in every
 condition: $\PairedBabyAIWorlds$ paired BabyAI worlds and $\PairedCrafterWorlds$ paired Crafter worlds
-(\S\ref{sec:balrog}). Every public-environment interval reported here is computed over those worlds. The
-conclusions the withdrawn intervals had pointed to are recovered on the paired evidence, which is the only reason
-we still state them.
+(\S\ref{sec:balrog}). Corrected paired intervals use those worlds; retained legacy diagnostic panels are historical,
+not independent replications of that corrected design. The descriptive contrasts can be revisited on the paired evidence, but significance claims
+must additionally meet the uncertainty and raw-artifact acceptance requirements above.
 
 \paragraph{Public-environment conditions are now paired.} Under the original fixed seed, conditions were not
 paired by episode identity. We previously attributed this to episode-to-world assignment following worker
@@ -61,7 +62,7 @@ trusting our own logs: rebuilding each world from its recorded seed reproduces t
 worlds within a task family are distinct.
 
 \paragraph{The expert fallback is privileged, and weaker than it looks.} Our BabyAI expert fallback is given the
-environment's visibility map, so it plans with knowledge of cells the ordinary agent has never observed. It is an
+environment's visibility map, so it plans with knowledge of cells the ordinary agent has never observed. It is a
 privileged comparator, not a fallback available on equal terms, and not a bound on what a fallback can achieve
 --- we report its observed score and its permissions, and we label it as such
 throughout. The Crafter random-valid fallback carries no such asymmetry. Instrumenting the fallback revealed that
@@ -95,22 +96,21 @@ divergence from step 8 to step 28 without removing it. This is a property of Cra
 report it rather than work around it. The pairing a floor comparison needs is at \emph{reset}, which the seed fix
 does establish, so after fixing the seeding we re-ran both models prospectively at
 $\PairedCrafterWorlds$ episodes, twice each on identical worlds, and carry the within-world variation in the
-interval by resampling the two runs. The comparison we withdrew is therefore restated --- but only on that
+historical interval by resampling the two runs independently within worlds, an uncertainty
+procedure whose general run-level calibration remains unresolved. The comparison we withdrew is therefore restated --- but only on that
 evidence, and with a point estimate about half the original, the earlier figure having been inflated by the
 fallback-RNG defect. The pre-correction Crafter numbers are not restated at all.
 
-\paragraph{The live pipeline is not reproducible, and our intervals now say so.} Per-episode seeding makes the
-\emph{null-policy} panel exactly reproducible, and we previously generalised that to the whole seeded pipeline.
-That was wrong. In conditions where Qwen3.5-9B executed \emph{zero} substitutions --- so the fallback cannot be
-responsible for any difference --- 46 of 160 BabyAI worlds and 32 of 32 Crafter worlds differ in their action
-sequences, 3 and 5 of them at the very first action from an identical initial state. Two consequences. Our earlier
-``paired fallback contrasts'' for that model measured run-to-run variation of the serving stack, not a fallback
-effect, because the fallback never executed. And every model-versus-floor interval that resampled worlds alone
-understated uncertainty; those intervals now resample nominally identical replicates as well. The BabyAI result
-is large enough to be unaffected; the Crafter one was not, which is one of the reasons it is withdrawn. Why the
-serving stack is nondeterministic under greedy decoding is not identifiable from what we saved: raw requests,
-responses and batch composition were not recorded. We state that as an open uncertainty rather than asserting a
-cause.
+\paragraph{Live-pipeline variability and interval scope.} Exact agreement of a null-policy
+BabyAI sample does not imply zero population variance or reproducibility of the live pipeline.
+The earlier audit observed different action sequences on 46 of 160 BabyAI worlds and 32 of 32
+Crafter worlds in zero-substitution conditions. Raw public requests, responses and batch composition
+were not fully retained, so the serving-stack cause is not identifiable from those records.
+A bootstrap over world means conditions on the observed runs. The historical two-stage bootstrap
+also resamples replicates independently within each world; it does not preserve run-wide shared
+effects and can count within-world variation twice. Neither merely adding an inner resampling step
+nor observing an interval exclude zero establishes correct population coverage. The corrected-seed
+Crafter point estimates remain descriptive; their general run-level significance is not certified.
 
 \paragraph{The fallback RNG was not bound to the episode.} \texttt{\_rng()} read an attribute that was never
 assigned, so every episode keyed on the same literal string and two episodes of a task received the same
@@ -121,28 +121,24 @@ than drawing from a shared stream. Only \texttt{random-valid} draws from this st
 expert are unaffected, as is any condition in which the fallback never fired. The corrected BabyAI random-valid
 floor moves from $0.075$ to $\BabyNullRandom$ and the Crafter one from $0.119$ to $\CraftNullRandom$.
 
-\paragraph{Re-measurement is blocked on cost evidence.} Our own release gate previously accepted the absence of
-scheduler chargeback fields as evidence that GPU hours are free. It is not: an allocation that bills silently
-looks identical from inside, and ``no external API is billed'' is a statement about vendors, not about whether an
-institution books a cost. The gate now requires a positive, applicable statement --- an allocation policy, an
-administrative statement, or an allocation-specific confirmation --- and we hold none, so it refuses. Every
-conclusion whose repair needs fresh model inference is therefore reported as withdrawn or narrowed with the
-blocker named, rather than left standing on superseded evidence. This does not assert that our earlier jobs were
-charged; it asserts that we cannot establish they were not.
+\paragraph{Zero-cost execution remains a requirement, not a retrospective finding.}
+The earlier cost gate refused to infer free GPU access from missing scheduler charge fields.
+Subsequent cluster reports describe corrected-harness model runs and four additional CPU-only
+Crafter floor runs; the statement that no re-measurement occurred is therefore obsolete.
+This local revision performs no model inference or GPU job. Any future job still requires
+applicable zero-incremental-cost evidence and policy authorization. We do not infer historical
+billing from the presence or absence of scheduler fields.
 
-\paragraph{The Crafter floor is now replicated, and the contrast survives it.} A single floor
-realisation cannot identify the floor's own run-to-run variance, and Crafter varies within a world.
-Because the Crafter contrast is the one marginal claim, we specified in advance that four additional
-null-agent floor replicates would be run on the same worlds --- a CPU measurement with no model and
-no GPU --- and that if the widened interval covered zero the claim would be narrowed to no detected
-difference. Across $\CraftFloorReplicates$ realisations the per-world floor noise is real (mean
-within-world standard deviation $0.0135$) but the floor \emph{mean} over $\PairedCrafterWorlds$
-worlds is stable, so the contrast moves only from $-0.022$ to $\CraftQwenMinusRandomFloor$
-$[\CraftQwenMinusRandomFloorLo, \CraftQwenMinusRandomFloorHi]$ and still excludes zero. Our intervals
-also now target a stated estimand --- the difference in \emph{expected} progression over worlds and
-run-level randomness --- with a two-stage bootstrap whose inner stage matches the point estimator.
-The previous procedure centred on a two-run mean while resampling a single run, so its centre and
-spread described different quantities.
+\paragraph{Five Crafter floor realizations do not settle interval calibration.}
+The cluster closure report adds four CPU-only null-agent realizations to the original floor.
+Its retained point contrast is $\CraftQwenMinusRandomFloor$ with historical interval
+$[\CraftQwenMinusRandomFloorLo,\CraftQwenMinusRandomFloorHi]$.
+More realizations estimate within-world floor variability, but do not automatically widen a
+confidence interval: averaging can reduce variance. Two model runs also provide very limited
+information about shared run effects. The local synthetic diagnostic demonstrates this distinction,
+not the correct dependence structure of the actual experiments. A conditional world-cluster
+analysis and an explicitly exploratory crossed-run sensitivity are supplied for re-analysis;
+neither is silently substituted for a pre-registered confirmatory result.
 
 \paragraph{Experiments we would run next.} In descending order of what we think they would change: (i) \textbf{per-episode seeding with paired
 assignment} in the public environments, which is a precondition for any powered public-environment claim and

@@ -1,0 +1,80 @@
+...........................F......                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_main_study_scope_and_fallback_replay[clean] _______________
+
+main_study = (PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-61/test_main_study_scope_...ate/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-61/test_main_study_scope_and_fall0/atlas'))
+mutation = 'clean'
+
+    @pytest.mark.parametrize("mutation", ["clean", "request", "default", "missing_condition", "metric", "extra_model"])
+    def test_main_study_scope_and_fallback_replay(main_study, mutation):
+        from evidence_audit.harness_closed_validator import validate
+        run, atlas = main_study
+        if mutation == "request":
+            with sqlite3.connect(run / "journals/closed_nolist_free_uniform_fixture.sqlite") as con:
+                con.execute("update calls set request='{}'")
+        if mutation in {"default", "missing_condition"}:
+            path = run / "steps/nolist_free_uniform_fixture.jsonl"
+            if mutation == "missing_condition":
+                path.unlink()
+            else:
+                rows = [json.loads(line) for line in path.read_text().splitlines()]
+                rows[0]["default_units"] += 1
+                path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+        if mutation == "metric":
+            p = run / "closed_episodes.restricted.csv"
+            p.write_text(p.read_text().replace("measured_regret", "absent_regret"))
+        if mutation == "extra_model":
+            p = run / "release.json"
+            r = json.loads(p.read_text())
+            r["planned_models"].append("missing")
+            p.write_text(json.dumps(r))
+        if mutation == "clean":
+>           result = validate(run, atlas)
+                     ^^^^^^^^^^^^^^^^^^^^
+
+evidence_audit/tests/test_local_acceptance.py:288: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+evidence_audit/harness_closed_validator.py:127: in validate
+    results = [r for model in models for c in CLOSED_CONDITIONS
+evidence_audit/harness_closed_validator.py:128: in <listcomp>
+    for r in replay_condition(run, model, c, items, episodes, meta, priors)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evidence_audit/harness_closed_validator.py:64: in replay_condition
+    audit_first(condition, req, rec, view, agent, e, context, tool)
+harness_attr/study.py:141: in audit_first
+    ix.audit_request_without_list(req, record, view, agent, episode, ctx, tool)
+followup24/interface.py:244: in audit_request_without_list
+    _audit_tool_system_secrets(msgs, tool_text, record, agent, episode, context, tool, extra_forbidden)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+msgs = [{'role': 'system', 'content': 'This is a synthetic rehabilitation simulation, not medical advice or a clinical note.\....0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}'}]
+tool_text = ''
+record = Record(task_code=1, visit=0, horizon=3, gap_days=0.0, elapsed_days=0.0, dose_unit=0.5, initial_budget_units=3, remaini...0), (0.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 0.0)), padding_mask=(False, False, False, False, False, False, False, False))
+agent = 'direct'
+episode = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code=1, parameters=Parameters(b=1, D=2, kappa=0.3, ...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+context = {'label': 'task/1', 'candidate_keys': ['training-only'], 'candidates': [{'b': 1.2, 'D': 1.6, 'kappa': 0.2, 'tau': 3, ...}], 'candidate_probabilities': [1.0], ...}
+tool = None, extra_forbidden = ()
+
+    def _audit_tool_system_secrets(msgs, tool_text, record, agent, episode, context, tool, extra_forbidden):
+        if agent == "m1_tool":
+            if json.loads(tool_text) != tool:
+                raise ValueError("tool output mismatch")
+        elif tool_text:
+            raise ValueError("direct request contains tool output")
+        if msgs[0]["content"] != system_prompt(agent, context, episode.initialization):
+            raise ValueError("system prompt mismatch")
+        blob = dumps(msgs)
+        p = episode.parameters
+        secrets = [episode.key, episode.patient_cluster, *extra_forbidden, *context.get("candidate_keys", [])]
+        secrets += [repr(v) for v in (p.b, p.D, p.kappa, p.tau) if len(repr(v)) >= 8]
+        past = {repr(g) for g in episode.gaps[: record.visit + 1]}
+        secrets += [repr(g) for g in episode.gaps[record.visit + 1:] if len(repr(g)) >= 8 and repr(g) not in past]
+        for sec in secrets:
+            if sec and sec in blob and not (agent == "m1_tool" and _in_prior(sec, context)):
+>               raise ValueError("request contains hidden or runner-only information")
+E               ValueError: request contains hidden or runner-only information
+
+followup24/interface.py:264: ValueError
+=========================== short test summary info ============================
+FAILED evidence_audit/tests/test_local_acceptance.py::test_main_study_scope_and_fallback_replay[clean]
+1 failed, 33 passed in 4.45s

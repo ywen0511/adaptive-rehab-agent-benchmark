@@ -1,0 +1,414 @@
+..............ss........................................................ [ 14%]
+.............F..............................ss.................ssss..... [ 29%]
+.........................sssssss.s.s.................................... [ 44%]
+..................s..................................................... [ 58%]
+....ssssssssssssssssssssss...........F..Fssssssssssss................... [ 73%]
+........................................................................ [ 88%]
+....................................................FFF..                [100%]
+=================================== FAILURES ===================================
+_________________ test_code_allowlist_excludes_data_and_caches _________________
+
+    def test_code_allowlist_excludes_data_and_caches():
+>       selected = delivery.code_files(delivery.ROOT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_delivery.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923')
+
+    def code_files(root):
+        files = list(TOP_FILES) + list(MANIFESTS)
+        for directory in CODE_DIRS:
+            for p in sorted((root / directory).rglob("*")):
+                if any(part in SKIP_NAMES for part in p.relative_to(root).parts):
+                    continue
+                if p.is_symlink():
+                    raise ValueError("Symlink in selected source tree")
+                if p.is_file():
+                    if p.suffix not in SUFFIXES:
+>                       raise ValueError(f"Unexpected code payload file: {p.relative_to(root)}")
+E                       ValueError: Unexpected code payload file: reports/evidence_audit/audit_20260920_20260921T022720Z/MANIFEST.sha256
+
+src/rehab_benchmark/delivery.py:224: ValueError
+___________ test_guard_terminates_a_job_that_exceeds_its_wall_limit ____________
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-62/test_guard_terminates_a_job_th0')
+
+    def test_guard_terminates_a_job_that_exceeds_its_wall_limit(tmp_path):
+        ledger = guards.Ledger(tmp_path / "led.jsonl", "t")
+>       rec = guards.run_job(ledger, job="sleeper", purpose="p", question="q", stopping_rule="s",
+                             argv=[sys.executable, "-c", "import time; time.sleep(30)"],
+                             expected_seconds=1, seconds_limit=2)
+
+evidence_audit/tests/test_evidence_audit.py:232: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+evidence_audit/guards.py:210: in run_job
+    proc = subprocess.Popen(argv, cwd=cwd, env=single_thread_env(env_extra), preexec_fn=preexec,
+/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/Users/yanwen/Desktop/Fall_2026/Research/llm...>
+args = ['/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/.venv/bin/python', '-c', 'import time; time.sleep(30)']
+executable = b'/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/.venv/bin/python'
+preexec_fn = <function run_job.<locals>.preexec at 0x12883c4a0>
+close_fds = True, pass_fds = (), cwd = None
+env = {'CODEX_CI': '1', 'CODEX_PERMISSION_PROFILE': ':workspace', 'CODEX_SANDBOX_NETWORK_DISABLED': '1', 'CODEX_SESSION_ID': '01a08c55-42ed-7c70-b1e6-ce262dcf532f', ...}
+startupinfo = None, creationflags = 0, shell = False, p2cread = -1
+p2cwrite = -1, c2pread = 12, c2pwrite = 13, errread = -1, errwrite = 13
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+                    raise child_exception_type(errno_num, err_msg, err_filename)
+                else:
+                    raise child_exception_type(errno_num, err_msg)
+>           raise child_exception_type(err_msg)
+E           subprocess.SubprocessError: Exception occurred in preexec_fn.
+
+/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/subprocess.py:1958: SubprocessError
+____________ test_reproduce_entry_point_runs_from_outside_the_repo _____________
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-62/test_reproduce_entry_point_run0')
+
+    def test_reproduce_entry_point_runs_from_outside_the_repo(tmp_path):
+        """The documented CPU-only entry point must work with an external working directory."""
+        out = tmp_path / "out"
+        proc = subprocess.run(
+            [sys.executable, "-m", "evidence_audit.reproduce", "--repo", str(REPO),
+             "--run-id", "fixture_demo", "--fixture", "--out", str(out), "--replicates", "100"],
+            cwd=str(tmp_path), capture_output=True, text=True,
+            env={**guards.single_thread_env(), "PYTHONPATH": str(REPO)})
+>       assert proc.returncode == 0, proc.stdout + proc.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/evidence_audit/guards.py", line 279, in reservation
+E             fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+E         BlockingIOError: [Errno 35] Resource temporarily unavailable
+E         
+E         During handling of the above exception, another exception occurred:
+E         
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/evidence_audit/reproduce.py", line 88, in <module>
+E             raise SystemExit(main())
+E                              ^^^^^^
+E           File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/evidence_audit/reproduce.py", line 64, in main
+E             with supervise(ledger, job="reproduce", reserve=not a.no_reserve,
+E           File "/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/contextlib.py", line 137, in __enter__
+E             return next(self.gen)
+E                    ^^^^^^^^^^^^^^
+E           File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/evidence_audit/guards.py", line 341, in supervise
+E             stack.enter_context(reservation(purpose=f"{job}: {purpose}"))
+E           File "/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/contextlib.py", line 517, in enter_context
+E             result = _enter(cm)
+E                      ^^^^^^^^^^
+E           File "/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/contextlib.py", line 137, in __enter__
+E             return next(self.gen)
+E                    ^^^^^^^^^^^^^^
+E           File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/evidence_audit/guards.py", line 286, in reservation
+E             raise ReservationBusy(
+E         evidence_audit.guards.ReservationBusy: the single compute slot is held (reservation /var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/evidence_audit.job.lock); holder: {"pid": 75213, "purpose": "sleeper: p", "since": "2026-09-23T05:07:13Z"}
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_2026...0000gn/T/evidence_audit.job.lock); holder: {"pid": 75213, "purpose": "sleeper: p", "since": "2026-09-23T05:07:13Z"}\n').returncode
+
+evidence_audit/tests/test_evidence_audit.py:265: AssertionError
+___________________ test_supervise_ledgers_a_successful_job ____________________
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-62/test_supervise_ledgers_a_succe0')
+ledger = <evidence_audit.guards.Ledger object at 0x12addc650>
+
+    def test_supervise_ledgers_a_successful_job(tmp_path, ledger):
+>       with guards.supervise(ledger, job="j", purpose="p", question="q", stopping_rule="s",
+                              expected_seconds=1, reserve=False):
+
+evidence_audit/tests/test_reservation.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ledger = <evidence_audit.guards.Ledger object at 0x12addc650>, job = 'j'
+purpose = 'p', question = 'q', stopping_rule = 's', expected_seconds = 1
+expected_mem_gib = 2.0, seconds_limit = 1200, mem_gib_limit = None
+reserve = False
+
+    @contextlib.contextmanager
+    def supervise(ledger: "Ledger", *, job: str, purpose: str, question: str, stopping_rule: str,
+                  expected_seconds: float, expected_mem_gib: float = DEFAULT_MEM_GIB,
+                  seconds_limit: int = JOB_SECONDS, mem_gib_limit: float | None = None,
+                  reserve: bool = True):
+        """Run an IN-PROCESS analysis under the same caps and ledger as a subprocess job.
+    
+        `run_job` supervises children only. Entry points that do the work in their own process --
+        reproduce.py did -- ran with no time cap, no memory cap and no ledger entry, which is exactly
+        the accounting the phase claims to keep. This gives them the same treatment: an address-space
+        ceiling, a wall-clock alarm, the single-job reservation, and a ledger record written whatever
+        the outcome.
+        """
+        mem_limit = float(mem_gib_limit or max(DEFAULT_MEM_GIB, expected_mem_gib))
+        if mem_limit > MAX_MEM_GIB:
+            raise ValueError(f"memory request {mem_limit} GiB exceeds the {MAX_MEM_GIB} GiB ceiling")
+        if seconds_limit > JOB_SECONDS:
+            raise ValueError(f"time request {seconds_limit}s exceeds the {JOB_SECONDS}s per-job cap")
+    
+        rec = JobRecord(run_id=ledger.run_id, job=job, purpose=purpose, question=question,
+                        stopping_rule=stopping_rule, expected_seconds=expected_seconds,
+                        expected_mem_gib=expected_mem_gib,
+                        started_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+        soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+        cap = int(mem_limit * (1024 ** 3))
+    
+        def _alarm(_sig, _frm):
+            raise _TimeCap(f"exceeded the {seconds_limit}s per-job cap")
+    
+        prev = signal.signal(signal.SIGALRM, _alarm)
+        t0 = time.time()
+        stack = contextlib.ExitStack()
+        try:
+            if reserve:
+                stack.enter_context(reservation(purpose=f"{job}: {purpose}"))
+>           resource.setrlimit(resource.RLIMIT_AS, (cap, hard if hard != resource.RLIM_INFINITY
+                                                    else cap))
+E                                                   ValueError: current limit exceeds maximum limit
+
+evidence_audit/guards.py:342: ValueError
+________________ test_supervise_ledgers_a_failure_and_reraises _________________
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-62/test_supervise_ledgers_a_failu0')
+ledger = <evidence_audit.guards.Ledger object at 0x128975050>
+
+    def test_supervise_ledgers_a_failure_and_reraises(tmp_path, ledger):
+        with pytest.raises(ValueError):
+            with guards.supervise(ledger, job="j", purpose="p", question="q", stopping_rule="s",
+                                  expected_seconds=1, reserve=False):
+                raise ValueError("boom")
+        rec = json.loads(ledger.path.read_text().splitlines()[-1])
+>       assert rec["status"] == "failed" and "boom" in rec["detail"]
+E       AssertionError: assert ('failed' == 'failed'
+E         
+E           failed and 'boom' in 'ValueError: current limit exceeds maximum limit')
+
+evidence_audit/tests/test_reservation.py:83: AssertionError
+_____________________ test_supervise_enforces_the_time_cap _____________________
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-62/test_supervise_enforces_the_ti0')
+ledger = <evidence_audit.guards.Ledger object at 0x1282bf710>
+
+    def test_supervise_enforces_the_time_cap(tmp_path, ledger):
+        with pytest.raises(Exception):
+            with guards.supervise(ledger, job="slow", purpose="p", question="q", stopping_rule="s",
+                                  expected_seconds=1, seconds_limit=1, reserve=False):
+                time.sleep(5)
+        rec = json.loads(ledger.path.read_text().splitlines()[-1])
+>       assert rec["status"] == "timeout"
+E       AssertionError: assert 'failed' == 'timeout'
+E         
+E         - timeout
+E         + failed
+
+evidence_audit/tests/test_reservation.py:92: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] evidence_audit/tests/test_fallback_rng.py:23: BALROG environment not importable here
+SKIPPED [1] tests/test_cpu_evaluation.py:124: Restricted supplemental inputs not hydrated
+SKIPPED [1] tests/test_cpu_evaluation.py:138: Restricted input payloads not hydrated
+SKIPPED [2] tests/test_frozen_numpy_agreement.py:19: Frozen reference code is not hydrated
+SKIPPED [4] tests/test_night_extension.py:234: Night evidence not present in code-only checkout
+SKIPPED [1] tests/test_pilot_offline.py:284: Run scripts/pilot_offline.py tests for budget-supervised integration fixtures
+SKIPPED [6] tests/test_pilot_offline.py:296: Run scripts/pilot_offline.py tests for budget-supervised integration fixtures
+SKIPPED [1] tests/test_pilot_offline.py:359: Run scripts/pilot_offline.py tests for budget-supervised integration fixtures
+SKIPPED [1] tests/test_pilot_offline.py:389: Network audit is installed by scripts/pilot_offline.py
+SKIPPED [1] followup24/tests/test_followup24.py:110: historical GM study code path not supplied
+SKIPPED [1] evidence_audit/tests/test_closed_loop_validator.py:63: closed-loop run or atlas not present here
+SKIPPED [1] evidence_audit/tests/test_closed_loop_validator.py:70: closed-loop run or atlas not present here
+SKIPPED [1] evidence_audit/tests/test_closed_loop_validator.py:82: closed-loop run or atlas not present here
+SKIPPED [1] evidence_audit/tests/test_closed_loop_validator.py:90: closed-loop run or atlas not present here
+SKIPPED [1] evidence_audit/tests/test_closed_loop_validator.py:99: closed-loop run or atlas not present here
+SKIPPED [1] evidence_audit/tests/test_closed_loop_validator.py:110: closed-loop run or atlas not present here
+SKIPPED [1] evidence_audit/tests/test_closed_loop_validator.py:118: closed-loop run or atlas not present here
+SKIPPED [1] evidence_audit/tests/test_closed_loop_validator.py:126: closed-loop run or atlas not present here
+SKIPPED [1] evidence_audit/tests/test_closed_loop_validator.py:133: closed-loop run or atlas not present here
+SKIPPED [1] evidence_audit/tests/test_closed_loop_validator.py:140: closed-loop run or atlas not present here
+SKIPPED [1] evidence_audit/tests/test_closed_loop_validator.py:148: closed-loop run or atlas not present here
+SKIPPED [1] evidence_audit/tests/test_closed_loop_validator.py:159: closed-loop run or atlas not present here
+SKIPPED [4] evidence_audit/tests/test_cross_check.py:58: run outputs not present here
+SKIPPED [4] evidence_audit/tests/test_cross_check.py:72: run outputs not present here
+SKIPPED [1] evidence_audit/tests/test_cross_check.py:86: run outputs not present here
+SKIPPED [1] evidence_audit/tests/test_cross_check.py:100: run outputs not present here
+SKIPPED [1] evidence_audit/tests/test_gate_t.py:40: restricted run directory not present here
+SKIPPED [1] evidence_audit/tests/test_gate_t.py:49: restricted run directory not present here
+SKIPPED [1] evidence_audit/tests/test_gate_t.py:63: restricted run directory not present here
+SKIPPED [1] evidence_audit/tests/test_gate_t.py:75: restricted run directory not present here
+SKIPPED [1] evidence_audit/tests/test_gate_t.py:87: restricted run directory not present here
+SKIPPED [1] evidence_audit/tests/test_gate_t.py:96: restricted run directory not present here
+SKIPPED [1] evidence_audit/tests/test_gate_t.py:104: restricted run directory not present here
+SKIPPED [1] evidence_audit/tests/test_gate_t.py:114: restricted run directory not present here
+SKIPPED [3] evidence_audit/tests/test_generated_assets.py:41: run outputs not present here
+SKIPPED [1] evidence_audit/tests/test_generated_assets.py:50: run outputs not present here
+6 failed, 431 passed, 53 skipped in 28.83s

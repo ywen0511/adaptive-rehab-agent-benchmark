@@ -5,14 +5,15 @@
 \usepackage{mathtools}  % \coloneqq
 \usepackage{graphicx}
 \usepackage{xcolor}
-\usepackage[hidelinks]{hyperref}
 \usepackage{natbib}
 \usepackage{amsthm}
 \usepackage{float}
 % Keep every table inside the section that discusses it; without this the float backlog
 % pushed tables past the bibliography.
 \usepackage[section]{placeins}
-\usepackage[title]{appendix}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
 
 % Float placement. With ~17 tables the default limits (2 floats per page, 70%% max) build a
 % backlog that pushed tables more than ten pages past the text discussing them.
@@ -38,6 +39,13 @@
 
 \begin{document}
 \maketitle
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{\small\textbf{Internal audit draft, 23 September 2026; not submission-ready.}
+Historical empirical numbers are retained, not re-estimated in this local revision.
+Main-study raw artifacts and a calibrated uncertainty analysis are still required.
+The two-model Stage-D replay does not validate the nine-model headline study.
+See the evidence-status paragraph in Section~\ref{sec:repro}.}}
+\end{center}
 
 \begin{abstract}
 Sequential agent benchmarks must do something when a language model emits an action the environment cannot
@@ -48,7 +56,7 @@ $\pi_{\mathrm{exec}}=v\,\pi_{\mathrm{model}}+(1-v)\,\pi_{\mathrm{def}}$, so the 
 harness as much as of the model. In an environment with an exact dynamic-programming oracle we show this mixture is
 \emph{identifiable}: measured regret decomposes exactly into the part the model chose and the part the harness
 chose, with numerical error at machine precision ($\IdentityErr$). Across \NumModels{} open-weight backbones
-(1.7B--14B, five families) on a clinical dose-allocation benchmark built from real patient-derived trajectories, we
+(1.7B--14B, five families) on a model-conditional dose-allocation simulation built from real patient-derived trajectories, we
 find that (i) changing only the default policy moves the same model's measured score by up to
 $\DefaultSpread\times$; (ii) making the interface \emph{better}---showing the feasible-action list, which removes
 all invalid outputs---makes measured scores up to $\InterfaceWorstFactor\times$ \emph{worse}, because the model's
@@ -83,17 +91,19 @@ competitive with the models they evaluate.
 \section{Experimental setup}
 \label{sec:setup}
 
-\paragraph{Controlled environment (E1).} A clinical dose-allocation benchmark over a frozen hierarchical
-state-space simulator fitted to real rehabilitation visit data: 4{,}352 held-out patient--task episodes, a 16-visit
+\paragraph{Controlled environment (E1).} A model-conditional dose-allocation benchmark over a frozen hierarchical
+state-space simulator fitted to real rehabilitation visit data: an atlas of 4{,}352 patient--task episodes, a 16-visit
 horizon, an integer dose budget, per-task dose grids, and an \emph{exact} dynamic-programming oracle that gives
 $L(s,a)$ for every feasible action. Agents see either a JSON vector observation or an information-matched English
 visit note; the tool agent additionally receives the output of a model-predictive planner. We evaluate 64 fixed
-decision states (16 patients $\times$ 4 visits) and 32 closed-loop episodes (32 disjoint patients).
+decision states (16 patients $\times$ 4 visits) and 32 closed-loop episodes (32 disjoint patients). The atlas was fitted using all available
+visit data; policy-evaluation splits do not create an independent patient-level test of the fitted
+simulator. These are neither prospective clinical observations nor clinical treatment recommendations.
 
 \paragraph{Models.} Nine local open-weight backbones spanning five families and 1.7B--14B parameters: Qwen3-1.7B,
 Qwen3-4B, Qwen3-8B, Qwen3-14B, Qwen3.5-9B, Llama-3.1-8B-Instruct, Gemma-3-12B-IT, Phi-4 and SmolLM3-3B. All are
 served locally with pinned revisions and SHA-256-verified weights and greedy decoding. The generation budget
-differs by experiment and we state it per experiment rather than once: **E1 uses 160 generated tokens** and
+differs by experiment and we state it per experiment rather than once: \textbf{E1 uses 160 generated tokens} and
 \textbf{E2 uses 512}. Both are verified from the recorded runs rather than from configuration files --- across the
 9{,}642 saved E1 replies the largest output is exactly 160 tokens and the only \texttt{finish\_reason} of
 \texttt{length} occurs there, while the E2 jobs pass \texttt{max\_tokens=512}. The budget is therefore a
@@ -117,12 +127,12 @@ reproducible world and episode $i$ is the same world in every condition. We chan
 default: its own default action (a fixed move), a seeded random valid action, repeating the agent's last valid
 action, or an \emph{expert} default that substitutes the action suggested by BabyAI's own bot. The bot is
 constructed from a \emph{deep copy} of the current environment state each time a substitution is required, and is
-given the visibility map it would already have; it falls back to the benchmark default if the mission is
+given a privileged fully-explored visibility map that the ordinary agent does not receive; it falls back to the benchmark default if the mission is
 unsupported or the planner raises. The deep copy is defensive isolation: we verify by replay that invoking the
 planner leaves the live environment's state and success verifier untouched. (An earlier version of this paper
 claimed the copy was necessary because live planning corrupted the verifier; we could not reproduce that and have
 withdrawn it --- see \S\ref{sec:repro}.) Our expert default is memoryless---it holds no plan across steps---and
-holds no plan across steps. We do not claim this makes it a lower bound for every stateful fallback: a stateful
+retains no planner state. We do not claim this makes it a lower bound for every stateful fallback: a stateful
 planner could also carry stale or wrong plans, so the comparison is not ordered in general. Because it is rebuilt
 from the current state
 at every substitution and handed a fully-explored visibility map, its planner frequently has no exploration
@@ -132,14 +142,16 @@ action space measures the harness floor directly, with no model and no GPU. Fina
 discards a seeded fraction of the model's valid actions before execution, sweeping the valid-action rate while
 holding the model, prompts, tasks and seeds fixed.
 
-\paragraph{Integrity.} Every model call is written to a durable reserve-before-dispatch journal; scores are
-recomputed from the journals by an independent replay path; the noise tapes are shared across arms so paired
-contrasts are exact.
+\paragraph{Integrity and scope.} E1 provides reserve-before-dispatch journals and shared
+environment-noise tapes. Cancellation of matched additive simulation noise does not remove
+model-generation variability or sampling uncertainty. Historical public-environment logs do not
+contain all raw requests, responses and batch composition; their provenance must not be described
+as equivalent to the E1 journals. Independent replay coverage is specified in Section~\ref{sec:repro}.
 
 \section{Results}
 \label{sec:results}
 
-\paragraph{What the benchmark reports is mostly the harness.} Table~\ref{tab:closed_main} gives the headline
+\paragraph{Historical main-study results, pending raw-artifact acceptance.} Table~\ref{tab:closed_main} gives the headline
 number a benchmark would publish for each backbone, alongside the two quantities that make it interpretable: the
 share of steps the model itself chose, and the regret of those choices alone. In the no-list interface the valid
 rate runs from $0.0\%$ to $89.8\%$, so for most of these models the majority of executed actions are the harness's.
@@ -286,7 +298,13 @@ separate evidence source and we do not merge the two.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_floor_vs_models}
-\caption{The harness floor against the models, on both public environments. Bars are the models' measured progression with 95\% bootstrap intervals; the vertical line is the score of the harness's fallback alone, measured by running the benchmark's own code against a client that never emits a valid action (Definition~\ref{def:null}). \textbf{Left:} BabyAI under an expert default, $\PairedBabyAIWorlds$ worlds. \textbf{Right:} Crafter under a seeded random valid action, $\PairedCrafterWorlds$ worlds. Every condition is evaluated on the \emph{same} per-episode-seeded worlds, so each comparison is paired within world identity: $\BabyQwenMinusExpertFloor$ $[\BabyQwenMinusExpertFloorLo, \BabyQwenMinusExpertFloorHi]$ and $\BabyLlamaMinusExpertFloor$ $[\BabyLlamaMinusExpertFloorLo, \BabyLlamaMinusExpertFloorHi]$ on BabyAI; $\CraftQwenMinusRandomFloor$ $[\CraftQwenMinusRandomFloorLo, \CraftQwenMinusRandomFloorHi]$ and $\CraftLlamaMinusRandomFloor$ $[\CraftLlamaMinusRandomFloorLo, \CraftLlamaMinusRandomFloorHi]$ on Crafter. BabyAI worlds are resampled stratified within task, and in both panels replicate choice is resampled so live-pipeline run-to-run variation enters the interval. This figure has been wrong twice, in opposite directions: its first version read significance off \emph{disjoint unpaired} intervals over episode files that were all the same world, and its second dropped the Crafter panel once we found those conditions had never shared worlds at all. It is drawn here from conditions re-measured on a harness where the episode seed reaches the environment.}
+\caption{Historical public-environment plot, retained for audit rather than regenerated in this
+revision. Left: BabyAI, privileged expert comparator; right: Crafter, random-valid comparator.
+The saved plot and subsequent table intervals were generated by different aggregation paths.
+Their agreement has not been independently established here. Do not read significance from bar
+overlap. The revised generator requires a frozen expected-world manifest and averages all planned
+replicates; its world-cluster intervals are conditional on observed runs. Regeneration from the
+original raw panels, including lineage checks against the tables, is required before submission.}
 \label{fig:floor}
 \end{figure}
 
@@ -304,8 +322,8 @@ $0.28$ to $0.40$ mean progression, and across conditions the spread reaches $\No
 evaluations sharing a server do not agree. We therefore interpret only contrasts far larger than
 $\NoiseSpread$, and we explicitly decline to interpret differences among the three weak defaults
 (\emph{benchmark}, \emph{random-valid}, \emph{sticky}) for models whose valid rate is near $1$, which fall inside
-it. The null-agent floors are exact by construction: no language model is involved, so those runs are
-deterministic.
+it. No model is involved in a null-agent run, but that alone does not make the environment
+deterministic. BabyAI floor agreement was observed on the tested worlds; Crafter floor realizations vary.
 
 \input{tables/run_order_control}
 
@@ -362,7 +380,8 @@ outcome was seen --- twice each on identical worlds.
 
 On that evidence Qwen3.5-9B scores $\CraftQwenMinusRandomFloor$ $[\CraftQwenMinusRandomFloorLo,
 \CraftQwenMinusRandomFloorHi]$ relative to the seeded-random-valid floor: \emph{below} a fallback
-that requires no model at all, with the interval excluding zero. Llama-3.1-8B is above it, at
+that requires no model at all. The historical interval excludes zero under its specified
+resampling algorithm; this is not established as a calibrated claim over general run-level randomness. Llama-3.1-8B is above it, at
 $\CraftLlamaMinusRandomFloor$ $[\CraftLlamaMinusRandomFloorLo, \CraftLlamaMinusRandomFloorHi]$. The
 effect for Qwen3.5-9B is about half what we first reported, which is what we should expect: the
 earlier figure was inflated by a fallback-RNG defect that had raised the floor.
@@ -371,8 +390,8 @@ Two caveats travel with it. Crafter trajectories still do not reproduce within a
 identical seed, identical initial state and an identical world RNG stream, replaying one action tape
 twice diverges, because the environment's dynamics iterate over sets of objects whose order follows
 identity-based hashes (\S\ref{sec:limitations}). The pairing the contrast needs is at \emph{reset},
-which the seed fix does establish; the within-world variation is carried in the interval by
-resampling the two runs. And Qwen3.5-9B executed $\CraftQwenRandomSubs$ substitutions across
+which the seed fix does establish; the historical interval resamples runs within each world. This does not capture shared
+run effects and does not establish nominal coverage over general run-level randomness. And Qwen3.5-9B executed $\CraftQwenRandomSubs$ substitutions across
 $\PairedCrafterWorlds$ episodes, so on its side this is a comparison against a fallback-only policy
 rather than a fallback effect within its own execution.
 
@@ -438,28 +457,38 @@ not report it, and several already compute the valid-action rate internally with
 \section{Reproducibility}
 \label{sec:repro}
 
-Every model call is written to a durable reserve-before-dispatch journal before it is issued, so an interrupted run
-cannot silently lose or double-count an attempt. Scores are recomputed from those journals by an independent replay
-path rather than accumulated during generation. The frozen request plan is hashed and checked on every worker
+\paragraph{Evidence status in this revision.} The 23 September local audit repaired validation
+entry points and exercised synthetic positive and adversarial fixtures; it did not rerun a model.
+The locally accessible private input and run snapshots contain no later nine-model journals or
+recovered atlas. Historical numbers remain explicitly provisional until those artifacts are
+delivered, authenticated, replayed and regenerated. Statistical sensitivity diagnostics also show
+that the historical bootstrap can severely under-cover when runs share effects across worlds;
+we do not certify its intervals as general run-level confidence statements.
+
+The E1 implementation writes calls to a durable reserve-before-dispatch journal before dispatch.
+This mechanism preserves uncertain attempts; it does not prove that every historical public-model
+call was saved, or that every legacy artifact has passed the current validator. The frozen request plan is hashed and checked on every worker
 start, so a run that does not match the plan refuses to proceed. Model weights are pinned by revision and verified
-by SHA-256 against a frozen manifest. Every table and figure in this paper is generated from the result files, never transcribed:
+by SHA-256 against a frozen manifest. Historical tables and figures were generated from result files:
 the controlled-environment assets by \texttt{harness\_attr/ops/finalise.sh}, and the public-environment assets
 --- including the replication-unit counts, the paired tables and Figure~\ref{fig:floor} --- by
 \texttt{evidence\_audit.corrected\_assets}, \texttt{evidence\_audit.paper\_assets} and
 \texttt{evidence\_audit.figures\_paired}, which read the episode records directly. The headline numbers quoted in
-the prose are LaTeX macros emitted by those generators, so the text cannot drift from the data. The test suite includes checks that
+the prose are LaTeX macros emitted by those generators, which reduces transcription risk but does not prove that the generators selected the correct inputs. The test suite includes checks that
 every cited key resolves, that no placeholder authors remain, and that the mixture identity and critical-default
 algebra behave as claimed.
 
-The closed-loop results are independently replayed rather than reported on trust. For both models
-we reconstruct every episode from the recovered privileged atlas and its recorded environment seed,
+The prior closure report records replay of the \emph{separate two-model followup Stage-D panel},
+not the nine-model main-study panel of Table~\ref{tab:closed_main}. According to that report, the
+cluster validator reconstructed every episode from the recovered privileged atlas and its recorded environment seed,
 re-derive each executed action from the raw reply through the interface contract rather than reading
 it from the log, and recompute expected utility, realized utility and exact-oracle regret: 4{,}096
 steps, 2{,}048 state hashes and 2{,}048 dose mappings verified per model, with all 256 per-episode
 metric rows matching the exported values to $10^{-9}$. The oracle is re-implemented from the episode
 parameters and checked against exhaustive enumeration of every feasible action sequence on a
 truncated horizon, so the check does not consist of calling the scorer twice. One limit belongs with
-it: enum-constrained decoding drove the valid rate to one in this panel, so the fallback never fired
+it: the raw inputs were unavailable for independent local verification in this revision, and
+enum-constrained decoding drove the valid rate to one in this panel, so the fallback never fired
 and these episodes cannot exercise the fallback failure paths.
 
 Three pieces of run hygiene are worth recording. First, an invariant we now run automatically: two defaults
@@ -491,7 +520,7 @@ kept as defensive isolation, not as a fix for a fault we ever demonstrated.
 \bibliography{refs}
 
 
-\begin{appendices}
+\appendix
 
 \section{Telescoping the per-step attribution}
 \label{app:telescope}
@@ -528,11 +557,10 @@ repository at a pinned commit, not by reading its paper. We record for every row
 the behaviour is implemented, and mark whether the claim was verified in source, in the paper text, or not at all;
 rows we could not verify in source are labelled as such and are not used to support any quantitative claim. The
 machine-readable survey, including commit hashes, ships with the code as
-\texttt{reports/harness\_attr/\{run\}/harness\_survey.csv}. Where a harness's current \texttt{main} branch has
+\texttt{harness\_survey.csv} in the run's report directory. Where a harness's current \texttt{main} branch has
 diverged from the behaviour described in its paper, we note it: AgentBench, for example, has since changed its
 ALFWorld path from terminating on an invalid action to re-prompting, so a re-run today does not measure what its
 published table measured.
 
-\end{appendices}
 
 \end{document}

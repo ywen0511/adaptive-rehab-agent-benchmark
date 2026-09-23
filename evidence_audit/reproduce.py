@@ -59,7 +59,7 @@ def main(argv=None):
     # This entry point does the analysis in its own process, so it must supervise itself: without
     # this it ran with no time cap, no memory cap, no single-job reservation and no ledger entry,
     # while the phase claimed all four. `supervise` writes a ledger record whatever the outcome.
-    ledger = Ledger(a.repo / "reports" / "evidence_audit" / a.run_id / "RESOURCE_LEDGER.jsonl",
+    ledger = Ledger(a.out / "RESOURCE_LEDGER.jsonl",
                     a.run_id)
     with supervise(ledger, job="reproduce", reserve=not a.no_reserve,
                    purpose="rerun the full audit analysis path end to end",

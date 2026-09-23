@@ -25,8 +25,8 @@ emerging to standardise it \citep{kapoor2026holistic}. Closest to us, \citet{dou
 ``double measurement'' confound in which a fixed scaffold owns execution-critical decisions, and proposes
 de-scaffolding to hand them back to the model. That work compares whole harnesses, or removes the scaffold. We
 instead isolate a \emph{single} branch inside the episode---what executes when the model's output cannot---and
-show it is exactly identified \eqref{eq:identity}, that its contribution can be measured with no model at all
-(Definition~\ref{def:null}), and that it is by itself sufficient to invert rankings.
+show how per-step authorship is identified when $L$ is available \eqref{eq:identity}, and separately
+measure the default-only policy without a model (Definition~\ref{def:null}), and that it is by itself sufficient to invert rankings.
 
 \paragraph{Reliability and validity of agent evaluation.} \citet{kapoor2024agents} show that agent benchmarks
 optimise accuracy while ignoring cost and standardisation, and that trivial retry baselines Pareto-dominate
@@ -39,8 +39,8 @@ to pipeline and prompt details \citep{biderman2024lessons,sclar2024quantifying,b
 hochlehnert2025sober,xue2025illusion}, the absence of error bars \citep{miller2024adding}, and construct-validity
 failures across hundreds of benchmarks \citep{bean2025measuring,raji2021everything}. Our run-order control
 (\S\ref{sec:results}) contributes a concrete instance: repeated evaluations of an identical condition on BabyAI
-differ by up to $\NoiseSpread$ absolute progression, so effects smaller than that cannot be attributed to any
-intervention.
+differ by up to $\NoiseSpread$ absolute progression; this observed range warns against
+uncontrolled comparisons but is not a universal statistical detection threshold.
 
 \paragraph{Trivial, blind and null baselines.} There is a long tradition of showing that a benchmark is solvable
 without the capability it purports to measure: hypothesis-only models on NLI

@@ -1,8 +1,9 @@
 \section{What this looks like in the logs}
 \label{sec:qualitative}
 
-The aggregate numbers are easier to trust after seeing the individual events that produce them. All three excerpts
-below are verbatim from our run artefacts.
+The aggregate numbers are easier to trust after seeing the individual events that produce them. These are retained historical illustrations. The text contains ellipses and formatting edits,
+so it must not be described as a byte-exact raw transcript; original record pointers and checksums
+are required before publication.
 
 \paragraph{The same decision, scored two different ways.} On an identical dose-allocation state, Phi-4 and
 Qwen3-14B choose the \emph{same} dose. Their raw replies are:
@@ -40,8 +41,9 @@ step 1\quad action = ``zzz no valid action zzz''\\
 \end{quote}
 
 The harness tells the agent, in the observation stream, that it produced nothing usable --- and then records the
-episode as solved. Across $200$ episodes and all five BabyAI task families this agent scores $\FloorExpert$,
-above every model we evaluated.
+episode as solved. The associated $200$-episode aggregate, $\FloorExpert$, came from the original fixed-seed
+panel; repeated episode files were not independent worlds. This illustration is not evidence for
+the corrected paired-panel comparison.
 
 \paragraph{A model that walks into the wall.} BabyAI supplies the mission and a relative description of the room.
 On the mission ``go to the green key'', with observation ``a wall 5 steps forward / a wall 3 steps right / a green

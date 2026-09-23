@@ -1,6 +1,20 @@
 # Instructions for Claude Code
 
-**Current assigned task (2026-09-22):** follow `AGENTS.md` and execute
+> **Local audit update (23 September 2026):** first read
+> [docs/LOCAL_AUDIT_HANDOFF_20260923.md](docs/LOCAL_AUDIT_HANDOFF_20260923.md)
+> and [the local report](reports/local_review_20260923/FINAL_REPORT.md).
+> Based on `zt_0923` at `a61309a`. The owner subsequently authorized committing
+> and pushing this reviewed code/docs/audit bundle ONLY to the private independent
+> branch `fix/local_closure_20260923`; no merge into `main` or `zt_0923`, no HF
+> transfer, automated CI, live-model/GPU run or public release is authorized.
+> The paper is an internal audit draft, NOT technically/scientifically submission-ready.
+> Real nine-model replay, original artifact delivery and uncertainty acceptance remain open.
+> The audit itself was local and free; the subsequent branch-publication authority
+> does not release additional research execution. Earlier broader prompts are historical context.
+> If raw inputs are absent, do not regenerate empirical assets or report their tests
+> as passing. Run labeled synthetic tests, record skips, and report missing access.
+
+**Historical remote task (2026-09-22):** followed `AGENTS.md` and
 `PROMPT_EVIDENCE_CLOSURE_20260922.md` on `zt_0922`. It supersedes the historical
 receiving/offline-only routing below for this continuation and includes all
 unfinished earlier research/validation requirements. Complete implementation,

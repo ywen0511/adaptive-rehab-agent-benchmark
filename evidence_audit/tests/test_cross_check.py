@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -20,6 +21,8 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 ROOT = REPO / "outputs" / "runs" / "harness_attr_20260916T034836Z" / "balrog"
+
+MANIFEST = os.environ.get("ARB_PUBLIC_PANEL_MANIFEST", "")
 
 needs_data = pytest.mark.skipif(not ROOT.exists(), reason="run outputs not present here")
 
@@ -32,7 +35,7 @@ def _macros(text):
 def both(tmp_path_factory):
     out = tmp_path_factory.mktemp("crosscheck")
     r1 = subprocess.run([sys.executable, str(REPO / "evidence_audit" / "endpoints_v2.py"),
-                         "--root", str(ROOT), "--out", str(out / "endpoints.json")],
+                         "--panel-manifest", MANIFEST, "--root", str(ROOT), "--out", str(out / "endpoints.json")],
                         capture_output=True, text=True, cwd=str(REPO))
     assert r1.returncode == 0, r1.stderr[-2000:]
     r2 = subprocess.run([sys.executable, str(REPO / "evidence_audit" / "paper_assets.py"),
@@ -60,7 +63,7 @@ def test_point_estimates_agree(both, env, model, macro):
                 if e.get("environment") == env and e.get("model") == model
                 and not e.get("status")), None)
     if row is None or macro not in macros:
-        pytest.skip(f"{env}/{model} not present in both outputs")
+        pytest.fail(f"{env}/{model} missing from required outputs")
     assert abs(float(macros[macro]) - row["difference"]) < 5e-4, (
         f"{macro}={macros[macro]} vs endpoint {row['difference']:.4f} -- the two analyses "
         "disagree, which last time meant a mismatched floor size")
@@ -74,7 +77,7 @@ def test_interval_bounds_agree(both, env, model, macro):
                 if e.get("environment") == env and e.get("model") == model
                 and not e.get("status")), None)
     if row is None or macro + "Lo" not in macros:
-        pytest.skip("not present in both outputs")
+        pytest.fail("required contrast absent from outputs")
     for suffix, got in (("Lo", row["ci95"][0]), ("Hi", row["ci95"][1])):
         assert abs(float(macros[macro + suffix]) - got) < 5e-4, (
             f"{macro}{suffix} disagrees with the endpoint interval")
@@ -87,8 +90,7 @@ def test_denominators_agree(both):
     for env, key in (("babyai", "PairedBabyAIWorlds"), ("crafter", "PairedCrafterWorlds")):
         rows = [e for e in endpoints["endpoints"]
                 if e.get("environment") == env and not e.get("status")]
-        if not rows or key not in macros:
-            continue
+        assert rows and key in macros, f"required denominator absent: {env}"
         for r in rows:
             assert r["paired_worlds"] == int(macros[key]), (
                 f"{env}: endpoint used {r['paired_worlds']} worlds but the macro says "

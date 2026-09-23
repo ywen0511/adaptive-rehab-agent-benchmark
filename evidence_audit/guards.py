@@ -27,8 +27,13 @@ JOB_SECONDS = 20 * 60
 DEFAULT_MEM_GIB = 2.0
 MAX_MEM_GIB = 8.0
 BOOTSTRAP_REPLICATES = 2000
-SINGLE_THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
-                      "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")
+SINGLE_THREAD_VARS = (
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+)
 
 # Anything that would imply a live call, a GPU allocation or an upload. CPU entry points refuse
 # to start if these are set, so a stray environment cannot silently promote a CPU job.
@@ -76,8 +81,10 @@ def assert_cpu_only(policy_path: Path | None = None):
             raise RuntimeError(f"refusing to run: {var} is set; this phase is CPU-only")
     path = Path(policy_path) if policy_path else DEFAULT_POLICY_PATH
     if not path.exists():
-        raise RuntimeError(f"refusing to run: execution policy not found at {path}; the lock must "
-                           "be present and readable, not merely un-contradicted")
+        raise RuntimeError(
+            f"refusing to run: execution policy not found at {path}; the lock must "
+            "be present and readable, not merely un-contradicted"
+        )
     try:
         pol = json.loads(path.read_text())
     except Exception as exc:
@@ -85,8 +92,10 @@ def assert_cpu_only(policy_path: Path | None = None):
     if True:
         for key in ("live_model_calls", "gpu_execution", "uploads", "paid_api_fallback"):
             if pol.get(key):
-                raise RuntimeError(f"refusing to run: execution policy has {key}=true; "
-                                   "this phase requires the global lock to stay closed")
+                raise RuntimeError(
+                    f"refusing to run: execution policy has {key}=true; "
+                    "this phase requires the global lock to stay closed"
+                )
     return True
 
 
@@ -113,8 +122,9 @@ def _rss_gib_tree(pid: int) -> float:
     """
     total = 0
     try:
-        out = subprocess.run(["ps", "-eo", "pid=,ppid=,rss="], capture_output=True, text=True,
-                             timeout=10).stdout
+        out = subprocess.run(
+            ["ps", "-eo", "pid=,ppid=,rss="], capture_output=True, text=True, timeout=10, check=True
+        ).stdout
         children, rss = {}, {}
         for line in out.splitlines():
             parts = line.split()
@@ -124,8 +134,8 @@ def _rss_gib_tree(pid: int) -> float:
             children.setdefault(ppid, []).append(cpid)
             rss[cpid] = kb
         total = rss.get(pid, 0) + sum(rss.get(p, 0) for p in _descendants(pid, children))
-    except Exception:
-        return 0.0
+    except Exception as exc:
+        raise RuntimeError("process-tree resource measurement unavailable") from exc
     return total / (1024.0 * 1024.0)
 
 
@@ -181,10 +191,21 @@ class Ledger:
         return {"jobs": n, "cpu_seconds": secs, "peak_mem_gib": mem, "gpu_seconds": 0.0}
 
 
-def run_job(ledger: Ledger, *, job: str, purpose: str, question: str, stopping_rule: str,
-            argv: list[str], expected_seconds: float, expected_mem_gib: float = DEFAULT_MEM_GIB,
-            seconds_limit: int = JOB_SECONDS, mem_gib_limit: float | None = None,
-            cwd: str | None = None, env_extra: dict | None = None) -> JobRecord:
+def run_job(
+    ledger: Ledger,
+    *,
+    job: str,
+    purpose: str,
+    question: str,
+    stopping_rule: str,
+    argv: list[str],
+    expected_seconds: float,
+    expected_mem_gib: float = DEFAULT_MEM_GIB,
+    seconds_limit: int = JOB_SECONDS,
+    mem_gib_limit: float | None = None,
+    cwd: str | None = None,
+    env_extra: dict | None = None,
+) -> JobRecord:
     """Run one CPU job under the plan's guards, recording expectations before and use after."""
     mem_limit = float(mem_gib_limit or max(DEFAULT_MEM_GIB, expected_mem_gib))
     if mem_limit > MAX_MEM_GIB:
@@ -192,28 +213,55 @@ def run_job(ledger: Ledger, *, job: str, purpose: str, question: str, stopping_r
     if seconds_limit > JOB_SECONDS:
         raise ValueError(f"time request {seconds_limit}s exceeds the {JOB_SECONDS}s per-job cap")
 
-    rec = JobRecord(run_id=ledger.run_id, job=job, purpose=purpose, question=question,
-                    stopping_rule=stopping_rule, expected_seconds=expected_seconds,
-                    expected_mem_gib=expected_mem_gib,
-                    started_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    rec = JobRecord(
+        run_id=ledger.run_id,
+        job=job,
+        purpose=purpose,
+        question=question,
+        stopping_rule=stopping_rule,
+        expected_seconds=expected_seconds,
+        expected_mem_gib=expected_mem_gib,
+        started_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    )
 
     def preexec():
         # Hard address-space ceiling in the child, independent of the sampler below.
-        cap = int(mem_limit * (1024 ** 3))
-        resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
+        cap = int(mem_limit * (1024**3))
+        if sys.platform != "darwin":
+            resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
         os.setsid()
 
     t0 = time.time()
     # One compute job at a time, shared with the in-process `supervise` path.
     slot = reservation(purpose=f"{job}: {purpose}")
     slot.__enter__()
-    proc = subprocess.Popen(argv, cwd=cwd, env=single_thread_env(env_extra), preexec_fn=preexec,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        _rss_gib_tree(os.getpid())  # Fail before launching if monitoring is unavailable.
+        proc = subprocess.Popen(
+            argv,
+            cwd=cwd,
+            env=single_thread_env(env_extra),
+            preexec_fn=preexec,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+    except BaseException as exc:
+        slot.__exit__(None, None, None)
+        rec.status, rec.detail = "failed", f"launch: {type(exc).__name__}"
+        rec.seconds = round(time.time() - t0, 3)
+        ledger.write(rec)
+        raise
     breach = {"hit": False}
 
     def sample():
         while proc.poll() is None:
-            rss = _rss_gib_tree(proc.pid)
+            try:
+                rss = _rss_gib_tree(proc.pid)
+            except RuntimeError:
+                breach["monitor_failed"] = True
+                os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+                return
             rec.peak_mem_gib = max(rec.peak_mem_gib, rss)
             if rss > mem_limit:
                 breach["hit"] = True
@@ -241,6 +289,8 @@ def run_job(ledger: Ledger, *, job: str, purpose: str, question: str, stopping_r
     if breach["hit"]:
         rec.status = "memory_breach"
         rec.detail = f"aggregate RSS exceeded {mem_limit} GiB"
+    if breach.get("monitor_failed"):
+        rec.status, rec.detail = "failed", "resource monitor unavailable; child terminated"
     rec.seconds = round(time.time() - t0, 3)
     slot.__exit__(None, None, None)
     ledger.write(rec)
@@ -254,8 +304,11 @@ def run_job(ledger: Ledger, *, job: str, purpose: str, question: str, stopping_r
 # often separate sessions. The reservation is therefore a file lock, which the kernel releases
 # even if the holder is killed.
 
-RESERVATION_PATH = Path(os.environ.get("EVIDENCE_AUDIT_RESERVATION",
-                                       Path(tempfile.gettempdir()) / "evidence_audit.job.lock"))
+RESERVATION_PATH = Path(
+    os.environ.get(
+        "EVIDENCE_AUDIT_RESERVATION", Path(tempfile.gettempdir()) / "evidence_audit.job.lock"
+    )
+)
 
 
 class ReservationBusy(RuntimeError):
@@ -284,13 +337,21 @@ def reservation(path: Path | None = None, *, wait_seconds: float = 0.0, purpose:
                 holder = fh.read()[-200:].strip()
                 fh.close()
                 raise ReservationBusy(
-                    f"the single compute slot is held (reservation {p}); holder: {holder or '?'}")
+                    f"the single compute slot is held (reservation {p}); holder: {holder or '?'}"
+                )
             time.sleep(0.25)
     try:
         fh.seek(0)
         fh.truncate()
-        fh.write(json.dumps({"pid": os.getpid(), "purpose": purpose,
-                             "since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
+        fh.write(
+            json.dumps(
+                {
+                    "pid": os.getpid(),
+                    "purpose": purpose,
+                    "since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                }
+            )
+        )
         fh.flush()
         yield p
     finally:
@@ -305,10 +366,19 @@ class _TimeCap(Exception):
 
 
 @contextlib.contextmanager
-def supervise(ledger: "Ledger", *, job: str, purpose: str, question: str, stopping_rule: str,
-              expected_seconds: float, expected_mem_gib: float = DEFAULT_MEM_GIB,
-              seconds_limit: int = JOB_SECONDS, mem_gib_limit: float | None = None,
-              reserve: bool = True):
+def supervise(
+    ledger: "Ledger",
+    *,
+    job: str,
+    purpose: str,
+    question: str,
+    stopping_rule: str,
+    expected_seconds: float,
+    expected_mem_gib: float = DEFAULT_MEM_GIB,
+    seconds_limit: int = JOB_SECONDS,
+    mem_gib_limit: float | None = None,
+    reserve: bool = True,
+):
     """Run an IN-PROCESS analysis under the same caps and ledger as a subprocess job.
 
     `run_job` supervises children only. Entry points that do the work in their own process --
@@ -323,12 +393,41 @@ def supervise(ledger: "Ledger", *, job: str, purpose: str, question: str, stoppi
     if seconds_limit > JOB_SECONDS:
         raise ValueError(f"time request {seconds_limit}s exceeds the {JOB_SECONDS}s per-job cap")
 
-    rec = JobRecord(run_id=ledger.run_id, job=job, purpose=purpose, question=question,
-                    stopping_rule=stopping_rule, expected_seconds=expected_seconds,
-                    expected_mem_gib=expected_mem_gib,
-                    started_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    rec = JobRecord(
+        run_id=ledger.run_id,
+        job=job,
+        purpose=purpose,
+        question=question,
+        stopping_rule=stopping_rule,
+        expected_seconds=expected_seconds,
+        expected_mem_gib=expected_mem_gib,
+        started_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    )
     soft, hard = resource.getrlimit(resource.RLIMIT_AS)
-    cap = int(mem_limit * (1024 ** 3))
+    cap = int(mem_limit * (1024**3))
+    stop = threading.Event()
+    monitor_failed = []
+
+    def memory_signal(_sig, _frm):
+        raise MemoryError(
+            "resource monitor failed" if monitor_failed else "process-tree RSS limit exceeded"
+        )
+
+    previous_memory_signal = signal.signal(signal.SIGUSR1, memory_signal)
+
+    def monitor_memory():
+        while not stop.wait(0.2):
+            try:
+                rss = _rss_gib_tree(os.getpid())
+                rec.peak_mem_gib = max(rec.peak_mem_gib, rss)
+                if rss <= mem_limit:
+                    continue
+            except RuntimeError:
+                monitor_failed.append(True)
+            os.kill(os.getpid(), signal.SIGUSR1)
+            return
+
+    watcher = threading.Thread(target=monitor_memory, daemon=True)
 
     def _alarm(_sig, _frm):
         raise _TimeCap(f"exceeded the {seconds_limit}s per-job cap")
@@ -339,8 +438,14 @@ def supervise(ledger: "Ledger", *, job: str, purpose: str, question: str, stoppi
     try:
         if reserve:
             stack.enter_context(reservation(purpose=f"{job}: {purpose}"))
-        resource.setrlimit(resource.RLIMIT_AS, (cap, hard if hard != resource.RLIM_INFINITY
-                                                else cap))
+        _rss_gib_tree(os.getpid())
+        if sys.platform != "darwin":
+            # Never lower the caller's hard limit: it cannot reliably be restored.
+            resource.setrlimit(
+                resource.RLIMIT_AS,
+                (min(cap, hard) if hard != resource.RLIM_INFINITY else cap, hard),
+            )
+        watcher.start()
         signal.alarm(int(seconds_limit))
         yield rec
         rec.status = "ok"
@@ -357,14 +462,22 @@ def supervise(ledger: "Ledger", *, job: str, purpose: str, question: str, stoppi
         rec.status, rec.detail = "failed", f"{type(exc).__name__}: {exc}"
         raise
     finally:
+        stop.set()
+        if watcher.ident is not None:
+            watcher.join(timeout=11)
+        signal.signal(signal.SIGUSR1, previous_memory_signal)
         signal.alarm(0)
         signal.signal(signal.SIGALRM, prev)
         try:
-            resource.setrlimit(resource.RLIMIT_AS, (soft, hard))
+            if sys.platform != "darwin":
+                resource.setrlimit(resource.RLIMIT_AS, (soft, hard))
         except Exception:
             pass
         stack.close()
         rec.seconds = round(time.time() - t0, 3)
-        rec.peak_mem_gib = max(rec.peak_mem_gib,
-                               resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024.0 ** 2))
+        rec.peak_mem_gib = max(
+            rec.peak_mem_gib,
+            resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+            / (1024.0 ** (3 if sys.platform == "darwin" else 2)),
+        )
         ledger.write(rec)

@@ -48,9 +48,44 @@ TOP_FILES = (
     ".gitignore",
     ".gitattributes",
 )
-CODE_DIRS = ("src", "scripts", "tests", "configs", "schemas", "docs", "reports", ".github")
-SUFFIXES = {".py", ".md", ".json", ".yaml", ".yml", ".txt", ".csv", ".log"}
-SKIP_NAMES = {"__pycache__", ".DS_Store", "resource.lock"}
+CODE_DIRS = (
+    "src",
+    "scripts",
+    "tests",
+    "configs",
+    "schemas",
+    "docs",
+    "reports",
+    ".github",
+    "followup24",
+    "harness_attr",
+    "evidence_audit",
+    "paper2",
+)
+SUFFIXES = {
+    ".py",
+    ".md",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".txt",
+    ".csv",
+    ".log",
+    ".sha256",
+    ".tex",
+    ".pdf",
+    ".bib",
+    ".png",
+    ".sh",
+}
+LEDGER_NAMES = {
+    "RESOURCE_LEDGER.jsonl",
+    "CPU_LEDGER.jsonl",
+    "GPU_LEDGER.jsonl",
+    "LEDGER.jsonl",
+    "resources.jsonl",
+}
+SKIP_NAMES = {"__pycache__", ".DS_Store", "resource.lock", "supervisor.lock"}
 SECRET_PATTERNS = (
     re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     re.compile(
@@ -220,7 +255,7 @@ def code_files(root):
             if p.is_symlink():
                 raise ValueError("Symlink in selected source tree")
             if p.is_file():
-                if p.suffix not in SUFFIXES:
+                if p.suffix not in SUFFIXES and p.name not in LEDGER_NAMES:
                     raise ValueError(f"Unexpected code payload file: {p.relative_to(root)}")
                 files.append(p.relative_to(root).as_posix())
     for relative in files:

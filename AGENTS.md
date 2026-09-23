@@ -1,5 +1,19 @@
 # Coding-agent contract
 
+> **Local audit update (23 September 2026):** first read
+> [docs/LOCAL_AUDIT_HANDOFF_20260923.md](docs/LOCAL_AUDIT_HANDOFF_20260923.md)
+> and [the local report](reports/local_review_20260923/FINAL_REPORT.md).
+> Based on `zt_0923` at `a61309a`. The owner subsequently authorized committing
+> and pushing this reviewed code/docs/audit bundle ONLY to the private independent
+> branch `fix/local_closure_20260923`; no merge into `main` or `zt_0923`, no HF
+> transfer, automated CI, live-model/GPU run or public release is authorized.
+> The paper is an internal audit draft, NOT technically/scientifically submission-ready.
+> Real nine-model replay, original artifact delivery and uncertainty acceptance remain open.
+> The audit itself was local and free; the subsequent branch-publication authority
+> does not release additional research execution. Earlier broader prompts are historical context.
+> If raw inputs are absent, do not regenerate empirical assets or report their tests
+> as passing. Run labeled synthetic tests, record skips, and report missing access.
+
 These instructions apply to the entire repository.
 
 LATEST OWNER TASK (`evidence_closure_v1`, 2026-09-22): read and execute
@@ -181,7 +195,8 @@ Four rules specific to the current state of this repository:
    executed action independently of the code under test, checks the dose mapping, and computes the
    oracle two independent ways.
 
-Two items remain open: the cause of live-pipeline nondeterminism is
+The prior closure listed two remaining items; the local report above identifies
+additional raw-evidence, main-study acceptance and uncertainty blockers. The cause of live-pipeline nondeterminism is
 `not_identifiable_from_preserved_evidence` and needs a fresh run under the richer logging, not a
 decision; and publication of this run is unauthorized — a past single-run approval is not blanket
 future authority. See `BLOCKERS.md`.

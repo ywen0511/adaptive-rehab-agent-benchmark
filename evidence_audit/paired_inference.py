@@ -1,4 +1,9 @@
-"""Interval estimation for the paired floor contrasts, matched to a stated estimand.
+"""Historical interval estimator, preserved for reproduction, not calibration-certified.
+
+Local audit 2026-09-23: independent within-world replicate resampling cannot
+represent shared run effects and may double-count cell noise already present in
+the world means. See conditional_inference.py and reports/local_review_20260923.
+The historical description below records the original intention, not a guarantee.
 
 The superseded procedure centred on the mean of two runs but drew a single replicate per world in
 each bootstrap sample, so its centre and spread described different quantities, and it held the
@@ -42,6 +47,9 @@ def two_stage(model_reps, floor_reps, tasks, stratify=True, draws=DRAWS, seed=SE
     Rf, Nf = F.shape
     if Nf != N:
         raise ValueError(f"model has {N} worlds, floor has {Nf}")
+    if (not Rm or not Rf or not N or len(tasks) != N or not np.isfinite(M).all()
+            or not np.isfinite(F).all() or type(draws) is not int or draws <= 0):
+        raise ValueError("finite nonempty panels, complete tasks and positive draws required")
     point = float(M.mean(axis=0).mean() - F.mean(axis=0).mean())
     if N == 0:
         return point, float("nan"), float("nan"), {"worlds": 0}
@@ -68,6 +76,8 @@ def two_stage(model_reps, floor_reps, tasks, stratify=True, draws=DRAWS, seed=SE
         "conditional_on_single_floor_realisation": Rf == 1,
         "within_world_model_sd": float(M.std(axis=0, ddof=1).mean()) if Rm > 1 else None,
         "within_world_floor_sd": float(F.std(axis=0, ddof=1).mean()) if Rf > 1 else None,
+        "method_status": "historical; general run-level coverage not certified",
+        "shared_run_effects_preserved": False,
     }
 
 

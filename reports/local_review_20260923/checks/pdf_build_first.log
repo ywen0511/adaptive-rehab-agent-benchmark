@@ -1,0 +1,35 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-06-18>
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/base/size11.clo)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/mathtools/mathtools.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/tools/calc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/mathtools/mhsetup.sty)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/url/url.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/natbib/natbib.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/amscls/amsthm.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/float/float.sty) (/Users/yanwen/Library/TinyTeX/texmf-dist/tex/latex/placeins/placeins.sty)
+
+! LaTeX Error: File `appendix.sty' not found.
+
+Type X to quit or <RETURN> to proceed,
+or enter new name. (Default extension: sty)
+
+Enter file name: 
+! Emergency stop.
+<read *> 
+         
+l.16 ^^M
+        
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on /Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build/main.log.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/evidence_audit/build_audit_pdf.py", line 33, in <module>
+    main()
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/evidence_audit/build_audit_pdf.py", line 20, in main
+    subprocess.run(command, cwd=source, check=True)
+  File "/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/local/bin/pdflatex', '-interaction=nonstopmode', '-halt-on-error', '-output-directory=/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/paper_build', 'main.tex']' returned non-zero exit status 1.

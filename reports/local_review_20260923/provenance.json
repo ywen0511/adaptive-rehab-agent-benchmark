@@ -1,0 +1,43 @@
+{
+  "base_commit": "a61309a850651822b204af7996659d5cbec8f587",
+  "branch": "fix/local_closure_20260923",
+  "code_state": "uncommitted local changes; file digests in FILE_MANIFEST.json",
+  "platform": "macOS-14.8.3-arm64-arm-64bit",
+  "python": "3.11.16 (main, Sep  1 2026, 14:08:22) [Clang 22.1.3 ]",
+  "packages": {
+    "adaptive-rehab-agent-benchmark": "0.1.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "pillow": "12.3.0",
+    "pytest": "9.1.1",
+    "ruff": "0.16.7",
+    "huggingface-hub": "1.31.0"
+  },
+  "reference_files_unchanged": [
+    {
+      "path": "reference/adaptive_visit_ssm/BUNDLE_MANIFEST.json",
+      "sha256": "96e728e2e1c213ec831f143f4f018f254441c575199868870effe0607c51419b"
+    },
+    {
+      "path": "reference/supplemental_manuscript_20260911/MANIFEST.json",
+      "sha256": "56deb27c4466f78bf52f197edb4e395f97085cd2eac687d49f256536359bc07c"
+    },
+    {
+      "path": "reference/supplemental_stage33_34/MANIFEST.json",
+      "sha256": "5ecf81bf98df1a7992163d3a313530c20fd10a5ba81f0e6e54d7ebbfcc4e4c52"
+    }
+  ],
+  "gpu_jobs": 0,
+  "live_model_calls": 0,
+  "uploads": 0,
+  "commits": 0,
+  "pushes": 0,
+  "incremental_paid_services": 0,
+  "supervised_commands": 14,
+  "supervised_total_seconds": 147.8224758747965,
+  "peak_tree_rss_bytes": 682147840,
+  "scope": "Existing Git-tracked reference manifests checked byte-for-byte; absent private payloads are not verified."
+}

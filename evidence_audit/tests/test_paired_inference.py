@@ -49,8 +49,8 @@ def test_stratification_preserves_a_fixed_task_mixture():
 
 
 @pytest.mark.parametrize("seed", [1, 2, 3])
-def test_coverage_on_synthetic_data_with_known_truth(seed):
-    """Nominal 95% intervals should cover the true difference at roughly the nominal rate."""
+def test_legacy_estimator_avoids_catastrophic_undercoverage_in_one_cell_noise_case(seed):
+    """An 80% floor is only a regression alarm, not certification of nominal 95% coverage."""
     rng = np.random.default_rng(seed)
     truth, N, R = 0.30, 60, 2
     covered = 0
@@ -65,7 +65,7 @@ def test_coverage_on_synthetic_data_with_known_truth(seed):
     assert covered >= int(0.80 * trials), f"coverage {covered}/{trials} is far below nominal"
 
 
-def test_floor_replication_is_reported_and_widens_the_interval():
+def test_floor_replication_is_reported_without_asserting_it_must_widen():
     rng = np.random.default_rng(7)
     N = 120
     M = np.array([rng.normal(0.3, 0.2, N) for _ in range(2)])

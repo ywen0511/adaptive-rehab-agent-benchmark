@@ -1,0 +1,43 @@
+{
+  "note": "Test entry point initially appended these local test receipts to the historical fixture ledger. Preserved here; historical file restored byte-for-byte. Reproduce now ledgers inside its chosen output directory.",
+  "records": [
+    {
+      "detail": "the single compute slot is held (reservation /var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/evidence_audit.job.lock); holder: {\"pid\": 75213, \"purpose\": \"sleeper: p\", \"since\": \"2026-09-23T05:07:13Z\"}",
+      "expected_mem_gib": 4,
+      "expected_seconds": 600,
+      "extra": {},
+      "gpu_seconds": 0,
+      "job": "reproduce",
+      "live_model_calls": 0,
+      "monetary_cost_usd": 0,
+      "peak_mem_gib": 88.1875,
+      "purpose": "rerun the full audit analysis path end to end",
+      "question": "do the recorded analyses reproduce from the inputs and code alone?",
+      "run_id": "fixture_demo",
+      "seconds": 0,
+      "started_utc": "2026-09-23T05:07:14Z",
+      "status": "reservation_busy",
+      "stopping_rule": "single pass over the given records; no retry on an unexpected result",
+      "tokens": 0
+    },
+    {
+      "detail": "",
+      "expected_mem_gib": 4,
+      "expected_seconds": 600,
+      "extra": {},
+      "gpu_seconds": 0,
+      "job": "reproduce",
+      "live_model_calls": 0,
+      "monetary_cost_usd": 0,
+      "peak_mem_gib": 0.0860595703125,
+      "purpose": "rerun the full audit analysis path end to end",
+      "question": "do the recorded analyses reproduce from the inputs and code alone?",
+      "run_id": "fixture_demo",
+      "seconds": 0.018,
+      "started_utc": "2026-09-23T05:09:57Z",
+      "status": "ok",
+      "stopping_rule": "single pass over the given records; no retry on an unexpected result",
+      "tokens": 0
+    }
+  ]
+}

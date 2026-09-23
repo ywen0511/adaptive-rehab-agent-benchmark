@@ -1,0 +1,116 @@
+Using CPython 3.11.16 interpreter at: /Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/.venv/bin/python
+Creating virtual environment at: .venv
+Resolved 54 packages in 15ms
+   Building adaptive-rehab-agent-benchmark @ file:///Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/portable_checkout
+      Built adaptive-rehab-agent-benchmark @ file:///Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/portable_checkout
+Prepared 1 package in 207ms
+Installed 43 packages in 200ms
+ + adaptive-rehab-agent-benchmark==0.1.0 (from file:///Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/portable_checkout)
+ + anyio==4.15.1
+ + attrs==26.1.0
+ + certifi==2026.7.22
+ + click==8.5.0
+ + contourpy==1.3.3
+ + coverage==7.16.0
+ + cycler==0.12.1
+ + filelock==3.32.6
+ + fonttools==4.65.0
+ + fsspec==2026.7.0
+ + h11==0.16.0
+ + hf-xet==1.6.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + huggingface-hub==1.31.0
+ + idna==3.19
+ + iniconfig==2.3.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + kiwisolver==1.5.1
+ + matplotlib==3.11.2
+ + numpy==2.4.6
+ + packaging==26.3
+ + pandas==2.3.3
+ + pillow==12.3.0
+ + pluggy==1.6.0
+ + pyarrow==23.0.1
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + pytest==9.1.1
+ + pytest-cov==7.1.0
+ + python-dateutil==2.9.0.post0
+ + pytz==2026.3.post1
+ + pyyaml==6.0.3
+ + referencing==0.37.0
+ + rpds-py==2026.6.3
+ + ruff==0.16.7
+ + scipy==1.17.1
+ + six==1.17.0
+ + tqdm==4.70.0
+ + typing-extensions==4.16.0
+ + tzdata==2026.3
+isolated imports passed
+.....................................                                    [100%]
+37 passed in 5.22s
+{
+ "bootstrap": {
+  "estimand": "record_weighted",
+  "paired": true,
+  "replicates": 200,
+  "reversal_rule": "strictly opposite nonzero signs under the primary tie tolerance",
+  "seed": 20260920,
+  "unequal_cluster_sizes": "handled by summing values and counts per drawn cluster; no truncation",
+  "unit": "patient_cluster"
+ },
+ "contrast_rows": 1,
+ "denominator_note": "A row is one (condition, agent, view, model pair, default pair) contrast. Rows overlap in models, records and patients and are NOT independent replications.",
+ "incomplete_cells_excluded": [],
+ "multiplicity_note": "Bootstrap reversal frequencies are per-contrast and are NOT multiplicity-controlled significance claims across the 2,592 overlapping contrasts.",
+ "panel": {
+  "conditions_agent_view_cells": 1,
+  "defaults": 2,
+  "models": 2,
+  "patient_clusters": 4,
+  "records": 8
+ },
+ "per_cell_unique_pairs_available": {
+  "nolist_free/direct/json": 1
+ },
+ "per_cell_unique_pairs_with_flip": {
+  "nolist_free/direct/json": 1
+ },
+ "rows_with_observed_flip": 1,
+ "rows_with_tie_at_primary_tolerance": 0,
+ "rows_with_uncertainty_qualified_flip": 1,
+ "tie_tolerance": {
+  "primary": 1e-10,
+  "sensitivity": [
+   1e-08,
+   1e-06
+  ]
+ },
+ "unique_model_pairs_available": 1,
+ "unique_model_pairs_with_a_flip_in_some_cell": 1
+}
+{
+ "agreement_rows": 0,
+ "agreement_rows_with_interval_excluding_zero": 0,
+ "bootstrap": {
+  "estimand": "record_weighted",
+  "replicates": 200,
+  "seed": 20260920,
+  "unequal_cluster_sizes": "records resampled within drawn clusters; no truncation",
+  "unit": "patient_cluster"
+ },
+ "coverage_rows": 2,
+ "multiplicity_note": "Intervals are per-cell and are not corrected for the 16 cells examined.",
+ "panel": {
+  "patient_clusters": 4,
+  "records": 8
+ },
+ "tau_implementation": "scipy.stats.kendalltau(variant='b'); undefined -> NaN"
+}
+{
+ "run_id": "portable_fixture",
+ "mode": "fixture",
+ "disclaimer": "FIXTURE RUN: SOFTWARE VALIDATION ONLY. These outputs exercise the analysis path on a synthetic panel and are not research findings."
+}

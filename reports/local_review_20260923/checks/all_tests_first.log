@@ -1,0 +1,18 @@
+
+==================================== ERRORS ====================================
+_________ ERROR collecting evidence_audit/tests/test_evidence_audit.py _________
+ImportError while importing test module '/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/evidence_audit/tests/test_evidence_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/yanwen/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evidence_audit/tests/test_evidence_audit.py:19: in <module>
+    from evidence_audit import fixture, guards, rank_flips, selection, source_accounting
+evidence_audit/selection.py:29: in <module>
+    from scipy import stats
+E   ModuleNotFoundError: No module named 'scipy'
+=========================== short test summary info ============================
+SKIPPED [1] evidence_audit/tests/test_fallback_rng.py:23: BALROG environment not importable here
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 skipped, 1 error in 0.77s

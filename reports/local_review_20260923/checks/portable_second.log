@@ -1,0 +1,655 @@
+EEEEEEEEEEEEEEEEEEEEE................                                    [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_synthetic_replay_with_invalid_outputs_and_service_failure _
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_synthetic_replay_with_inv0')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_____ ERROR at setup of test_real_cli_from_other_working_directory[clean] ______
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki0')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+__ ERROR at setup of test_real_cli_from_other_working_directory[outcome_nan] ___
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki1')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+______ ERROR at setup of test_real_cli_from_other_working_directory[raw] _______
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki2')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+____ ERROR at setup of test_real_cli_from_other_working_directory[taxonomy] ____
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki3')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_____ ERROR at setup of test_real_cli_from_other_working_directory[tokens] _____
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki4')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_____ ERROR at setup of test_real_cli_from_other_working_directory[units] ______
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki5')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_____ ERROR at setup of test_real_cli_from_other_working_directory[state] ______
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki6')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+__ ERROR at setup of test_real_cli_from_other_working_directory[missing_step] __
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki7')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_ ERROR at setup of test_real_cli_from_other_working_directory[duplicate_step] _
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki8')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_ ERROR at setup of test_real_cli_from_other_working_directory[journal_extra] __
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki9')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_ ERROR at setup of test_real_cli_from_other_working_directory[journal_uncertain] _
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki10')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+___ ERROR at setup of test_real_cli_from_other_working_directory[metric_nan] ___
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki11')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_ ERROR at setup of test_real_cli_from_other_working_directory[metric_missing] _
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki12')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_ ERROR at setup of test_real_cli_from_other_working_directory[metric_duplicate] _
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki13')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+__ ERROR at setup of test_real_cli_from_other_working_directory[absent_model] __
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_real_cli_from_other_worki14')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+___ ERROR at setup of test_missing_and_nonfinite_metrics_are_not_agreement[] ___
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_missing_and_nonfinite_met0')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_ ERROR at setup of test_missing_and_nonfinite_metrics_are_not_agreement[nan] __
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_missing_and_nonfinite_met1')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_ ERROR at setup of test_missing_and_nonfinite_metrics_are_not_agreement[inf] __
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_missing_and_nonfinite_met2')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_ ERROR at setup of test_missing_and_nonfinite_metrics_are_not_agreement[-inf] _
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_missing_and_nonfinite_met3')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+_ ERROR at setup of test_missing_and_nonfinite_metrics_are_not_agreement[missing] _
+
+tmp_path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-58/test_missing_and_nonfinite_met4')
+
+    @pytest.fixture
+    def synthetic_run(tmp_path):
+        run, atlas = tmp_path / "run", tmp_path / "atlas"
+        stage = run / "stage_d"
+        stage.mkdir(parents=True)
+        atlas.mkdir()
+>       e = Episode("synthetic", "synthetic-patient", "synthetic-task",
+                    Parameters(b=1, D=2, kappa=0.3, tau=4, sigma=0.1, q=0.05),
+                    (0., 1., 3.), (0, 1, 2), 0.5, 3, zero_is_research_action=True)
+
+evidence_audit/tests/test_local_acceptance.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:16: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Episode(key='synthetic', patient_cluster='synthetic-patient', task_code='synthetic-task', parameters=Parameters(b=1, D...length=8, initialization='deterministic', provenance='synthetic_fixture', zero_is_research_action=True, noise_key=None)
+
+    def __post_init__(self):
+        object.__setattr__(self, "gaps", tuple(self.gaps))
+        object.__setattr__(self, "action_units", tuple(self.action_units))
+        if not self.key or not self.patient_cluster or type(self.task_code) is not int:
+>           raise ValueError("Episode identity and integer task code required")
+E           ValueError: Episode identity and integer task code required
+
+src/rehab_benchmark/environment.py:42: ValueError
+=========================== short test summary info ============================
+ERROR evidence_audit/tests/test_local_acceptance.py::test_synthetic_replay_with_invalid_outputs_and_service_failure
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[clean]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[outcome_nan]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[raw]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[taxonomy]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[tokens]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[units]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[state]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[missing_step]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[duplicate_step]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[journal_extra]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[journal_uncertain]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[metric_nan]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[metric_missing]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[metric_duplicate]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_real_cli_from_other_working_directory[absent_model]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_missing_and_nonfinite_metrics_are_not_agreement[]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_missing_and_nonfinite_metrics_are_not_agreement[nan]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_missing_and_nonfinite_metrics_are_not_agreement[inf]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_missing_and_nonfinite_metrics_are_not_agreement[-inf]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_missing_and_nonfinite_metrics_are_not_agreement[missing]
+16 passed, 21 errors in 1.23s

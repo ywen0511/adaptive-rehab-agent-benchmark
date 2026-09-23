@@ -7,6 +7,7 @@ from the episode records and compare, so drift fails the build instead of reachi
 from __future__ import annotations
 
 import re
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -18,6 +19,8 @@ PAPER = REPO / "paper2"
 RUN_ROOT = REPO / "outputs" / "runs" / "harness_attr_20260916T034836Z" / "balrog"
 GENERATED = ("babyai_paired.tex", "crafter_paired.tex", "leaderboard_audit.tex")
 
+MANIFEST = os.environ.get("ARB_PUBLIC_PANEL_MANIFEST", "")
+
 needs_data = pytest.mark.skipif(not RUN_ROOT.exists(), reason="run outputs not present here")
 
 
@@ -26,7 +29,7 @@ def regenerated(tmp_path_factory):
     out = tmp_path_factory.mktemp("assets")
     r = subprocess.run(
         [sys.executable, str(REPO / "evidence_audit" / "paper_assets.py"),
-         "--root", str(RUN_ROOT),
+         "--panel-manifest", MANIFEST, "--root", str(RUN_ROOT),
          "--out-macros", str(out / "macros_paired.tex"),
          "--out-tables", str(out),
          "--lineage", str(out / "lineage.json")],

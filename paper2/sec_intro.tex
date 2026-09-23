@@ -31,7 +31,7 @@ laziest fallback anyone might write, the null agent reaches $\CraftNullRandom$ $
 \CraftNullRandomHi]$ over $\PairedCrafterWorlds$ paired worlds, because random play unlocks achievements and the
 benchmark credits them to the agent. Qwen3.5-9B scores $\CraftQwenMinusRandomFloor$
 $[\CraftQwenMinusRandomFloorLo, \CraftQwenMinusRandomFloorHi]$ relative to that fallback --- below it, with the
-interval excluding zero --- while Llama-3.1-8B is above it. We withdrew this comparison once: Crafter never
+historical interval excluding zero under the previous algorithm --- while Llama-3.1-8B is above it. We withdrew this comparison once: Crafter never
 received the episode seeds the harness recorded, so its conditions never shared worlds. It is restated here only
 because we fixed the seeding and re-ran both models prospectively at four times the original size
 (\S\ref{sec:limitations}).
@@ -80,9 +80,9 @@ sweep, reported at their true unit of replication (Table~\ref{tab:replication}).
 \item \textbf{A source-verified survey} of the invalid-action path of \SurveyN{} deployed harnesses, read at
 pinned commits, showing that all of them resolve invalid output into executed behaviour, only \SurveyInvalid{}
 report an invalid-action rate, and only \SurveyFloor{} report a no-model floor.
-\item \textbf{A protocol and an estimator} that beats current practice at recovering the substitution-free
-ranking, together with an honest account of where its guarantee stops (\S\ref{sec:closedloop}).
+\item \textbf{A reporting protocol and a coverage-qualified diagnostic}; superiority at recovering a
+substitution-free ranking is not established, and we state where invariance stops (\S\ref{sec:closedloop}).
 \end{enumerate}
 
-All tables and figures in this paper are generated directly from the result files by a single command; no value is
-transcribed by hand.
+Historical assets are retained in this audit draft. Regeneration and input-lineage acceptance remain
+required; sharing a generator or a macro is not evidence that an empirical value has been validated.

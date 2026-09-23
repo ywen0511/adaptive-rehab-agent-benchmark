@@ -111,8 +111,9 @@ $\mathbb{E}[L(s,a_{\mathrm{exec}})]$, substituting \eqref{eq:exec} in each branc
 Proposition~\ref{prop:identify} is elementary, and deliberately so: the content is not the algebra but that the
 three quantities on the right are \emph{separately measurable} and are currently not separately reported. We call
 $\mathrm{MAS}$ the \textbf{model-attributable score} --- the benchmark's own loss restricted to the decisions the
-model actually made --- and $\mathrm{FLOOR}$ the \textbf{harness floor} on substituted states. The floor admits a
-particularly cheap estimator that requires no model at all.
+model actually made --- and $\mathrm{FLOOR}$ the \textbf{harness floor} on substituted states. A separate, cheap diagnostic evaluates the default-only policy without a model. Its return is
+not generally an estimator of $\mathrm{FLOOR}$ in the identity: the null policy visits its own
+state distribution, whereas that conditional term is restricted to the evaluated model's failure states.
 
 \begin{definition}[Null-agent floor]
 \label{def:null}
@@ -136,7 +137,8 @@ $B$ parses and $A$ does not. If
   \mathbb{E}_{S}\bigl[L(s,\rho(o_B,s))\bigr] \;>\; \mathbb{E}_{S}\bigl[L(s,\pi_{\mathrm{def}}(s))\bigr],
   \label{eq:nonmono}
 \end{equation}
-then $R_{\mathrm{meas}}(B)>R_{\mathrm{meas}}(A)$: $B$ is measured as strictly worse than $A$ although $B$ is
+and assume $\Pr_{\mathcal D}(S)>0$, identical parse outcomes outside $S$, and the same fixed
+state distribution and default policy for both models. Then $R_{\mathrm{meas}}(B)>R_{\mathrm{meas}}(A)$: $B$ is measured as strictly worse than $A$ although $B$ is
 strictly more capable of emitting executable actions and identical to $A$ everywhere else.
 \end{proposition}
 
@@ -232,9 +234,10 @@ benchmark we surveyed.
 substitution; it simply is not aggregated.
 \item \textbf{Report the floor.} Run Definition~\ref{def:null}: one pass of the benchmark against a null client,
 no model, no GPU.
-\item \textbf{Report $\mathrm{MAS}$.} Restrict the benchmark's own scoring function to the steps the model chose,
-per \eqref{eq:identity}.
+\item \textbf{Report $\mathrm{MAS}$ where identifiable.} Given an exact or appropriately validated
+per-step loss $L$, restrict it to model-chosen steps and report coverage. Episode success alone
+does not identify this quantity in a general public environment.
 \end{enumerate}
 
-A model whose measured score lies within the floor's confidence interval has not been shown to be competent at the
-task. A ranking that moves when $\pi_{\mathrm{def}}$ is changed is not a ranking of models.
+A model not demonstrably better than a specified default-only comparator has not established
+added value over that comparator on this evaluation; this is not a general test of competence. A ranking that moves when $\pi_{\mathrm{def}}$ is changed is not a ranking of models.

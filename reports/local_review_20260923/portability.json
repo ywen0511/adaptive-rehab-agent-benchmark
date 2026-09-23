@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "platform": "darwin",
+  "python": "3.11.16 (main, Sep  1 2026, 14:08:22) [Clang 22.1.3 ]",
+  "source_files": 661,
+  "copy": "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/portable_checkout",
+  "cwd": "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/unrelated_cwd",
+  "checks": [
+    [
+      "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/portable_checkout/.venv/bin/python",
+      "-c",
+      "import rehab_benchmark, evidence_audit.harness_closed_validator; print('isolated imports passed')"
+    ],
+    [
+      "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/portable_checkout/.venv/bin/python",
+      "-m",
+      "pytest",
+      "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/portable_checkout/evidence_audit/tests/test_local_acceptance.py",
+      "-q",
+      "--basetemp",
+      "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/portable_test_tmp"
+    ],
+    [
+      "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/portable_checkout/.venv/bin/python",
+      "-m",
+      "evidence_audit.reproduce",
+      "--repo",
+      "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/portable_checkout",
+      "--run-id",
+      "portable_fixture",
+      "--fixture",
+      "--out",
+      "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/local_closure_20260923/outputs/local_review_20260923/portable_fixture",
+      "--seconds-limit",
+      "60",
+      "--mem-gib-limit",
+      "2"
+    ]
+  ],
+  "private_inputs_hydrated": false,
+  "scope": "same-Mac copied source and new locked offline virtual environment; not Linux/remote acceptance"
+}

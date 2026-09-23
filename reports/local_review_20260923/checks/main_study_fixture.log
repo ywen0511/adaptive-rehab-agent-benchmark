@@ -1,0 +1,532 @@
+...........................EEEEEE.                                       [100%]
+==================================== ERRORS ====================================
+______ ERROR at setup of test_main_study_scope_and_fallback_replay[clean] ______
+
+synthetic_run = (PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-60/test_main_study_scope_...tem': 'llm/m1_tool/english', 'expected_utility': np.float64(2.7389886882188224), 'regret': np.float64(0.0), ...}], ...)
+
+    @pytest.fixture
+    def main_study(synthetic_run):
+        import hashlib
+        from followup24.permissions import ordinary_context
+        from harness_attr.study import CLOSED_CONDITIONS, build_first, committed, default_units
+        from harness_attr.score import closed_rows
+        run, atlas, original_plan, episodes, *_ = synthetic_run
+        e = episodes["synthetic"]
+        item = dict(original_plan["episodes"][0], split="known_patient_task")
+        meta = [dict(key=e.key, patient_cluster=e.patient_cluster, eval_split="known_patient_task", task_code=1),
+                dict(key="training-only", patient_cluster="training-patient", pool="train", validation=False)]
+        pd.DataFrame(meta).to_parquet(atlas / "episode_meta.parquet")
+        ctx = dict(label="task/1", candidate_keys=["training-only"],
+                   candidates=[asdict(Parameters(1.2, 1.6, 0.2, 3, 0.1, 0.05))],
+                   candidate_probabilities=[1.0], gap_values=[1.0, 3.0], gap_probabilities=[0.5, 0.5])
+        priors = {"task/1": ctx}
+        assert ordinary_context(meta[0], priors) == ctx
+        (run / "priors.restricted.json").write_text(json.dumps(priors))
+        (run / "episodes.restricted.json").write_text(json.dumps([item]))
+        (run / "steps").mkdir()
+        (run / "journals").mkdir()
+        ids = []
+        for condition in CLOSED_CONDITIONS:
+            rows = []
+            with sqlite3.connect(run / "journals" / f"closed_{condition}_fixture.sqlite") as con:
+                con.execute("create table calls (id text primary key, state text, request text, reply text)")
+                for agent in ix.AGENTS:
+                    for view in ix.VIEWS:
+                        env = DoseEnvironment(e, item["env_seed"], "strict")
+                        for t in range(3):
+                            record = env.observe()
+                            tool = ix.tool_output(record, ctx, e.initialization) if agent == "m1_tool" else None
+                            req = build_first(condition, agent, view, record, ctx, tool, e.initialization)
+                            reply = dict(raw=json.dumps({"normalized_dose": ix.uniform_dose(record)})
+                                         if t == 0 else "<think>test</think>invalid", error=None,
+                                         input_tokens=12, output_tokens=4)
+                            c = committed(reply)
+                            tax = ix.taxonomy(record, c)
+                            default = default_units(condition.rsplit("_", 1)[1], record, e, item["env_seed"])
+                            units = ix.executed_units(record, c["raw"]) if tax is None else default
+                            source = "model" if tax is None else "default_" + condition.rsplit("_", 1)[1]
+                            _, _, _, info = env.step({"normalized_dose": units * record.dose_unit})
+                            rid = f"c/{condition}/00/{agent}/{view}/{t:02d}"
+                            ids.append(rid)
+                            rows.append(dict(id=rid, condition=condition, episode_index=0, agent=agent, view=view,
+                                step=t, record_sha256=canonical_hash(record), **c, taxonomy=tax or "valid",
+                                executed_source=source, executed_units=units, outcome=info["outcome"],
+                                budget_before=info["budget_before"], budget_after=info["budget_after"],
+                                default_units=default, tool_recommended_dose=tool["recommended_normalized_dose_now"] if tool else None))
+                            con.execute("insert into calls values (?, 'response_saved', ?, ?)",
+                                        (rid, json.dumps(req), json.dumps(reply)))
+            (run / "steps" / f"{condition}_fixture.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        plan_path = run / "closed_loop_plan.restricted.json"
+        plan_path.write_text(json.dumps(dict(conditions=list(CLOSED_CONDITIONS), ids=ids)))
+        release = dict(planned_models=["fixture"], stages={"closed_loop": {
+            "request_plan_sha256": hashlib.sha256(plan_path.read_bytes()).hexdigest()}})
+        (run / "release.json").write_text(json.dumps(release))
+>       rows, _ = closed_rows(run, atlas, "fixture")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+evidence_audit/tests/test_local_acceptance.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+harness_attr/score.py:233: in closed_rows
+    jrows, _ = read_journal(jpath)
+               ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-60/test_main_study_scope_and_fall0/run/journals/closed_nolist_free_uniform_fixture.sqlite')
+
+    def read_journal(path):
+        import sqlite3
+    
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "j.sqlite"
+            shutil.copyfile(path, copy)
+            db = sqlite3.connect(copy)
+            rows = {r[0]: {"request": json.loads(r[1]), "state": r[2], "reply": json.loads(r[3]) if r[3] else None,
+                           "reserve": r[4], "batch": r[5]}
+>                   for r in db.execute("SELECT id, request, state, reply, reserve, batch FROM calls")}
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           sqlite3.OperationalError: no such column: reserve
+
+followup24/stage_c.py:398: OperationalError
+_____ ERROR at setup of test_main_study_scope_and_fallback_replay[request] _____
+
+synthetic_run = (PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-60/test_main_study_scope_...tem': 'llm/m1_tool/english', 'expected_utility': np.float64(2.7389886882188224), 'regret': np.float64(0.0), ...}], ...)
+
+    @pytest.fixture
+    def main_study(synthetic_run):
+        import hashlib
+        from followup24.permissions import ordinary_context
+        from harness_attr.study import CLOSED_CONDITIONS, build_first, committed, default_units
+        from harness_attr.score import closed_rows
+        run, atlas, original_plan, episodes, *_ = synthetic_run
+        e = episodes["synthetic"]
+        item = dict(original_plan["episodes"][0], split="known_patient_task")
+        meta = [dict(key=e.key, patient_cluster=e.patient_cluster, eval_split="known_patient_task", task_code=1),
+                dict(key="training-only", patient_cluster="training-patient", pool="train", validation=False)]
+        pd.DataFrame(meta).to_parquet(atlas / "episode_meta.parquet")
+        ctx = dict(label="task/1", candidate_keys=["training-only"],
+                   candidates=[asdict(Parameters(1.2, 1.6, 0.2, 3, 0.1, 0.05))],
+                   candidate_probabilities=[1.0], gap_values=[1.0, 3.0], gap_probabilities=[0.5, 0.5])
+        priors = {"task/1": ctx}
+        assert ordinary_context(meta[0], priors) == ctx
+        (run / "priors.restricted.json").write_text(json.dumps(priors))
+        (run / "episodes.restricted.json").write_text(json.dumps([item]))
+        (run / "steps").mkdir()
+        (run / "journals").mkdir()
+        ids = []
+        for condition in CLOSED_CONDITIONS:
+            rows = []
+            with sqlite3.connect(run / "journals" / f"closed_{condition}_fixture.sqlite") as con:
+                con.execute("create table calls (id text primary key, state text, request text, reply text)")
+                for agent in ix.AGENTS:
+                    for view in ix.VIEWS:
+                        env = DoseEnvironment(e, item["env_seed"], "strict")
+                        for t in range(3):
+                            record = env.observe()
+                            tool = ix.tool_output(record, ctx, e.initialization) if agent == "m1_tool" else None
+                            req = build_first(condition, agent, view, record, ctx, tool, e.initialization)
+                            reply = dict(raw=json.dumps({"normalized_dose": ix.uniform_dose(record)})
+                                         if t == 0 else "<think>test</think>invalid", error=None,
+                                         input_tokens=12, output_tokens=4)
+                            c = committed(reply)
+                            tax = ix.taxonomy(record, c)
+                            default = default_units(condition.rsplit("_", 1)[1], record, e, item["env_seed"])
+                            units = ix.executed_units(record, c["raw"]) if tax is None else default
+                            source = "model" if tax is None else "default_" + condition.rsplit("_", 1)[1]
+                            _, _, _, info = env.step({"normalized_dose": units * record.dose_unit})
+                            rid = f"c/{condition}/00/{agent}/{view}/{t:02d}"
+                            ids.append(rid)
+                            rows.append(dict(id=rid, condition=condition, episode_index=0, agent=agent, view=view,
+                                step=t, record_sha256=canonical_hash(record), **c, taxonomy=tax or "valid",
+                                executed_source=source, executed_units=units, outcome=info["outcome"],
+                                budget_before=info["budget_before"], budget_after=info["budget_after"],
+                                default_units=default, tool_recommended_dose=tool["recommended_normalized_dose_now"] if tool else None))
+                            con.execute("insert into calls values (?, 'response_saved', ?, ?)",
+                                        (rid, json.dumps(req), json.dumps(reply)))
+            (run / "steps" / f"{condition}_fixture.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        plan_path = run / "closed_loop_plan.restricted.json"
+        plan_path.write_text(json.dumps(dict(conditions=list(CLOSED_CONDITIONS), ids=ids)))
+        release = dict(planned_models=["fixture"], stages={"closed_loop": {
+            "request_plan_sha256": hashlib.sha256(plan_path.read_bytes()).hexdigest()}})
+        (run / "release.json").write_text(json.dumps(release))
+>       rows, _ = closed_rows(run, atlas, "fixture")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+evidence_audit/tests/test_local_acceptance.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+harness_attr/score.py:233: in closed_rows
+    jrows, _ = read_journal(jpath)
+               ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-60/test_main_study_scope_and_fall1/run/journals/closed_nolist_free_uniform_fixture.sqlite')
+
+    def read_journal(path):
+        import sqlite3
+    
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "j.sqlite"
+            shutil.copyfile(path, copy)
+            db = sqlite3.connect(copy)
+            rows = {r[0]: {"request": json.loads(r[1]), "state": r[2], "reply": json.loads(r[3]) if r[3] else None,
+                           "reserve": r[4], "batch": r[5]}
+>                   for r in db.execute("SELECT id, request, state, reply, reserve, batch FROM calls")}
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           sqlite3.OperationalError: no such column: reserve
+
+followup24/stage_c.py:398: OperationalError
+_____ ERROR at setup of test_main_study_scope_and_fallback_replay[default] _____
+
+synthetic_run = (PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-60/test_main_study_scope_...tem': 'llm/m1_tool/english', 'expected_utility': np.float64(2.7389886882188224), 'regret': np.float64(0.0), ...}], ...)
+
+    @pytest.fixture
+    def main_study(synthetic_run):
+        import hashlib
+        from followup24.permissions import ordinary_context
+        from harness_attr.study import CLOSED_CONDITIONS, build_first, committed, default_units
+        from harness_attr.score import closed_rows
+        run, atlas, original_plan, episodes, *_ = synthetic_run
+        e = episodes["synthetic"]
+        item = dict(original_plan["episodes"][0], split="known_patient_task")
+        meta = [dict(key=e.key, patient_cluster=e.patient_cluster, eval_split="known_patient_task", task_code=1),
+                dict(key="training-only", patient_cluster="training-patient", pool="train", validation=False)]
+        pd.DataFrame(meta).to_parquet(atlas / "episode_meta.parquet")
+        ctx = dict(label="task/1", candidate_keys=["training-only"],
+                   candidates=[asdict(Parameters(1.2, 1.6, 0.2, 3, 0.1, 0.05))],
+                   candidate_probabilities=[1.0], gap_values=[1.0, 3.0], gap_probabilities=[0.5, 0.5])
+        priors = {"task/1": ctx}
+        assert ordinary_context(meta[0], priors) == ctx
+        (run / "priors.restricted.json").write_text(json.dumps(priors))
+        (run / "episodes.restricted.json").write_text(json.dumps([item]))
+        (run / "steps").mkdir()
+        (run / "journals").mkdir()
+        ids = []
+        for condition in CLOSED_CONDITIONS:
+            rows = []
+            with sqlite3.connect(run / "journals" / f"closed_{condition}_fixture.sqlite") as con:
+                con.execute("create table calls (id text primary key, state text, request text, reply text)")
+                for agent in ix.AGENTS:
+                    for view in ix.VIEWS:
+                        env = DoseEnvironment(e, item["env_seed"], "strict")
+                        for t in range(3):
+                            record = env.observe()
+                            tool = ix.tool_output(record, ctx, e.initialization) if agent == "m1_tool" else None
+                            req = build_first(condition, agent, view, record, ctx, tool, e.initialization)
+                            reply = dict(raw=json.dumps({"normalized_dose": ix.uniform_dose(record)})
+                                         if t == 0 else "<think>test</think>invalid", error=None,
+                                         input_tokens=12, output_tokens=4)
+                            c = committed(reply)
+                            tax = ix.taxonomy(record, c)
+                            default = default_units(condition.rsplit("_", 1)[1], record, e, item["env_seed"])
+                            units = ix.executed_units(record, c["raw"]) if tax is None else default
+                            source = "model" if tax is None else "default_" + condition.rsplit("_", 1)[1]
+                            _, _, _, info = env.step({"normalized_dose": units * record.dose_unit})
+                            rid = f"c/{condition}/00/{agent}/{view}/{t:02d}"
+                            ids.append(rid)
+                            rows.append(dict(id=rid, condition=condition, episode_index=0, agent=agent, view=view,
+                                step=t, record_sha256=canonical_hash(record), **c, taxonomy=tax or "valid",
+                                executed_source=source, executed_units=units, outcome=info["outcome"],
+                                budget_before=info["budget_before"], budget_after=info["budget_after"],
+                                default_units=default, tool_recommended_dose=tool["recommended_normalized_dose_now"] if tool else None))
+                            con.execute("insert into calls values (?, 'response_saved', ?, ?)",
+                                        (rid, json.dumps(req), json.dumps(reply)))
+            (run / "steps" / f"{condition}_fixture.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        plan_path = run / "closed_loop_plan.restricted.json"
+        plan_path.write_text(json.dumps(dict(conditions=list(CLOSED_CONDITIONS), ids=ids)))
+        release = dict(planned_models=["fixture"], stages={"closed_loop": {
+            "request_plan_sha256": hashlib.sha256(plan_path.read_bytes()).hexdigest()}})
+        (run / "release.json").write_text(json.dumps(release))
+>       rows, _ = closed_rows(run, atlas, "fixture")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+evidence_audit/tests/test_local_acceptance.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+harness_attr/score.py:233: in closed_rows
+    jrows, _ = read_journal(jpath)
+               ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-60/test_main_study_scope_and_fall2/run/journals/closed_nolist_free_uniform_fixture.sqlite')
+
+    def read_journal(path):
+        import sqlite3
+    
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "j.sqlite"
+            shutil.copyfile(path, copy)
+            db = sqlite3.connect(copy)
+            rows = {r[0]: {"request": json.loads(r[1]), "state": r[2], "reply": json.loads(r[3]) if r[3] else None,
+                           "reserve": r[4], "batch": r[5]}
+>                   for r in db.execute("SELECT id, request, state, reply, reserve, batch FROM calls")}
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           sqlite3.OperationalError: no such column: reserve
+
+followup24/stage_c.py:398: OperationalError
+_ ERROR at setup of test_main_study_scope_and_fallback_replay[missing_condition] _
+
+synthetic_run = (PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-60/test_main_study_scope_...tem': 'llm/m1_tool/english', 'expected_utility': np.float64(2.7389886882188224), 'regret': np.float64(0.0), ...}], ...)
+
+    @pytest.fixture
+    def main_study(synthetic_run):
+        import hashlib
+        from followup24.permissions import ordinary_context
+        from harness_attr.study import CLOSED_CONDITIONS, build_first, committed, default_units
+        from harness_attr.score import closed_rows
+        run, atlas, original_plan, episodes, *_ = synthetic_run
+        e = episodes["synthetic"]
+        item = dict(original_plan["episodes"][0], split="known_patient_task")
+        meta = [dict(key=e.key, patient_cluster=e.patient_cluster, eval_split="known_patient_task", task_code=1),
+                dict(key="training-only", patient_cluster="training-patient", pool="train", validation=False)]
+        pd.DataFrame(meta).to_parquet(atlas / "episode_meta.parquet")
+        ctx = dict(label="task/1", candidate_keys=["training-only"],
+                   candidates=[asdict(Parameters(1.2, 1.6, 0.2, 3, 0.1, 0.05))],
+                   candidate_probabilities=[1.0], gap_values=[1.0, 3.0], gap_probabilities=[0.5, 0.5])
+        priors = {"task/1": ctx}
+        assert ordinary_context(meta[0], priors) == ctx
+        (run / "priors.restricted.json").write_text(json.dumps(priors))
+        (run / "episodes.restricted.json").write_text(json.dumps([item]))
+        (run / "steps").mkdir()
+        (run / "journals").mkdir()
+        ids = []
+        for condition in CLOSED_CONDITIONS:
+            rows = []
+            with sqlite3.connect(run / "journals" / f"closed_{condition}_fixture.sqlite") as con:
+                con.execute("create table calls (id text primary key, state text, request text, reply text)")
+                for agent in ix.AGENTS:
+                    for view in ix.VIEWS:
+                        env = DoseEnvironment(e, item["env_seed"], "strict")
+                        for t in range(3):
+                            record = env.observe()
+                            tool = ix.tool_output(record, ctx, e.initialization) if agent == "m1_tool" else None
+                            req = build_first(condition, agent, view, record, ctx, tool, e.initialization)
+                            reply = dict(raw=json.dumps({"normalized_dose": ix.uniform_dose(record)})
+                                         if t == 0 else "<think>test</think>invalid", error=None,
+                                         input_tokens=12, output_tokens=4)
+                            c = committed(reply)
+                            tax = ix.taxonomy(record, c)
+                            default = default_units(condition.rsplit("_", 1)[1], record, e, item["env_seed"])
+                            units = ix.executed_units(record, c["raw"]) if tax is None else default
+                            source = "model" if tax is None else "default_" + condition.rsplit("_", 1)[1]
+                            _, _, _, info = env.step({"normalized_dose": units * record.dose_unit})
+                            rid = f"c/{condition}/00/{agent}/{view}/{t:02d}"
+                            ids.append(rid)
+                            rows.append(dict(id=rid, condition=condition, episode_index=0, agent=agent, view=view,
+                                step=t, record_sha256=canonical_hash(record), **c, taxonomy=tax or "valid",
+                                executed_source=source, executed_units=units, outcome=info["outcome"],
+                                budget_before=info["budget_before"], budget_after=info["budget_after"],
+                                default_units=default, tool_recommended_dose=tool["recommended_normalized_dose_now"] if tool else None))
+                            con.execute("insert into calls values (?, 'response_saved', ?, ?)",
+                                        (rid, json.dumps(req), json.dumps(reply)))
+            (run / "steps" / f"{condition}_fixture.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        plan_path = run / "closed_loop_plan.restricted.json"
+        plan_path.write_text(json.dumps(dict(conditions=list(CLOSED_CONDITIONS), ids=ids)))
+        release = dict(planned_models=["fixture"], stages={"closed_loop": {
+            "request_plan_sha256": hashlib.sha256(plan_path.read_bytes()).hexdigest()}})
+        (run / "release.json").write_text(json.dumps(release))
+>       rows, _ = closed_rows(run, atlas, "fixture")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+evidence_audit/tests/test_local_acceptance.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+harness_attr/score.py:233: in closed_rows
+    jrows, _ = read_journal(jpath)
+               ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-60/test_main_study_scope_and_fall3/run/journals/closed_nolist_free_uniform_fixture.sqlite')
+
+    def read_journal(path):
+        import sqlite3
+    
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "j.sqlite"
+            shutil.copyfile(path, copy)
+            db = sqlite3.connect(copy)
+            rows = {r[0]: {"request": json.loads(r[1]), "state": r[2], "reply": json.loads(r[3]) if r[3] else None,
+                           "reserve": r[4], "batch": r[5]}
+>                   for r in db.execute("SELECT id, request, state, reply, reserve, batch FROM calls")}
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           sqlite3.OperationalError: no such column: reserve
+
+followup24/stage_c.py:398: OperationalError
+_____ ERROR at setup of test_main_study_scope_and_fallback_replay[metric] ______
+
+synthetic_run = (PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-60/test_main_study_scope_...tem': 'llm/m1_tool/english', 'expected_utility': np.float64(2.7389886882188224), 'regret': np.float64(0.0), ...}], ...)
+
+    @pytest.fixture
+    def main_study(synthetic_run):
+        import hashlib
+        from followup24.permissions import ordinary_context
+        from harness_attr.study import CLOSED_CONDITIONS, build_first, committed, default_units
+        from harness_attr.score import closed_rows
+        run, atlas, original_plan, episodes, *_ = synthetic_run
+        e = episodes["synthetic"]
+        item = dict(original_plan["episodes"][0], split="known_patient_task")
+        meta = [dict(key=e.key, patient_cluster=e.patient_cluster, eval_split="known_patient_task", task_code=1),
+                dict(key="training-only", patient_cluster="training-patient", pool="train", validation=False)]
+        pd.DataFrame(meta).to_parquet(atlas / "episode_meta.parquet")
+        ctx = dict(label="task/1", candidate_keys=["training-only"],
+                   candidates=[asdict(Parameters(1.2, 1.6, 0.2, 3, 0.1, 0.05))],
+                   candidate_probabilities=[1.0], gap_values=[1.0, 3.0], gap_probabilities=[0.5, 0.5])
+        priors = {"task/1": ctx}
+        assert ordinary_context(meta[0], priors) == ctx
+        (run / "priors.restricted.json").write_text(json.dumps(priors))
+        (run / "episodes.restricted.json").write_text(json.dumps([item]))
+        (run / "steps").mkdir()
+        (run / "journals").mkdir()
+        ids = []
+        for condition in CLOSED_CONDITIONS:
+            rows = []
+            with sqlite3.connect(run / "journals" / f"closed_{condition}_fixture.sqlite") as con:
+                con.execute("create table calls (id text primary key, state text, request text, reply text)")
+                for agent in ix.AGENTS:
+                    for view in ix.VIEWS:
+                        env = DoseEnvironment(e, item["env_seed"], "strict")
+                        for t in range(3):
+                            record = env.observe()
+                            tool = ix.tool_output(record, ctx, e.initialization) if agent == "m1_tool" else None
+                            req = build_first(condition, agent, view, record, ctx, tool, e.initialization)
+                            reply = dict(raw=json.dumps({"normalized_dose": ix.uniform_dose(record)})
+                                         if t == 0 else "<think>test</think>invalid", error=None,
+                                         input_tokens=12, output_tokens=4)
+                            c = committed(reply)
+                            tax = ix.taxonomy(record, c)
+                            default = default_units(condition.rsplit("_", 1)[1], record, e, item["env_seed"])
+                            units = ix.executed_units(record, c["raw"]) if tax is None else default
+                            source = "model" if tax is None else "default_" + condition.rsplit("_", 1)[1]
+                            _, _, _, info = env.step({"normalized_dose": units * record.dose_unit})
+                            rid = f"c/{condition}/00/{agent}/{view}/{t:02d}"
+                            ids.append(rid)
+                            rows.append(dict(id=rid, condition=condition, episode_index=0, agent=agent, view=view,
+                                step=t, record_sha256=canonical_hash(record), **c, taxonomy=tax or "valid",
+                                executed_source=source, executed_units=units, outcome=info["outcome"],
+                                budget_before=info["budget_before"], budget_after=info["budget_after"],
+                                default_units=default, tool_recommended_dose=tool["recommended_normalized_dose_now"] if tool else None))
+                            con.execute("insert into calls values (?, 'response_saved', ?, ?)",
+                                        (rid, json.dumps(req), json.dumps(reply)))
+            (run / "steps" / f"{condition}_fixture.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        plan_path = run / "closed_loop_plan.restricted.json"
+        plan_path.write_text(json.dumps(dict(conditions=list(CLOSED_CONDITIONS), ids=ids)))
+        release = dict(planned_models=["fixture"], stages={"closed_loop": {
+            "request_plan_sha256": hashlib.sha256(plan_path.read_bytes()).hexdigest()}})
+        (run / "release.json").write_text(json.dumps(release))
+>       rows, _ = closed_rows(run, atlas, "fixture")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+evidence_audit/tests/test_local_acceptance.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+harness_attr/score.py:233: in closed_rows
+    jrows, _ = read_journal(jpath)
+               ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-60/test_main_study_scope_and_fall4/run/journals/closed_nolist_free_uniform_fixture.sqlite')
+
+    def read_journal(path):
+        import sqlite3
+    
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "j.sqlite"
+            shutil.copyfile(path, copy)
+            db = sqlite3.connect(copy)
+            rows = {r[0]: {"request": json.loads(r[1]), "state": r[2], "reply": json.loads(r[3]) if r[3] else None,
+                           "reserve": r[4], "batch": r[5]}
+>                   for r in db.execute("SELECT id, request, state, reply, reserve, batch FROM calls")}
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           sqlite3.OperationalError: no such column: reserve
+
+followup24/stage_c.py:398: OperationalError
+___ ERROR at setup of test_main_study_scope_and_fallback_replay[extra_model] ___
+
+synthetic_run = (PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-60/test_main_study_scope_...tem': 'llm/m1_tool/english', 'expected_utility': np.float64(2.7389886882188224), 'regret': np.float64(0.0), ...}], ...)
+
+    @pytest.fixture
+    def main_study(synthetic_run):
+        import hashlib
+        from followup24.permissions import ordinary_context
+        from harness_attr.study import CLOSED_CONDITIONS, build_first, committed, default_units
+        from harness_attr.score import closed_rows
+        run, atlas, original_plan, episodes, *_ = synthetic_run
+        e = episodes["synthetic"]
+        item = dict(original_plan["episodes"][0], split="known_patient_task")
+        meta = [dict(key=e.key, patient_cluster=e.patient_cluster, eval_split="known_patient_task", task_code=1),
+                dict(key="training-only", patient_cluster="training-patient", pool="train", validation=False)]
+        pd.DataFrame(meta).to_parquet(atlas / "episode_meta.parquet")
+        ctx = dict(label="task/1", candidate_keys=["training-only"],
+                   candidates=[asdict(Parameters(1.2, 1.6, 0.2, 3, 0.1, 0.05))],
+                   candidate_probabilities=[1.0], gap_values=[1.0, 3.0], gap_probabilities=[0.5, 0.5])
+        priors = {"task/1": ctx}
+        assert ordinary_context(meta[0], priors) == ctx
+        (run / "priors.restricted.json").write_text(json.dumps(priors))
+        (run / "episodes.restricted.json").write_text(json.dumps([item]))
+        (run / "steps").mkdir()
+        (run / "journals").mkdir()
+        ids = []
+        for condition in CLOSED_CONDITIONS:
+            rows = []
+            with sqlite3.connect(run / "journals" / f"closed_{condition}_fixture.sqlite") as con:
+                con.execute("create table calls (id text primary key, state text, request text, reply text)")
+                for agent in ix.AGENTS:
+                    for view in ix.VIEWS:
+                        env = DoseEnvironment(e, item["env_seed"], "strict")
+                        for t in range(3):
+                            record = env.observe()
+                            tool = ix.tool_output(record, ctx, e.initialization) if agent == "m1_tool" else None
+                            req = build_first(condition, agent, view, record, ctx, tool, e.initialization)
+                            reply = dict(raw=json.dumps({"normalized_dose": ix.uniform_dose(record)})
+                                         if t == 0 else "<think>test</think>invalid", error=None,
+                                         input_tokens=12, output_tokens=4)
+                            c = committed(reply)
+                            tax = ix.taxonomy(record, c)
+                            default = default_units(condition.rsplit("_", 1)[1], record, e, item["env_seed"])
+                            units = ix.executed_units(record, c["raw"]) if tax is None else default
+                            source = "model" if tax is None else "default_" + condition.rsplit("_", 1)[1]
+                            _, _, _, info = env.step({"normalized_dose": units * record.dose_unit})
+                            rid = f"c/{condition}/00/{agent}/{view}/{t:02d}"
+                            ids.append(rid)
+                            rows.append(dict(id=rid, condition=condition, episode_index=0, agent=agent, view=view,
+                                step=t, record_sha256=canonical_hash(record), **c, taxonomy=tax or "valid",
+                                executed_source=source, executed_units=units, outcome=info["outcome"],
+                                budget_before=info["budget_before"], budget_after=info["budget_after"],
+                                default_units=default, tool_recommended_dose=tool["recommended_normalized_dose_now"] if tool else None))
+                            con.execute("insert into calls values (?, 'response_saved', ?, ?)",
+                                        (rid, json.dumps(req), json.dumps(reply)))
+            (run / "steps" / f"{condition}_fixture.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        plan_path = run / "closed_loop_plan.restricted.json"
+        plan_path.write_text(json.dumps(dict(conditions=list(CLOSED_CONDITIONS), ids=ids)))
+        release = dict(planned_models=["fixture"], stages={"closed_loop": {
+            "request_plan_sha256": hashlib.sha256(plan_path.read_bytes()).hexdigest()}})
+        (run / "release.json").write_text(json.dumps(release))
+>       rows, _ = closed_rows(run, atlas, "fixture")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+evidence_audit/tests/test_local_acceptance.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+harness_attr/score.py:233: in closed_rows
+    jrows, _ = read_journal(jpath)
+               ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/8s/ff6jhrsn64s3rv10lhfy17lc0000gn/T/pytest-of-yanwen/pytest-60/test_main_study_scope_and_fall5/run/journals/closed_nolist_free_uniform_fixture.sqlite')
+
+    def read_journal(path):
+        import sqlite3
+    
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "j.sqlite"
+            shutil.copyfile(path, copy)
+            db = sqlite3.connect(copy)
+            rows = {r[0]: {"request": json.loads(r[1]), "state": r[2], "reply": json.loads(r[3]) if r[3] else None,
+                           "reserve": r[4], "batch": r[5]}
+>                   for r in db.execute("SELECT id, request, state, reply, reserve, batch FROM calls")}
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           sqlite3.OperationalError: no such column: reserve
+
+followup24/stage_c.py:398: OperationalError
+=========================== short test summary info ============================
+ERROR evidence_audit/tests/test_local_acceptance.py::test_main_study_scope_and_fallback_replay[clean]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_main_study_scope_and_fallback_replay[request]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_main_study_scope_and_fallback_replay[default]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_main_study_scope_and_fallback_replay[missing_condition]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_main_study_scope_and_fallback_replay[metric]
+ERROR evidence_audit/tests/test_local_acceptance.py::test_main_study_scope_and_fallback_replay[extra_model]
+28 passed, 6 errors in 4.63s
