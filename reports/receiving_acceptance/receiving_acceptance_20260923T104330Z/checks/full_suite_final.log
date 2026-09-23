@@ -1,0 +1,96 @@
+..............ss........................................................ [ 14%]
+............................................ss.................ssss..... [ 29%]
+.........................sssssss.s.s.................................... [ 43%]
+..................s..................................................... [ 58%]
+....F............................................F..F................... [ 72%]
+........................................................................ [ 87%]
+................................................................         [100%]
+=================================== FAILURES ===================================
+__________________________ test_untampered_run_passes __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-kztrgg/pytest-6/test_untampered_run_passes0')
+
+    @needs_data
+    def test_untampered_run_passes(tmp_path):
+        r = run_cli(staged(tmp_path), tmp_path / "o.json")
+>       assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+E       AssertionError: verdict: FAIL
+E           coverage: released=['Qwen/Qwen3-8B'] artifacts=['Qwen/Qwen3-8B', 'meta-llama/Llama-3.1-8B-Instruct']
+E             note: artifacts exist for ['meta-llama/Llama-3.1-8B-Instruct'] which the release omits; validated anyway
+E           oracle DP vs brute force: PASS (3 cases)
+E           Qwen/Qwen3-8B
+E             identities expected/observed : 2048/2048 (dup 0, missing 0, unexpected 0, uncertain 0)
+E             rows missing fields/source   : 0/0
+E             states verified              : 1600
+E             actions re-derived           : 1600
+E             source labels re-derived     : 1600
+E             dose mappings verified       : 1600
+E             replay mismatches            : 44
+E             metric join recomputed/mismatched: 84/1
+E           FAILURE: Qwen/Qwen3-8B: trajectory_replay
+E           FAILURE: Qwen/Qwen3-8B: metric_join
+E         wrote /tmp/pytest-of-kztrgg/pytest-6/test_untampered_run_passes0/o.json
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/.venv/bin/python', '/...URE: Qwen/Qwen3-8B: metric_join\nwrote /tmp/pytest-of-kztrgg/pytest-6/test_untampered_run_passes0/o.json\n", stderr='').returncode
+
+evidence_audit/tests/test_closed_loop_validator.py:66: AssertionError
+_________ test_committed_table_matches_regeneration[babyai_paired.tex] _________
+
+regenerated = PosixPath('/tmp/pytest-of-kztrgg/pytest-6/assets0')
+name = 'babyai_paired.tex'
+
+    @needs_data
+    @pytest.mark.parametrize("name", GENERATED)
+    def test_committed_table_matches_regeneration(regenerated, name):
+        """A committed table must be byte-identical to what the data produce."""
+        committed = (PAPER / "tables" / name).read_text()
+        fresh = (regenerated / name).read_text()
+>       assert committed == fresh, f"{name} differs from a fresh generation; regenerate, do not edit"
+E       AssertionError: babyai_paired.tex differs from a fresh generation; regenerate, do not edit
+E       assert '\\begin{tabl...\end{table}\n' == '\\begin{tabl...\end{table}\n'
+E         
+E         Skipping 688 identical leading characters in diff, use -v to show
+E         Skipping 322 identical trailing characters in diff, use -v to show
+E         - 325 & [0.281, 0.375] \\
+E         ?           ^^
+E         + 325 & [0.275, 0.375] \\
+E         ?           ^^...
+E         
+E         ...Full output truncated (14 lines hidden), use '-vv' to show
+
+evidence_audit/tests/test_generated_assets.py:47: AssertionError
+___________________ test_committed_macros_match_regeneration ___________________
+
+regenerated = PosixPath('/tmp/pytest-of-kztrgg/pytest-6/assets0')
+
+    @needs_data
+    def test_committed_macros_match_regeneration(regenerated):
+        committed = (PAPER / "macros_paired.tex").read_text()
+        fresh = (regenerated / "macros_paired.tex").read_text()
+>       assert committed == fresh, "macros_paired.tex differs from a fresh generation"
+E       AssertionError: macros_paired.tex differs from a fresh generation
+E       assert '% Generated ...orlds}{160}\n' == '% Generated ...orlds}{160}\n'
+E         
+E         Skipping 183 identical leading characters in diff, use -v to show
+E         Skipping 931 identical trailing characters in diff, use -v to show
+E         - chLo}{0.338}
+E         ?           ^
+E         + chLo}{0.331}
+E         ?           ^...
+E         
+E         ...Full output truncated (94 lines hidden), use '-vv' to show
+
+evidence_audit/tests/test_generated_assets.py:54: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] evidence_audit/tests/test_fallback_rng.py:23: BALROG environment not importable here
+SKIPPED [1] tests/test_cpu_evaluation.py:124: Restricted supplemental inputs not hydrated
+SKIPPED [1] tests/test_cpu_evaluation.py:138: Restricted input payloads not hydrated
+SKIPPED [2] tests/test_frozen_numpy_agreement.py:19: Frozen reference code is not hydrated
+SKIPPED [4] tests/test_night_extension.py:234: Night evidence not present in code-only checkout
+SKIPPED [1] tests/test_pilot_offline.py:284: Run scripts/pilot_offline.py tests for budget-supervised integration fixtures
+SKIPPED [6] tests/test_pilot_offline.py:296: Run scripts/pilot_offline.py tests for budget-supervised integration fixtures
+SKIPPED [1] tests/test_pilot_offline.py:359: Run scripts/pilot_offline.py tests for budget-supervised integration fixtures
+SKIPPED [1] tests/test_pilot_offline.py:389: Network audit is installed by scripts/pilot_offline.py
+SKIPPED [1] followup24/tests/test_followup24.py:110: historical GM study code path not supplied
+3 failed, 475 passed, 19 skipped in 96.42s (0:01:36)

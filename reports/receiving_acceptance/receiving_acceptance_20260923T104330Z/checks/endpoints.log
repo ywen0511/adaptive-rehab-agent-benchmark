@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/evidence_audit/endpoints_v2.py", line 222, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/evidence_audit/endpoints_v2.py", line 69, in main
+    study = PublicStudy(a.root, a.panel_manifest)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/evidence_audit/public_panel.py", line 127, in __init__
+    panel = load(path)
+            ^^^^^^^^^^
+  File "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/evidence_audit/public_panel.py", line 89, in load
+    raise PanelInvalid(f"{directory.name}: {len(problems)} problem(s): {problems[0]}")
+evidence_audit.public_panel.PanelInvalid: results_null-agent__ep32__seedc20260921r0_expert: 160 problem(s): goto_run_00.json: duplicate world identity

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/evidence_audit/recompute_contrasts.py", line 72, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/evidence_audit/recompute_contrasts.py", line 23, in main
+    study = PublicStudy(a.root, a.panel_manifest)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/evidence_audit/public_panel.py", line 128, in __init__
+    require_identity_match(rel, panel, keys, len(keys))
+  File "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/evidence_audit/public_panel.py", line 97, in require_identity_match
+    raise PanelInvalid(f"{name}: world identity sets differ despite equal counts")
+evidence_audit.public_panel.PanelInvalid: crafter/results_null-agent__ep128__seedc20260921r0__rngv2__cfix_benchmark: world identity sets differ despite equal counts

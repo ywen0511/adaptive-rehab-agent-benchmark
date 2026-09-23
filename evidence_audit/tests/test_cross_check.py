@@ -39,6 +39,7 @@ def both(tmp_path_factory):
                         capture_output=True, text=True, cwd=str(REPO))
     assert r1.returncode == 0, r1.stderr[-2000:]
     r2 = subprocess.run([sys.executable, str(REPO / "evidence_audit" / "paper_assets.py"),
+                         "--panel-manifest", MANIFEST,
                          "--root", str(ROOT), "--out-macros", str(out / "m.tex"),
                          "--out-tables", str(out), "--lineage", str(out / "lin.json")],
                         capture_output=True, text=True, cwd=str(REPO))

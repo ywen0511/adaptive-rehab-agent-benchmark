@@ -1,0 +1,121 @@
+{
+  "run_id": "receiving_acceptance_20260923T104330Z",
+  "generated_utc": "2026-09-23T14:49:03Z",
+  "supervised_checks": 15,
+  "gpu_jobs": 0,
+  "gpu_seconds": 0,
+  "model_calls": 0,
+  "monetary_cost": "unknown \u2014 no paid service was used; cluster time is not itemised to this account",
+  "timeout_seconds_per_check": 600,
+  "rss_limit_bytes": 2147483648,
+  "checks": [
+    {
+      "label": "atlas",
+      "returncode": 0,
+      "seconds": 2.08,
+      "peak_tree_rss_mib": 136.9,
+      "numerical_threads": 1
+    },
+    {
+      "label": "stage_d",
+      "returncode": 1,
+      "seconds": 1.81,
+      "peak_tree_rss_mib": 191.6,
+      "numerical_threads": 1
+    },
+    {
+      "label": "main_closed",
+      "returncode": 1,
+      "seconds": 1.04,
+      "peak_tree_rss_mib": 169.8,
+      "numerical_threads": 1
+    },
+    {
+      "label": "endpoints",
+      "returncode": 1,
+      "seconds": 6.22,
+      "peak_tree_rss_mib": 75.6,
+      "numerical_threads": 1
+    },
+    {
+      "label": "uncertainty",
+      "returncode": 1,
+      "seconds": 1.81,
+      "peak_tree_rss_mib": 70.0,
+      "numerical_threads": 1
+    },
+    {
+      "label": "endpoints_v2run",
+      "returncode": 1,
+      "seconds": 4.14,
+      "peak_tree_rss_mib": 79.9,
+      "numerical_threads": 1
+    },
+    {
+      "label": "uncertainty_v2",
+      "returncode": 1,
+      "seconds": 1.81,
+      "peak_tree_rss_mib": 72.9,
+      "numerical_threads": 1
+    },
+    {
+      "label": "endpoints_v3",
+      "returncode": 0,
+      "seconds": 9.31,
+      "peak_tree_rss_mib": 136.6,
+      "numerical_threads": 1
+    },
+    {
+      "label": "uncertainty_v3",
+      "returncode": 0,
+      "seconds": 4.91,
+      "peak_tree_rss_mib": 137.1,
+      "numerical_threads": 1
+    },
+    {
+      "label": "assets",
+      "returncode": 1,
+      "seconds": 5.94,
+      "peak_tree_rss_mib": 136.8,
+      "numerical_threads": 1
+    },
+    {
+      "label": "figure",
+      "returncode": 0,
+      "seconds": 4.91,
+      "peak_tree_rss_mib": 182.0,
+      "numerical_threads": 1
+    },
+    {
+      "label": "assets_v2",
+      "returncode": 0,
+      "seconds": 6.97,
+      "peak_tree_rss_mib": 136.6,
+      "numerical_threads": 1
+    },
+    {
+      "label": "figure_v2",
+      "returncode": 0,
+      "seconds": 4.39,
+      "peak_tree_rss_mib": 185.1,
+      "numerical_threads": 1
+    },
+    {
+      "label": "endpoints_v4",
+      "returncode": 0,
+      "seconds": 3.88,
+      "peak_tree_rss_mib": 136.6,
+      "numerical_threads": 1
+    },
+    {
+      "label": "full_suite_final",
+      "returncode": 1,
+      "seconds": 97.37,
+      "peak_tree_rss_mib": 515.6,
+      "numerical_threads": 1
+    }
+  ],
+  "total_supervised_seconds": 156.6,
+  "max_peak_rss_mib": 515.6,
+  "cap_exceeded": false
+}

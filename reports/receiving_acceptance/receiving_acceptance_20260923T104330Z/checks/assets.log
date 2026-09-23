@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/evidence_audit/paper_assets.py", line 597, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/evidence_audit/paper_assets.py", line 265, in main
+    a_run = load(baby / f"results_null-agent__ep32__seed{SEEDBASE}r0_expert")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/evidence_audit/public_panel.py", line 143, in load
+    raise PanelInvalid(f"condition missing from trusted manifest: {path.name}")
+evidence_audit.public_panel.PanelInvalid: condition missing from trusted manifest: results_null-agent__ep32__seedc20260921r0_expert

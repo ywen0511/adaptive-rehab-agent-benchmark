@@ -1,0 +1,27 @@
+verdict: FAIL
+  coverage: released=['Qwen/Qwen3-8B'] artifacts=['Qwen/Qwen3-8B', 'meta-llama/Llama-3.1-8B-Instruct']
+    note: artifacts exist for ['meta-llama/Llama-3.1-8B-Instruct'] which the release omits; validated anyway
+  oracle DP vs brute force: PASS (3 cases)
+  Qwen/Qwen3-8B
+    identities expected/observed : 2048/2048 (dup 0, missing 0, unexpected 0, uncertain 0)
+    rows missing fields/source   : 0/0
+    states verified              : 1600
+    actions re-derived           : 1600
+    source labels re-derived     : 1600
+    dose mappings verified       : 1600
+    replay mismatches            : 44
+    metric join recomputed/mismatched: 84/1
+  meta-llama/Llama-3.1-8B-Instruct
+    identities expected/observed : 2048/2048 (dup 0, missing 0, unexpected 0, uncertain 0)
+    rows missing fields/source   : 0/0
+    states verified              : 1600
+    actions re-derived           : 1600
+    source labels re-derived     : 1600
+    dose mappings verified       : 1600
+    replay mismatches            : 44
+    metric join recomputed/mismatched: 84/1
+  FAILURE: Qwen/Qwen3-8B: trajectory_replay
+  FAILURE: Qwen/Qwen3-8B: metric_join
+  FAILURE: meta-llama/Llama-3.1-8B-Instruct: trajectory_replay
+  FAILURE: meta-llama/Llama-3.1-8B-Instruct: metric_join
+wrote /data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receiving_acceptance/outputs/receiving_acceptance/receiving_acceptance_20260923T104330Z/stage_d.json
