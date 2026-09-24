@@ -1,5 +1,11 @@
 # Documentation index
 
+- [REPLAY_HANDOFF_ZT0925.md](REPLAY_HANDOFF_ZT0925.md) — current historical replay
+  profile and offline continuation; read this before older receiving commands.
+  [Local final checks](../reports/local_final_checks_zt0925/FINAL_REPORT.md) cover
+  the current clean-directory installation and pre-publication review. Earlier
+  reports and authorization notes below are historical, not new execution grants.
+
 - [AGGREGATE_ACCEPTANCE_20260924.md](AGGREGATE_ACCEPTANCE_20260924.md) — latest raw-to-table
   acceptance, parser/default checks, corrected-rank distinction and manuscript evidence map
 

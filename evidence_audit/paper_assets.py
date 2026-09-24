@@ -115,6 +115,16 @@ def f3(x):
     return "%.3f" % x
 
 
+def record_interval(lineage, name, point, low, high):
+    """Keep numerical evidence before display rounding; do not change estimators."""
+    values = [float(point), float(low), float(high)]
+    if not all(np.isfinite(v) for v in values) or values[1] > values[2]:
+        raise ValueError("Invalid interval lineage")
+    target = lineage.setdefault("unrounded_macro_values", {})
+    for suffix, value in zip(("", "Lo", "Hi"), values):
+        target[name + suffix] = value
+
+
 def thou(n):
     return "{:,}".format(int(n)).replace(",", "{,}")
 
@@ -184,6 +194,7 @@ def main(argv=None):
             )
             k = f"BabyNull{POL.get(pol, pol.capitalize())}"
             M[k], M[k + "Lo"], M[k + "Hi"] = f3(mu), f3(lo), f3(hi)
+            record_interval(lineage, k, mu, lo, hi)
             lineage["floors"][f"babyai/{pol}"] = {
                 "dir": str(d.relative_to(a.root)),
                 "worlds": len(m),
@@ -199,6 +210,7 @@ def main(argv=None):
             )
             k = f"CraftNull{POL.get(pol, pol.capitalize())}"
             M[k], M[k + "Lo"], M[k + "Hi"] = f3(mu), f3(lo), f3(hi)
+            record_interval(lineage, k, mu, lo, hi)
             lineage["floors"][f"crafter/{pol}"] = {
                 "dir": str(d.relative_to(a.root)),
                 "episodes": len(m),
@@ -226,6 +238,7 @@ def main(argv=None):
             )
             k = f"Baby{tag}{POL[pol]}"
             M[k], M[k + "Lo"], M[k + "Hi"] = f3(mu), f3(lo), f3(hi)
+            record_interval(lineage, k, mu, lo, hi)
             M[f"Baby{tag}{POL[pol]}Subs"] = thou(sum(v["subs"] for v in m.values()))
             lineage["models"][f"babyai/{model}/{pol}"] = {
                 "worlds": len(m),
@@ -252,6 +265,7 @@ def main(argv=None):
         p, lo, hi, _info = two_stage(A, B, tasks, stratify=True)
         k = f"Baby{tag}MinusExpertFloor"
         M[k], M[k + "Lo"], M[k + "Hi"] = "%+.3f" % p, "%+.3f" % lo, "%+.3f" % hi
+        record_interval(lineage, k, p, lo, hi)
         M[f"Baby{tag}Replicates"] = str(len(usable))
         lineage["models"][f"babyai/{MODELS[tag]}/minus_expert_floor"] = {
             "paired_worlds": len(common),
@@ -278,6 +292,7 @@ def main(argv=None):
         )
         M["BabyNullExpertUnmod"] = f3(mu)
         M["BabyNullExpertUnmodLo"], M["BabyNullExpertUnmodHi"] = f3(lo), f3(hi)
+        record_interval(lineage, "BabyNullExpertUnmod", mu, lo, hi)
         i0, e0 = expert_stats(vis0)
         M["ExpertUnmodInvocations"], M["ExpertUnmodExceptions"] = thou(i0), thou(e0)
         lineage["floors"]["babyai/expert_unmodified_bot"] = {
@@ -334,6 +349,7 @@ def main(argv=None):
             mu, lo, hi = mean_ci(allv, [v["task"] for r in runs for v in r.values()], False)
             k = f"Craft{tag}{POL[pol]}"
             M[k], M[k + "Lo"], M[k + "Hi"] = f3(mu), f3(lo), f3(hi)
+            record_interval(lineage, k, mu, lo, hi)
             M[f"Craft{tag}{POL[pol]}Subs"] = thou(sum(v["subs"] for r in runs for v in r.values()))
 
     # Floor replicates, so the interval can carry floor variance instead of assuming it is zero.
@@ -359,6 +375,7 @@ def main(argv=None):
         pnt, lo, hi, _info = two_stage(A, B, [rf[k]["task"] for k in common], stratify=False)
         k = f"Craft{tag}MinusRandomFloor"
         M[k], M[k + "Lo"], M[k + "Hi"] = "%+.3f" % pnt, "%+.3f" % lo, "%+.3f" % hi
+        record_interval(lineage, k, pnt, lo, hi)
         M[f"Craft{tag}Replicates"] = str(len(usable))
         lineage["models"][f"crafter/{MODELS[tag]}/minus_random_valid_floor"] = {
             "paired_worlds": len(common),
@@ -388,8 +405,6 @@ def main(argv=None):
         + "\n".join("\\newcommand{\\%s}{%s}" % (k, v) for k, v in sorted(M.items()))
         + "\n"
     )
-    a.lineage.parent.mkdir(parents=True, exist_ok=True)
-    a.lineage.write_text(json.dumps(lineage, indent=1))
 
     # ---------------- tables
     a.out_tables.mkdir(parents=True, exist_ok=True)
@@ -603,6 +618,9 @@ Environment & Fallback & Own default & Episodes & Floor & 95\%% CI \\
         % (M["PairedBabyAIWorlds"], M["PairedCrafterWorlds"], "\n".join(lrows))
     )
 
+    # Table construction adds lineage too; serialize only after it is complete.
+    a.lineage.parent.mkdir(parents=True, exist_ok=True)
+    a.lineage.write_text(json.dumps(lineage, indent=1, allow_nan=False) + "\n")
     print(
         json.dumps(
             {

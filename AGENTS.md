@@ -1,5 +1,23 @@
 # Coding-agent contract
 
+> **Publication authorization for this bundle:** the owner subsequently approved
+> committing and pushing the verified replay handoff ONLY to private branch
+> `fix/replay_handoff_zt0925`. No merge, force-push, HF transfer, hosted CI,
+> GPU/model run or future result publication is authorized. Prior no-push reports
+> and checksum receipts remain unchanged historical snapshots. Receiving work is
+> `PROMPT_FINALIZE_DELIVERY_ZT0925.md` when assigned by the owner; earlier prompts
+> are not automatic execution queues. The execution-policy gates remain locked.
+
+> **Latest local task, based on `zt_0925` / `f056431c`:** read
+> `docs/REPLAY_HANDOFF_ZT0925.md` and
+> `reports/local_replay_handoff_zt0925/FINAL_REPORT.md`.
+> Current work is free local CPU tooling and verification only; no commit/push,
+> upload, GPU/model execution or changes to frozen references, root dependency
+> lock/Python support, simulator or historical paper. Receiving continuation is
+> `PROMPT_FINALIZE_DELIVERY_ZT0925.md` when assigned by the owner. Existing prompts
+> are historical queues, not automatic authorization. Do not call a new-byte
+> manifest authentication, a preflight replay, or synthetic checks empirical proof.
+
 > **Subsequent publication authority:** the owner approved committing and pushing
 > this verified local bundle ONLY to private branch `fix/offline_acceptance_20260924`.
 > No merge, force-push, HF transfer, hosted CI, paid service or model/GPU execution

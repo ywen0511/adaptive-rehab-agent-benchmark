@@ -1,5 +1,27 @@
 # Adaptive Rehab Agent Benchmark
 
+> **Current private branch handoff:** the owner approved publication of this
+> verified bundle to `fix/replay_handoff_zt0925`, without merging other branches
+> or transferring HF evidence. On this branch, read
+> [PROMPT_FINALIZE_DELIVERY_ZT0925.md](PROMPT_FINALIZE_DELIVERY_ZT0925.md).
+> Earlier local reports/receipts retain their pre-publication state and hashes;
+> this routing note does not authorize new model/GPU runs, paid services or the
+> receiving agent's future uploads.
+
+> **Final local acceptance:** [clean-copy and delivery review](reports/local_final_checks_zt0925/FINAL_REPORT.md).
+> This supplements, without rewriting, the earlier local receipts. It does not
+> grant publication or replace missing original-data/manuscript acceptance.
+
+> **Latest local supplement (base `zt_0925`, `f056431c`):** start with
+> [the replay handoff](docs/REPLAY_HANDOFF_ZT0925.md),
+> [local verification report](reports/local_replay_handoff_zt0925/FINAL_REPORT.md)
+> and [next offline prompt](PROMPT_FINALIZE_DELIVERY_ZT0925.md).
+> Exact historical replay uses a separate CPython 3.12.14 profile; general Python
+> support and frozen evidence are unchanged. New assets never overwrite `paper2/`.
+> This phase authorizes only free local tooling/checks, not commits, pushes, HF
+> uploads, GPU/model runs or acceptance of missing private evidence. Earlier
+> publication notes below describe earlier bundles, not this supplement.
+
 > **Private branch handoff:** the owner subsequently authorized this verified bundle
 > for `fix/offline_acceptance_20260924`, without merging into another branch or
 > transferring HF evidence. On that branch, start with

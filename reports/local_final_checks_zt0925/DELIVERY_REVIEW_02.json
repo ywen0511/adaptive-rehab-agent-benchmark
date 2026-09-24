@@ -1,0 +1,488 @@
+{
+  "status": "passed",
+  "candidate_files": [
+    {
+      "path": ".gitignore",
+      "sha256": "2e089c2dd960f0efb1308be73ef5908565610e08273f6bd928c9be5490f01001",
+      "size_bytes": 1413
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "d6da983706c7d7db739050baf035f23cdbd7603bde779e50a4a75d7db03482fd",
+      "size_bytes": 16509
+    },
+    {
+      "path": "PROMPT_FINALIZE_DELIVERY_ZT0925.md",
+      "sha256": "5ea062a0c59b2cf204e81363452d599219dd25947c92ac3bbb3319f53f90f382",
+      "size_bytes": 4136
+    },
+    {
+      "path": "README.md",
+      "sha256": "d384ae1b9121a55aaed06865dc9db2e4d187e318f772bf7f6af582fd9d9cc479",
+      "size_bytes": 41499
+    },
+    {
+      "path": "configs/replay_environment.json",
+      "sha256": "0c045c98e045378cb99036e427c93e24a11d1c415fa379b0e013e4c91950e4de",
+      "size_bytes": 579
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "da5e57e62a828b68a4493589c18769df93112de3befd325f9627ceba721fc59e",
+      "size_bytes": 3535
+    },
+    {
+      "path": "docs/REPLAY_HANDOFF_ZT0925.md",
+      "sha256": "cb5b09f371bd8a20c216c8a8ec9ad1eddb14866bc0fb036ef9db79c1628a3583",
+      "size_bytes": 7649
+    },
+    {
+      "path": "evidence_audit/candidate_assets.py",
+      "sha256": "9155e1b3eadb17a996daf9354fb49408d7848d79059fcf435922b592a574dc63",
+      "size_bytes": 3494
+    },
+    {
+      "path": "evidence_audit/paper_assets.py",
+      "sha256": "fb711173eb33c55a3f17984cd6807807dcf0ce681fe3a1c657e939ef35ce1845",
+      "size_bytes": 28315
+    },
+    {
+      "path": "evidence_audit/report_manifest.py",
+      "sha256": "962632a18b9af6ce8d3523a6daa151c512ababbd30ce2de80c95765183c9317e",
+      "size_bytes": 4397
+    },
+    {
+      "path": "evidence_audit/tests/test_local_acceptance.py",
+      "sha256": "b75f297bfcda95c2307845caf57820c517f08c44fa899a00f2812c9a30cb951c",
+      "size_bytes": 26678
+    },
+    {
+      "path": "evidence_audit/tests/test_replay_handoff.py",
+      "sha256": "b56f8ede18e171f8dc588bd0ade8eda3a07abb22a648fbe78438d77ce941b801",
+      "size_bytes": 6250
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/COPY_MANIFEST.json",
+      "sha256": "4036c41d7a35fd2d3b721679e910e570b9b8e856a8504a370232da3ef313ec4f",
+      "size_bytes": 147566
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/DELIVERY_REVIEW.json",
+      "sha256": "a84940e5d2e9e160f0d64e3aec4796b5c64d6065b1321a6a6ad2e9c3c6b6efd5",
+      "size_bytes": 15622
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/FINAL_REPORT.md",
+      "sha256": "8985967f8dca78798b59b72645a45e1a7ed86bde08b98635faaca2808ce73b71",
+      "size_bytes": 7177
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/PLAN.md",
+      "sha256": "be840e81999d93c0f01f14120cea00fbf9719c14634326b195a20d91016d736f",
+      "size_bytes": 2259
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/PORTABILITY.json",
+      "sha256": "9a0b0bc649d35d7553bcbc233799e739fa5251d0a16d5ef9e4b481fb19cc45ae",
+      "size_bytes": 18764
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/checks/clean_copy.log",
+      "sha256": "2700165975f68815c97d605c56eca8e90d497ade1264b6282401d13fee99ac27",
+      "size_bytes": 7
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/checks/import_order_regression.log",
+      "sha256": "e43b667c5c120bc5381eb0ea78769c895718b2de8557d27d768b3b119e328c76",
+      "size_bytes": 99
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/checks/isolated_import.log",
+      "sha256": "3dd54d0768af8009eca72d1ce830d55cdebb6e31f2069bf8b7d580a5b642a259",
+      "size_bytes": 28
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/checks/locked_install.log",
+      "sha256": "7cb63a3e15bf50c2b7b45e91156ba10ad4cff43bc1513c738b205500338c404c",
+      "size_bytes": 1587
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/checks/missing_inputs.log",
+      "sha256": "f1baae26d4ad91749e59dd7920419499a73128da6d25f0a2395131df7f7d68f0",
+      "size_bytes": 47694
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/checks/offline_suite.log",
+      "sha256": "99803c6ec911315a752e62228a3dfac498dfac3aa664910ac4f1a22848aac77c",
+      "size_bytes": 4816
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/checks/outside_preflight.log",
+      "sha256": "ec1979c832fc600ee7fbcd0ec65c41317acc46203dd4a18aee06f4a61d651bf2",
+      "size_bytes": 40
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/checks/python_install.log",
+      "sha256": "9cb2e933d49850b43f31230aa700dd522a00611997f78cb30d99c6973b16c15f",
+      "size_bytes": 198
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/checks/report_original_failure.log",
+      "sha256": "e32b6e68cac7c59d0127f00f2dbd23b6563ed91375b076ada925953a7d261591",
+      "size_bytes": 104
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/checks/resources.jsonl",
+      "sha256": "22bde15aafa783f4be7ae68889baa95898839eed9c06318f2d48c885b00bdeec",
+      "size_bytes": 986
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/checks/unlocked_revision.log",
+      "sha256": "e1fa5ba74dd2ce65bde7d1278b4154945a71244e505e20315ef27c1be8b91d2c",
+      "size_bytes": 453
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/review_delivery.py",
+      "sha256": "cb41d81b0f561ab2de848329558faf39926f829b8d4f657cd0d24000d265c52e",
+      "size_bytes": 5744
+    },
+    {
+      "path": "reports/local_final_checks_zt0925/verify_clean_copy.py",
+      "sha256": "9df54d6ce9af208884c37b55117a150e27bfee732cc4128da8a83580c0f3e917",
+      "size_bytes": 8764
+    },
+    {
+      "path": "reports/local_replay_handoff_zt0925/FINAL_REPORT.md",
+      "sha256": "0e48496977582bf521a9eee5e1cf0bb44c47f1f913dfa1ba6acdf9743c0fc540",
+      "size_bytes": 6341
+    },
+    {
+      "path": "reports/local_replay_handoff_zt0925/PLAN.md",
+      "sha256": "c60627b8cbda774331fb00aa6566b744db6decb49077412668d1fe9d01ad9dc4",
+      "size_bytes": 2331
+    },
+    {
+      "path": "reports/local_replay_handoff_zt0925/SOURCE_SHA256.txt",
+      "sha256": "9a8cbe05ffc242e277294fb810e13183f87a6a2aba843a29c764d9db1fc4c9ac",
+      "size_bytes": 1533
+    },
+    {
+      "path": "reports/local_replay_handoff_zt0925/checks/final_changed_paths.log",
+      "sha256": "969bf69f2b69ec910b154ce56c3e55c18458c3e28a30f856e4dba0997dab8e6b",
+      "size_bytes": 100
+    },
+    {
+      "path": "reports/local_replay_handoff_zt0925/checks/full_suite.log",
+      "sha256": "400519f33f03d16215053aca4465f9938dbb4e06b6a555571d96854084130ab5",
+      "size_bytes": 673
+    },
+    {
+      "path": "reports/local_replay_handoff_zt0925/checks/install_python312.log",
+      "sha256": "a50f3f3f86693fe0361c9a1de750b86694deb381c0e4fa6f7076b2b5ad918db8",
+      "size_bytes": 198
+    },
+    {
+      "path": "reports/local_replay_handoff_zt0925/checks/remaining_offline_suites.log",
+      "sha256": "58684aa6f47596a2093cf781a5147bdd4726e71539cae117afd4b41f744e201b",
+      "size_bytes": 288
+    },
+    {
+      "path": "reports/local_replay_handoff_zt0925/checks/resources.jsonl",
+      "sha256": "e4cd37164524c849f17ab3f7dab482b0c24156f5bf0656b1e3d6cc2fae86ebf8",
+      "size_bytes": 2934
+    },
+    {
+      "path": "reports/local_replay_handoff_zt0925/checks/setup_dependencies.log",
+      "sha256": "b770c194933c2d98d23bead73235da52c497053c3a1365443c698c1f49fd22ef",
+      "size_bytes": 2013
+    },
+    {
+      "path": "reports/local_replay_handoff_zt0925/checks/targeted_tests.log",
+      "sha256": "d14988df4f0e845341c8c55b3ec96eef44bc41ae41adab6a80878ecd1f35eaf8",
+      "size_bytes": 100
+    },
+    {
+      "path": "reports/local_replay_handoff_zt0925/report_bytes/CURRENT_BYTES.sha256",
+      "sha256": "11838fc4e5ae8608b550efeac0799fb77e7e9fe72aa4fee406d85b81a81d803b",
+      "size_bytes": 4226
+    },
+    {
+      "path": "reports/local_replay_handoff_zt0925/report_bytes/ORIGINAL_AUDIT.json",
+      "sha256": "850753c6190636f850ab0df3ef02b2adffb4a9e0c3e3264a5877912dd2cb8fca",
+      "size_bytes": 14944
+    },
+    {
+      "path": "scripts/replay_evidence.py",
+      "sha256": "23f486da172f3c3f264f889186d90d4a48450726b40c48c59e37f4045f09e6ea",
+      "size_bytes": 6983
+    }
+  ],
+  "file_count": 43,
+  "failures": [],
+  "relative_link_checks": [
+    {
+      "source": "README.md",
+      "target": "reports/local_final_checks_zt0925/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/REPLAY_HANDOFF_ZT0925.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/local_replay_handoff_zt0925/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "PROMPT_FINALIZE_DELIVERY_ZT0925.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "PROMPT_REAL_EVIDENCE_FINISH_20260924.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/AGGREGATE_ACCEPTANCE_20260924.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/local_acceptance_extension_20260924/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/local_acceptance_extension_20260924/CLAIM_EVIDENCE_MAP.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/OFFLINE_COMPLETION_20260924.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/local_completion_20260924/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/local_completion_20260924/ERRATA.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "PROMPT_REAL_EVIDENCE_FINISH_20260924.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/LOCAL_AUDIT_HANDOFF_20260923.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/local_review_20260923/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "PROMPT_EVIDENCE_CLOSURE_20260922.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/evidence_closure/closure_20260923T014046Z/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/evidence_closure/closure_20260923T014046Z/STATUS_CURRENT.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/evidence_closure/closure_20260923T014046Z/BLOCKERS.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/PRIVATE_RELEASE.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/upload_20260912/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/org_copy_20260912/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/ZERO_COST_HANDOFF.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/delivery_20260911/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/ORGANIZATION_ACCESS.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/RUNTIME_HANDOFF.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/NIGHT_HANDOFF.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/NIGHT_PROTOCOL.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/night_20260911/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/PILOT_OFFLINE_HANDOFF.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "reports/pilot_offline_20260911/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/REPRESENTATION_PILOT_PROTOCOL.md",
+      "exists": true
+    },
+    {
+      "source": "docs/README.md",
+      "target": "REPLAY_HANDOFF_ZT0925.md",
+      "exists": true
+    },
+    {
+      "source": "docs/README.md",
+      "target": "../reports/local_final_checks_zt0925/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "docs/README.md",
+      "target": "AGGREGATE_ACCEPTANCE_20260924.md",
+      "exists": true
+    },
+    {
+      "source": "docs/README.md",
+      "target": "OFFLINE_COMPLETION_20260924.md",
+      "exists": true
+    },
+    {
+      "source": "docs/README.md",
+      "target": "ORGANIZATION_ACCESS.md",
+      "exists": true
+    },
+    {
+      "source": "docs/README.md",
+      "target": "PRIVATE_RELEASE.md",
+      "exists": true
+    },
+    {
+      "source": "docs/README.md",
+      "target": "RUNTIME_HANDOFF.md",
+      "exists": true
+    },
+    {
+      "source": "docs/README.md",
+      "target": "ZERO_COST_HANDOFF.md",
+      "exists": true
+    },
+    {
+      "source": "docs/README.md",
+      "target": "PILOT_OFFLINE_HANDOFF.md",
+      "exists": true
+    },
+    {
+      "source": "docs/README.md",
+      "target": "REPRESENTATION_PILOT_PROTOCOL.md",
+      "exists": true
+    },
+    {
+      "source": "docs/REPLAY_HANDOFF_ZT0925.md",
+      "target": "../reports/local_final_checks_zt0925/FINAL_REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "reports/local_final_checks_zt0925/FINAL_REPORT.md",
+      "target": "DELIVERY_REVIEW_02.json",
+      "receipt_self_link": "created by this review write"
+    },
+    {
+      "source": "reports/local_final_checks_zt0925/FINAL_REPORT.md",
+      "target": "PORTABILITY.json",
+      "exists": true
+    },
+    {
+      "source": "reports/local_final_checks_zt0925/FINAL_REPORT.md",
+      "target": "../../PROMPT_FINALIZE_DELIVERY_ZT0925.md",
+      "exists": true
+    }
+  ],
+  "protected_files": {
+    "reference/adaptive_visit_ssm/BUNDLE_MANIFEST.json": true,
+    "reference/supplemental_stage33_34/MANIFEST.json": true,
+    "reference/supplemental_manuscript_20260911/MANIFEST.json": true,
+    "uv.lock": true,
+    ".python-version": true,
+    "pyproject.toml": true,
+    "configs/execution_policy.json": true,
+    "configs/remotes.json": true
+  },
+  "manual_owner_gated_ci": true,
+  "ignored_staging": {
+    ".venv-replay312/bin/python": true,
+    "outputs/replay312_preflight_01/entry_receipt.json": true
+  },
+  "earlier_snapshot_intentional_differences": [
+    {
+      "path": "evidence_audit/tests/test_local_acceptance.py",
+      "old_sha256": "1b8874681cc4746034daeb9d80edf02260f776891d388c5e438279b1d48a6f8e",
+      "current_sha256": "b75f297bfcda95c2307845caf57820c517f08c44fa899a00f2812c9a30cb951c"
+    },
+    {
+      "path": "docs/REPLAY_HANDOFF_ZT0925.md",
+      "old_sha256": "0139530ffd8e8a9ce214bfc686dd6ee10f5ed52a05eb24d263350f2948cecd63",
+      "current_sha256": "cb5b09f371bd8a20c216c8a8ec9ad1eddb14866bc0fb036ef9db79c1628a3583"
+    },
+    {
+      "path": "README.md",
+      "old_sha256": "3d72520c0a42e8657635a1f68e3082101900e9fd830455603dbc607407e0a735",
+      "current_sha256": "d384ae1b9121a55aaed06865dc9db2e4d187e318f772bf7f6af582fd9d9cc479"
+    },
+    {
+      "path": ".gitignore",
+      "old_sha256": "d32bc69aa1336049da9f4465b20b21069d0af45efa78ba3c4851a9d574a1d31e",
+      "current_sha256": "2e089c2dd960f0efb1308be73ef5908565610e08273f6bd928c9be5490f01001"
+    }
+  ],
+  "limitation": "Static secret patterns and manual review are not a proof that no sensitive content exists. Local paths/software metadata are included; no new private raw panels are intended. Inventory is pre-publication, not remote delivery.",
+  "authority": "No commit, push, upload, credential lookup or remote permission change."
+}

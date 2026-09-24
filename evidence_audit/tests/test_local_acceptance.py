@@ -527,9 +527,9 @@ def test_address_space_hard_limit_is_preserved(tmp_path):
 
 
 def test_public_endpoints_and_figure_use_complete_manifest(tmp_path, monkeypatch):
+    from evidence_audit.candidate_assets import main as assets
     from evidence_audit.endpoints_v2 import MODELS, TAG
     from evidence_audit.endpoints_v2 import main as endpoints
-    from evidence_audit.paper_assets import main as assets
     from evidence_audit.recompute_contrasts import main as sensitivity
 
     monkeypatch.setenv("MPLCONFIGDIR", str(tmp_path / "mplcache"))
@@ -601,23 +601,34 @@ def test_public_endpoints_and_figure_use_complete_manifest(tmp_path, monkeypatch
     assert endpoints(args + ["--out", str(tmp_path / "endpoints.json")]) == 0
     assert sensitivity(args + ["--out", str(tmp_path / "sensitivity.json")]) == 0
     assert figure(args + ["--out", str(tmp_path / "figure.pdf")]) == 0
+    paper = tmp_path / "source_paper"
+    paper.mkdir()
+    (paper / "macros_paired.tex").write_text("synthetic stale manuscript; never empirical")
+    candidate = tmp_path.parent / (tmp_path.name + "_candidate")
     assert (
         assets(
             args
             + [
-                "--out-macros",
-                str(tmp_path / "macros.tex"),
-                "--out-tables",
-                str(tmp_path / "tables"),
-                "--lineage",
-                str(tmp_path / "assets_lineage.json"),
+                "--paper", str(paper), "--out-dir", str(candidate),
             ]
         )
         == 0
     )
-    asset_lineage = json.loads((tmp_path / "assets_lineage.json").read_text())
+    asset_lineage = json.loads((candidate / "lineage.json").read_text())
+    candidate_receipt = json.loads((candidate / "candidate_receipt.json").read_text())
+    assert candidate_receipt["status"] == "generated_not_manuscript_acceptance"
+    assert len(candidate_receipt["seven_boundaries_unrounded"]) == 7
+    assert any(not r["matches_source"] for r in candidate_receipt["assets"])
+    assert (paper / "macros_paired.tex").read_text() == "synthetic stale manuscript; never empirical"
+    macros = (candidate / "macros_paired.tex").read_text()
+    for name, value in asset_lineage["unrounded_macro_values"].items():
+        printed = ("%+.3f" if "Minus" in name else "%.3f") % value
+        assert "\\newcommand{\\%s}{%s}" % (name, printed) in macros
     assert asset_lineage["validation"]["conditions"] == 33
     assert asset_lineage["validation"]["rows"] == 4800
+    assert asset_lineage["unrounded_macro_values"]["BabyLlamaBenchLo"] == pytest.approx(0.4)
+    assert asset_lineage["unrounded_macro_values"]["BabyNullExpertUnmodHi"] == pytest.approx(0.2)
+    assert "babyai/expert_by_task" in asset_lineage["floors"]
     assert (
         asset_lineage["uncertainty_scope"]["general_run_population_coverage"] == "not established"
     )
