@@ -1,0 +1,49 @@
+{
+  "run_id": "artifact_zt0926_20260924T034420Z",
+  "authorization": "No upload, commit or push is authorized by the task prompt itself.",
+  "private_github_candidates": {
+    "destination": "ywen0511/adaptive-rehab-agent-benchmark (private)",
+    "content": "code and sanitized reports only",
+    "paths": [
+      "reports/artifact_acceptance/artifact_zt0926_20260924T034420Z/CLAIM_MAP.md",
+      "reports/artifact_acceptance/artifact_zt0926_20260924T034420Z/FINAL_REPORT.md",
+      "reports/artifact_acceptance/artifact_zt0926_20260924T034420Z/INVENTORY_AND_PROVENANCE.md",
+      "reports/artifact_acceptance/artifact_zt0926_20260924T034420Z/MANIFEST.sha256",
+      "reports/artifact_acceptance/artifact_zt0926_20260924T034420Z/PDF_VISUAL_REVIEW.md",
+      "reports/artifact_acceptance/artifact_zt0926_20260924T034420Z/PUBLICATION_CANDIDATES.json",
+      "reports/artifact_acceptance/artifact_zt0926_20260924T034420Z/RESOURCE_AND_COST.json",
+      "reports/artifact_acceptance/artifact_zt0926_20260924T034420Z/checks/historical_suite.log",
+      "reports/artifact_acceptance/artifact_zt0926_20260924T034420Z/checks/resources.jsonl"
+    ]
+  },
+  "private_hf_runs_candidates": {
+    "destination": "adaptive-rehab-research/adaptive-rehab-runs (private)",
+    "content": "new manuscript source and PDF, machine-readable receipts, restricted traces",
+    "items": [
+      "paper_v3 (source + PDF)",
+      "bundle_root (52-file minimal selection)",
+      "evidence_selection.json",
+      "RESTRICTED_RECONCILIATION.json",
+      "PDF_RENDER_REVIEW.json",
+      "render_pages (39 PNGs)",
+      "producing_code_551d7da.tar",
+      "old_finalize_zt0925.py",
+      "replay312_* route receipts (via the producing worktree)"
+    ]
+  },
+  "private_hf_inputs_candidates": {
+    "destination": "adaptive-rehab-research/adaptive-rehab-inputs (private)",
+    "content": "frozen atlas and run inputs; never overwrite existing versions"
+  },
+  "minimal_bundle_vs_full_delivery": "The 52-file minimal manuscript bundle is NOT the complete raw-study delivery. Original traces, trusted manifests, Stage-D and corrected-route receipts and reproducibility inputs remain to be reconciled separately.",
+  "independent_download_verification": [
+    "git clone --branch <branch> git@github.com:ywen0511/adaptive-rehab-agent-benchmark.git",
+    "sha256sum -c reports/artifact_acceptance/artifact_zt0926_20260924T034420Z/MANIFEST.sha256",
+    "python -m evidence_audit.evidence_bundle validate --root <bundle_root> --manifest <manifest> --expected-manifest-sha256 <digest from the approved transfer record>"
+  ],
+  "missing_permissions_or_revisions": [
+    "No owner-approved transfer record exists, so no trusted manifest digest is available and bundle validation cannot be performed as trusted validation.",
+    "No HF revision has been created; none is invented here."
+  ],
+  "manual_privacy_review_required": "Token-pattern scanning cannot prove a payload is free of private patient data or all secrets. Manual review remains required before any transfer."
+}
