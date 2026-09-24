@@ -1,0 +1,56 @@
+{
+  "run_id": "finalize_zt0925_20260924T010256Z",
+  "generated_utc": "2026-09-24T01:22:50Z",
+  "source_revision": {
+    "head": "<unavailable>",
+    "branch": "<unavailable>",
+    "base_required": "f056431ca620731e2c4dd40e1849594c3dacfed7 (zt_0925)",
+    "worktree_clean_except_new_reports": "<unavailable>"
+  },
+  "replay_profile": {
+    "interpreter": "CPython 3.12.14 (uv-managed, installed into .bootstrap_local/python)",
+    "environment": ".venv-replay312 from the unchanged root uv.lock",
+    "general_package_support_unchanged": ">=3.10,<3.13",
+    "root_python_version_file_unchanged": true,
+    "caveat": "lock-byte binding does not prove every installed package equals a platform-specific lock resolution"
+  },
+  "sanitized_for_private_github": [
+    "reports/receiving_acceptance/finalize_zt0925_20260924T010256Z/ASSETS_AND_BOUNDARIES.md",
+    "reports/receiving_acceptance/finalize_zt0925_20260924T010256Z/CHECKS.md",
+    "reports/receiving_acceptance/finalize_zt0925_20260924T010256Z/FINAL_REPORT.md",
+    "reports/receiving_acceptance/finalize_zt0925_20260924T010256Z/MANIFEST_AUDIT.md",
+    "reports/receiving_acceptance/finalize_zt0925_20260924T010256Z/RESOURCE_AND_COST.json",
+    "reports/receiving_acceptance/finalize_zt0925_20260924T010256Z/checks/resources.jsonl",
+    "reports/receiving_acceptance/finalize_zt0925_20260924T010256Z/checks/tests_realdata.log",
+    "reports/receiving_acceptance/finalize_zt0925_20260924T010256Z/checks/tests_synthetic.log",
+    "reports/receiving_acceptance/finalize_zt0925_20260924T010256Z/report_bytes/CURRENT_BYTES.sha256",
+    "reports/receiving_acceptance/finalize_zt0925_20260924T010256Z/report_bytes/ORIGINAL_AUDIT.json"
+  ],
+  "restricted_for_private_hf": [
+    "outputs/receiving_acceptance/finalize_zt0925_20260924T010256Z/.venv-inspect",
+    "outputs/receiving_acceptance/finalize_zt0925_20260924T010256Z/.venv-wrong311",
+    "outputs/receiving_acceptance/finalize_zt0925_20260924T010256Z/INPUT_PROVENANCE.restricted.json",
+    "outputs/receiving_acceptance/finalize_zt0925_20260924T010256Z/NEGATIVE_CHECKS.json",
+    "outputs/receiving_acceptance/finalize_zt0925_20260924T010256Z/PDF_PAGE_INSPECTION.json",
+    "outputs/receiving_acceptance/finalize_zt0925_20260924T010256Z/authentic_control.json",
+    "outputs/receiving_acceptance/finalize_zt0925_20260924T010256Z/malformed.json",
+    "outputs/receiving_acceptance/finalize_zt0925_20260924T010256Z/outside_dir.json",
+    "outputs/receiving_acceptance/finalize_zt0925_20260924T010256Z/paper_v2",
+    "outputs/receiving_acceptance/finalize_zt0925_20260924T010256Z/paper_v2_build.log",
+    "outputs/receiving_acceptance/finalize_zt0925_20260924T010256Z/tampered.json",
+    "outputs/receiving_acceptance/finalize_zt0925_20260924T010256Z/wrong_interpreter.json",
+    "outputs/replay312_aggregate_01",
+    "outputs/replay312_assets_01",
+    "outputs/replay312_assets_02",
+    "outputs/replay312_closed_01",
+    "outputs/replay312_fixed_01",
+    "outputs/replay312_preflight_01"
+  ],
+  "destinations": {
+    "code_and_sanitized_reports": "private GitHub ywen0511/adaptive-rehab-agent-benchmark",
+    "raw_runs_traces_receipts": "private HF adaptive-rehab-research/adaptive-rehab-runs",
+    "frozen_inputs": "private HF adaptive-rehab-research/adaptive-rehab-inputs",
+    "authorization": "none of these transfers is performed or authorized by this run"
+  },
+  "local_preparation_is_not_remote_delivery": true
+}

@@ -1,0 +1,77 @@
+{
+  "run_id": "finalize_zt0925_20260924T010256Z",
+  "generated_utc": "2026-09-24T01:22:50Z",
+  "gpu_jobs": 0,
+  "gpu_seconds": 0,
+  "model_calls": 0,
+  "paid_services": 0,
+  "supervised_checks": 7,
+  "total_supervised_seconds": 737.7,
+  "max_peak_rss_mib": 508.1,
+  "limits": {
+    "timeout_seconds": 600,
+    "rss_bytes": 2147483648,
+    "note": "sampled process-tree RSS, not a kernel guarantee"
+  },
+  "any_cap_exceeded": false,
+  "historical_cluster_cost": "unknown",
+  "cost_note": "No paid API, paid compute or hosted CI was used in this run. That is not proof of zero historical cluster cost; the historical record remains 'unknown' because no genuine accounting evidence resolves it.",
+  "checks": [
+    {
+      "label": "aggregate",
+      "returncode": 0,
+      "seconds": 259.1,
+      "peak_rss_mib": 395.8,
+      "numerical_threads": 1,
+      "source": "outputs/replay312_aggregate_01/checks/resources.jsonl"
+    },
+    {
+      "label": "assets",
+      "returncode": 0,
+      "seconds": 5.4,
+      "peak_rss_mib": 126.6,
+      "numerical_threads": 1,
+      "source": "outputs/replay312_assets_01/checks/resources.jsonl"
+    },
+    {
+      "label": "assets",
+      "returncode": 0,
+      "seconds": 6.2,
+      "peak_rss_mib": 127.0,
+      "numerical_threads": 1,
+      "source": "outputs/replay312_assets_02/checks/resources.jsonl"
+    },
+    {
+      "label": "closed",
+      "returncode": 0,
+      "seconds": 206.4,
+      "peak_rss_mib": 199.2,
+      "numerical_threads": 1,
+      "source": "outputs/replay312_closed_01/checks/resources.jsonl"
+    },
+    {
+      "label": "fixed",
+      "returncode": 0,
+      "seconds": 10.8,
+      "peak_rss_mib": 389.9,
+      "numerical_threads": 1,
+      "source": "outputs/replay312_fixed_01/checks/resources.jsonl"
+    },
+    {
+      "label": "tests_synthetic",
+      "returncode": 0,
+      "seconds": 97.6,
+      "peak_rss_mib": 370.0,
+      "numerical_threads": 1,
+      "source": "reports/receiving_acceptance/finalize_zt0925_20260924T010256Z/checks/resources.jsonl"
+    },
+    {
+      "label": "tests_realdata",
+      "returncode": 1,
+      "seconds": 152.2,
+      "peak_rss_mib": 508.1,
+      "numerical_threads": 1,
+      "source": "reports/receiving_acceptance/finalize_zt0925_20260924T010256Z/checks/resources.jsonl"
+    }
+  ]
+}
