@@ -1,6 +1,25 @@
 # Adaptive Rehab Agent Benchmark
 
 > **Current private branch handoff:** the owner subsequently approved publishing
+> this reviewed bundle to `fix/receipt_delivery_zt0927`, without merging other
+> branches or transferring HF evidence. On this branch, use
+> [PROMPT_RECEIPT_FINISH_ZT0927.md](PROMPT_RECEIPT_FINISH_ZT0927.md) when assigned
+> the receiving task. Earlier local reports retain their pre-publication state;
+> their no-push statements describe the completed local phase. This branch
+> publication grants no new GPU/model, paid-service or future result-upload authority.
+
+> **Current local supplement, base `zt_0927`:** read
+> [receipt and layout handoff](docs/RECEIPT_DELIVERY_ZT0927.md),
+> [received evidence qualifications](reports/local_receipt_delivery_zt0927/RECEIVED_EVIDENCE_REVIEW.md),
+> [local completion report](reports/local_receipt_delivery_zt0927/FINAL_REPORT.md),
+> and [the new receiving prompt](PROMPT_RECEIPT_FINISH_ZT0927.md).
+> Role receipts now allow 16 MiB; controls remain 8 MiB. A separate layout generator
+> fixes the converging-label issue without editing old paper assets. These are local
+> software/fixture checks, not acceptance of the missing real paper. No commit/push,
+> upload, GPU/model execution or paid service is authorized this phase. Earlier
+> publication and result blocks below are historical and remain unchanged.
+
+> **Current private branch handoff:** the owner subsequently approved publishing
 > this reviewed bundle to `fix/artifact_acceptance_zt0926`, without merging other
 > branches or transferring HF evidence. On this branch, read and follow
 > [PROMPT_ARTIFACT_FINISH_ZT0926.md](PROMPT_ARTIFACT_FINISH_ZT0926.md) when assigned

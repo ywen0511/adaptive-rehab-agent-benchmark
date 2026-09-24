@@ -59,4 +59,5 @@ outputs/local_completion_20260924/
 outputs/local_replay_handoff_zt0925/
 outputs/replay312_*/
 outputs/artifact_acceptance/
+outputs/receipt_delivery/
 outputs/runs

@@ -1,5 +1,8 @@
 # Documentation index
 
+- [RECEIPT_DELIVERY_ZT0927.md](RECEIPT_DELIVERY_ZT0927.md) — current large-receipt
+  fix, separate figure-layout candidate, evidence qualifications and receiving task.
+
 - [ARTIFACT_ACCEPTANCE_ZT0926.md](ARTIFACT_ACCEPTANCE_ZT0926.md) — current local
   evidence-gap review, minimal private inventory and separate new-manuscript asset
   gate. Read this supplement before the older status/routing notes below.

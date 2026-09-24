@@ -1,0 +1,13 @@
+{
+  "status": "synthetic_shape_check_pass",
+  "exploratory": true,
+  "reason": "Tests a hash-heavy object, supplementing padding-only boundary unit tests",
+  "input_bytes": 9785830,
+  "synthetic_hash_entries": 50000,
+  "input_sha256": "cf8962199997daa13dc3ddae81acaefd494cf6286d669f6ce932cb8cb60f7718",
+  "input_path": "outputs/receipt_delivery/hash_heavy_receipt/aggregate_acceptance.synthetic.json",
+  "receipt_read": "pass",
+  "control_read": "expected refusal",
+  "empirical_acceptance": "not_performed",
+  "bytes_unchanged": true
+}

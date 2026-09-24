@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "checkout": "outputs/receipt_delivery/clean_k8b19n77/checkout",
+  "checks": [
+    {
+      "label": "copy_install",
+      "passed": true,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "expected_text": null,
+      "log_sha256": "5248e4fe13edff88a901dc635f974379d986bde14b18a146836533462ed9bdae"
+    },
+    {
+      "label": "copy_import",
+      "passed": true,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "expected_text": "copied imports pass",
+      "log_sha256": "d1dfa663b503d6aa9f4a836e2c00346557e3254729a0c576f64a15c327afca79"
+    },
+    {
+      "label": "copy_full_suite",
+      "passed": true,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "expected_text": null,
+      "log_sha256": "1529a09d853fe2fac217d7974b1aa75554c513fdd654e67606845b109d831ef7"
+    },
+    {
+      "label": "copy_preflight",
+      "passed": true,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "expected_text": "preflight_pass_not_empirical_acceptance",
+      "log_sha256": "ec1979c832fc600ee7fbcd0ec65c41317acc46203dd4a18aee06f4a61d651bf2"
+    },
+    {
+      "label": "copy_missing_figure",
+      "passed": true,
+      "returncode": 1,
+      "expected_returncode": 1,
+      "expected_text": "refused",
+      "log_sha256": "cb10ab9da8784ab28ccc42d1ad46a58bdbdf01cccf24f71a1b54dad858433f3e"
+    },
+    {
+      "label": "copy_missing_inputs",
+      "passed": true,
+      "returncode": 1,
+      "expected_returncode": 1,
+      "expected_text": "BUNDLE VERIFICATION FAILED",
+      "log_sha256": "f1baae26d4ad91749e59dd7920419499a73128da6d25f0a2395131df7f7d68f0"
+    }
+  ],
+  "model_calls": 0,
+  "gpu_jobs": 0,
+  "uploads": 0,
+  "limitation": "Same Mac and cached public dependencies; fresh copied code/venv, existing exact Python runtime; not Linux, remote delivery or a hermetic build.",
+  "copied_files": 880,
+  "source_bytes_unchanged": true
+}

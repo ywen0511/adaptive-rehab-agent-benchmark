@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "empirical_acceptance": "not_performed",
+  "pdf": "outputs/receipt_delivery/synthetic_preview_01/candidate/fig_default_swap.pdf",
+  "pdf_sha256": "babd3ae7b325edc306f15a98c988b25f1809b72be24d99ed711e95ef468fdd51",
+  "rendered_png": "outputs/receipt_delivery/synthetic_preview_01/rendered_pdf.png",
+  "rendered_png_sha256": "681dcae803503e04b2827594dc43c4021310db8c4b8040475990e15b0010d113",
+  "source_summary_sha256": "00847231d19ff8575d9345057094a56f1fee1f0a266af7b6008c3714cbee7417",
+  "candidate_receipt_sha256": "835c8f11df46d85adee10fbc2928a6e3a115a952657bde15a573330f2ca636b1",
+  "pdfinfo": "Creator:         Matplotlib v3.11.2, https://matplotlib.org\nProducer:        Matplotlib pdf backend v3.11.2\nCreationDate:    Wed Sep 23 22:53:09 2026 PDT\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       401.097 x 330.279 pts\nPage rot:        0\nFile size:       25109 bytes\nOptimized:       no\nPDF version:     1.4\n",
+  "renderer_version": "pdftoppm version 26.04.0\nCopyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+  "visual_review": "pending actual image inspection; rendering alone is not inspection"
+}

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import stat
@@ -60,6 +61,10 @@ SUFFIXES = {
 }
 MAX_BYTES = 2 * 1024**3
 MAX_FILES = 20000
+CONTROL_JSON_BYTES = 8 * 1024**2
+ROLE_RECEIPT_JSON_BYTES = 16 * 1024**2
+MAX_JSON_DEPTH = 128
+ROLE_SUFFIXES = {".bbl": {"paper_source"}, ".py": {"other_evidence"}}
 LIMITATION = (
     "Minimal local evidence bundle only. Hashes bind bytes to the separately trusted manifest; "
     "not scientific acceptance, authentication of the generating process, complete raw-study delivery, "
@@ -67,9 +72,14 @@ LIMITATION = (
 )
 
 
-def read_json(path):
-    if path.stat().st_size > 8 * 1024**2:
-        raise ValueError("JSON control file exceeds 8 MiB")
+def read_json(path, *, role_receipt=False):
+    limit = ROLE_RECEIPT_JSON_BYTES if role_receipt else CONTROL_JSON_BYTES
+    kind = "role receipt" if role_receipt else "control file"
+    before = path.stat()
+    if not stat.S_ISREG(before.st_mode):
+        raise ValueError("JSON input must be a regular file")
+    if before.st_size > limit:
+        raise ValueError(f"JSON {kind} exceeds {limit // 1024**2} MiB")
 
     def unique(pairs):
         result = {}
@@ -82,10 +92,50 @@ def read_json(path):
     def nonfinite(value):
         raise ValueError("Non-finite JSON value refused")
 
-    content = path.read_bytes()
+    def finite_float(value):
+        number = float(value)
+        if not math.isfinite(number):
+            nonfinite(value)
+        return number
+
+    # Bound the actual read too, including a file growing after the first stat.
+    with path.open("rb") as stream:
+        content = stream.read(limit + 1)
+    after = path.stat()
+    if len(content) > limit:
+        raise ValueError(f"JSON {kind} exceeds {limit // 1024**2} MiB")
+    if (before.st_size, before.st_mtime_ns, before.st_ino) != (
+        after.st_size,
+        after.st_mtime_ns,
+        after.st_ino,
+    ):
+        raise ValueError("JSON input changed while reading")
     if any(pattern.search(content) for pattern in SECRET_PATTERNS):
         raise ValueError("Credential-shaped control content refused; content not logged")
-    return json.loads(content, object_pairs_hook=unique, parse_constant=nonfinite)
+    # Explicit depth bound, independent of Python's changing C-parser recursion behavior.
+    depth, in_string, escaped = 0, False, False
+    for byte in content:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif byte == 92:
+                escaped = True
+            elif byte == 34:
+                in_string = False
+        elif byte == 34:
+            in_string = True
+        elif byte in (91, 123):
+            depth += 1
+            if depth > MAX_JSON_DEPTH:
+                raise ValueError("JSON nesting exceeds 128 levels")
+        elif byte in (93, 125):
+            depth -= 1
+    try:
+        return json.loads(
+            content, object_pairs_hook=unique, parse_constant=nonfinite, parse_float=finite_float
+        )
+    except RecursionError as exc:
+        raise ValueError("JSON nesting exceeds parser safety limit") from exc
 
 
 def forbidden(name):
@@ -99,8 +149,9 @@ def forbidden(name):
     )
 
 
-def fingerprint(path):
-    if path.suffix.lower() not in SUFFIXES:
+def fingerprint(path, roles=()):
+    suffix = path.suffix.lower()
+    if suffix not in SUFFIXES and not (set(roles) & ROLE_SUFFIXES.get(suffix, set())):
         raise ValueError("Unsupported artifact type; archives/executables are not accepted")
     before = path.stat()
     if not stat.S_ISREG(before.st_mode):
@@ -132,7 +183,7 @@ def provenance(source):
         if (
             not isinstance(value, str)
             or not value.strip()
-            or any(v in value.lower() for v in ("unavailable", "unknown", "pending", "<", ">"))
+            or value.strip().lower().strip("<>") in {"unavailable", "unknown", "pending"}
         ):
             raise ValueError("Producer branch and provenance basis must be explicit")
     if type(source.get("dirty")) is not bool:
@@ -181,7 +232,7 @@ def inspect_role_files(root, rows):
                 if path.suffix != ".pdf" or not f.read(8).startswith(b"%PDF-"):
                     raise ValueError("Paper PDF header missing (header is not layout acceptance)")
         else:
-            value = read_json(path)
+            value = read_json(path, role_receipt=True)
             if path.suffix != ".json" or not isinstance(value, dict) or not value:
                 raise ValueError("Machine-readable nonempty JSON object required for " + role)
     # Retain failed receipts too: presence/hash checking must not turn their status into pass.
@@ -236,7 +287,7 @@ def build(root, selection, repo):
             if rel not in rows:
                 if total + p.stat().st_size > MAX_BYTES:
                     raise ValueError("Bundle byte budget exceeded")
-                rows[rel] = dict(path=rel, roles=[], **fingerprint(p))
+                rows[rel] = dict(path=rel, roles=[], **fingerprint(p, (role,)))
                 total += rows[rel]["size_bytes"]
             rows[rel]["roles"].append(role)
             rows[rel]["roles"] = sorted(set(rows[rel]["roles"]))
@@ -255,6 +306,10 @@ def build(root, selection, repo):
         total_size_bytes=sum(r["size_bytes"] for r in entries),
         destination="private HF adaptive-rehab-research/adaptive-rehab-runs; transfer requires separate approval",
         remote_revision=None,
+        json_read_limits_bytes=dict(
+            control=CONTROL_JSON_BYTES, role_receipt=ROLE_RECEIPT_JSON_BYTES
+        ),
+        provenance_verification="declared_only_not_runtime_authentication",
         limitation=LIMITATION,
     )
 
@@ -292,7 +347,7 @@ def validate(root, manifest, expected):
                 raise ValueError("Virtual environment payload refused")
             if parent == root:
                 break
-        if fingerprint(path) != {k: row[k] for k in ("sha256", "size_bytes")}:
+        if fingerprint(path, row["roles"]) != {k: row[k] for k in ("sha256", "size_bytes")}:
             raise ValueError("Artifact size/hash mismatch: " + name)
         total += row["size_bytes"]
         if total > MAX_BYTES:
@@ -309,6 +364,7 @@ def validate(root, manifest, expected):
         status="listed_bytes_verified_not_semantic_acceptance",
         files=len(rows),
         manifest_sha256=expected,
+        provenance_verification="declared_only_not_runtime_authentication",
         limitation=LIMITATION,
     )
 

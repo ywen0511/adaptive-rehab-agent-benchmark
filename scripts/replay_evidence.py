@@ -18,6 +18,7 @@ TOOLS = {
     "aggregate": "evidence_audit.aggregate_acceptance",
     "assets": "evidence_audit.candidate_assets",
     "paper-check": "evidence_audit.manuscript_acceptance",
+    "figure-layout": "evidence_audit.default_swap_figure",
 }
 
 
@@ -55,7 +56,7 @@ def preflight(repo=REPO):
     result = snapshot(repo)
     result["replay_code_sha256"] = {
         str(path.relative_to(repo)): digest(path)
-        for directory in ("src/rehab_benchmark", "evidence_audit", "scripts")
+        for directory in ("src/rehab_benchmark", "evidence_audit", "scripts", "harness_attr")
         for path in sorted((repo / directory).rglob("*.py"))
         if not path.is_symlink()
     }
@@ -68,6 +69,10 @@ def preflight(repo=REPO):
 def task_arguments(a, out):
     if a.tool == "preflight":
         return []
+    if a.tool == "figure-layout":
+        if a.report_dir is None:
+            raise ValueError("figure-layout requires --report-dir")
+        return ["--report", str(a.report_dir.resolve()), "--out-dir", str(out / "figure_candidate")]
     if a.tool in {"assets", "paper-check"}:
         for key in ("panel_root", "panel_manifest", "paper"):
             if getattr(a, key) is None:

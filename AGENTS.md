@@ -1,5 +1,23 @@
 # Coding-agent contract
 
+> **Subsequent publication authorization for this bundle:** the owner approved
+> committing and pushing the verified receipt/layout supplement ONLY to private
+> branch `fix/receipt_delivery_zt0927`. No merge, force-push, HF transfer, hosted CI,
+> GPU/model run or future result publication is authorized. Existing local reports
+> and receipts retain their pre-publication state and hashes. Receiving work is
+> `PROMPT_RECEIPT_FINISH_ZT0927.md` when assigned by the owner; this publication
+> does not authorize the receiver's future uploads or unlock execution-policy gates.
+
+> **Current local task, `zt_0927` supplement:** follow
+> `docs/RECEIPT_DELIVERY_ZT0927.md`. Authorized work is free local CPU/code/document
+> completion only, with no commit/push, HF transfer, model/GPU calls or scientific
+> redesign. Keep frozen evidence, historical reports/paper, simulator, root lock,
+> remotes and policy unchanged. Only evidence-role JSON may use the new 16 MiB
+> ceiling; selection/manifest controls retain 8 MiB. The new layout route is a
+> candidate, not empirical acceptance. Receiving continuation is
+> `PROMPT_RECEIPT_FINISH_ZT0927.md` when assigned; prior prompts and publication
+> grants do not authorize new studies or this phase's publication.
+
 > **Subsequent publication authorization:** the owner approved committing and
 > pushing this reviewed artifact-acceptance bundle ONLY to the private branch
 > `fix/artifact_acceptance_zt0926`. No merge, force-push, HF transfer, hosted CI,
