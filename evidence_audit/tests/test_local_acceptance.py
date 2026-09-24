@@ -632,6 +632,23 @@ def test_public_endpoints_and_figure_use_complete_manifest(tmp_path, monkeypatch
     assert (
         asset_lineage["uncertainty_scope"]["general_run_population_coverage"] == "not established"
     )
+    # Exercise the independent new-paper gate with the actual generator and
+    # complete synthetic 33-condition/4,800-record panel, not a mocked success.
+    import shutil
+
+    from evidence_audit.manuscript_acceptance import ASSETS
+    from evidence_audit.manuscript_acceptance import main as accept_paper
+
+    for name in ASSETS:
+        target = paper / name
+        target.parent.mkdir(exist_ok=True)
+        shutil.copyfile(candidate / name, target)
+    (paper / "main.tex").write_text("\\input{macros_paired}\n")
+    acceptance = tmp_path.parent / (tmp_path.name + "_paper_acceptance")
+    assert accept_paper(args + ["--paper", str(paper), "--out-dir", str(acceptance)]) == 0
+    assert json.loads((acceptance / "acceptance.json").read_text())["status"] == (
+        "paired_assets_pass_not_full_manuscript_acceptance"
+    )
     result = json.loads((tmp_path / "endpoints.json").read_text())
     assert len(result["endpoints"]) == 4
     assert {r["floor_replicates"] for r in result["endpoints"]} == {1, 5}

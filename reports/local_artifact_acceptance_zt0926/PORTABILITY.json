@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "checkout": "outputs/artifact_acceptance/clean_lwvhrtlw/checkout",
+  "checks": [
+    {
+      "label": "copy_install",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "expected_text": null,
+      "passed": true,
+      "log_sha256": "6a6d8c7cd47496af46de0a6a02a8fa9550d6b5be067f07c65d3d24be08adbad7"
+    },
+    {
+      "label": "copy_import",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "expected_text": "copied imports pass",
+      "passed": true,
+      "log_sha256": "9ec9e3893efc7b1567c8e3b978d87df634ebfe19b731cebb04fdd1225430cedc"
+    },
+    {
+      "label": "copy_new_tests",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "expected_text": null,
+      "passed": true,
+      "log_sha256": "f056d7c6ef4975553b9bd2974f8202c22135903ff8d0f3c21906a3bb64d7e87f"
+    },
+    {
+      "label": "copy_preflight",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "expected_text": "preflight_pass_not_empirical_acceptance",
+      "passed": true,
+      "log_sha256": "ec1979c832fc600ee7fbcd0ec65c41317acc46203dd4a18aee06f4a61d651bf2"
+    },
+    {
+      "label": "copy_missing_paper",
+      "returncode": 1,
+      "expected_returncode": 1,
+      "expected_text": "refused",
+      "passed": true,
+      "log_sha256": "cb10ab9da8784ab28ccc42d1ad46a58bdbdf01cccf24f71a1b54dad858433f3e"
+    },
+    {
+      "label": "copy_missing_bundle",
+      "returncode": 1,
+      "expected_returncode": 1,
+      "expected_text": "failed",
+      "passed": true,
+      "log_sha256": "6da5b18878e110928643ebcc38dbb7552cf3a296eea56493e23edc2b93eecff8"
+    }
+  ],
+  "model_calls": 0,
+  "gpu_jobs": 0,
+  "remote_transfers": 0,
+  "limitation": "Same Mac; fresh venv with cached dependencies and existing exact Python runtime, not Linux/another computer/hermetic acceptance.",
+  "copied_files": 839,
+  "copied_source_unchanged": true
+}

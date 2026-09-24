@@ -1,5 +1,24 @@
 # Coding-agent contract
 
+> **Subsequent publication authorization:** the owner approved committing and
+> pushing this reviewed artifact-acceptance bundle ONLY to the private branch
+> `fix/artifact_acceptance_zt0926`. No merge, force-push, HF transfer, hosted CI,
+> GPU/model run or future result publication is authorized. Local reports and
+> receipts below retain their original pre-publication state and hashes. The
+> receiving task is `PROMPT_ARTIFACT_FINISH_ZT0926.md` when assigned by the owner;
+> this branch publication does not release the receiver's future uploads.
+
+> **Current owner task, local `zt_0926` supplement:** read
+> `docs/ARTIFACT_ACCEPTANCE_ZT0926.md` and
+> `reports/local_artifact_acceptance_zt0926/EVIDENCE_GAPS.md` first.
+> Local free/offline audit and tool completion only: no commit/push, upload,
+> credentials, GPU/model calls or paid service. Preserve references, old reports,
+> policy, root lock/Python support and `paper2/`. Future receiving work is
+> `PROMPT_ARTIFACT_FINISH_ZT0926.md` only when assigned by the owner; older prompts
+> and publication grants do not authorize this phase's publication or new studies.
+> Inventory integrity, new paired-asset acceptance and whole-paper visual/scientific
+> review are different gates; never promote one into another.
+
 > **Publication authorization for this bundle:** the owner subsequently approved
 > committing and pushing the verified replay handoff ONLY to private branch
 > `fix/replay_handoff_zt0925`. No merge, force-push, HF transfer, hosted CI,

@@ -17,6 +17,7 @@ TOOLS = {
     "closed": "evidence_audit.harness_closed_validator",
     "aggregate": "evidence_audit.aggregate_acceptance",
     "assets": "evidence_audit.candidate_assets",
+    "paper-check": "evidence_audit.manuscript_acceptance",
 }
 
 
@@ -67,10 +68,10 @@ def preflight(repo=REPO):
 def task_arguments(a, out):
     if a.tool == "preflight":
         return []
-    if a.tool == "assets":
+    if a.tool in {"assets", "paper-check"}:
         for key in ("panel_root", "panel_manifest", "paper"):
             if getattr(a, key) is None:
-                raise ValueError(f"assets requires --{key.replace('_', '-')}")
+                raise ValueError(f"{a.tool} requires --{key.replace('_', '-')}")
         return [
             "--root",
             str(a.panel_root.resolve()),
@@ -79,7 +80,7 @@ def task_arguments(a, out):
             "--paper",
             str(a.paper.resolve()),
             "--out-dir",
-            str(out / "candidate_assets"),
+            str(out / ("candidate_assets" if a.tool == "assets" else "paper_acceptance")),
         ]
     if a.run_dir is None or a.atlas_run is None:
         raise ValueError("replay requires --run-dir and --atlas-run")

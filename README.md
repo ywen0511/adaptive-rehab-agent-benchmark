@@ -1,5 +1,25 @@
 # Adaptive Rehab Agent Benchmark
 
+> **Current private branch handoff:** the owner subsequently approved publishing
+> this reviewed bundle to `fix/artifact_acceptance_zt0926`, without merging other
+> branches or transferring HF evidence. On this branch, read and follow
+> [PROMPT_ARTIFACT_FINISH_ZT0926.md](PROMPT_ARTIFACT_FINISH_ZT0926.md) when assigned
+> the receiving task. Existing local reports preserve their pre-publication state;
+> their no-push statements describe that completed phase. This publication does
+> not authorize new model/GPU runs, paid services, or future result uploads.
+
+> **Current local supplement, based on `zt_0926`:** see
+> [artifact acceptance](docs/ARTIFACT_ACCEPTANCE_ZT0926.md),
+> [evidence gaps](reports/local_artifact_acceptance_zt0926/EVIDENCE_GAPS.md), and
+> [local completion report](reports/local_artifact_acceptance_zt0926/FINAL_REPORT.md).
+> Receiving instructions are in the
+> [receiving task](PROMPT_ARTIFACT_FINISH_ZT0926.md). The new gate independently
+> checks a separate manuscript's five paired assets; the bundle inventory excludes
+> environments and separates byte integrity from scientific/visual acceptance.
+> No real private paper has been accepted locally. This supplement is local only;
+> no commit/push, HF transfer, GPU/model execution or paid service is authorized.
+> Older status and publication blocks below describe historical phases.
+
 > **Current private branch handoff:** the owner approved publication of this
 > verified bundle to `fix/replay_handoff_zt0925`, without merging other branches
 > or transferring HF evidence. On this branch, read

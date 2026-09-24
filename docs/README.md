@@ -1,5 +1,9 @@
 # Documentation index
 
+- [ARTIFACT_ACCEPTANCE_ZT0926.md](ARTIFACT_ACCEPTANCE_ZT0926.md) — current local
+  evidence-gap review, minimal private inventory and separate new-manuscript asset
+  gate. Read this supplement before the older status/routing notes below.
+
 - [REPLAY_HANDOFF_ZT0925.md](REPLAY_HANDOFF_ZT0925.md) — current historical replay
   profile and offline continuation; read this before older receiving commands.
   [Local final checks](../reports/local_final_checks_zt0925/FINAL_REPORT.md) cover
