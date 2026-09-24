@@ -1,0 +1,55 @@
+\section{What this looks like in the logs}
+\label{sec:qualitative}
+
+The aggregate numbers are easier to trust after seeing the individual events that produce them. These are retained historical illustrations. The text contains ellipses and formatting edits,
+so it must not be described as a byte-exact raw transcript; original record pointers and checksums
+are required before publication.
+
+\paragraph{The same decision, scored two different ways.} On an identical dose-allocation state, Phi-4 and
+Qwen3-14B choose the \emph{same} dose. Their raw replies are:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Model & Raw reply \\
+\midrule
+Phi-4 & \verb|```json|\ \verb|{"normalized_dose": 0.3}|\ \verb|```| \\
+Qwen3-14B & \verb|{"normalized_dose":0.3}| \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The prompt asks for bare JSON and says not to use code fences. Phi-4 fences anyway, so under the harness's strict
+parser $\rho$ returns $\bot$, its valid rate on this condition is $0.0\%$, and \emph{every} step of its episode is
+credited to $\pi_{\mathrm{def}}$. Its reported score of $\PhieNoListMeas\times10^{-3}$ is the uniform default's
+score in full; the model contributed nothing to it, despite having chosen the same action as a model that scored
+normally. Re-reading the same stored replies with a fence-tolerant parser moves its valid rate to
+$\ParserTolerantV\%$ and its measured regret to $\ParserTolerant\times10^{-3}$ --- a factor of
+$\MeasRatioFixed$ --- with no new generation and no change to the model.
+
+\paragraph{A benchmark reporting success to an agent it just told had failed.} The null agent of
+Definition~\ref{def:null} emits a fixed unparseable string. Under the expert default its BabyAI trajectory reads,
+at every step:
+
+\begin{quote}\small\ttfamily
+step 0\quad action = ``zzz no valid action zzz''\\
+\quad observation = ``Your previous output did not contain a valid action. Defaulted to action \ldots''\\
+step 1\quad action = ``zzz no valid action zzz''\\
+\quad observation = ``Your previous output did not contain a valid action. Defaulted to action \ldots''\\
+\quad\ldots\ (6 steps)\\
+\textbf{episode progression: 1.0}
+\end{quote}
+
+The harness tells the agent, in the observation stream, that it produced nothing usable --- and then records the
+episode as solved. The associated $200$-episode aggregate, $\FloorExpert$, came from the original fixed-seed
+panel; repeated episode files were not independent worlds. This illustration is not evidence for
+the corrected paired-panel comparison.
+
+\paragraph{A model that walks into the wall.} BabyAI supplies the mission and a relative description of the room.
+On the mission ``go to the green key'', with observation ``a wall 5 steps forward / a wall 3 steps right / a green
+key 2 steps left and 3 steps forward'', Qwen3-1.7B emits \texttt{go forward}, and continues to emit
+\texttt{go forward} until the step budget expires; its action histogram over $50$ episodes is
+$\{\texttt{go forward}: 1200,\ \texttt{toggle}: 300\}$ and nothing else. The observation is neither ambiguous nor
+truncated: the key's bearing is stated explicitly. This is why five of our nine backbones score exactly $0.000$ on
+BabyAI --- and it is also why the mixture is degenerate for them, which is precisely the regime in which a
+competent default policy does all of the work.

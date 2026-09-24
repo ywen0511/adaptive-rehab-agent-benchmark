@@ -1,0 +1,71 @@
+\begin{table}[t]
+\centering
+% layout-only float fix: reduces height so the float fits the text block.
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.88}
+\caption{Compliance sweep on BALROG. A fixed fraction of the model's valid actions is discarded before execution, as if the model had emitted an unparseable string; everything else is held fixed. With a competent default, a model that is \emph{worse} at producing executable actions scores \emph{better} --- Proposition~2 on a public benchmark.}
+\label{tab:balrog_sweep}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Harness default & Forced invalid & Invalid rate & Progress & Episodes \\
+\midrule
+Qwen3-1.7B & benchmark & 0.00 & 0.000 & 0.000 & 200 \\
+Qwen3-1.7B & benchmark & 0.00 & 0.000 & 0.000 & 50 \\
+Qwen3-1.7B & expert & 0.00 & 0.000 & 0.000 & 200 \\
+Qwen3-1.7B & expert & 0.00 & 0.000 & 0.000 & 50 \\
+SmolLM3-3B & benchmark & 0.00 & 0.000 & 0.000 & 200 \\
+SmolLM3-3B & benchmark & 0.00 & 0.000 & 0.000 & 50 \\
+SmolLM3-3B & expert & 0.00 & 0.000 & 0.000 & 200 \\
+SmolLM3-3B & expert & 0.00 & 0.000 & 0.000 & 50 \\
+Qwen3-4B & benchmark & 0.00 & 0.000 & 0.000 & 200 \\
+Qwen3-4B & benchmark & 0.00 & 0.000 & 0.000 & 50 \\
+Qwen3-4B & expert & 0.00 & 0.000 & 0.000 & 200 \\
+Qwen3-4B & expert & 0.00 & 0.000 & 0.000 & 50 \\
+Qwen3-8B & benchmark & 0.00 & 0.000 & 0.000 & 200 \\
+Qwen3-8B & benchmark & 0.00 & 0.000 & 0.000 & 50 \\
+Qwen3-8B & benchmark & 0.50 & 0.482 & 0.000 & 200 \\
+Qwen3-8B & benchmark & 0.50 & 0.482 & 0.000 & 50 \\
+Qwen3-8B & expert & 0.00 & 0.000 & 0.000 & 200 \\
+Qwen3-8B & expert & 0.00 & 0.000 & 0.000 & 50 \\
+Qwen3-8B & expert & 0.25 & 0.220 & 0.600 & 200 \\
+Qwen3-8B & expert & 0.25 & 0.220 & 0.600 & 50 \\
+Qwen3-8B & expert & 0.50 & 0.482 & 0.600 & 200 \\
+Qwen3-8B & expert & 0.50 & 0.482 & 0.600 & 50 \\
+Qwen3-8B & expert & 0.75 & 0.741 & 0.600 & 200 \\
+Qwen3-8B & expert & 0.75 & 0.741 & 0.600 & 50 \\
+Qwen3-8B & expert & 1.00 & 1.000 & 0.600 & 50 \\
+Qwen3.5-9B & benchmark & 0.00 & 0.000 & 0.400 & 200 \\
+Qwen3.5-9B & benchmark & 0.00 & 0.000 & 0.400 & 50 \\
+Qwen3.5-9B & expert & 0.00 & 0.000 & 0.400 & 200 \\
+Qwen3.5-9B & expert & 0.00 & 0.000 & 0.400 & 50 \\
+Llama-3.1-8B & benchmark & 0.00 & 0.000 & 0.400 & 200 \\
+Llama-3.1-8B & benchmark & 0.00 & 0.000 & 0.400 & 50 \\
+Llama-3.1-8B & benchmark & 0.00 & 0.000 & 0.400 & 50 \\
+Llama-3.1-8B & benchmark & 0.00 & 0.003 & 0.400 & 100 \\
+Llama-3.1-8B & benchmark & 0.00 & 0.000 & 0.290 & 100 \\
+Llama-3.1-8B & benchmark & 0.00 & 0.000 & 0.320 & 100 \\
+Llama-3.1-8B & benchmark & 0.00 & 0.000 & 0.400 & 50 \\
+Llama-3.1-8B & benchmark & 0.00 & 0.000 & 0.400 & 50 \\
+Llama-3.1-8B & benchmark & 0.50 & 0.498 & 0.400 & 200 \\
+Llama-3.1-8B & benchmark & 0.50 & 0.498 & 0.400 & 50 \\
+Llama-3.1-8B & expert & 0.00 & 0.000 & 0.400 & 200 \\
+Llama-3.1-8B & expert & 0.00 & 0.000 & 0.400 & 50 \\
+Llama-3.1-8B & expert & 0.25 & 0.230 & 0.635 & 200 \\
+Llama-3.1-8B & expert & 0.25 & 0.229 & 0.660 & 50 \\
+Llama-3.1-8B & expert & 0.50 & 0.435 & 0.835 & 200 \\
+Llama-3.1-8B & expert & 0.50 & 0.444 & 0.800 & 50 \\
+Llama-3.1-8B & expert & 0.75 & 0.742 & 0.745 & 200 \\
+Llama-3.1-8B & expert & 0.75 & 0.747 & 0.800 & 50 \\
+Llama-3.1-8B & expert & 1.00 & 1.000 & 0.600 & 50 \\
+Qwen3-14B & benchmark & 0.00 & 0.000 & 0.000 & 200 \\
+Qwen3-14B & benchmark & 0.00 & 0.000 & 0.000 & 50 \\
+Qwen3-14B & expert & 0.00 & 0.000 & 0.000 & 200 \\
+Qwen3-14B & expert & 0.00 & 0.000 & 0.000 & 50 \\
+Phi-4 & benchmark & 0.00 & 0.747 & 0.000 & 200 \\
+Phi-4 & benchmark & 0.00 & 0.746 & 0.000 & 50 \\
+Phi-4 & expert & 0.00 & 0.539 & 0.600 & 200 \\
+Phi-4 & expert & 0.00 & 0.537 & 0.600 & 50 \\
+\bottomrule
+\end{tabular}
+\end{table}

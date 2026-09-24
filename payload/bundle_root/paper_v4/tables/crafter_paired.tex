@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\small
+\caption{Crafter floors on the corrected harness, over 128 episodes. These are \textbf{unpaired
+means}, and no model comparison is drawn. Validating the pairing showed that \texttt{crafter.Env}
+is constructed without a seed and draws its world from the global RNG at construction, so the
+episode seeds this harness recorded never reached the environment and each condition ran on its own
+worlds; supplying the seed fixes that, but Crafter trajectories still do not reproduce under an
+identical seed and RNG stream because its dynamics iterate over identity-hashed sets of objects.
+The model side has since been re-measured on this corrected harness at the preregistered size and is reported in \S\ref{sec:results}; the earlier Crafter model-versus-floor claim, which rested on conditions that never shared worlds, remains withdrawn and is not restated from the old runs.}
+\label{tab:crafter}
+\begin{tabular}{llrrl}
+\toprule
+Agent & Harness default & Episodes & Progress & 95\% CI \\
+\midrule
+null agent (floor) & benchmark & 128 & 0.000 & [0.000, 0.000] \\
+null agent (floor) & random-valid & 128 & 0.107 & [0.097, 0.116] \\
+null agent (floor) & sticky & 128 & 0.000 & [0.000, 0.000] \\
+\bottomrule
+\end{tabular}
+\end{table}

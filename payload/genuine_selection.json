@@ -1,0 +1,64 @@
+{
+  "schema": "manuscript_evidence_selection_v1",
+  "generation_source": {
+    "commit": "551d7da7a353f016b05092fbf752c777315b9aa4",
+    "branch": "finalize_zt0925_wt",
+    "dirty": true,
+    "code_snapshot_sha256": "12afa95188378d5bcf841a7bbb00a9b0e930330e15441f372628b138474bfffe",
+    "basis": "Committed-snapshot evidence, not executed-runtime evidence, and the difference is stated rather than blurred. Commit 4cb3b315fae6db00624cbef773116052ca186499 carries exactly the twelve report files of run finalize_zt0925_20260924T010256Z and its parent is 551d7da7a353f016b05092fbf752c777315b9aa4, so that parent is the committed HEAD from which the run was packaged; git diff between them shows no tracked change outside reports/. code_snapshot_sha256 is the SHA-256 of a retained git archive of that commit, reproduced byte-identically twice. What this does NOT establish: the exact executed dirty working tree at runtime. A git parent pointer, a diff and an archive prove committed snapshots only; the untracked working-tree state at execution time was never captured and is therefore not recoverable. Contemporaneous environment and per-file hashes that WERE retained are supplied as the environment and input_provenance role receipts. The original packaging left these fields empty because that compute node had no git executable."
+  },
+  "artifacts": [
+    {
+      "path": "paper_v4",
+      "role": "paper_source"
+    },
+    {
+      "path": "paper_v4/main.pdf",
+      "role": "paper_pdf"
+    },
+    {
+      "path": "receipts/environment.json",
+      "role": "environment"
+    },
+    {
+      "path": "receipts/input_provenance.json",
+      "role": "input_provenance"
+    },
+    {
+      "path": "receipts/fixed_acceptance.json",
+      "role": "fixed_acceptance"
+    },
+    {
+      "path": "receipts/closed_acceptance.json",
+      "role": "closed_acceptance"
+    },
+    {
+      "path": "receipts/aggregate_acceptance.json",
+      "role": "aggregate_acceptance"
+    },
+    {
+      "path": "receipts/asset_acceptance.json",
+      "role": "asset_acceptance"
+    },
+    {
+      "path": "receipts/build.log",
+      "role": "build_log"
+    },
+    {
+      "path": "receipts/visual_review.json",
+      "role": "visual_review"
+    },
+    {
+      "path": "receipts/figure_candidate_receipt.json",
+      "role": "other_evidence"
+    },
+    {
+      "path": "receipts/figure_coordinates.json",
+      "role": "other_evidence"
+    },
+    {
+      "path": "receipts/old_finalize_zt0925.py",
+      "role": "other_evidence"
+    }
+  ]
+}

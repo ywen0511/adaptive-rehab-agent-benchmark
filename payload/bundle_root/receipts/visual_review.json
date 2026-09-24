@@ -1,0 +1,344 @@
+{
+  "pdf": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/paper_v4/main.pdf",
+  "pages": 40,
+  "renderer": "PyMuPDF PyMuPDF 1.28.2",
+  "dpi": 110,
+  "contact_sheets": [
+    "sheet_01_pages_01-06.png",
+    "sheet_02_pages_07-12.png",
+    "sheet_03_pages_13-18.png",
+    "sheet_04_pages_19-24.png",
+    "sheet_05_pages_25-30.png",
+    "sheet_06_pages_31-36.png",
+    "sheet_07_pages_37-40.png"
+  ],
+  "page_detail": [
+    {
+      "page": 1,
+      "chars": 3674,
+      "min_font_pt": 7.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 4
+    },
+    {
+      "page": 2,
+      "chars": 3898,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 3,
+      "chars": 3386,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 4,
+      "chars": 3578,
+      "min_font_pt": 8.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 4
+    },
+    {
+      "page": 5,
+      "chars": 4208,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 6,
+      "chars": 3126,
+      "min_font_pt": 6.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 4
+    },
+    {
+      "page": 7,
+      "chars": 3332,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 10
+    },
+    {
+      "page": 8,
+      "chars": 2552,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 9
+    },
+    {
+      "page": 9,
+      "chars": 3338,
+      "min_font_pt": 6.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 1
+    },
+    {
+      "page": 10,
+      "chars": 3884,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 2
+    },
+    {
+      "page": 11,
+      "chars": 3478,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 12,
+      "chars": 2863,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 6
+    },
+    {
+      "page": 13,
+      "chars": 3044,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 3
+    },
+    {
+      "page": 14,
+      "chars": 1536,
+      "min_font_pt": 7.6,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 102
+    },
+    {
+      "page": 15,
+      "chars": 1616,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 6
+    },
+    {
+      "page": 16,
+      "chars": 2279,
+      "min_font_pt": 7.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 6
+    },
+    {
+      "page": 17,
+      "chars": 708,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 3
+    },
+    {
+      "page": 18,
+      "chars": 3774,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 33
+    },
+    {
+      "page": 19,
+      "chars": 640,
+      "min_font_pt": 10.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 3
+    },
+    {
+      "page": 20,
+      "chars": 4188,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 4
+    },
+    {
+      "page": 21,
+      "chars": 2892,
+      "min_font_pt": 5.7,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 53
+    },
+    {
+      "page": 22,
+      "chars": 2666,
+      "min_font_pt": 9.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 13
+    },
+    {
+      "page": 23,
+      "chars": 2722,
+      "min_font_pt": 7.2,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 37
+    },
+    {
+      "page": 24,
+      "chars": 2831,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 25,
+      "chars": 2903,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 3
+    },
+    {
+      "page": 26,
+      "chars": 2614,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 3
+    },
+    {
+      "page": 27,
+      "chars": 3599,
+      "min_font_pt": 7.2,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 9
+    },
+    {
+      "page": 28,
+      "chars": 2823,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 3
+    },
+    {
+      "page": 29,
+      "chars": 3007,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 30,
+      "chars": 3823,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 31,
+      "chars": 3993,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 6
+    },
+    {
+      "page": 32,
+      "chars": 3899,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 1
+    },
+    {
+      "page": 33,
+      "chars": 3637,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 34,
+      "chars": 4616,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 7
+    },
+    {
+      "page": 35,
+      "chars": 3009,
+      "min_font_pt": 8.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 36,
+      "chars": 3061,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 37,
+      "chars": 3293,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 38,
+      "chars": 3152,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 39,
+      "chars": 3041,
+      "min_font_pt": 10.9,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 0
+    },
+    {
+      "page": 40,
+      "chars": 2356,
+      "min_font_pt": 6.0,
+      "overflow_pt": 0.0,
+      "images": 0,
+      "drawings": 1
+    }
+  ],
+  "flagged": {
+    "margin_overflow": [],
+    "tiny_text_below_6pt": [
+      21
+    ],
+    "empty_pages": []
+  }
+}

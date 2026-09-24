@@ -1,0 +1,476 @@
+{
+  "verdict": "pass",
+  "schema": "fixed_history_acceptance_v1",
+  "models": {
+    "Qwen/Qwen3-1.7B": {
+      "first_attempts": 768,
+      "first_valid": 692,
+      "conditional_repairs": 152,
+      "repairs_valid": 76,
+      "journal_rows": 920,
+      "unscheduled_or_uncertain": 0
+    },
+    "Qwen/Qwen3-4B": {
+      "first_attempts": 768,
+      "first_valid": 691,
+      "conditional_repairs": 154,
+      "repairs_valid": 98,
+      "journal_rows": 922,
+      "unscheduled_or_uncertain": 0
+    },
+    "Qwen/Qwen3-8B": {
+      "first_attempts": 768,
+      "first_valid": 689,
+      "conditional_repairs": 158,
+      "repairs_valid": 107,
+      "journal_rows": 926,
+      "unscheduled_or_uncertain": 0
+    },
+    "Qwen/Qwen3-14B": {
+      "first_attempts": 768,
+      "first_valid": 736,
+      "conditional_repairs": 64,
+      "repairs_valid": 51,
+      "journal_rows": 832,
+      "unscheduled_or_uncertain": 0
+    },
+    "Qwen/Qwen3.5-9B": {
+      "first_attempts": 768,
+      "first_valid": 693,
+      "conditional_repairs": 150,
+      "repairs_valid": 88,
+      "journal_rows": 918,
+      "unscheduled_or_uncertain": 0
+    },
+    "meta-llama/Llama-3.1-8B-Instruct": {
+      "first_attempts": 768,
+      "first_valid": 572,
+      "conditional_repairs": 392,
+      "repairs_valid": 198,
+      "journal_rows": 1160,
+      "unscheduled_or_uncertain": 0
+    },
+    "google/gemma-3-12b-it": {
+      "first_attempts": 768,
+      "first_valid": 515,
+      "conditional_repairs": 506,
+      "repairs_valid": 75,
+      "journal_rows": 1274,
+      "unscheduled_or_uncertain": 0
+    },
+    "microsoft/phi-4": {
+      "first_attempts": 768,
+      "first_valid": 256,
+      "conditional_repairs": 1024,
+      "repairs_valid": 0,
+      "journal_rows": 1792,
+      "unscheduled_or_uncertain": 0
+    },
+    "HuggingFaceTB/SmolLM3-3B": {
+      "first_attempts": 768,
+      "first_valid": 703,
+      "conditional_repairs": 130,
+      "repairs_valid": 60,
+      "journal_rows": 898,
+      "unscheduled_or_uncertain": 0
+    }
+  },
+  "fixed_records": 64,
+  "exported_metric_rows": 82944,
+  "summary_groups": 1296,
+  "input_sha256": {
+    "release.json": "5ace934dc72ff6a5ab64a6e562fba21f29cebac12ccfc995fd1436d5c29a5fa2",
+    "fixed_history_plan.restricted.json": "12583df949c64eeaa70aa84e6ca9db2973be829d9b832d89c4273bc7d766f8c6",
+    "records.restricted.json": "56204e23c96ccaa038a186a10a81f1a871441680b57aa747ea6e5d2c72cff91e",
+    "priors.restricted.json": "c6849c916c93aa91bc02e5ed86c5114bcb8b679cf189577b5f6450993b6687c8",
+    "journals/fixed_Qwen--Qwen3-1.7B.sqlite": "b93a630e27864873b5d4a66c8b94f0d091404150e562c7e1af7ba99e48a1fabd",
+    "journals/fixed_Qwen--Qwen3-4B.sqlite": "9e3d092f5452aa66b87108db57b0318e2685bbabcedca3e8e75a8570b45cff4f",
+    "journals/fixed_Qwen--Qwen3-8B.sqlite": "3d8c80fbd3ea1b087d56b68052789e8e1b4ba7b96deb479ae5df876b2edcfc20",
+    "journals/fixed_Qwen--Qwen3-14B.sqlite": "d9fe7f6cb2282eff3a20c55dc572dd85e089e9632cdfd84d83a227ea5e555c5d",
+    "journals/fixed_Qwen--Qwen3.5-9B.sqlite": "17f2398749d6ffb40a8550943376719aad9ce29ea939e34b42d7b99da94ac800",
+    "journals/fixed_meta-llama--Llama-3.1-8B-Instruct.sqlite": "814297d0c605f2301f2372c72b0559bd2e6ca91f57a6a863198c6d8f9b02d9c0",
+    "journals/fixed_google--gemma-3-12b-it.sqlite": "e8cfaa5cff17b068bf1c4c2e2a7866981bd5f4da1307808a402ae470c39bfc7c",
+    "journals/fixed_microsoft--phi-4.sqlite": "371ef066ae0da8d8f3b36fff7e1169cae8cecce7639957845366469e9069a609",
+    "journals/fixed_HuggingFaceTB--SmolLM3-3B.sqlite": "f4fe760eec175b11bb3faa2da2fe4c0e993aaaf137dbee5748076696c95c5253",
+    "fixed_records.restricted.csv": "49a832189f48ea8d39d1fac52229581de4319dc8bd0861015d0a564ab2964c9a"
+  },
+  "aggregate_checks": {
+    "fixed_history_summary": {
+      "rows": 1296,
+      "sha256": "5721595d9a0cec82345f00bc9b236951b35d730363521d03804e32188db8c593"
+    },
+    "ranking_recovery": {
+      "rows": 4,
+      "sha256": "44ae8664250bb7d44aee052f48e7edd47da9a386c4a54051307c9c8fe35e74f5"
+    }
+  },
+  "exploratory_observed_default_reversals": [
+    {
+      "condition": "list_enum",
+      "protocol": "feasible_list_repair",
+      "agent": "direct",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 0,
+      "reversals_exceeding_1e_9": 0
+    },
+    {
+      "condition": "list_enum",
+      "protocol": "feasible_list_repair",
+      "agent": "direct",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 0,
+      "reversals_exceeding_1e_9": 0
+    },
+    {
+      "condition": "list_enum",
+      "protocol": "feasible_list_repair",
+      "agent": "m1_tool",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 0,
+      "reversals_exceeding_1e_9": 0
+    },
+    {
+      "condition": "list_enum",
+      "protocol": "feasible_list_repair",
+      "agent": "m1_tool",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 0,
+      "reversals_exceeding_1e_9": 0
+    },
+    {
+      "condition": "list_enum",
+      "protocol": "generic_repair",
+      "agent": "direct",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 0,
+      "reversals_exceeding_1e_9": 0
+    },
+    {
+      "condition": "list_enum",
+      "protocol": "generic_repair",
+      "agent": "direct",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 0,
+      "reversals_exceeding_1e_9": 0
+    },
+    {
+      "condition": "list_enum",
+      "protocol": "generic_repair",
+      "agent": "m1_tool",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 0,
+      "reversals_exceeding_1e_9": 0
+    },
+    {
+      "condition": "list_enum",
+      "protocol": "generic_repair",
+      "agent": "m1_tool",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 0,
+      "reversals_exceeding_1e_9": 0
+    },
+    {
+      "condition": "list_enum",
+      "protocol": "no_repair",
+      "agent": "direct",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 0,
+      "reversals_exceeding_1e_9": 0
+    },
+    {
+      "condition": "list_enum",
+      "protocol": "no_repair",
+      "agent": "direct",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 0,
+      "reversals_exceeding_1e_9": 0
+    },
+    {
+      "condition": "list_enum",
+      "protocol": "no_repair",
+      "agent": "m1_tool",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 0,
+      "reversals_exceeding_1e_9": 0
+    },
+    {
+      "condition": "list_enum",
+      "protocol": "no_repair",
+      "agent": "m1_tool",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 0,
+      "reversals_exceeding_1e_9": 0
+    },
+    {
+      "condition": "list_free",
+      "protocol": "feasible_list_repair",
+      "agent": "direct",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 21,
+      "reversals_exceeding_1e_9": 21
+    },
+    {
+      "condition": "list_free",
+      "protocol": "feasible_list_repair",
+      "agent": "direct",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 21,
+      "reversals_exceeding_1e_9": 21
+    },
+    {
+      "condition": "list_free",
+      "protocol": "feasible_list_repair",
+      "agent": "m1_tool",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 26,
+      "reversals_exceeding_1e_9": 26
+    },
+    {
+      "condition": "list_free",
+      "protocol": "feasible_list_repair",
+      "agent": "m1_tool",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 8,
+      "reversals_exceeding_1e_9": 8
+    },
+    {
+      "condition": "list_free",
+      "protocol": "generic_repair",
+      "agent": "direct",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 21,
+      "reversals_exceeding_1e_9": 21
+    },
+    {
+      "condition": "list_free",
+      "protocol": "generic_repair",
+      "agent": "direct",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 21,
+      "reversals_exceeding_1e_9": 21
+    },
+    {
+      "condition": "list_free",
+      "protocol": "generic_repair",
+      "agent": "m1_tool",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 26,
+      "reversals_exceeding_1e_9": 26
+    },
+    {
+      "condition": "list_free",
+      "protocol": "generic_repair",
+      "agent": "m1_tool",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 8,
+      "reversals_exceeding_1e_9": 8
+    },
+    {
+      "condition": "list_free",
+      "protocol": "no_repair",
+      "agent": "direct",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 21,
+      "reversals_exceeding_1e_9": 21
+    },
+    {
+      "condition": "list_free",
+      "protocol": "no_repair",
+      "agent": "direct",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 21,
+      "reversals_exceeding_1e_9": 21
+    },
+    {
+      "condition": "list_free",
+      "protocol": "no_repair",
+      "agent": "m1_tool",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 26,
+      "reversals_exceeding_1e_9": 26
+    },
+    {
+      "condition": "list_free",
+      "protocol": "no_repair",
+      "agent": "m1_tool",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 8,
+      "reversals_exceeding_1e_9": 8
+    },
+    {
+      "condition": "nolist_free",
+      "protocol": "feasible_list_repair",
+      "agent": "direct",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 30,
+      "reversals_exceeding_1e_9": 30
+    },
+    {
+      "condition": "nolist_free",
+      "protocol": "feasible_list_repair",
+      "agent": "direct",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 41,
+      "reversals_exceeding_1e_9": 41
+    },
+    {
+      "condition": "nolist_free",
+      "protocol": "feasible_list_repair",
+      "agent": "m1_tool",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 34,
+      "reversals_exceeding_1e_9": 34
+    },
+    {
+      "condition": "nolist_free",
+      "protocol": "feasible_list_repair",
+      "agent": "m1_tool",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 6,
+      "reversals_exceeding_1e_9": 6
+    },
+    {
+      "condition": "nolist_free",
+      "protocol": "generic_repair",
+      "agent": "direct",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 81,
+      "reversals_exceeding_1e_9": 81
+    },
+    {
+      "condition": "nolist_free",
+      "protocol": "generic_repair",
+      "agent": "direct",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 89,
+      "reversals_exceeding_1e_9": 89
+    },
+    {
+      "condition": "nolist_free",
+      "protocol": "generic_repair",
+      "agent": "m1_tool",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 27,
+      "reversals_exceeding_1e_9": 27
+    },
+    {
+      "condition": "nolist_free",
+      "protocol": "generic_repair",
+      "agent": "m1_tool",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 4,
+      "reversals_exceeding_1e_9": 4
+    },
+    {
+      "condition": "nolist_free",
+      "protocol": "no_repair",
+      "agent": "direct",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 73,
+      "reversals_exceeding_1e_9": 73
+    },
+    {
+      "condition": "nolist_free",
+      "protocol": "no_repair",
+      "agent": "direct",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 100,
+      "reversals_exceeding_1e_9": 100
+    },
+    {
+      "condition": "nolist_free",
+      "protocol": "no_repair",
+      "agent": "m1_tool",
+      "view": "english",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 31,
+      "reversals_exceeding_1e_9": 31
+    },
+    {
+      "condition": "nolist_free",
+      "protocol": "no_repair",
+      "agent": "m1_tool",
+      "view": "json",
+      "models": 9,
+      "pair_default_comparisons": 216,
+      "exact_sign_reversals": 4,
+      "reversals_exceeding_1e_9": 4
+    }
+  ],
+  "limitations": [
+    "Exact replay is environment-bound until producer-environment acceptance is delivered.",
+    "Byte hashes do not authenticate the original selection or atlas without a trusted prior anchor.",
+    "Historical ranking recovery is descriptive; enum decoding changes the evaluated system.",
+    "Does not validate rank_inversion, closed-loop rank tables, parser sensitivity or the full paper.",
+    "Shared simulator/interface/defaults; independent scoring DP, not fully independent implementation."
+  ]
+}

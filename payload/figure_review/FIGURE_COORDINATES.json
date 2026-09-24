@@ -1,0 +1,263 @@
+{
+  "schema": "figure_coordinate_check_v1",
+  "csv": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/reports/harness_attr/harness_attr_20260916T034836Z/closed_loop_summary.csv",
+  "csv_sha256_from_receipt": "6a55227d3a5a96294452f11b650ae4a021a80fa68e7e6bd022aed76caa0eedb0",
+  "series": 9,
+  "coordinates_checked": 36,
+  "mismatches": 0,
+  "tolerance": 1e-09,
+  "checks": [
+    {
+      "model": "HuggingFaceTB/SmolLM3-3B",
+      "default": "uniform",
+      "plotted": 36.026741994830694,
+      "historical_x1000": 36.026741994830694,
+      "match": true
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM3-3B",
+      "default": "balanced",
+      "plotted": 44.122970971670064,
+      "historical_x1000": 44.122970971670064,
+      "match": true
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM3-3B",
+      "default": "random",
+      "plotted": 71.52106262413365,
+      "historical_x1000": 71.52106262413365,
+      "match": true
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM3-3B",
+      "default": "minimum",
+      "plotted": 192.66583768317608,
+      "historical_x1000": 192.66583768317608,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-1.7B",
+      "default": "uniform",
+      "plotted": 1.6443449624167832,
+      "historical_x1000": 1.6443449624167832,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-1.7B",
+      "default": "balanced",
+      "plotted": 6.260575728510714,
+      "historical_x1000": 6.260575728510714,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-1.7B",
+      "default": "random",
+      "plotted": 77.59738077366806,
+      "historical_x1000": 77.59738077366806,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-1.7B",
+      "default": "minimum",
+      "plotted": 192.66583768317608,
+      "historical_x1000": 192.66583768317608,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "default": "uniform",
+      "plotted": 67.0095919224378,
+      "historical_x1000": 67.0095919224378,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "default": "balanced",
+      "plotted": 93.43610590105025,
+      "historical_x1000": 93.43610590105025,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "default": "random",
+      "plotted": 115.84267657777156,
+      "historical_x1000": 115.84267657777156,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "default": "minimum",
+      "plotted": 164.88713257422748,
+      "historical_x1000": 164.88713257422748,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-4B",
+      "default": "uniform",
+      "plotted": 6.90844120346261,
+      "historical_x1000": 6.90844120346261,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-4B",
+      "default": "balanced",
+      "plotted": 8.264198142723556,
+      "historical_x1000": 8.264198142723556,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-4B",
+      "default": "random",
+      "plotted": 59.727679815543,
+      "historical_x1000": 59.727679815543,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-4B",
+      "default": "minimum",
+      "plotted": 179.36775629056578,
+      "historical_x1000": 179.36775629056578,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "default": "uniform",
+      "plotted": 5.280461321195438,
+      "historical_x1000": 5.280461321195438,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "default": "balanced",
+      "plotted": 10.992843338135586,
+      "historical_x1000": 10.992843338135586,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "default": "random",
+      "plotted": 42.83513039417408,
+      "historical_x1000": 42.83513039417408,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "default": "minimum",
+      "plotted": 177.58358901843934,
+      "historical_x1000": 177.58358901843934,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3.5-9B",
+      "default": "uniform",
+      "plotted": 2.6457481097193543,
+      "historical_x1000": 2.6457481097193543,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3.5-9B",
+      "default": "balanced",
+      "plotted": 2.167629655016485,
+      "historical_x1000": 2.167629655016485,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3.5-9B",
+      "default": "random",
+      "plotted": 47.55779750161748,
+      "historical_x1000": 47.55779750161748,
+      "match": true
+    },
+    {
+      "model": "Qwen/Qwen3.5-9B",
+      "default": "minimum",
+      "plotted": 169.3353143232128,
+      "historical_x1000": 169.3353143232128,
+      "match": true
+    },
+    {
+      "model": "google/gemma-3-12b-it",
+      "default": "uniform",
+      "plotted": 24.546013419977783,
+      "historical_x1000": 24.546013419977783,
+      "match": true
+    },
+    {
+      "model": "google/gemma-3-12b-it",
+      "default": "balanced",
+      "plotted": 39.67803433641562,
+      "historical_x1000": 39.67803433641562,
+      "match": true
+    },
+    {
+      "model": "google/gemma-3-12b-it",
+      "default": "random",
+      "plotted": 61.63440918804658,
+      "historical_x1000": 61.63440918804658,
+      "match": true
+    },
+    {
+      "model": "google/gemma-3-12b-it",
+      "default": "minimum",
+      "plotted": 192.66583768317608,
+      "historical_x1000": 192.66583768317608,
+      "match": true
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "default": "uniform",
+      "plotted": 0.9537430790061149,
+      "historical_x1000": 0.9537430790061149,
+      "match": true
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "default": "balanced",
+      "plotted": 0.40072049504243396,
+      "historical_x1000": 0.40072049504243396,
+      "match": true
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "default": "random",
+      "plotted": 48.509185842148526,
+      "historical_x1000": 48.509185842148526,
+      "match": true
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "default": "minimum",
+      "plotted": 192.66583768317608,
+      "historical_x1000": 192.66583768317608,
+      "match": true
+    },
+    {
+      "model": "microsoft/phi-4",
+      "default": "uniform",
+      "plotted": 0.7838333428101749,
+      "historical_x1000": 0.7838333428101749,
+      "match": true
+    },
+    {
+      "model": "microsoft/phi-4",
+      "default": "balanced",
+      "plotted": 0.5710383704840774,
+      "historical_x1000": 0.5710383704840774,
+      "match": true
+    },
+    {
+      "model": "microsoft/phi-4",
+      "default": "random",
+      "plotted": 44.783210668046834,
+      "historical_x1000": 44.783210668046834,
+      "match": true
+    },
+    {
+      "model": "microsoft/phi-4",
+      "default": "minimum",
+      "plotted": 192.66583768317608,
+      "historical_x1000": 192.66583768317608,
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "status": "listed_bytes_verified_not_semantic_acceptance",
+  "files": 56,
+  "manifest_sha256": "aa41e84c8c9596f7bf0f805af36f4663a2eb05581cd603b860ee89669e8607f6",
+  "provenance_verification": "declared_only_not_runtime_authentication",
+  "limitation": "Minimal local evidence bundle only. Hashes bind bytes to the separately trusted manifest; not scientific acceptance, authentication of the generating process, complete raw-study delivery, visual inspection, remote delivery, or upload authorization. Pattern scans are not a privacy proof."
+}

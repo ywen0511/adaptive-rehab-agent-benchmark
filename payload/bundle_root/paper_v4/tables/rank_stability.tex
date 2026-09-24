@@ -1,0 +1,75 @@
+\begin{table}[t]
+\centering
+% layout-only float fix: reduces height so the float fits the text block.
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.88}
+\caption{Kendall $\tau$ between model rankings under different harness conditions, and between the measured ranking and the ranking by the models' own decisions.}
+\label{tab:tau}
+\begin{tabular}{lrrrrr}
+\toprule
+Condition A & Condition B & Agent & View & $\tau$ & Models \\
+\midrule
+list-enum-uniform & nolist-free-balanced & direct & english & 0.083 & 9 \\
+list-enum-uniform & nolist-free-minimum & direct & english & 0.028 & 9 \\
+list-enum-uniform & nolist-free-random & direct & english & 0.194 & 9 \\
+list-enum-uniform & nolist-free-uniform & direct & english & 0.028 & 9 \\
+list-enum-uniform & nolist-free-balanced & direct & json & -0.111 & 9 \\
+list-enum-uniform & nolist-free-minimum & direct & json & 0.167 & 9 \\
+list-enum-uniform & nolist-free-random & direct & json & 0.222 & 9 \\
+list-enum-uniform & nolist-free-uniform & direct & json & -0.167 & 9 \\
+list-enum-uniform & nolist-free-balanced & m1\_tool & english & 0.444 & 9 \\
+list-enum-uniform & nolist-free-minimum & m1\_tool & english & 0.250 & 9 \\
+list-enum-uniform & nolist-free-random & m1\_tool & english & 0.278 & 9 \\
+list-enum-uniform & nolist-free-uniform & m1\_tool & english & 0.472 & 9 \\
+list-enum-uniform & nolist-free-balanced & m1\_tool & json & 0.028 & 9 \\
+list-enum-uniform & nolist-free-minimum & m1\_tool & json & -0.028 & 9 \\
+list-enum-uniform & nolist-free-random & m1\_tool & json & -0.028 & 9 \\
+list-enum-uniform & nolist-free-uniform & m1\_tool & json & 0.028 & 9 \\
+nolist-free-balanced & nolist-free-minimum & direct & english & -0.194 & 9 \\
+nolist-free-balanced & nolist-free-random & direct & english & 0.528 & 9 \\
+nolist-free-balanced & nolist-free-uniform & direct & english & 0.917 & 9 \\
+nolist-free-balanced & nolist-free-minimum & direct & json & -0.222 & 9 \\
+nolist-free-balanced & nolist-free-random & direct & json & 0.444 & 9 \\
+nolist-free-balanced & nolist-free-uniform & direct & json & 0.833 & 9 \\
+nolist-free-balanced & nolist-free-minimum & m1\_tool & english & 0.056 & 9 \\
+nolist-free-balanced & nolist-free-random & m1\_tool & english & 0.111 & 9 \\
+nolist-free-balanced & nolist-free-uniform & m1\_tool & english & 0.944 & 9 \\
+nolist-free-balanced & nolist-free-minimum & m1\_tool & json & 0.667 & 9 \\
+nolist-free-balanced & nolist-free-random & m1\_tool & json & 0.667 & 9 \\
+nolist-free-balanced & nolist-free-uniform & m1\_tool & json & 0.722 & 9 \\
+nolist-free-minimum & nolist-free-random & direct & english & 0.250 & 9 \\
+nolist-free-minimum & nolist-free-uniform & direct & english & -0.250 & 9 \\
+nolist-free-minimum & nolist-free-random & direct & json & 0.056 & 9 \\
+nolist-free-minimum & nolist-free-uniform & direct & json & -0.222 & 9 \\
+nolist-free-minimum & nolist-free-random & m1\_tool & english & 0.917 & 9 \\
+nolist-free-minimum & nolist-free-uniform & m1\_tool & english & 0.083 & 9 \\
+nolist-free-minimum & nolist-free-random & m1\_tool & json & 0.722 & 9 \\
+nolist-free-minimum & nolist-free-uniform & m1\_tool & json & 0.667 & 9 \\
+nolist-free-random & nolist-free-uniform & direct & english & 0.472 & 9 \\
+nolist-free-random & nolist-free-uniform & direct & json & 0.500 & 9 \\
+nolist-free-random & nolist-free-uniform & m1\_tool & english & 0.139 & 9 \\
+nolist-free-random & nolist-free-uniform & m1\_tool & json & 0.667 & 9 \\
+list-enum-uniform & model-quality & direct & english & 1.000 & 9 \\
+list-enum-uniform & model-quality & direct & json & 1.000 & 9 \\
+list-enum-uniform & model-quality & m1\_tool & english & 1.000 & 9 \\
+list-enum-uniform & model-quality & m1\_tool & json & 0.722 & 9 \\
+nolist-free-balanced & model-quality & direct & english & 1.000 & 7 \\
+nolist-free-balanced & model-quality & direct & json & 0.929 & 8 \\
+nolist-free-balanced & model-quality & m1\_tool & english & 0.952 & 7 \\
+nolist-free-balanced & model-quality & m1\_tool & json & 0.500 & 8 \\
+nolist-free-minimum & model-quality & direct & english & 0.810 & 7 \\
+nolist-free-minimum & model-quality & direct & json & 0.214 & 8 \\
+nolist-free-minimum & model-quality & m1\_tool & english & 0.143 & 7 \\
+nolist-free-minimum & model-quality & m1\_tool & json & 0.571 & 8 \\
+nolist-free-random & model-quality & direct & english & 0.905 & 7 \\
+nolist-free-random & model-quality & direct & json & 0.643 & 8 \\
+nolist-free-random & model-quality & m1\_tool & english & -0.143 & 8 \\
+nolist-free-random & model-quality & m1\_tool & json & 0.143 & 8 \\
+nolist-free-uniform & model-quality & direct & english & 0.905 & 7 \\
+nolist-free-uniform & model-quality & direct & json & 0.714 & 8 \\
+nolist-free-uniform & model-quality & m1\_tool & english & 0.905 & 7 \\
+nolist-free-uniform & model-quality & m1\_tool & json & 0.643 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}

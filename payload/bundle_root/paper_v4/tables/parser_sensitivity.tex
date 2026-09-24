@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Parser leniency is also a harness choice. The same stored replies are re-read under a strict parser and one that tolerates a markdown code fence; no text is regenerated. One model in nine formats its answers inside a fence, and for that model the harness's parsing rule decides whether its score is its own or the default policy's. Regret in $10^{-3}$ reps/s.}
+\label{tab:parser}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Valid \% strict & Valid \% tolerant & Measured strict & Measured tolerant \\
+\midrule
+Qwen3-1.7B & 53.1 & 53.1 & 0.16 & 0.16 \\
+SmolLM3-3B & 34.4 & 34.4 & 0.71 & 0.71 \\
+Qwen3-4B & 21.9 & 21.9 & 0.34 & 0.34 \\
+Qwen3-8B & 34.4 & 34.4 & 0.76 & 0.76 \\
+Qwen3.5-9B & 14.1 & 14.1 & 0.01 & 0.01 \\
+Llama-3.1-8B & 4.7 & 4.7 & 0.01 & 0.01 \\
+Qwen3-14B & 85.9 & 85.9 & 1.94 & 1.94 \\
+Gemma-3-12B & 31.2 & 31.2 & 0.92 & 0.92 \\
+Phi-4 & 0.0 & 79.7 & 0.01 & 5.64 \\
+\bottomrule
+\end{tabular}
+\end{table}

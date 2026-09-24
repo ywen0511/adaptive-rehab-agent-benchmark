@@ -1,0 +1,161 @@
+{
+  "schema": "default_swap_layout_candidate_v1",
+  "status": "layout_candidate_generated_not_empirical_acceptance",
+  "synthetic": false,
+  "raw_to_summary_acceptance": "not_performed",
+  "manuscript_acceptance": "not_performed",
+  "generator_sha256": "78312c06125f81a44ca588c4e71e5ae02971829f68497bf1f9115ea4854c8e0a",
+  "helper_sha256": "ca27e142a3126282e588dba28e66e216ef241c68468b085054bab22c73cc86bc",
+  "limitation": "Layout-only candidate. Coordinates copied from summary with historical x1000 scaling; not raw-data acceptance or complete manuscript visual review.",
+  "input_sha256": "6a55227d3a5a96294452f11b650ae4a021a80fa68e7e6bd022aed76caa0eedb0",
+  "plotted_series": [
+    {
+      "model_id": "HuggingFaceTB/SmolLM3-3B",
+      "label": "SmolLM3-3B",
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        36.026741994830694,
+        44.122970971670064,
+        71.52106262413365,
+        192.66583768317608
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "label": "Qwen3-1.7B",
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        1.6443449624167832,
+        6.260575728510714,
+        77.59738077366806,
+        192.66583768317608
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen3-14B",
+      "label": "Qwen3-14B",
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        67.0095919224378,
+        93.43610590105025,
+        115.84267657777156,
+        164.88713257422748
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "label": "Qwen3-4B",
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        6.90844120346261,
+        8.264198142723556,
+        59.727679815543,
+        179.36775629056578
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "label": "Qwen3-8B",
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        5.280461321195438,
+        10.992843338135586,
+        42.83513039417408,
+        177.58358901843934
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-9B",
+      "label": "Qwen3.5-9B",
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        2.6457481097193543,
+        2.167629655016485,
+        47.55779750161748,
+        169.3353143232128
+      ]
+    },
+    {
+      "model_id": "google/gemma-3-12b-it",
+      "label": "Gemma-3-12B",
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        24.546013419977783,
+        39.67803433641562,
+        61.63440918804658,
+        192.66583768317608
+      ]
+    },
+    {
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "label": "Llama-3.1-8B",
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0.9537430790061149,
+        0.40072049504243396,
+        48.509185842148526,
+        192.66583768317608
+      ]
+    },
+    {
+      "model_id": "microsoft/phi-4",
+      "label": "Phi-4",
+      "x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y": [
+        0.7838333428101749,
+        0.5710383704840774,
+        44.783210668046834,
+        192.66583768317608
+      ]
+    }
+  ],
+  "outputs": {
+    "fig_default_swap.pdf": "7995d6d787cf574fa91bb85d49d6adf1c26bd4d9a47881bea65d14280e9d8d2c",
+    "fig_default_swap.png": "160e90b013fd94b0b069a2eb530cad069fc20a9f6138256fee17b82178fe9486"
+  }
+}

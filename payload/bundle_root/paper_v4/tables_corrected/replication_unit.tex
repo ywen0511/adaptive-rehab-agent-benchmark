@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\small
+\caption{What an ``episode'' is in these public-environment runs, counted from the environment seed
+each episode record carries. In the original runs a single fixed seed was used throughout, so every
+episode of a task family is the same world and the episode files are repeats: intervals computed
+over episode files are pseudo-replicated by the repeat factor and the effective sample size is the
+number of distinct configurations. The re-run conditions assign a per-episode seed, which makes the
+effective sample size equal to the number of episodes. All figures are computed from the episode
+records by \texttt{evidence\_audit.corrected\_assets}; none is hardcoded.}
+\label{tab:replication}
+\begin{tabular}{lrrrl}
+\toprule
+Environment & Episode files & Distinct configurations & Max repeats & Effective $n$ \\
+\midrule
+BabyAI (fixed seed) & 200 & 5 & 40 & 5 \\
+Crafter (fixed seed) & 50 & 1 & 50 & 1 \\
+BabyAI (per-episode seeds) & 320 & 160 & 2 & 160 \\
+Crafter (per-episode seeds) & 128 & 128 & 1 & 128 \\
+\bottomrule
+\end{tabular}
+\end{table}

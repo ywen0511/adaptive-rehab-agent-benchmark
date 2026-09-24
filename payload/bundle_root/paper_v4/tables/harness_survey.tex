@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering
+\small
+\caption{What deployed agent harnesses do with an unparseable or invalid action, read from their source. \emph{Reports $v$} is whether the benchmark publishes an invalid-action rate; \emph{floor} is whether it publishes the score of its fallback alone, with no model. \emph{internal} means the quantity is computed in code but not reported in the paper.}
+\label{tab:survey}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Harness & On invalid action & Reports $v$ & Floor & Verified \\
+\midrule
+BALROG~\citep{paglieri2025balrog} & substitute & -- & -- & src \\
+ALFWorld (TextWorld engine)~\citep{shridhar2021alfworld} & no-op & -- & -- & src \\
+ALFWorld (THOR embodied)~\citep{shridhar2021alfworld} & no-op & -- & -- & src \\
+ReAct ALFWorld loop~\citep{yao2023react} & no-op & -- & -- & src \\
+AgentBench v0.2~\citep{liu2024agentbench} & substitute / terminate & yes & -- & src \\
+AgentBoard~\citep{ma2024agentboard} & no-op & yes & -- & src \\
+AgentGym~\citep{xi2025agentgym} & no-op & ? & ? & src (partial) \\
+WebArena~\citep{zhou2024webarena} & no-op & -- & -- & src \\
+VisualWebArena~\citep{koh2024visualwebarena} & no-op & -- & -- & src \\
+BrowserGym core~\citep{drouin2024workarena} & no-op & -- & -- & src \\
+AgentLab GenericAgent~\citep{drouin2024workarena} & re-prompt / truncate & internal & -- & src \\
+MiniWoB++ (Farama)~\citep{miniwobpp} & cannot occur & n/a & n/a & src \\
+SWE-agent~\citep{yang2024sweagent} & re-prompt / autosubmit & yes & -- & src+paper \\
+SWE-bench harness~\citep{jimenez2024swebench} & score as unresolved & yes & internal & src+paper \\
+tau-bench~\citep{yao2025taubench} & no-op & -- & -- & src \\
+tau2-bench~\citep{barres2026tau2bench} & no-op / terminate & internal & -- & src \\
+OSWorld~\citep{xie2024osworld} & no-op & -- & -- & src \\
+SmartPlay (Crafter and MineDojo)~\citep{wu2024smartplay} & substitute & -- & -- & src \\
+NetPlay~\citep{jeurissen2024nethack} & re-prompt & -- & yes & src+paper \\
+GLAM / BabyAI-Text~\citep{carta2023grounding} & cannot occur & n/a & yes & src+paper \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}\\ \footnotesize Every row was read in the repository at a pinned commit; see \texttt{harness\_survey.csv} for file, function and commit.
+\end{table}

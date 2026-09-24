@@ -1,0 +1,76 @@
+{
+  "validation": {
+    "schema": "public_panel_validation_v1",
+    "status": "passed",
+    "manifest_sha256": "c1343c4333d662c6a50823c24e6eae1bb88e6ee7f81af263409029bf80c6a503",
+    "conditions": 33,
+    "rows": 4800
+  },
+  "interval_scope": "conditional on observed runs",
+  "panels": [
+    {
+      "environment": "babyai",
+      "model": "Qwen-Qwen3.5-9B",
+      "point": 0.35625,
+      "ci95": [
+        0.30625,
+        0.40625
+      ],
+      "method": "world_cluster",
+      "worlds": 160,
+      "model_replicates": 2,
+      "floor_replicates": 1,
+      "bootstrap_draws": 2000,
+      "seed": 20260923,
+      "scope": "conditional world-cluster interval"
+    },
+    {
+      "environment": "babyai",
+      "model": "meta-llama-Llama-3.1-8B-Instruct",
+      "point": 0.36875,
+      "ci95": [
+        0.315625,
+        0.4157031249999996
+      ],
+      "method": "world_cluster",
+      "worlds": 160,
+      "model_replicates": 2,
+      "floor_replicates": 1,
+      "bootstrap_draws": 2000,
+      "seed": 20260923,
+      "scope": "conditional world-cluster interval"
+    },
+    {
+      "environment": "crafter",
+      "model": "Qwen-Qwen3.5-9B",
+      "point": 0.08416193181818181,
+      "ci95": [
+        0.07386363636363637,
+        0.09570312499999999
+      ],
+      "method": "world_cluster",
+      "worlds": 128,
+      "model_replicates": 2,
+      "floor_replicates": 1,
+      "bootstrap_draws": 2000,
+      "seed": 20260923,
+      "scope": "conditional world-cluster interval"
+    },
+    {
+      "environment": "crafter",
+      "model": "meta-llama-Llama-3.1-8B-Instruct",
+      "point": 0.17950994318181818,
+      "ci95": [
+        0.16689897017045452,
+        0.19229403409090906
+      ],
+      "method": "world_cluster",
+      "worlds": 128,
+      "model_replicates": 2,
+      "floor_replicates": 1,
+      "bootstrap_draws": 2000,
+      "seed": 20260923,
+      "scope": "conditional world-cluster interval"
+    }
+  ]
+}

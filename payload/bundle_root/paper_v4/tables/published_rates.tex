@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\small
+\caption{What published agent benchmarks already tell us, read from their own papers. The grounding and invalid-action rows give $1-v$ directly: a fifth of GPT-4's actions on BabyAI are not executable, and on AgentBench's ALFWorld-derived task invalid actions are the single largest outcome class. The GLAM and NetPlay rows are the only published no-model floors we found, and in both the floor is competitive with the models.}
+\label{tab:published}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Benchmark & Environment & Model & Quantity & Value & Where \\
+\midrule
+AgentBoard & BabyAI & GPT-4 & grounding accuracy & 0.803 & Table 4 column BA \\
+AgentBoard & BabyAI & Claude 2 & grounding accuracy & 0.616 & Table 4 column BA \\
+AgentBoard & BabyAI & Gemini 1.5 Flash & grounding accuracy & 0.629 & Table 4 column BA \\
+AgentBoard & ALFWorld & GPT-4 & grounding accuracy & 0.826 & Table 4 column ALF \\
+AgentBoard & ScienceWorld & GPT-4 & grounding accuracy & 0.228 & Table 4 column SW \\
+AgentBench & ALFWorld-derived & averaged over models & invalid action share & 0.641 & Table 4 House Holding row \\
+SWE-agent & SWE-bench & GPT-4 Turbo & early exit from malformed output & 0.0006 & Table 13 \\
+GLAM & BabyAI-Text Go To English & random policy & success & 0.30 & Table 3 Random column \\
+GLAM & BabyAI-Text Go To English & zero-shot Flan-T5 & success & 0.27 & Table 3 \\
+GLAM & BabyAI-Text Mix no change & random policy & success & 0.15 & Table 3 Random column \\
+GLAM & BabyAI-Text Mix no change & zero-shot Flan-T5 & success & 0.11 & Table 3 \\
+NetPlay & NetHack Valkyrie & handcrafted 7-rule agent & score & 250.24 & Table II \\
+NetPlay & NetHack Valkyrie & NetPlay unguided & score & 284.85 & Table II \\
+\bottomrule
+\end{tabular}}
+\end{table}

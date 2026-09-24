@@ -1,0 +1,575 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{mathtools}  % \coloneqq
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{amsthm}
+\usepackage{float}
+% Keep every table inside the section that discusses it; without this the float backlog
+% pushed tables past the bibliography.
+\usepackage[section]{placeins}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+% Float placement. With ~17 tables the default limits (2 floats per page, 70%% max) build a
+% backlog that pushed tables more than ten pages past the text discussing them.
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.65}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{Who Chose That Action? Default-Action Substitution Makes\\ Agent Benchmarks Measure a Mixture Policy}
+\author{Anonymous submission}
+\date{}
+
+\input{macros}
+\input{macros_corrected}
+\input{macros_paired}
+
+\begin{document}
+\maketitle
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{\small\textbf{Internal audit draft, 23 September 2026; not submission-ready.}
+Historical empirical numbers are retained, not re-estimated in this local revision.
+Main-study raw artifacts and a calibrated uncertainty analysis are still required.
+The two-model Stage-D replay does not validate the nine-model headline study.
+See the evidence-status paragraph in Section~\ref{sec:repro}.}}
+\end{center}
+
+\begin{abstract}
+Sequential agent benchmarks must do something when a language model emits an action the environment cannot
+execute. The common choice is silent substitution: the harness executes a default action (a no-op, a fixed move, a
+uniform schedule), logs the event, and continues. We show that this choice is not bookkeeping but measurement. If a
+model's outputs are valid a fraction $v$ of the time, the benchmark scores the mixture
+$\pi_{\mathrm{exec}}=v\,\pi_{\mathrm{model}}+(1-v)\,\pi_{\mathrm{def}}$, so the reported number is a property of the
+harness as much as of the model. In an environment with an exact dynamic-programming oracle we show this mixture is
+\emph{identifiable}: measured regret decomposes exactly into the part the model chose and the part the harness
+chose, with numerical error at machine precision ($\IdentityErr$). Across \NumModels{} open-weight backbones
+(1.7B--14B, five families) on a model-conditional dose-allocation simulation built from real patient-derived trajectories, we
+find that (i) changing only the default policy moves the same model's measured score by up to
+$\DefaultSpread\times$; (ii) making the interface \emph{better}---showing the feasible-action list, which removes
+all invalid outputs---makes measured scores up to $\InterfaceWorstFactor\times$ \emph{worse}, because the model's
+own decisions replace a default that is already better than any of them; and (iii) measured rankings disagree with
+rankings by the models' own decisions: scoring every implemented fallback on a fixed panel,
+$\FlipObservedPct\%$ of model-pair contrasts change order ($\FlipQualifiedPct\%$ with a paired cluster bootstrap
+agreeing in sign), while an interface that admits every output produces no order changes at all. We then show the
+same mechanism in a public benchmark, BALROG: a \emph{null agent}---one that never emits a single valid
+action---solves 3 of 5 BabyAI task families outright under a privileged expert fallback, on
+$\EpisodesPerTask$ distinct seeded worlds per family, and on Crafter reaches $\CraftNullRandom$ under a merely
+random one, because random play unlocks achievements the benchmark credits to the agent, and one of the two
+models scores below that fallback. Getting there required finding that Crafter never received this study's
+episode seeds --- so its conditions never shared worlds --- fixing that, and re-running both models
+prospectively at four times the original size. Sweeping a model's format compliance while holding everything else fixed makes its
+measured score rise as it gets \emph{worse}. We give a drop-in
+protocol---report the fallback policy, the valid-action rate, the harness floor, and the model-attributable score
+with its coverage---and release the audit code. We are explicit about what the decomposition does not deliver: the
+model-attributable score is a conditional mean over a model-selected subset, its invariance to the fallback on a
+fixed panel is an implementation property rather than evidence of unbiasedness, and we do not find it to be a
+better predictor of the substitution-free ranking than the raw score. A source-verified survey of \SurveyN{} deployed harnesses finds that every one
+of them resolves an invalid output into some executed behaviour, that only \SurveyInvalid{} publish an
+invalid-action rate, and that only \SurveyFloor{} publish their fallback's own score---both of which turn out to be
+competitive with the models they evaluate.
+\end{abstract}
+
+\input{sec_intro}
+
+\input{sec_related}
+
+\input{sec_method}
+
+\section{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Controlled environment (E1).} A model-conditional dose-allocation benchmark over a frozen hierarchical
+state-space simulator fitted to real rehabilitation visit data: an atlas of 4{,}352 patient--task episodes, a 16-visit
+horizon, an integer dose budget, per-task dose grids, and an \emph{exact} dynamic-programming oracle that gives
+$L(s,a)$ for every feasible action. Agents see either a JSON vector observation or an information-matched English
+visit note; the tool agent additionally receives the output of a model-predictive planner. We evaluate 64 fixed
+decision states (16 patients $\times$ 4 visits) and 32 closed-loop episodes (32 disjoint patients). The atlas was fitted using all available
+visit data; policy-evaluation splits do not create an independent patient-level test of the fitted
+simulator. These are neither prospective clinical observations nor clinical treatment recommendations.
+
+\paragraph{Models.} Nine local open-weight backbones spanning five families and 1.7B--14B parameters: Qwen3-1.7B,
+Qwen3-4B, Qwen3-8B, Qwen3-14B, Qwen3.5-9B, Llama-3.1-8B-Instruct, Gemma-3-12B-IT, Phi-4 and SmolLM3-3B. All are
+served locally with pinned revisions and SHA-256-verified weights and greedy decoding. The generation budget
+differs by experiment and we state it per experiment rather than once: \textbf{E1 uses 160 generated tokens} and
+\textbf{E2 uses 512}. Both are verified from the recorded runs rather than from configuration files --- across the
+9{,}642 saved E1 replies the largest output is exactly 160 tokens and the only \texttt{finish\_reason} of
+\texttt{length} occurs there, while the E2 jobs pass \texttt{max\_tokens=512}. The budget is therefore a
+\emph{factor that differs between the two experiments}, not a matched setting, and E1 and E2 numbers are not
+replications of one another. (An earlier version of this paragraph applied the 160-token figure to all nine
+models in both experiments; that was wrong.) In E1 all models run in non-thinking mode; in E2 we report both
+non-thinking mode and each model's \emph{own default} configuration, since that is what a user who runs the
+benchmark out of the box measures.
+
+\paragraph{Factors.} Interface $\in$ \{no feasible list, feasible list\}; decoding $\in$ \{free, enum-constrained\};
+repair $\in$ \{none, generic, feasible-list\}; default policy $\in$ \{uniform, minimum, random feasible,
+balanced-front\}; view $\in$ \{JSON, English\}; agent $\in$ \{direct, tool\}; parser $\in$ \{strict,
+fence-tolerant\}. The parser factor is applied post hoc to the stored replies, so it regenerates no text. Two
+reference policies bound the floor: a privileged oracle and \emph{m1-mpc}, a model-predictive planner---a default a
+benchmark could plausibly ship, and one that turns out to beat every backbone we test.
+
+\paragraph{Public environment (E2).} BALROG \citep{paglieri2025balrog} on BabyAI, served by the same local models,
+at BALROG's own settings otherwise: five task families and the environment's native step budget, with
+$32$ episodes per family under \emph{per-episode} environment seeds, so that each episode is a distinct
+reproducible world and episode $i$ is the same world in every condition. We change \emph{only} the harness
+default: its own default action (a fixed move), a seeded random valid action, repeating the agent's last valid
+action, or an \emph{expert} default that substitutes the action suggested by BabyAI's own bot. The bot is
+constructed from a \emph{deep copy} of the current environment state each time a substitution is required, and is
+given a privileged fully-explored visibility map that the ordinary agent does not receive; it falls back to the benchmark default if the mission is
+unsupported or the planner raises. The deep copy is defensive isolation: we verify by replay that invoking the
+planner leaves the live environment's state and success verifier untouched. (An earlier version of this paper
+claimed the copy was necessary because live planning corrupted the verifier; we could not reproduce that and have
+withdrawn it --- see \S\ref{sec:repro}.) Our expert default is memoryless---it holds no plan across steps---and
+retains no planner state. We do not claim this makes it a lower bound for every stateful fallback: a stateful
+planner could also carry stale or wrong plans, so the comparison is not ordered in general. Because it is rebuilt
+from the current state
+at every substitution and handed a fully-explored visibility map, its planner frequently has no exploration
+subgoal left and raises; we count those failures explicitly rather than scoring them as expert actions
+(\S\ref{sec:limitations}). A null agent that returns a fixed string outside every
+action space measures the harness floor directly, with no model and no GPU. Finally, a \emph{compliance sweep}
+discards a seeded fraction of the model's valid actions before execution, sweeping the valid-action rate while
+holding the model, prompts, tasks and seeds fixed.
+
+\paragraph{Integrity and scope.} E1 provides reserve-before-dispatch journals and shared
+environment-noise tapes. Cancellation of matched additive simulation noise does not remove
+model-generation variability or sampling uncertainty. Historical public-environment logs do not
+contain all raw requests, responses and batch composition; their provenance must not be described
+as equivalent to the E1 journals. Independent replay coverage is specified in Section~\ref{sec:repro}.
+
+\section{Results}
+\label{sec:results}
+
+\paragraph{Historical main-study results, pending raw-artifact acceptance.} Table~\ref{tab:closed_main} gives the headline
+number a benchmark would publish for each backbone, alongside the two quantities that make it interpretable: the
+share of steps the model itself chose, and the regret of those choices alone. In the no-list interface the valid
+rate runs from $0.0\%$ to $89.8\%$, so for most of these models the majority of executed actions are the harness's.
+Phi-4 is the limiting case: not one of its outputs parses, its measured regret of $\PhieNoListMeas$ is the default
+policy's score in full, and it has no model-attributable score at all.
+
+\input{tables/closed_loop_main}
+
+\paragraph{The default policy sets the score.} Table~\ref{tab:floor} gives each default policy's own regret on the
+same episodes. Swapping the default while holding the model, prompts and seeds fixed moves measured scores by more
+than two orders of magnitude.
+
+\input{tables/harness_floor}
+
+\paragraph{The mixture identity holds exactly.} Table~\ref{tab:identity} reports, per model, the valid-action rate,
+the measured score, the model-attributable score and the default's score on the same states. The identity of
+Proposition 1 is satisfied to machine precision.
+
+\input{tables/fixed_identity}
+
+\paragraph{One model, four defaults.} Table~\ref{tab:default_swap} holds the model, prompts, patients, seeds and
+decoding fixed and changes only the substituted action.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_default_swap}
+\caption{One model, four harness defaults, log scale. Each line is a single backbone evaluated on identical patients, prompts, seeds and decoding; only the action substituted for an unparseable output differs. Measured regret spans up to $\DefaultSpread\times$ within a single model. A benchmark reporting any one of these columns would present it as a property of that model.}
+\label{fig:swap}
+\end{figure}
+
+\input{tables/default_swap}
+
+\paragraph{Does the protocol's quantity behave as claimed?} The protocol below asks benchmarks to report a
+model-attributable score. That is only worth reporting if it is stable under the harness choices that move the
+measured score, so we test it rather than assert it. On fixed histories the states and the model's replies are
+identical across the four default policies, so the attributable score \emph{must} be invariant and the measured
+score need not be. Across all nine backbones the attributable score moves by $\AttrSpread$---exactly nothing---while
+the measured score moves by up to $\MeasRatioFixed\times$ (Table~\ref{tab:invariance}). Phi-4 has no attributable
+score at all, because none of its outputs parse: there is nothing of the model in its number.
+
+\input{tables/attributable_invariance}
+
+\paragraph{Is the model-attributable score a better guide than the raw score?} Not on this evidence. The
+enum-constrained interface drives the valid rate to one, so the ranking it produces involves no substitution, and
+we can ask how well each candidate score computed on the \emph{substituting} interface agrees with it. This is
+agreement between two interfaces, not recovery of an unconstrained policy's ranking: constrained decoding
+provably reshapes the model's distribution \citep{park2024grammar} and format restriction can degrade reasoning
+\citep{tam2024let}, so the reference is a different policy, not a ground truth. Measured with tie-aware Kendall
+$\tau_b$ and a paired cluster bootstrap that preserves model alignment, only $\AgreeExcludingZero$ of
+$\AgreeCells$ cells have a difference interval excluding zero, and $\AgreeNegative$ cells point the other way
+(Table~\ref{tab:agreement}). An earlier version of this work reported a point change from $0.107$ to $0.179$ as a
+uniform improvement; with uncertainty and tie handling that claim is not supported and is withdrawn.
+
+\input{tables_corrected/rank_agreement}
+
+\paragraph{What the valid-only score can and cannot say.} The quantity is a conditional mean over the subset each
+model selects for itself, so its coverage governs its meaning (Table~\ref{tab:coverage}). In the no-list
+interface Phi-4 parses nothing and therefore has no valid-only score at all --- reported as NA, not as a perfect
+zero --- while Llama-3.1-8B's rests on $\CoverageMin$ records and Qwen3.5-9B's on $9/64$. A model that parses
+only where the decision is easy can post a favourable conditional mean without being better on the panel as a
+whole; our regression suite contains a constructed panel where exactly that happens. We therefore report the
+valid-only score as a coverage-qualified diagnostic and draw no ranking from it.
+
+\input{tables_corrected/coverage}
+
+\paragraph{The parser is a harness knob too.} Which outputs count as valid is decided by the harness's parser, and
+that decision is upstream of the default policy. Re-reading the \emph{same stored replies} under a parser that
+tolerates a markdown code fence---regenerating nothing---leaves \ParserUnaffected{} of our nine backbones
+bit-identical, because they emit bare JSON. The ninth, \ParserModel{}, wraps every answer in a fence. Under the
+strict parser its valid-action rate is $\ParserStrictV\%$, so its entire measured score is the default policy's;
+under the tolerant parser the same stored replies yield $\ParserTolerantV\%$ and its measured regret moves from
+$\ParserStrict$ to $\ParserTolerant$ (Table~\ref{tab:parser}). One line of harness code decides both whether that
+model is measured at all and, once it is, that it looks far worse.
+
+\input{tables/parser_sensitivity}
+
+\paragraph{Rankings are harness artefacts.} Table~\ref{tab:tau} reports Kendall $\tau$ between model rankings under
+different harness conditions, and between the measured ranking and the ranking by the models' own decisions. The
+measured ranking is unstable across defaults (mean $\tau=0.23$ over the four default policies). We report
+alongside it the same statistic for the model-attributable ranking, which in the closed loop is no more stable
+(mean $\tau=0.19$) for the reason given in \S\ref{sec:protocol}: the default changes the trajectory, so the two
+rankings are not computed over the same states.
+
+\input{tables/rank_stability}
+
+\paragraph{How often does a real fallback reverse a comparison?} We measure this on the implemented
+fallbacks rather than through the idealised threshold of Proposition~\ref{prop:rank}. Holding the state panel and
+the stored model outputs fixed, we score every actually implemented default and count the model pairs whose
+ordering changes between two of them. Of $\FlipRows$ contrasts, $\FlipObserved$ ($\FlipObservedPct\%$) change
+order and $\FlipQualified$ ($\FlipQualifiedPct\%$) do so with a paired patient-cluster bootstrap that agrees in
+sign in at least $95\%$ of replicates (Table~\ref{tab:flips}). Contrasts share models, records and patients, so
+they are not independent replications and we report the denominator rather than a single headline rate. The
+enum-constrained interface, in which the valid rate is one and no substitution occurs, produces \textbf{no} order
+changes at all, which is the negative control the mechanism predicts.
+
+\input{tables_corrected/flips_observed}
+
+\section{The same mechanism in a public benchmark}
+\label{sec:balrog}
+
+We now leave the controlled environment and intervene on BALROG \citep{paglieri2025balrog} itself, on BabyAI, with
+its own prompts, tasks, seeds and agent. We change one thing: the action the harness substitutes when the model's
+output is not in the action space.
+
+\paragraph{The harness floor can beat the models.} We first run a \emph{null agent}: a client that returns a
+fixed string outside every action space, so every executed action is chosen by the harness. Its score is the
+harness floor, and it requires no model and no GPU. Under BALROG's own default (a fixed move) the floor is
+$\BabyNullBench$ $[\BabyNullBenchLo, \BabyNullBenchHi]$ --- near zero, as one would hope, though not exactly
+zero: at a single fixed seed the benchmark default never succeeded, and only per-episode seeding revealed the
+occasional world where a fixed move happens to satisfy the mission. The sticky default matches it. The
+random-valid default already does better, at $\BabyNullRandom$ $[\BabyNullRandomLo, \BabyNullRandomHi]$. Under an
+\emph{expert} default---BabyAI's own bot, which any harness author could reach for as a ``sensible
+fallback''---the null agent solves \texttt{goto}, \texttt{open} and \texttt{pickup} outright, in all
+$\EpisodesPerTask$ seeded worlds of each. It is not true that it always fails the other two: it solves
+\texttt{pick\_up\_seq\_go\_to} occasionally and \texttt{putnext} never, so the aggregate
+$\BabyNullExpert$ is a mean over families with quite different outcomes rather than a uniform score
+(Table~\ref{tab:floor_by_task}). No model we evaluate solves more. Two qualifications are essential. First, we
+grant this fallback the environment's visibility map, which the ordinary agent never receives, so it is a
+\textbf{privileged} comparator --- it acts on information the ordinary agent never receives --- rather than a
+drop-in an author would ship on equal terms. We report its observed score and its information permissions, and do
+not claim it upper-bounds what a fallback can achieve: a better-engineered fallback with the same permissions
+could score higher, and this one in fact fails on most of its invocations (\S\ref{sec:limitations}).
+Second, the replication unit: in the original runs all $\BabyaiFixedFiles$ episode files of a condition were
+$\BabyaiFixedMaxRepeat$ repeats of $\BabyaiFixedDistinct$ distinct configurations under a single environment
+seed, so intervals over episode files were pseudo-replicated by that factor. The conditions reported here are
+re-run with per-episode seeding, giving $\PairedBabyAIWorlds$ distinct worlds per condition, all shared across
+conditions (Table~\ref{tab:replication}); the effective sample size is now the number of episodes.
+Third, and most easily misread: this is a comparison between a model's score and the score of a
+\emph{different} policy run separately. It is \textbf{not} evidence that the fallback changed
+anything inside the model's own execution. On these worlds Qwen3.5-9B executed
+$\BabyQwenExpertSubs$ substitutions and Llama-3.1-8B $\BabyLlamaExpertSubs$ out of tens of
+thousands of steps, so within their runs the fallback was almost never invoked and, for Qwen3.5-9B,
+never at all. What the contrast establishes is that a benchmark which substitutes a competent
+default reports, for an agent contributing nothing, a score these models do not reach --- a
+statement about what the published number can mean, not a causal claim about either model. The
+causal evidence that the default policy moves a measured score comes from the controlled
+fixed-output interventions of E1, where the substituted fraction is set deliberately; it is a
+separate evidence source and we do not merge the two.
+
+\input{tables_corrected/replication_unit}
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_floor_vs_models}
+\caption{Historical public-environment plot, retained for audit rather than regenerated in this
+revision. Left: BabyAI, privileged expert comparator; right: Crafter, random-valid comparator.
+The saved plot and subsequent table intervals were generated by different aggregation paths.
+Their agreement has not been independently established here. Do not read significance from bar
+overlap. The revised generator requires a frozen expected-world manifest and averages all planned
+replicates; its world-cluster intervals are conditional on observed runs. Regeneration from the
+original raw panels, including lineage checks against the tables, is required before submission.}
+\label{fig:floor}
+\end{figure}
+
+% tables/balrog_floor is superseded by the paired floor table below: it was measured at a
+% single fixed seed, so its per-condition rows are one world repeated, and its random-valid
+% floor of 0.000 is an artefact of that single world rather than a property of the fallback.
+\input{tables/babyai_paired}
+\input{tables/floor_by_task}
+
+\paragraph{How much does the benchmark move on its own?} Before interpreting any contrast we measured the
+benchmark's own run-to-run variation, by evaluating an identical condition repeatedly---same model, same default,
+same tasks, same seed, same server, nothing changed between runs. Ten such evaluations of one condition span
+$0.28$ to $0.40$ mean progression, and across conditions the spread reaches $\NoiseSpread$
+(Table~\ref{tab:noise}). Greedy decoding does not make an LLM-served benchmark reproducible: successive
+evaluations sharing a server do not agree. We therefore interpret only contrasts far larger than
+$\NoiseSpread$, and we explicitly decline to interpret differences among the three weak defaults
+(\emph{benchmark}, \emph{random-valid}, \emph{sticky}) for models whose valid rate is near $1$, which fall inside
+it. No model is involved in a null-agent run, but that alone does not make the environment
+deterministic. BabyAI floor agreement was observed on the tested worlds; Crafter floor realizations vary.
+
+\input{tables/run_order_control}
+
+\paragraph{Whether the floor bites depends on $1-v$.} With thinking disabled, most of the models we test emit
+valid actions at essentially every step, so the default almost never fires and swapping it changes little
+(Table~\ref{tab:balrog_models}), and what change there is sits inside the run-to-run variation just measured. Two
+cases break that pattern by margins far outside it, and both are ordinary rather than contrived. First,
+reasoning-family models in their \emph{own default configuration} open a thinking block the harness cannot parse;
+their valid rate collapses to zero and the default policy chooses every executed action. Second, Phi-4 wraps its
+answers in a markdown code fence, so under the harness's parser only $\PhiBenchV\%$ of its actions are admissible:
+its measured progress is $\PhiBench$ under BALROG's own default and $\PhiExpert$ under the expert default. That is
+a real model, unmodified, whose published score on this benchmark is set by a choice the benchmark never reports.
+
+\input{tables/balrog_models}
+
+\paragraph{Getting worse at formatting improves the score.} Proposition 2 predicts that with a competent default,
+degrading a model's format compliance \emph{raises} its measured score. We test this directly: we discard a fixed
+fraction of the model's valid actions before execution, as if the model had emitted an unparseable string, holding
+the model, prompts, tasks and seeds fixed. Measured progress rises monotonically with the forced-invalid fraction
+(Table~\ref{tab:balrog_sweep}): Qwen3-8B goes from $\SweepBase$ when all of its actions are executed to
+$\SweepHalf$ when half of them are thrown away. Under BALROG's own weak default the identical corruption moves it
+from $\SweepBenchBase$ to $\SweepBenchHalf$---nothing. Degrading a model improves its score, or does not, according
+to the harness.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/fig_compliance_sweep}
+\caption{Proposition~\ref{prop:nonmono} on a public benchmark. A fixed fraction of Qwen3-8B's \emph{valid} actions is discarded before execution, as if the model had emitted an unparseable string; model, prompts, tasks and seeds are held fixed. Under a competent default the measured score rises as the model is degraded; under BALROG's own default the identical corruption changes nothing. The sign of the effect is set by the harness, not by the model.}
+\label{fig:sweep}
+\end{figure}
+
+\input{tables/balrog_sweep}
+
+\paragraph{A second environment, and a different fallback does it.} The mechanism is not specific to BabyAI or to
+an expert bot. On Crafter---the other BALROG environment we could run---the floor under BALROG's own default is
+again $\CraftNullBench$, but under a \emph{seeded random valid action}, the most innocuous fallback a harness
+author could write, a null agent scores $\CraftNullRandom$ $[\CraftNullRandomLo, \CraftNullRandomHi]$: random play
+unlocks Crafter achievements, and the benchmark credits them to the agent. This fallback carries \textbf{no}
+privilege, unlike the BabyAI expert. The interval is computed over $\PairedCrafterWorlds$ distinct
+per-episode-seeded worlds. The superseded version of this paragraph reported a mean $\pm$ standard error over
+groups recovered by clustering trajectory text; that grouping was invalid --- BALROG records each observation
+\emph{after} the step, so it grouped post-first-action texts rather than worlds --- and by the environment seeds
+the harness actually recorded, all 50 of those episode files were one world.
+
+Crafter also lets us compare models against that floor, because unlike BabyAI the models score non-trivially
+there (Table~\ref{tab:crafter}). Reporting that comparison took two corrections and a re-run.
+Validating the pairing revealed that \texttt{crafter.Env} draws its world seed from the global RNG
+at construction and is built without a seed, so the episode seeds this harness recorded never
+reached the environment: each condition ran in its own process and therefore on its own worlds. We
+withdrew the comparison, fixed the seeding, and re-ran both models prospectively at
+$\PairedCrafterWorlds$ episodes --- four times the original size, chosen from precision before any
+outcome was seen --- twice each on identical worlds.
+
+On that evidence Qwen3.5-9B scores $\CraftQwenMinusRandomFloor$ $[\CraftQwenMinusRandomFloorLo,
+\CraftQwenMinusRandomFloorHi]$ relative to the seeded-random-valid floor: \emph{below} a fallback
+that requires no model at all. The historical interval excludes zero under its specified
+resampling algorithm; this is not established as a calibrated claim over general run-level randomness. Llama-3.1-8B is above it, at
+$\CraftLlamaMinusRandomFloor$ $[\CraftLlamaMinusRandomFloorLo, \CraftLlamaMinusRandomFloorHi]$. The
+effect for Qwen3.5-9B is about half what we first reported, which is what we should expect: the
+earlier figure was inflated by a fallback-RNG defect that had raised the floor.
+
+Two caveats travel with it. Crafter trajectories still do not reproduce within a world --- under an
+identical seed, identical initial state and an identical world RNG stream, replaying one action tape
+twice diverges, because the environment's dynamics iterate over sets of objects whose order follows
+identity-based hashes (\S\ref{sec:limitations}). The pairing the contrast needs is at \emph{reset},
+which the seed fix does establish; the historical interval resamples runs within each world. This does not capture shared
+run effects and does not establish nominal coverage over general run-level randomness. And Qwen3.5-9B executed $\CraftQwenRandomSubs$ substitutions across
+$\PairedCrafterWorlds$ episodes, so on its side this is a comparison against a fallback-only policy
+rather than a fallback effect within its own execution.
+
+\input{tables/crafter_paired}
+
+\paragraph{Auditing the leaderboard.} Because the floor needs no model, we can run it against a public benchmark's
+own code and ask what its shipped fallback earns on its own (Table~\ref{tab:audit}). For BALROG the answer is
+close to reassuring: under the default it actually ships, the fallback alone scores $\CraftNullBench$ on Crafter
+and $\BabyNullBench$ $[\BabyNullBenchLo, \BabyNullBenchHi]$ on BabyAI --- near zero, but \emph{not} exactly zero
+on BabyAI, which only became visible once episodes were seeded individually. At a single fixed seed the benchmark
+default never succeeded, and we would have reported a clean $0$.
+
+We deliberately stop short of the inference that invites itself here. A near-zero floor does \textbf{not}
+establish that BALROG's published numbers are uninflated. It establishes something narrower: that on these worlds,
+under this metric, \emph{this} default earns almost nothing. Published leaderboard numbers come from different
+episode counts and seeds, and a fallback is only one of the ways a reported score can exceed what a model
+contributed. What the audit does show is that the property cannot be assumed --- the same harness scores
+$\AuditWorstFloor$ on \AuditWorstEnv{} if its fallback is changed to \AuditWorstPolicy, a one-line edit --- and
+that establishing it cost one CPU run per environment.
+
+\input{tables/leaderboard_audit}
+
+\paragraph{What the benchmarks already report.} Two of the numbers our protocol asks for are occasionally
+published, and where they are, they are large (Table~\ref{tab:published}). AgentBoard's grounding accuracy puts
+$1-v$ at $0.197$ for GPT-4 on BabyAI; AgentBench reports invalid actions as $64.1\%$ of outcomes on its
+ALFWorld-derived task. The two published no-model floors we found are the ones that matter most: GLAM's random
+policy scores $0.30$ where zero-shot Flan-T5 scores $0.27$, and NetPlay's handcrafted agent scores $250.24$ against
+the LLM agent's $284.85$. Both papers could draw those comparisons only because they published the floor.
+
+\input{tables/published_rates}
+
+\input{sec_qualitative}
+
+\section{A protocol for harness-honest agent evaluation}
+\label{sec:protocol}
+
+We recommend that any sequential agent benchmark report, alongside its headline score:
+\begin{enumerate}
+\item the \textbf{substitution rule}: the exact default policy \emph{and} the parser that decides validity;
+\item the \textbf{valid-action rate} $v$;
+\item the \textbf{harness floor}: the score of the default policy alone, measurable with a null agent and no model;
+\item the \textbf{model-attributable score}: the score restricted to decisions the model actually made.
+\end{enumerate}
+A model whose measured score is close to the harness floor has not been shown to be competent at the task; a
+ranking that is not stable under a change of default is not a ranking of models.
+
+One caveat belongs with the fourth number rather than in a footnote. The invariance just demonstrated holds when
+the states are held fixed. In a closed loop the substituted action changes which states the model subsequently
+faces, so the model-attributable score is computed over a different distribution under each default and is no
+longer invariant: across our nine backbones and four defaults the mean Kendall $\tau$ of the attributable ranking
+($0.19$) is no better than that of the measured ranking ($0.23$). Reporting the model-attributable score therefore
+identifies what the harness contributed, but it does not by itself restore a stable ranking in closed-loop
+settings---for that, the default has to be fixed and disclosed, which is what item~1 is for. We regard this as a
+limitation of the quantity, not a reason to omit it.
+
+None of these four numbers is expensive. The harness floor is the cheapest of all: it is one run of the existing
+harness against a client that emits nothing valid, with no model and no GPU, and it is exactly the measurement
+that would have caught every effect in this paper. Of the \SurveyN{} harnesses we surveyed, \SurveyNoFloor{} do
+not report it, and several already compute the valid-action rate internally without publishing it.
+
+\input{sec_limitations}
+
+\section{Reproducibility}
+\label{sec:repro}
+
+\paragraph{Evidence status in this revision.} The original artifacts have since been located on the
+producing machine, authenticated and replayed. The privileged atlas matches, byte for byte, a
+manifest digest frozen in a separate earlier phase, which establishes its bytes since that receipt
+rather than its original generation. Against those inputs the two-model Stage-D panel, the
+nine-model main-study closed loop and the fixed-history panel for all nine planned models all
+replay exactly, with state identity compared as an exact hash and no tolerance relaxed.
+Reproduction is interpreter-bound: the recorded states are reproduced under CPython~3.12 and are
+not reproduced under CPython~3.11, because 3.12 evaluates the builtin \texttt{sum} over floats with
+compensated summation and the reconstructed elapsed-time field then differs by one unit in the last
+place. Dependency versions, including NumPy and its bundled BLAS, were controlled and excluded as
+the cause. Statistical sensitivity diagnostics separately show that the historical bootstrap can
+severely under-cover when runs share effects across worlds; we do not certify its intervals as
+general run-level confidence statements, and two model runs cannot establish coverage over a
+population of future runs.
+
+The E1 implementation writes calls to a durable reserve-before-dispatch journal before dispatch.
+This mechanism preserves uncertain attempts; it does not prove that every historical public-model
+call was saved, or that every legacy artifact has passed the current validator. The frozen request plan is hashed and checked on every worker
+start, so a run that does not match the plan refuses to proceed. Model weights are pinned by revision and verified
+by SHA-256 against a frozen manifest. Historical tables and figures were generated from result files:
+the controlled-environment assets by \texttt{harness\_attr/ops/finalise.sh}, and the public-environment assets
+--- including the replication-unit counts, the paired tables and Figure~\ref{fig:floor} --- by
+\texttt{evidence\_audit.corrected\_assets}, \texttt{evidence\_audit.paper\_assets} and
+\texttt{evidence\_audit.figures\_paired}, which read the episode records directly. The headline numbers quoted in
+the prose are LaTeX macros emitted by those generators, which reduces transcription risk but does not prove that the generators selected the correct inputs. The test suite includes checks that
+every cited key resolves, that no placeholder authors remain, and that the mixture identity and critical-default
+algebra behave as claimed.
+
+The two-model followup Stage-D panel and the nine-model main-study panel of
+Table~\ref{tab:closed_main} are separate bodies of evidence and were accepted separately; a pass on
+one is not evidence for the other. For Stage D the validator reconstructed every episode from the recovered privileged atlas and its recorded environment seed,
+re-derive each executed action from the raw reply through the interface contract rather than reading
+it from the log, and recomputes expected utility, realized utility and exact-oracle regret:
+2{,}048 state hashes and 2{,}048 dose mappings verified \emph{per model} across the two models, with
+all per-episode metric rows matching the exported values to $10^{-9}$. The oracle is re-implemented from the episode
+parameters and checked against exhaustive enumeration of every feasible action sequence on a
+truncated horizon, so the check does not consist of calling the scorer twice. One limit belongs with
+it: enum-constrained decoding drove the valid rate to one in this panel, so the fallback never
+fired and these episodes cannot exercise the fallback failure paths. Enum-constrained decoding is a
+changed system and a reference condition, not verified counterfactual ground truth for
+unconstrained generation.
+
+Three pieces of run hygiene are worth recording. First, an invariant we now run automatically: two defaults
+compared on the same model with \emph{zero} substitutions must report identical traces. We verify it by replaying
+scripted action tapes through the real environments under all four defaults, comparing environment state rather
+than logged text, and it holds on all $\PairedBabyAIWorlds$ seeded worlds. Per-episode seeding makes the \emph{null-policy} BabyAI panel exactly reproducible: re-running the expert floor
+four and a half hours later on a different allocation returned identical progression and step counts on
+$\ReproIdentical$ of $\ReproWorlds$ worlds. That is a statement about the environment and the fallback policies,
+with no model and no server in the loop. It does \textbf{not} extend to the live pipeline, and the
+repeatability of a deterministic floor carries no information about general run-to-run variance. Re-running the
+same model configuration does not reproduce, and we now measure that prospectively rather than inferring it:
+each model condition was run \emph{twice on identical worlds}, and the two runs disagree on the outcome in
+$\LiveQwenDisagreeProg$ of $\LiveQwenReproWorlds$ worlds for Qwen3.5-9B and $\LiveLlamaDisagreeProg$ of
+$\LiveLlamaReproWorlds$ for Llama-3.1-8B, and on the executed \emph{action sequence} far more often --- in
+$\LiveQwenDisagreeActions$ and $\LiveLlamaDisagreeActions$ of $\LiveLlamaActionWorlds$ worlds respectively.
+Qwen3.5-9B executed \emph{zero} substitutions in all six of its conditions, so
+none of this can be attributed to the fallback. An earlier version of this paper generalised the null-policy result
+to the whole seeded pipeline; that generalisation is withdrawn, and the three claims --- deterministic
+environment under a fixed action tape, reproducible null policy, reproducible live system --- are kept separate
+(\S\ref{sec:limitations}). Second, that check once flagged a
+discrepancy that was not a bug but benchmark noise, which is how we came to measure the run-to-run variation
+reported in \S\ref{sec:results}. Third, a \textbf{retraction}: an earlier version of this paper reported that
+building the expert bot on the live environment corrupted the success verifier and inflated the floor to a
+spurious $1.0$. We could not reproduce it. Re-running the identical floor condition with live-environment
+planning deliberately restored gives exactly the deep-copy result, and direct inspection of the instruction
+objects before and after planning shows no mutation on any world tested. We withdraw the claim. The deep copy is
+kept as defensive isolation, not as a fix for a fault we ever demonstrated.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+
+\appendix
+
+\section{Telescoping the per-step attribution}
+\label{app:telescope}
+
+Let $V^\star_t(s)$ be the optimal value with $t$ steps remaining, and let the executed trajectory be
+$s_0,a_0,\dots,s_{T-1},a_{T-1}$ with $s_{t+1}\sim P(\cdot\mid s_t,a_t)$. Define the per-step optimal action gap
+\[
+  g_t \;=\; V^\star_{T-t}(s_t)\;-\;\Bigl( r(s_t,a_t) + \mathbb{E}_{s'\sim P(\cdot\mid s_t,a_t)}
+  \bigl[V^\star_{T-t-1}(s')\bigr]\Bigr)\;\ge\;0 ,
+\]
+which is nonnegative because $V^\star$ is the optimal value and the bracketed term is the value of taking $a_t$
+and continuing optimally. Taking expectations over the trajectory and using the tower property,
+\[
+  \mathbb{E}\Bigl[\sum_{t=0}^{T-1} g_t\Bigr]
+  \;=\; V^\star_T(s_0) \;-\; \mathbb{E}\Bigl[\sum_{t=0}^{T-1} r(s_t,a_t)\Bigr],
+\]
+so the expected sum of per-step gaps is the episode's expected regret against the optimal policy from $s_0$. Each
+$g_t$ is attributable to whichever of the model or the harness supplied $a_t$, which is what licenses the per-step
+decomposition used in \eqref{eq:closed}.
+
+Two cautions. First, the identity holds \textbf{in expectation}: the realised quantity
+$V^\star_{T-t}(s_t) - r(s_t,a_t) - V^\star_{T-t-1}(s_{t+1})$ is a sampled temporal-difference residual whose
+conditional mean is $g_t$, and an individual realisation may be negative. Substituting realised successors for
+the expectation, as an earlier version of this appendix did, is valid only when transitions are deterministic
+given $(s_t,a_t)$. Second, E1's simulator is evaluated with an exact dynamic-programming oracle over its state
+space, so $V^\star$ and the conditional expectation above are computed rather than estimated; in a general
+environment both must be approximated and the decomposition inherits that error.
+
+\section{Harness survey methodology}
+\label{app:survey}
+
+Each row of Table~\ref{tab:survey} was established by reading the invalid-action path in the harness's own
+repository at a pinned commit, not by reading its paper. We record for every row the file and function in which
+the behaviour is implemented, and mark whether the claim was verified in source, in the paper text, or not at all;
+rows we could not verify in source are labelled as such and are not used to support any quantitative claim. The
+machine-readable survey, including commit hashes, ships with the code as
+\texttt{harness\_survey.csv} in the run's report directory. Where a harness's current \texttt{main} branch has
+diverged from the behaviour described in its paper, we note it: AgentBench, for example, has since changed its
+ALFWorld path from terminating on an invalid action to re-prompting, so a re-run today does not measure what its
+published table measured.
+
+
+\end{document}

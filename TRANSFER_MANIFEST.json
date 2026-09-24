@@ -1,0 +1,1030 @@
+{
+  "schema": "hf_transfer_manifest_v1",
+  "generated_utc": "2026-09-24T22:13:57Z",
+  "destination": {
+    "repo_id": "adaptive-rehab-research/adaptive-rehab-runs",
+    "repo_type": "dataset",
+    "private": true,
+    "path_prefix": "runs/receipt_zt0927_20260924T105830Z/delivery_v1/",
+    "append_only": true
+  },
+  "pinned_result": {
+    "git_commit": "721444030cf87bc4b78eb8a7877aea5e7b6a558f",
+    "git_branch": "zt_09240859",
+    "run_id": "receipt_zt0927_20260924T105830Z"
+  },
+  "expected_digests": {
+    "genuine_manifest_01.json": "aa41e84c8c9596f7bf0f805af36f4663a2eb05581cd603b860ee89669e8607f6",
+    "paper_v4_main_pdf": "180a0b58f153fcaba11b8b45e9276fef6247c6c4446c5c8d7189bfc6aa24c038",
+    "closed_loop_summary_csv": "6a55227d3a5a96294452f11b650ae4a021a80fa68e7e6bd022aed76caa0eedb0",
+    "aggregate_receipt_bytes": 9785830,
+    "genuine_bundle_files": 56
+  },
+  "scope": "Minimal manuscript evidence bundle plus its review artifacts and a copy of the already-published sanitized reports. This is NOT the complete raw study.",
+  "not_included_followup_candidates": [
+    {
+      "item": "producing_code_551d7da.tar",
+      "reason": "source archive; archives are excluded from this payload and remain a separately authorized follow-up candidate",
+      "sha256": "12afa95188378d5bcf841a7bbb00a9b0e930330e15441f372628b138474bfffe"
+    },
+    {
+      "item": "evidence_copy (2.1 GB raw runs and atlas)",
+      "reason": "complete raw study; needs a separately scoped delivery design",
+      "trusted_location": "private HF adaptive-rehab-research/adaptive-rehab-inputs revision ba9e1b0b9551f31f19f8ca5a54a3a675bc06a9bd (inputs) and adaptive-rehab-runs revision 01850577ba60388cd5e76da8428129dd69b2bb4b (older runs); NOT independently replayable from this payload alone"
+    },
+    {
+      "item": "aggregate_all/baseline_trace.restricted.jsonl",
+      "reason": "restricted six-policy trace; not required for manuscript review"
+    }
+  ],
+  "checks": {
+    "symlinks_refused": true,
+    "credential_pattern_scan": "run on every staged file",
+    "credential_scan_is_not_privacy_proof": true,
+    "manual_privacy_review": "performed; see TRANSFER_REPORT.md",
+    "excluded": [
+      "credentials",
+      "virtualenvs",
+      "caches",
+      ".git",
+      "broad parent dirs",
+      "diagnostic substitute bundle",
+      "unrelated patient data"
+    ]
+  },
+  "file_count": 121,
+  "total_bytes": 25758964,
+  "files": [
+    {
+      "payload_path": "bundle_root/paper_v4/figures/fig_compliance_sweep.pdf",
+      "size_bytes": 15929,
+      "sha256": "20e59f56d371c594725749f8425da3b3be8d696f0570763ffb7283a6d979eb8d",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/figures/fig_compliance_sweep.pdf",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/figures/fig_default_swap.pdf",
+      "size_bytes": 22852,
+      "sha256": "7995d6d787cf574fa91bb85d49d6adf1c26bd4d9a47881bea65d14280e9d8d2c",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/figures/fig_default_swap.pdf",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/figures/fig_floor_vs_models.lineage.json",
+      "size_bytes": 1930,
+      "sha256": "f9ddab51d92c54869af53eeb6acb69a9e969664150be63923e9842d4bcb4e5e9",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/figures/fig_floor_vs_models.lineage.json",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/figures/fig_floor_vs_models.pdf",
+      "size_bytes": 18484,
+      "sha256": "99470a759dbe5df83faf4a80700dcfd3321d8a7946353bc1b90cd780d803a7f9",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/figures/fig_floor_vs_models.pdf",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/figures/fig_floor_vs_models.png",
+      "size_bytes": 55065,
+      "sha256": "876b8d8f8afb1543bd274843369ef61ddfa38d19284e2e8e927e38e16a9897d9",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/figures/fig_floor_vs_models.png",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/figures/fig_ranking_recovery.pdf",
+      "size_bytes": 15841,
+      "sha256": "760d08be2fc74b3f7e82f8d362bdb477f60446497e27de222519363237bf728a",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/figures/fig_ranking_recovery.pdf",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/figures/fig_ranking_recovery.png",
+      "size_bytes": 39621,
+      "sha256": "fecb41360f81d506fbcb32d52e9901a4b047ba72cfe9cbcd72f53271faf5df6e",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/figures/fig_ranking_recovery.png",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/macros.tex",
+      "size_bytes": 2201,
+      "sha256": "0d56a420b42627d3530c3dde918f315df5c855b96e76a2ed3e491cd2d5c6bbf8",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/macros.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/macros_corrected.tex",
+      "size_bytes": 1024,
+      "sha256": "c9579989c3b2e24f12c8ccfb6630377a5df69dfd842e53694ef77afb7d73b5a4",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/macros_corrected.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/macros_paired.tex",
+      "size_bytes": 4116,
+      "sha256": "46b86ef3cc59ffa25d5cddbdbed17029518445e22be815d2018b093fec791c06",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/macros_paired.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/main.bbl",
+      "size_bytes": 24062,
+      "sha256": "8f9862896c58e2f708ddb0abc33147ba08e2083bfdd39cbad2ddd2736733af18",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/main.bbl",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/main.log",
+      "size_bytes": 26055,
+      "sha256": "fc989bf0d949f575283a2685bbc3369c52fd3e77d4533a8d6eae162c38d7e96b",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/main.log",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/main.pdf",
+      "size_bytes": 475310,
+      "sha256": "180a0b58f153fcaba11b8b45e9276fef6247c6c4446c5c8d7189bfc6aa24c038",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/main.pdf",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/main.tex",
+      "size_bytes": 43256,
+      "sha256": "708bb47356e2537f7ccc05f0141265114a8b3c5419e6b263917d82fee1e0103c",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/main.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/refs.bib",
+      "size_bytes": 26378,
+      "sha256": "57441cc25f0e1d9f537b682c0d51d283d841f73037a488ca40ca1a6ea548d046",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/refs.bib",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/results.txt",
+      "size_bytes": 37767,
+      "sha256": "873a42be876adbaeee7098103e3dec713fdc5782cf7f287c40c2333c9afc5c9f",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/results.txt",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/sec_intro.tex",
+      "size_bytes": 7589,
+      "sha256": "8a1df6bddb7dce00393f723e7389bc6f0a02e8084f2bd9ce1a6f10dfd4c9ac85",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/sec_intro.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/sec_limitations.tex",
+      "size_bytes": 16189,
+      "sha256": "5a1b78e3c8a9fa9a78e31ed4a68fb736fe8c2402154a80fd861142573143c75e",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/sec_limitations.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/sec_method.tex",
+      "size_bytes": 15370,
+      "sha256": "9c1881e01c3ca6683a497c4921a55a452f922fed21bed99abf0b92eb4e85136a",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/sec_method.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/sec_qualitative.tex",
+      "size_bytes": 3326,
+      "sha256": "fa5a2bd59a71fbd7ae5a35921418effdd28a75a7f2d8c802a0a1a2a7bfde6e54",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/sec_qualitative.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/sec_related.tex",
+      "size_bytes": 8052,
+      "sha256": "b1cde02d1000781d2e8a03d0ac48fe713d2f1a81f05fbfe9abb0e6583c52e1a9",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/sec_related.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/attributable_invariance.tex",
+      "size_bytes": 1165,
+      "sha256": "5a65944d9a57163e8adc3bfb0f4cbc8b3e6d19f01420af7832c74fb8714c2719",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/attributable_invariance.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/babyai_paired.tex",
+      "size_bytes": 1288,
+      "sha256": "744aaba15a875ca36107a7b1c41e00c5e6cf87f0da432915b4b12e4bb7aad0fc",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/babyai_paired.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/balrog_floor.tex",
+      "size_bytes": 1044,
+      "sha256": "5ccf760086cbd2682cf6ccaf912933b46bdf7bf9f9985fd3a451e2567e51292a",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/balrog_floor.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/balrog_models.tex",
+      "size_bytes": 4050,
+      "sha256": "ae34aa8bd55513b43db5f1747c852c32a3472b7716082a2182b7089070e83632",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/balrog_models.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/balrog_sweep.tex",
+      "size_bytes": 3652,
+      "sha256": "701d52b3bca504f69cbd6c26dbb4acbaea17af192b0949d567461b613a9d0743",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/balrog_sweep.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/closed_loop_main.tex",
+      "size_bytes": 1215,
+      "sha256": "c6ef4efb5f4696afc5501141f7c7acb11f4ec75fb3fbf6cc7b42e1491bb41deb",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/closed_loop_main.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/crafter.tex",
+      "size_bytes": 713,
+      "sha256": "15a68d8e86eff06e75f58ab777dc090c219d74f811723fccff6f3ca008e23220",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/crafter.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/crafter_paired.tex",
+      "size_bytes": 1259,
+      "sha256": "4c752bca433093907240571fe32eacd22f4a3dd7162f2f9366fd89a9a9babb38",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/crafter_paired.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/default_swap.tex",
+      "size_bytes": 1158,
+      "sha256": "43e4d9cec0d4dde63bdfd3a9d1d5e7c7166f52d250f615796d4a81117fe93ac5",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/default_swap.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/fixed_identity.tex",
+      "size_bytes": 2432,
+      "sha256": "25ae5488b608620eb5ea44537c9c95a5488efe016f04d07bdae6b7993f5ac5d8",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/fixed_identity.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/floor_by_task.tex",
+      "size_bytes": 715,
+      "sha256": "99a21c031fcf222ac973177cce56e2f03e20e4d19b8d8680a8f717ebbd701c51",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/floor_by_task.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/harness_floor.tex",
+      "size_bytes": 470,
+      "sha256": "6472da548af5acb298f1ed43d407d8a760aaa770029c8a9b68cac8e8a17deb30",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/harness_floor.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/harness_survey.tex",
+      "size_bytes": 2264,
+      "sha256": "a17ca16ac1af9bb91e7eb33f3a960b4e2f43e8f94662ce19353c838140ec0d09",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/harness_survey.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/leaderboard_audit.tex",
+      "size_bytes": 1400,
+      "sha256": "bafdd8ac5a314cf77bfba304ea0afc6c1d2a3ef3764c9750228fd61d8ce6217f",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/leaderboard_audit.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/parser_sensitivity.tex",
+      "size_bytes": 956,
+      "sha256": "4a51aa23d2954af9a6ed64a3151ba7207aed723f60b8c94b050e56b844989917",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/parser_sensitivity.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/published_rates.tex",
+      "size_bytes": 1802,
+      "sha256": "b612238be8d3ebe1cbf2a5623f4a17c4f6f16a4fcbdfcf6bad33af6a3e47ffdf",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/published_rates.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/rank_stability.tex",
+      "size_bytes": 4879,
+      "sha256": "d6d45933117925973f5d1cf3b0e7cc21f6095e880333b6292cebad46685a739f",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/rank_stability.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/ranking_recovery.tex",
+      "size_bytes": 1028,
+      "sha256": "5f99bd9c7856dfd9a36c7c254bb7505b8780d51860e666b863f1192b92af626f",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/ranking_recovery.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables/run_order_control.tex",
+      "size_bytes": 889,
+      "sha256": "aadbd1b728695a8756031ee4b3d60204d82405cbae8668ca26ad9fed9c9c88ce",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables/run_order_control.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables_corrected/coverage.tex",
+      "size_bytes": 905,
+      "sha256": "2c3e959b1fc2f84f736a269b4e2a36eddd313913125e6e0abfa23d54438aa7f0",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables_corrected/coverage.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables_corrected/flips_observed.tex",
+      "size_bytes": 827,
+      "sha256": "a5b1a191d433a5ee919f5803eb55342bc2afa594418501808a6d6b9d5d4e2c5c",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables_corrected/flips_observed.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables_corrected/macros_corrected.tex",
+      "size_bytes": 1024,
+      "sha256": "c9579989c3b2e24f12c8ccfb6630377a5df69dfd842e53694ef77afb7d73b5a4",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables_corrected/macros_corrected.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables_corrected/rank_agreement.tex",
+      "size_bytes": 2067,
+      "sha256": "480df58dee96b7b6740116cb5833c4b5b900c78c205898ddf5ed216803b69a4b",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables_corrected/rank_agreement.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/paper_v4/tables_corrected/replication_unit.tex",
+      "size_bytes": 1081,
+      "sha256": "ce7889b26dd9dea991b9bfa388f1e5c7cc441bc22236e2bfc5a5cd95d2bb2901",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/paper_v4/tables_corrected/replication_unit.tex",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/receipts/aggregate_acceptance.json",
+      "size_bytes": 9785830,
+      "sha256": "7ca853f76dc11da0e2ff20bc86a5b3b939ef5e47c5cee1fd9afa8faa16bedfd9",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/receipts/aggregate_acceptance.json",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/receipts/asset_acceptance.json",
+      "size_bytes": 111284,
+      "sha256": "4300dfdcde88537217a86c7c7dda2d1697d955c5ee4f28847fa91ea31b420db8",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/receipts/asset_acceptance.json",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/receipts/build.log",
+      "size_bytes": 10683,
+      "sha256": "c95c28aa13c76ef3c46bd12539c0911ccf6abf9c57f9bd695e64c5769df31e07",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/receipts/build.log",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/receipts/closed_acceptance.json",
+      "size_bytes": 672,
+      "sha256": "77423fb58fc336d9a9608d4b9c4610f35afa8a996eaff179bac2bb0f081c896b",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/receipts/closed_acceptance.json",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/receipts/environment.json",
+      "size_bytes": 17545,
+      "sha256": "c9b805170c41d7d2ad518288dd7263b20e9cf85e7060e7e4c76d4d20a0cc0cb0",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/receipts/environment.json",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/receipts/figure_candidate_receipt.json",
+      "size_bytes": 3385,
+      "sha256": "1254e9ebd0a1f34da7c0150cc088f68bdbd3f4237fd138f1568436febbe4ceb5",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/receipts/figure_candidate_receipt.json",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/receipts/figure_coordinates.json",
+      "size_bytes": 6879,
+      "sha256": "7f1bd9675b3c31b7726b3fac9ad13944fbcce730772d6b8cfc7f21d45f15bcfc",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/receipts/figure_coordinates.json",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/receipts/fixed_acceptance.json",
+      "size_bytes": 13875,
+      "sha256": "d212663dcf8ab9cce94894b95cb5bdcc134ff7cc2d7610d50d2f537b51d728e5",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/receipts/fixed_acceptance.json",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/receipts/input_provenance.json",
+      "size_bytes": 8509,
+      "sha256": "c29c7f3eefddf4739b86e99281b7fd62238563396f162f53fe8d2257d1e4c0a7",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/receipts/input_provenance.json",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/receipts/old_finalize_zt0925.py",
+      "size_bytes": 4450,
+      "sha256": "72de5641a8b245cf62bb2d7ab07784cb8e156f29b03ea3309ce709d8639a0d05",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/receipts/old_finalize_zt0925.py",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "bundle_root/receipts/visual_review.json",
+      "size_bytes": 6345,
+      "sha256": "4bbddb9b4c4dfc39969261ce37ab01328692d3fb3359864d6b51a7fe804b6527",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/bundle_root/receipts/visual_review.json",
+      "role": "genuine_minimal_bundle",
+      "note": "original relative layout preserved; role receipts unchanged"
+    },
+    {
+      "payload_path": "genuine_manifest_01.json",
+      "size_bytes": 14745,
+      "sha256": "aa41e84c8c9596f7bf0f805af36f4663a2eb05581cd603b860ee89669e8607f6",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/genuine_manifest_01.json",
+      "role": "genuine_manifest",
+      "note": "expected sha256 independently located in git commit 721444030cf87bc4b78eb8a7877aea5e7b6a558f"
+    },
+    {
+      "payload_path": "genuine_selection.json",
+      "size_bytes": 2518,
+      "sha256": "6838b3466dc5244057e3e0e93da63af2dda1a86d7c15c93bda8895962aa7a108",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/genuine_selection.json",
+      "role": "genuine_selection",
+      "note": ""
+    },
+    {
+      "payload_path": "genuine_validation_01.json",
+      "size_bytes": 548,
+      "sha256": "386a87127dcd513ffa6d1c0284fef98d04f40c362b532f5af9487ffdcced0a25",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/genuine_validation_01.json",
+      "role": "byte_validation_receipt",
+      "note": "labelled local self-consistency from the producing run"
+    },
+    {
+      "payload_path": "pretransfer_validation.json",
+      "size_bytes": 548,
+      "sha256": "386a87127dcd513ffa6d1c0284fef98d04f40c362b532f5af9487ffdcced0a25",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_hf_delivery/outputs/hf_delivery/hf_delivery_20260924T221205Z/pretransfer_validation.json",
+      "role": "byte_validation_receipt",
+      "note": "validated against the git-located expected digest"
+    },
+    {
+      "payload_path": "figure_review/figure_candidate_receipt.json",
+      "size_bytes": 3385,
+      "sha256": "1254e9ebd0a1f34da7c0150cc088f68bdbd3f4237fd138f1568436febbe4ceb5",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/real_figure_01/figure_candidate/receipt.json",
+      "role": "figure_generator_receipt",
+      "note": ""
+    },
+    {
+      "payload_path": "figure_review/fig_default_swap.pdf",
+      "size_bytes": 22852,
+      "sha256": "7995d6d787cf574fa91bb85d49d6adf1c26bd4d9a47881bea65d14280e9d8d2c",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/real_figure_01/figure_candidate/fig_default_swap.pdf",
+      "role": "figure_candidate",
+      "note": ""
+    },
+    {
+      "payload_path": "figure_review/fig_default_swap.png",
+      "size_bytes": 128098,
+      "sha256": "160e90b013fd94b0b069a2eb530cad069fc20a9f6138256fee17b82178fe9486",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/real_figure_01/figure_candidate/fig_default_swap.png",
+      "role": "figure_candidate",
+      "note": ""
+    },
+    {
+      "payload_path": "figure_review/FIGURE_COORDINATES.json",
+      "size_bytes": 6879,
+      "sha256": "7f1bd9675b3c31b7726b3fac9ad13944fbcce730772d6b8cfc7f21d45f15bcfc",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/FIGURE_COORDINATES.json",
+      "role": "figure_coordinate_check",
+      "note": "36/36 coordinates vs historical csv"
+    },
+    {
+      "payload_path": "pdf_review/PDF_RENDER_REVIEW_V4.json",
+      "size_bytes": 6345,
+      "sha256": "4bbddb9b4c4dfc39969261ce37ab01328692d3fb3359864d6b51a7fe804b6527",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/PDF_RENDER_REVIEW_V4.json",
+      "role": "visual_review",
+      "note": ""
+    },
+    {
+      "payload_path": "pdf_review/paper_v4_build.log",
+      "size_bytes": 10683,
+      "sha256": "c95c28aa13c76ef3c46bd12539c0911ccf6abf9c57f9bd695e64c5769df31e07",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/paper_v4_build.log",
+      "role": "build_log",
+      "note": ""
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_01.png",
+      "size_bytes": 221466,
+      "sha256": "9cf5971566854c66b60e3091fdfd63fbe97cc872d2d88ce5073f0b36f6f258c8",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_01.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_02.png",
+      "size_bytes": 270403,
+      "sha256": "15743749d59f8151a076decd1bef6c2f650f4de2d38be27e03bee3024ff661e1",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_02.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_03.png",
+      "size_bytes": 233250,
+      "sha256": "b58c36b2cf47fbfe8fe571e2364385661aeb309291169885d83aa7af399a8c96",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_03.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_04.png",
+      "size_bytes": 236578,
+      "sha256": "29348c406a756da795a49c22f5dfcbfdcb3f3f81f611f8d8393d6bbf08f8cb36",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_04.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_05.png",
+      "size_bytes": 285745,
+      "sha256": "6eb121cc943b198f1992a4ce009c4457a30b58965d2fd9c824e0069e6efedf9f",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_05.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_06.png",
+      "size_bytes": 221190,
+      "sha256": "f45b761c4d72086656d7601172ceabff882bf36004119f968b71ae51371ce4f3",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_06.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_07.png",
+      "size_bytes": 235773,
+      "sha256": "4b6b71f5e78865c3669e8e25b6eb145c8312d7190101f539be20b7e82bde43b0",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_07.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_08.png",
+      "size_bytes": 193557,
+      "sha256": "2edf7deca98816478dcd46561a5a0ad3433849757e13df5b36db82f6c450c598",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_08.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_09.png",
+      "size_bytes": 234312,
+      "sha256": "64b7278357cd5f15dda1f141e8bcf97c176838d6628db83c55a118e07dae2ce9",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_09.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_10.png",
+      "size_bytes": 266652,
+      "sha256": "61d5fd68e3e93310860d67096a9eb93fab5d685bc0544cf39b48d69b50528674",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_10.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_11.png",
+      "size_bytes": 236730,
+      "sha256": "097283caef286994c28d0f17ce201c56e9e1d546a79f55ea3efeb42f3be2fa38",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_11.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_12.png",
+      "size_bytes": 205289,
+      "sha256": "375400886abc3b8065bac72d09f83cede8503cff96ee03ad7a09a65deeb71ecf",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_12.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_13.png",
+      "size_bytes": 219636,
+      "sha256": "59e14b88d697dc0fcf938b4f96a18cd75ae33ec8a5fef50908f3a4ec7cc54d67",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_13.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_14.png",
+      "size_bytes": 154424,
+      "sha256": "6402b93ae26435375832b791e4c1472f116106225eb5b65697f277bf17cd30b0",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_14.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_15.png",
+      "size_bytes": 127075,
+      "sha256": "575b478d302a2f6fadcdb8850efcf3dd7243138524de4a3441b808e96dc9396e",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_15.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_16.png",
+      "size_bytes": 172157,
+      "sha256": "f8c73c1666a07b27436d4bff622619296206bed27ae6ae9a75d9e0d72dd4a1a5",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_16.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_17.png",
+      "size_bytes": 60212,
+      "sha256": "aeb0c7f2c061cd693af027b478f05d99a3d494990591b272b9ea55cb30121903",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_17.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_18.png",
+      "size_bytes": 208909,
+      "sha256": "51ee94db9de5c196d0f82d2c52a4f0cb43e5e7dbe8aca634d78d375dc7a7a165",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_18.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_19.png",
+      "size_bytes": 53581,
+      "sha256": "62ae038e69a36143eb62560ffc93c257155c6752c4f222cecd26132034e640ee",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_19.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_20.png",
+      "size_bytes": 281108,
+      "sha256": "5e4f05679d222cbec15c1a578c19530b71d1dc8790491df18f729400215b30f0",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_20.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_21.png",
+      "size_bytes": 192369,
+      "sha256": "f274a80a10abb75cba9313735f41a7c75d80c504278da84f1a6fa51a22aa059d",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_21.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_22.png",
+      "size_bytes": 197472,
+      "sha256": "34f054860a535fd25aa95f1f410dce0ccdeb2618ca1c99ac0d0ae377cf760a3d",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_22.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_23.png",
+      "size_bytes": 191884,
+      "sha256": "fcd4ffc25f31f1e559359c090bc4e4d70537ab96a58931fd500d2456c1e46a61",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_23.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_24.png",
+      "size_bytes": 196605,
+      "sha256": "a934ef1c5b4344c28388203aa942cea704c25bcbccb9135aa51909663132afa7",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_24.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_25.png",
+      "size_bytes": 193234,
+      "sha256": "49bba8f7bf4bcf5ff434a25c44835566b7ce24760ba7b92ace1b28479e8ab50b",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_25.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_26.png",
+      "size_bytes": 172910,
+      "sha256": "e2768f503b72e68b168653c7c648b31d61d11b0cf5fa717548219bd757fbfbcf",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_26.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_27.png",
+      "size_bytes": 231902,
+      "sha256": "7359a6702be2398169593247af9fa2209b5be59aeb5391f3f4edeb7d7c967182",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_27.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_28.png",
+      "size_bytes": 203264,
+      "sha256": "e673c865c7a49d278e254e2faf97738223ac078c71edc8f4d7635ba9b9dbeac3",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_28.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_29.png",
+      "size_bytes": 209011,
+      "sha256": "0555a3dd66080c75a588637b7bd8108f437352d8ea1f99393569c271485dbd4c",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_29.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_30.png",
+      "size_bytes": 264818,
+      "sha256": "805ad1abe2886caed778d23464f6e72085848bca1cab80f155c83613b7e55940",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_30.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_31.png",
+      "size_bytes": 269039,
+      "sha256": "03a5a74dda98799d08885ca6853768341146e24e64cee351a646c652d3758d94",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_31.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_32.png",
+      "size_bytes": 258948,
+      "sha256": "44a8ad609db03d43686bfbf893aafd06a4eeab1f28401ad19ac850cce3be2442",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_32.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_33.png",
+      "size_bytes": 239670,
+      "sha256": "4c9000f5e3d76d3885ce4656b268c95c9eab462799027ffd8fe3961b9ee6c212",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_33.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_34.png",
+      "size_bytes": 300682,
+      "sha256": "1d89ff0d03603c39e3346b8a174d963738326dd8c62fbc28849e3e6a28a3939f",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_34.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_35.png",
+      "size_bytes": 236684,
+      "sha256": "589fbe7d521132c1b6032b0c23dcf8f842c1db7e9e376461f6d094e19e6e21c4",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_35.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_36.png",
+      "size_bytes": 244961,
+      "sha256": "25d73f6f7cb16b4287b1c24df19e72dba3f519f1f237306d2859a6a8f2324946",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_36.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_37.png",
+      "size_bytes": 259876,
+      "sha256": "c86cebe0765b9eefc404ea2f346b96dafed296da2cac002f5a97847de8ba5839",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_37.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_38.png",
+      "size_bytes": 248044,
+      "sha256": "1f57b8b8a14003a2f122a54fcbf880980c20bcee298e2175f96a9982dc1c6b19",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_38.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_39.png",
+      "size_bytes": 242653,
+      "sha256": "9de219e177684248dafc12c4ca440c95cddda8cdefd064e92646896aa84f62cf",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_39.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/page_40.png",
+      "size_bytes": 167735,
+      "sha256": "8a60edcf59ca1f6eb10d46c5d715e92af808b8ec1a44930a4de8ac04cc8478f3",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/page_40.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/sheet_01_pages_01-06.png",
+      "size_bytes": 1048136,
+      "sha256": "02071cd4dfa68e6cae81fefb790a52650403dada64b5d641be1f088ed9bc92b5",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/sheet_01_pages_01-06.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/sheet_02_pages_07-12.png",
+      "size_bytes": 974912,
+      "sha256": "dd9ee743ecdf04f3b7aa29fe203c52297956874a92a9f28baf1b8db070fd01db",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/sheet_02_pages_07-12.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/sheet_03_pages_13-18.png",
+      "size_bytes": 618231,
+      "sha256": "3f5810e7efb3d2726d632f710ac0ddd73368f9257c9b72f371dc131cce3d2a39",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/sheet_03_pages_13-18.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/sheet_04_pages_19-24.png",
+      "size_bytes": 802860,
+      "sha256": "f2aa7cea6bc5959806227a593f3d5f33f6ac5c378bcc317ef5b7b62cf3a329e7",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/sheet_04_pages_19-24.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/sheet_05_pages_25-30.png",
+      "size_bytes": 855889,
+      "sha256": "6c7dc7321bb77e80b8290bfaa5bca2d2539e6b2d859f066fb855c41e06e15031",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/sheet_05_pages_25-30.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/sheet_06_pages_31-36.png",
+      "size_bytes": 1099520,
+      "sha256": "4b69fbccc3bbf2a65142405d0ec1ddb0895fb3a538b5fafc629a66cd2c8a14e9",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/sheet_06_pages_31-36.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "pdf_review/render_v4/sheet_07_pages_37-40.png",
+      "size_bytes": 631885,
+      "sha256": "9ea03588270b20a7609739dcd4a96aeda343e9d1ac94f858a7fa3a447730d851",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/outputs/receipt_delivery/receipt_zt0927_20260924T105830Z/render_v4/sheet_07_pages_37-40.png",
+      "role": "page_renders",
+      "note": "40 page PNGs and 7 six-page contact sheets"
+    },
+    {
+      "payload_path": "published_reports_from_git_7214440/FINAL_REPORT.md",
+      "size_bytes": 5783,
+      "sha256": "627723342721018bd23aabd9ff514fb86d1e2fd6568951020108486318bb10dc",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/reports/receipt_delivery/receipt_zt0927_20260924T105830Z/FINAL_REPORT.md",
+      "role": "published_report_copy",
+      "note": "copy of the sanitized reports already published at git 721444030cf87bc4b78eb8a7877aea5e7b6a558f"
+    },
+    {
+      "payload_path": "published_reports_from_git_7214440/MANIFEST.sha256",
+      "size_bytes": 2010,
+      "sha256": "97f74b2e6670d858e056ec1d09b3a000e9b41c1b4edef873aa88ee62b1523e05",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/reports/receipt_delivery/receipt_zt0927_20260924T105830Z/MANIFEST.sha256",
+      "role": "published_report_copy",
+      "note": "copy of the sanitized reports already published at git 721444030cf87bc4b78eb8a7877aea5e7b6a558f"
+    },
+    {
+      "payload_path": "published_reports_from_git_7214440/PDF_VISUAL_REVIEW_V4.md",
+      "size_bytes": 3959,
+      "sha256": "b0096c3c0a326930739b9c3c866231b41c5df2c9966d1ed340591cfcc852cb1b",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/reports/receipt_delivery/receipt_zt0927_20260924T105830Z/PDF_VISUAL_REVIEW_V4.md",
+      "role": "published_report_copy",
+      "note": "copy of the sanitized reports already published at git 721444030cf87bc4b78eb8a7877aea5e7b6a558f"
+    },
+    {
+      "payload_path": "published_reports_from_git_7214440/PUBLICATION_CANDIDATES.json",
+      "size_bytes": 2478,
+      "sha256": "2b8bd787b93cc77ef92ce786498f9077820c94af30cf0056a2fbfe8a9afc8201",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/reports/receipt_delivery/receipt_zt0927_20260924T105830Z/PUBLICATION_CANDIDATES.json",
+      "role": "published_report_copy",
+      "note": "copy of the sanitized reports already published at git 721444030cf87bc4b78eb8a7877aea5e7b6a558f"
+    },
+    {
+      "payload_path": "published_reports_from_git_7214440/RERUN_CLASSIFICATION_SUPPLEMENT.md",
+      "size_bytes": 3028,
+      "sha256": "398b45fe6050cfcfaff024ee7189f20bf5d20b8d268973393501085c9b91564a",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/reports/receipt_delivery/receipt_zt0927_20260924T105830Z/RERUN_CLASSIFICATION_SUPPLEMENT.md",
+      "role": "published_report_copy",
+      "note": "copy of the sanitized reports already published at git 721444030cf87bc4b78eb8a7877aea5e7b6a558f"
+    },
+    {
+      "payload_path": "published_reports_from_git_7214440/RESOURCE_AND_COST.json",
+      "size_bytes": 1082,
+      "sha256": "0885b0099348968b9a64fe22a224ed1f84ceb1c24bc0201c53ead9d7cab389fe",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/reports/receipt_delivery/receipt_zt0927_20260924T105830Z/RESOURCE_AND_COST.json",
+      "role": "published_report_copy",
+      "note": "copy of the sanitized reports already published at git 721444030cf87bc4b78eb8a7877aea5e7b6a558f"
+    },
+    {
+      "payload_path": "published_reports_from_git_7214440/checks/historical_suite.log",
+      "size_bytes": 4188,
+      "sha256": "72bf30e23972b6015d5018a4652d3b2f7390cb57cc3b1363a07ea97d2a68570d",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/reports/receipt_delivery/receipt_zt0927_20260924T105830Z/checks/historical_suite.log",
+      "role": "published_report_copy",
+      "note": "copy of the sanitized reports already published at git 721444030cf87bc4b78eb8a7877aea5e7b6a558f"
+    },
+    {
+      "payload_path": "published_reports_from_git_7214440/checks/resources.jsonl",
+      "size_bytes": 437,
+      "sha256": "e9ea5bfdbf01c28364f06319faae062d060db20f64ceaa7f95c04c1c55be1f36",
+      "source_path": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_receipt_zt0927/reports/receipt_delivery/receipt_zt0927_20260924T105830Z/checks/resources.jsonl",
+      "role": "published_report_copy",
+      "note": "copy of the sanitized reports already published at git 721444030cf87bc4b78eb8a7877aea5e7b6a558f"
+    }
+  ],
+  "skipped": [],
+  "findings": [],
+  "self_hash_note": "This manifest cannot contain its own hash; it is recorded separately in TRANSFER_MANIFEST.sha256 and in the report."
+}

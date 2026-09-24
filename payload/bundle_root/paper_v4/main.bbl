@@ -1,0 +1,521 @@
+\begin{thebibliography}{60}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aghzal et~al.(2026)Aghzal, Stein, and Yao]{aghzal2026why}
+Mohamed Aghzal, Gregory~J. Stein, and Ziyu Yao.
+\newblock Why do {LLM}-based web agents fail? a hierarchical planning
+  perspective.
+\newblock In \emph{Proceedings of the 64th Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, 2026.
+\newblock arXiv:2603.14248.
+
+\bibitem[Balepur et~al.(2024)Balepur, Ravichander, and
+  Rudinger]{balepur2024artifacts}
+Nishant Balepur, Abhilasha Ravichander, and Rachel Rudinger.
+\newblock Artifacts or abduction: How do {LLM}s answer multiple-choice
+  questions without the question?
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, 2024.
+\newblock arXiv:2402.12483.
+
+\bibitem[Barres et~al.(2026)Barres, Dong, Ray, Si, and
+  Narasimhan]{barres2026tau2bench}
+Victor Barres, Honghua Dong, Soham Ray, Xujie Si, and Karthik Narasimhan.
+\newblock $\tau^2$-bench: Evaluating conversational agents in a dual-control
+  environment.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2026.
+\newblock arXiv:2506.07982.
+
+\bibitem[Bean et~al.(2025)Bean, Kearns, Romanou, Hafner, Mayne,
+  et~al.]{bean2025measuring}
+Andrew~M. Bean, Ryan~Othniel Kearns, Angelika Romanou, Franziska~Sofia Hafner,
+  Harry Mayne, et~al.
+\newblock Measuring what matters: Construct validity in large language model
+  benchmarks.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2025.
+\newblock arXiv:2511.04703.
+
+\bibitem[Berriche et~al.(2026)Berriche, Shalby, Alhanahnah, and
+  Boshmaf]{berriche2026pipeline}
+Aymene Berriche, Cathrine Shalby, Mohannad Alhanahnah, and Yazan Boshmaf.
+\newblock Benchmark scores are pipeline-dependent: A reliability audit of
+  cybersecurity {LLM} benchmarks, 2026.
+
+\bibitem[Beurer-Kellner et~al.(2024)Beurer-Kellner, Fischer, and
+  Vechev]{beurerkellner2024guiding}
+Luca Beurer-Kellner, Marc Fischer, and Martin Vechev.
+\newblock Guiding {LLM}s the right way: Fast, non-invasive constrained
+  generation.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, volume
+  235 of \emph{Proceedings of Machine Learning Research}, pages 3658--3673,
+  2024.
+\newblock arXiv:2403.06988.
+
+\bibitem[Biderman et~al.(2024)Biderman, Schoelkopf, Sutawika, Gao, Tow,
+  et~al.]{biderman2024lessons}
+Stella Biderman, Hailey Schoelkopf, Lintang Sutawika, Leo Gao, Jonathan Tow,
+  et~al.
+\newblock Lessons from the trenches on reproducible evaluation of language
+  models, 2024.
+
+\bibitem[Carta et~al.(2023)Carta, Romac, Wolf, Lamprier, Sigaud, and
+  Oudeyer]{carta2023grounding}
+Thomas Carta, Cl{\'e}ment Romac, Thomas Wolf, Sylvain Lamprier, Olivier Sigaud,
+  and Pierre-Yves Oudeyer.
+\newblock Grounding large language models in interactive environments with
+  online reinforcement learning.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, volume
+  202 of \emph{Proceedings of Machine Learning Research}, pages 3676--3713,
+  2023.
+\newblock arXiv:2302.02662.
+
+\bibitem[Chen et~al.(2026)Chen, Qian, Wang, Peng, Xu, Wu, and
+  Sun]{chen2026noise}
+Yihang Chen, Pin Qian, Su~Wang, Chong Peng, Huan Xu, Xiyang Wu, and Yiqi Sun.
+\newblock Noise floor audit for agent benchmarks, 2026.
+
+\bibitem[Das et~al.(2025)Das, Zhang, and Tram{\`e}r]{das2025blind}
+Debeshee Das, Jie Zhang, and Florian Tram{\`e}r.
+\newblock Blind baselines beat membership inference attacks for foundation
+  models.
+\newblock In \emph{IEEE Deep Learning Security and Privacy Workshop}, 2025.
+\newblock arXiv:2406.16201.
+
+\bibitem[Drouin et~al.(2024)Drouin, Gasse, Caccia, Laradji, Del~Verme, Marty,
+  Boisvert, Thakkar, Cappart, Vazquez, Chapados, and
+  Lacoste]{drouin2024workarena}
+Alexandre Drouin, Maxime Gasse, Massimo Caccia, Issam~H. Laradji, Manuel
+  Del~Verme, Tom Marty, L{\'e}o Boisvert, Megh Thakkar, Quentin Cappart, David
+  Vazquez, Nicolas Chapados, and Alexandre Lacoste.
+\newblock {WorkArena}: How capable are web agents at solving common knowledge
+  work tasks?
+\newblock In \emph{International Conference on Machine Learning (ICML)}, volume
+  235 of \emph{Proceedings of Machine Learning Research}, pages 11642--11662,
+  2024.
+\newblock arXiv:2403.07718.
+
+\bibitem[{Farama Foundation}()]{miniwobpp}
+{Farama Foundation}.
+\newblock {MiniWoB++}.
+\newblock \url{https://github.com/Farama-Foundation/miniwob-plusplus}.
+\newblock Software; maintained reimplementation of the MiniWoB++ suite of Liu
+  et al. (ICLR 2018), itself built on World of Bits (Shi et al., ICML 2017). We
+  read the Farama implementation.
+
+\bibitem[Ferrari~Dacrema et~al.(2019)Ferrari~Dacrema, Cremonesi, and
+  Jannach]{dacrema2019really}
+Maurizio Ferrari~Dacrema, Paolo Cremonesi, and Dietmar Jannach.
+\newblock Are we really making much progress? a worrying analysis of recent
+  neural recommendation approaches.
+\newblock In \emph{Proceedings of the 13th ACM Conference on Recommender
+  Systems (RecSys)}, 2019.
+\newblock arXiv:1907.06902.
+
+\bibitem[Geirhos et~al.(2020)Geirhos, Jacobsen, Michaelis, Zemel, Brendel,
+  Bethge, and Wichmann]{geirhos2020shortcut}
+Robert Geirhos, J{\"o}rn-Henrik Jacobsen, Claudio Michaelis, Richard Zemel,
+  Wieland Brendel, Matthias Bethge, and Felix~A. Wichmann.
+\newblock Shortcut learning in deep neural networks.
+\newblock \emph{Nature Machine Intelligence}, 2\penalty0 (11):\penalty0
+  665--673, 2020.
+\newblock arXiv:2004.07780.
+
+\bibitem[Geng et~al.(2023)Geng, Josifoski, Peyrard, and West]{geng2023grammar}
+Saibo Geng, Martin Josifoski, Maxime Peyrard, and Robert West.
+\newblock Grammar-constrained decoding for structured {NLP} tasks without
+  finetuning.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, 2023.
+\newblock arXiv:2305.13971.
+
+\bibitem[Gorinova et~al.(2026)Gorinova, Baker, Heineike, Shaposhnikov,
+  Willoughby, and Knox]{gorinova2026position}
+Maria~I. Gorinova, Macey Baker, Amy Heineike, Maksim Shaposhnikov, Rob
+  Willoughby, and Dru Knox.
+\newblock Position: Coding benchmarks are misaligned with agentic software
+  engineering, 2026.
+
+\bibitem[Goyal et~al.(2017)Goyal, Khot, Summers-Stay, Batra, and
+  Parikh]{goyal2017making}
+Yash Goyal, Tejas Khot, Douglas Summers-Stay, Dhruv Batra, and Devi Parikh.
+\newblock Making the {V} in {VQA} matter: Elevating the role of image
+  understanding in visual question answering.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, pages 6904--6913, 2017.
+\newblock arXiv:1612.00837.
+
+\bibitem[Guo et~al.(2026)Guo, Hao, Wang, Fan, Luo, et~al.]{guo2026survey}
+Jianyuan Guo, Zhiwei Hao, Chengcheng Wang, Cheng Fan, Tingzhang Luo, et~al.
+\newblock From question answering to task completion: A survey on agent system
+  and harness design, 2026.
+
+\bibitem[Gururangan et~al.(2018)Gururangan, Swayamdipta, Levy, Schwartz,
+  Bowman, and Smith]{gururangan2018annotation}
+Suchin Gururangan, Swabha Swayamdipta, Omer Levy, Roy Schwartz, Samuel~R.
+  Bowman, and Noah~A. Smith.
+\newblock Annotation artifacts in natural language inference data.
+\newblock In \emph{Proceedings of NAACL-HLT}, 2018.
+\newblock arXiv:1803.02324.
+
+\bibitem[Henderson et~al.(2018)Henderson, Islam, Bachman, Pineau, Precup, and
+  Meger]{henderson2018deep}
+Peter Henderson, Riashat Islam, Philip Bachman, Joelle Pineau, Doina Precup,
+  and David Meger.
+\newblock Deep reinforcement learning that matters.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, 2018.
+\newblock arXiv:1709.06560.
+
+\bibitem[Hochlehnert et~al.(2025)Hochlehnert, Bhatnagar, Udandarao, Albanie,
+  Prabhu, and Bethge]{hochlehnert2025sober}
+Andreas Hochlehnert, Hardik Bhatnagar, Vishaal Udandarao, Samuel Albanie, Ameya
+  Prabhu, and Matthias Bethge.
+\newblock A sober look at progress in language model reasoning: Pitfalls and
+  paths to reproducibility.
+\newblock In \emph{Conference on Language Modeling (COLM)}, 2025.
+\newblock arXiv:2504.07086.
+
+\bibitem[Jeurissen et~al.(2024)Jeurissen, Perez-Liebana, Gow, Cakmak, and
+  Kwan]{jeurissen2024nethack}
+Dominik Jeurissen, Diego Perez-Liebana, Jeremy Gow, Duygu Cakmak, and James
+  Kwan.
+\newblock Playing {NetHack} with {LLMs}: Potential and limitations as zero-shot
+  agents.
+\newblock In \emph{IEEE Conference on Games (CoG)}, pages 1--8, 2024.
+\newblock arXiv:2403.00690.
+
+\bibitem[Jimenez et~al.(2024)Jimenez, Yang, Wettig, Yao, Pei, Press, and
+  Narasimhan]{jimenez2024swebench}
+Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
+  Press, and Karthik Narasimhan.
+\newblock {SWE-bench}: Can language models resolve real-world {GitHub} issues?
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock arXiv:2310.06770.
+
+\bibitem[Kapoor et~al.(2025)Kapoor, Stroebl, Siegel, Nadgir, and
+  Narayanan]{kapoor2024agents}
+Sayash Kapoor, Benedikt Stroebl, Zachary~S. Siegel, Nitya Nadgir, and Arvind
+  Narayanan.
+\newblock {AI} agents that matter.
+\newblock \emph{Transactions on Machine Learning Research}, 2025.
+\newblock arXiv:2407.01502.
+
+\bibitem[Kapoor et~al.(2026)Kapoor, Stroebl, Kirgis, Nadgir, Siegel,
+  et~al.]{kapoor2026holistic}
+Sayash Kapoor, Benedikt Stroebl, Peter Kirgis, Nitya Nadgir, Zachary~S. Siegel,
+  et~al.
+\newblock Holistic agent leaderboard: The missing infrastructure for {AI} agent
+  evaluation.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+\newblock arXiv:2510.11977.
+
+\bibitem[Kirgis et~al.(2026)Kirgis, Kapoor, Rabanser, Nadgir, Ududec, Dubois,
+  Allaire, Stosz, Hobbhahn, Steinhardt, and Narayanan]{kirgis2026log}
+Peter Kirgis, Sayash Kapoor, Stephan Rabanser, Nitya Nadgir, Cozmin Ududec,
+  Magda Dubois, J.~J. Allaire, Conrad Stosz, Marius Hobbhahn, Jacob Steinhardt,
+  and Arvind Narayanan.
+\newblock Log analysis is necessary for credible evaluation of {AI} agents,
+  2026.
+
+\bibitem[Koh et~al.(2024)Koh, Lo, Jang, Duvvur, Lim, Huang, Neubig, Zhou,
+  Salakhutdinov, and Fried]{koh2024visualwebarena}
+Jing~Yu Koh, Robert Lo, Lawrence Jang, Vikram Duvvur, Ming~Chong Lim, Po-Yu
+  Huang, Graham Neubig, Shuyan Zhou, Ruslan Salakhutdinov, and Daniel Fried.
+\newblock {VisualWebArena}: Evaluating multimodal agents on realistic visual
+  web tasks.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, 2024.
+\newblock ACL Anthology 2024.acl-long.50.
+
+\bibitem[Lapuschkin et~al.(2019)Lapuschkin, W{\"a}ldchen, Binder, Montavon,
+  Samek, and M{\"u}ller]{lapuschkin2019unmasking}
+Sebastian Lapuschkin, Stephan W{\"a}ldchen, Alexander Binder, Gr{\'e}goire
+  Montavon, Wojciech Samek, and Klaus-Robert M{\"u}ller.
+\newblock Unmasking clever {H}ans predictors and assessing what machines really
+  learn.
+\newblock \emph{Nature Communications}, 10:\penalty0 1096, 2019.
+\newblock arXiv:1902.10178.
+
+\bibitem[Li et~al.(2024)Li, Zhao, Wang, Wang, Zhou, et~al.]{li2024embodied}
+Manling Li, Shiyu Zhao, Qineng Wang, Kangrui Wang, Yu~Zhou, et~al.
+\newblock Embodied agent interface: Benchmarking {LLM}s for embodied decision
+  making.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2024.
+\newblock Oral. arXiv:2410.07166.
+
+\bibitem[Liu et~al.(2024)Liu, Yu, Zhang, Xu, Lei, Lai, Gu, Ding, Men, Yang,
+  Zhang, Deng, Zeng, Du, Zhang, Shen, Zhang, Su, Sun, Huang, Dong, and
+  Tang]{liu2024agentbench}
+Xiao Liu, Hao Yu, Hanchen Zhang, Yifan Xu, Xuanyu Lei, Hanyu Lai, Yu~Gu,
+  Hangliang Ding, Kaiwen Men, Kejuan Yang, Shudan Zhang, Xiang Deng, Aohan
+  Zeng, Zhengxiao Du, Chenhui Zhang, Sheng Shen, Tianjun Zhang, Yu~Su, Huan
+  Sun, Minlie Huang, Yuxiao Dong, and Jie Tang.
+\newblock {AgentBench}: Evaluating {LLMs} as agents.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock arXiv:2308.03688.
+
+\bibitem[Ma et~al.(2024)Ma, Zhang, Zhu, Yang, Yang, Jin, Lan, Kong, and
+  He]{ma2024agentboard}
+Chang Ma, Junlei Zhang, Zhihao Zhu, Cheng Yang, Yujiu Yang, Yaohui Jin,
+  Zhenzhong Lan, Lingpeng Kong, and Junxian He.
+\newblock {AgentBoard}: An analytical evaluation board of multi-turn {LLM}
+  agents.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2024.
+\newblock Oral. arXiv:2401.13178.
+
+\bibitem[McCoy et~al.(2019)McCoy, Pavlick, and Linzen]{mccoy2019right}
+R.~Thomas McCoy, Ellie Pavlick, and Tal Linzen.
+\newblock Right for the wrong reasons: Diagnosing syntactic heuristics in
+  natural language inference.
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, 2019.
+\newblock arXiv:1902.01007.
+
+\bibitem[Miller(2024)]{miller2024adding}
+Evan Miller.
+\newblock Adding error bars to evals: A statistical approach to language model
+  evaluations, 2024.
+
+\bibitem[Paglieri et~al.(2025)Paglieri, Cupia{\l}, Coward, Piterbarg, Wolczyk,
+  Khan, Pignatelli, Kuci{\'n}ski, Pinto, Fergus, Foerster, Parker-Holder, and
+  Rockt{\"a}schel]{paglieri2025balrog}
+Davide Paglieri, Bart{\l}omiej Cupia{\l}, Samuel Coward, Ulyana Piterbarg,
+  Maciej Wolczyk, Akbir Khan, Eduardo Pignatelli, {\L}ukasz Kuci{\'n}ski,
+  Lerrel Pinto, Rob Fergus, Jakob~N. Foerster, Jack Parker-Holder, and Tim
+  Rockt{\"a}schel.
+\newblock {BALROG}: Benchmarking agentic {LLM} and {VLM} reasoning on games.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock arXiv:2411.13543.
+
+\bibitem[Park et~al.(2024)Park, Wang, Berg-Kirkpatrick, Polikarpova, and
+  D'Antoni]{park2024grammar}
+Kanghee Park, Jiayu Wang, Taylor Berg-Kirkpatrick, Nadia Polikarpova, and Loris
+  D'Antoni.
+\newblock Grammar-aligned decoding.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+\newblock arXiv:2405.21047.
+
+\bibitem[Poliak et~al.(2018)Poliak, Naradowsky, Haldar, Rudinger, and
+  Van~Durme]{poliak2018hypothesis}
+Adam Poliak, Jason Naradowsky, Aparajita Haldar, Rachel Rudinger, and Benjamin
+  Van~Durme.
+\newblock Hypothesis only baselines in natural language inference.
+\newblock In \emph{Proceedings of the Joint Conference on Lexical and
+  Computational Semantics (*SEM)}, 2018.
+\newblock arXiv:1805.01042.
+
+\bibitem[Raji et~al.(2021)Raji, Bender, Paullada, Denton, and
+  Hanna]{raji2021everything}
+Inioluwa~Deborah Raji, Emily~M. Bender, Amandalynne Paullada, Emily Denton, and
+  Alex Hanna.
+\newblock {AI} and the everything in the whole wide world benchmark.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2021.
+\newblock arXiv:2111.15366.
+
+\bibitem[Sclar et~al.(2024)Sclar, Choi, Tsvetkov, and
+  Suhr]{sclar2024quantifying}
+Melanie Sclar, Yejin Choi, Yulia Tsvetkov, and Alane Suhr.
+\newblock Quantifying language models' sensitivity to spurious features in
+  prompt design.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock arXiv:2310.11324.
+
+\bibitem[Shao et~al.(2026)Shao, Chen, Zhang, Pan, and Luo]{shao2026protocol}
+Jiaqi Shao, Hanck Chen, Wei Zhang, Maxm Pan, and Bing Luo.
+\newblock Do agent benchmarks measure capability? protocol validity in the age
+  of agentic {AI}, 2026.
+
+\bibitem[Shridhar et~al.(2021)Shridhar, Yuan, C{\^o}t{\'e}, Bisk, Trischler,
+  and Hausknecht]{shridhar2021alfworld}
+Mohit Shridhar, Xingdi Yuan, Marc-Alexandre C{\^o}t{\'e}, Yonatan Bisk, Adam
+  Trischler, and Matthew Hausknecht.
+\newblock {ALFWorld}: Aligning text and embodied environments for interactive
+  learning.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2021.
+\newblock arXiv:2010.03768.
+
+\bibitem[Tam et~al.(2024)Tam, Wu, Tsai, Lin, Lee, and Chen]{tam2024let}
+Zhi~Rui Tam, Cheng-Kuang Wu, Yi-Lin Tsai, Chieh-Yen Lin, Hung-yi Lee, and
+  Yun-Nung Chen.
+\newblock Let me speak freely? a study on the impact of format restrictions on
+  large language model performance.
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing: Industry Track}, pages 1218--1236, 2024.
+\newblock arXiv:2408.02442.
+
+\bibitem[Wang et~al.(2026)Wang, Li, Mang, Cheung, Sen, and
+  Song]{wang2026benchjack}
+Hao Wang, Hanchen Li, Qiuyang Mang, Alvin Cheung, Koushik Sen, and Dawn Song.
+\newblock Do androids dream of breaking the game? systematically auditing {AI}
+  agent benchmarks with {BenchJack}, 2026.
+
+\bibitem[Wang et~al.(2024)Wang, Chen, Yuan, Zhang, Li, Peng, and
+  Ji]{wang2024executable}
+Xingyao Wang, Yangyi Chen, Lifan Yuan, Yizhe Zhang, Yunzhu Li, Hao Peng, and
+  Heng Ji.
+\newblock Executable code actions elicit better {LLM} agents.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2024.
+\newblock arXiv:2402.01030.
+
+\bibitem[Willard and Louf(2023)]{willard2023efficient}
+Brandon~T. Willard and R{\'e}mi Louf.
+\newblock Efficient guided generation for large language models, 2023.
+
+\bibitem[Wu et~al.(2024)Wu, Tang, Mitchell, and Li]{wu2024smartplay}
+Yue Wu, Xuan Tang, Tom~M. Mitchell, and Yuanzhi Li.
+\newblock {SmartPlay}: A benchmark for {LLMs} as intelligent agents.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock arXiv:2310.01557.
+
+\bibitem[Xi et~al.(2025)Xi, Ding, Chen, Hong, Guo, Wang, Guo, Yang, Liao, He,
+  Gao, Chen, Zheng, Zou, Gui, Zhang, Qiu, Huang, Wu, and Jiang]{xi2025agentgym}
+Zhiheng Xi, Yiwen Ding, Wenxiang Chen, Boyang Hong, Honglin Guo, Junzhe Wang,
+  Xin Guo, Dingwen Yang, Chenyang Liao, Wei He, Songyang Gao, Lu~Chen, Rui
+  Zheng, Yicheng Zou, Tao Gui, Qi~Zhang, Xipeng Qiu, Xuanjing Huang, Zuxuan Wu,
+  and Yu-Gang Jiang.
+\newblock {AgentGym}: Evaluating and training large language model-based agents
+  across diverse environments.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, pages 27914--27961, 2025.
+\newblock ACL Anthology 2025.acl-long.1355; the arXiv version is titled
+  ``Evolving...''.
+
+\bibitem[Xia et~al.(2025)Xia, Deng, Dunn, and Zhang]{xia2025agentless}
+Chunqiu~Steven Xia, Yinlin Deng, Soren Dunn, and Lingming Zhang.
+\newblock Agentless: Demystifying {LLM}-based software engineering agents.
+\newblock In \emph{Proceedings of the ACM on Software Engineering (FSE)}, 2025.
+\newblock arXiv:2407.01489.
+
+\bibitem[Xie et~al.(2024)Xie, Zhang, Chen, Li, Zhao, Cao, Hua, Cheng, Shin,
+  Lei, Liu, Xu, Zhou, Savarese, Xiong, Zhong, and Yu]{xie2024osworld}
+Tianbao Xie, Danyang Zhang, Jixuan Chen, Xiaochuan Li, Siheng Zhao, Ruisheng
+  Cao, Toh~Jing Hua, Zhoujun Cheng, Dongchan Shin, Fangyu Lei, Yitao Liu,
+  Yiheng Xu, Shuyan Zhou, Silvio Savarese, Caiming Xiong, Victor Zhong, and Tao
+  Yu.
+\newblock {OSWorld}: Benchmarking multimodal agents for open-ended tasks in
+  real computer environments.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2024.
+\newblock arXiv:2404.07972.
+
+\bibitem[Xue et~al.(2025)Xue, Qi, Shi, Song, Gou, Song, Sun, and
+  Su]{xue2025illusion}
+Tianci Xue, Weijian Qi, Tianneng Shi, Chan~Hee Song, Boyu Gou, Dawn Song, Huan
+  Sun, and Yu~Su.
+\newblock An illusion of progress? assessing the current state of web agents.
+\newblock In \emph{Conference on Language Modeling (COLM)}, 2025.
+\newblock arXiv:2504.01382.
+
+\bibitem[Yang et~al.(2024)Yang, Jimenez, Wettig, Lieret, Yao, Narasimhan, and
+  Press]{yang2024sweagent}
+John Yang, Carlos~E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao,
+  Karthik Narasimhan, and Ofir Press.
+\newblock {SWE-agent}: Agent-computer interfaces enable automated software
+  engineering.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+\newblock arXiv:2405.15793.
+
+\bibitem[Yang et~al.(2025)Yang, Liu, Chaudhary, Fakoor, Chaudhari, Karypis, and
+  Rangwala]{yang2025agentoccam}
+Ke~Yang, Yao Liu, Sapana Chaudhary, Rasool Fakoor, Pratik Chaudhari, George
+  Karypis, and Huzefa Rangwala.
+\newblock {AgentOccam}: A simple yet strong baseline for {LLM}-based web
+  agents.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock arXiv:2410.13825.
+
+\bibitem[Yao et~al.(2023)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and
+  Cao]{yao2023react}
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan,
+  and Yuan Cao.
+\newblock {ReAct}: Synergizing reasoning and acting in language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+\newblock arXiv:2210.03629.
+
+\bibitem[Yao et~al.(2025)Yao, Shinn, Razavi, and Narasimhan]{yao2025taubench}
+Shunyu Yao, Noah Shinn, Pedram Razavi, and Karthik Narasimhan.
+\newblock $\tau$-bench: A benchmark for tool-agent-user interaction in
+  real-world domains.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock arXiv:2406.12045.
+
+\bibitem[Yao et~al.(2026)Yao, Tan, Liu, Li, Wang, Yu, Tan, Tian, Zhao, Sun,
+  Zhang, and Yang]{harnessbench2026}
+Yilun Yao, Xinyu Tan, Chao-Hsuan Liu, Yaoming Li, Zhengyang Wang, Wenhan Yu,
+  Zhewen Tan, Yuxuan Tian, Guangxiang Zhao, Lin Sun, Xiangzheng Zhang, and Tong
+  Yang.
+\newblock Harness-bench: Measuring harness effects across models in realistic
+  agent workflows.
+\newblock \emph{arXiv preprint arXiv:2605.27922}, 2026.
+
+\bibitem[Zhang et~al.(2026{\natexlab{a}})Zhang, Motaali, Dinh, Piroutiniya,
+  L{\'o}pez~de Vergara, de~Pedro, Correia, Parra, and
+  Xie]{doublemeasurement2026}
+Yonghong Zhang, Shadi Motaali, Vu~Phong Dinh, Avin Piroutiniya, Jorge~E.
+  L{\'o}pez~de Vergara, Luis de~Pedro, Ricardo Correia, Isabel~M. Parra, and
+  Yong Xie.
+\newblock The double measurement confound in agent benchmarks: De-scaffolding,
+  ground-truth scoring, and reliability beyond the mean.
+\newblock \emph{arXiv preprint arXiv:2609.09218}, 2026{\natexlab{a}}.
+
+\bibitem[Zhang et~al.(2026{\natexlab{b}})Zhang, Wang, Ge, Xu, Hamm, and
+  Reddy]{discloseharness2026}
+Yunbei Zhang, Janet Wang, Yingqiang Ge, Weijie Xu, Jihun Hamm, and Chandan~K.
+  Reddy.
+\newblock Stop comparing {LLM} agents without disclosing the harness.
+\newblock \emph{arXiv preprint arXiv:2605.23950}, 2026{\natexlab{b}}.
+
+\bibitem[Zheng et~al.(2026)Zheng, Han, Li, Xu, Tian, et~al.]{zheng2026claw}
+Mengyu Zheng, Kai Han, Boxun Li, Haiyang Xu, Yuchuan Tian, et~al.
+\newblock Claw-{SWE}-bench: Evaluating agent harnesses on coding tasks, 2026.
+
+\bibitem[Zheng et~al.(2025)Zheng, Pang, Du, Liu, Jiang, and
+  Lin]{zheng2025cheating}
+Xiaosen Zheng, Tianyu Pang, Chao Du, Qian Liu, Jing Jiang, and Min Lin.
+\newblock Cheating automatic {LLM} benchmarks: Null models achieve high win
+  rates.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock Oral. arXiv:2410.07137.
+
+\bibitem[Zhou et~al.(2024)Zhou, Xu, Zhu, Zhou, Lo, Sridhar, Cheng, Ou, Bisk,
+  Fried, Alon, and Neubig]{zhou2024webarena}
+Shuyan Zhou, Frank~F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar,
+  Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Graham
+  Neubig.
+\newblock {WebArena}: A realistic web environment for building autonomous
+  agents.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock arXiv:2307.13854.
+
+\bibitem[Zhu et~al.(2025)Zhu, Jin, Pruksachatkun, Zhang, Liu, Cui, Kapoor,
+  Longpre, Meng, Weiss, et~al.]{zhu2025establishing}
+Yuxuan Zhu, Tengjun Jin, Yada Pruksachatkun, Andy Zhang, Shu Liu, Sasha Cui,
+  Sayash Kapoor, Shayne Longpre, Kevin Meng, Rebecca Weiss, et~al.
+\newblock Establishing best practices in building rigorous agentic benchmarks.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2025.
+\newblock arXiv:2507.02825.
+
+\end{thebibliography}

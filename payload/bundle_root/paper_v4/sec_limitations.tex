@@ -1,0 +1,186 @@
+\section{Limitations, and what we did not run}
+\label{sec:limitations}
+
+We state the boundaries of the evidence plainly, including experiments a reader may reasonably want that we did
+not perform. No number anywhere in this paper is projected, imputed or otherwise produced by anything but a
+completed run; where an experiment is missing, it is listed here rather than estimated.
+
+\paragraph{The controlled environment is not public.} E1 is built on restricted, patient-derived rehabilitation
+records that cannot be released. A reader can reproduce our code and our analysis but not that dataset. This is
+why the public arm (E2) carries the reproducibility burden: every BALROG result here can be regenerated from
+public code, public weights and our patch. E1's role is to supply the one thing the public environments cannot ---
+an \emph{exact} $L(s,a)$ from a dynamic-programming oracle, which is what allows Proposition~\ref{prop:identify}
+to be verified at $\IdentityErr$ rather than within sampling error.
+
+\paragraph{E1 is a simulation, not a clinical study.} The environment is a model-conditional simulator fitted to
+recorded visit data. Nothing here supports a clinical or causal dose claim, and we make none.
+
+\paragraph{Two public environments, not five.} E2 covers BabyAI and Crafter. BALROG's NetHack, MiniHack and
+BabaIsAI paths require the NetHack Learning Environment or the Baba-Is-You engine, neither of which builds on our
+cluster; its TextWorld path never substitutes, because its action space accepts any string. The most conspicuous
+absence is \textbf{ALFWorld}, the most widely used text-agent benchmark, whose ``Nothing happens.'' response is a
+no-op default of exactly the kind we study. We expect the mechanism to appear there and we have not shown it.
+
+\paragraph{Open-weight models in the 1.7B--14B range.} We evaluate nine backbones we can serve locally. We did not
+evaluate frontier API models, both because the restricted E1 inputs may not leave the local environment and
+because we did not have budget for the public arm. This matters for the reading of our BabyAI numbers: five of our
+nine models score $0.000$ there, so for those the mixture is degenerate. AgentBoard's published grounding
+accuracy indicates that the relevant regime is not exclusive to small models --- roughly one action in five from
+GPT-4 on BabyAI is ungrounded --- but we did not measure that ourselves.
+
+\paragraph{The estimator's guarantee is conditional.} $\mathrm{MAS}$ is invariant to the default when the state
+distribution is held fixed, and we verify this at exactly $\AttrSpread$ (\S\ref{sec:results}). In closed loops it
+is not invariant, for the reason given in \S\ref{sec:closedloop}, and we measure the failure rather than hide it:
+the attributable ranking is no more stable than the measured one there. Reporting $\mathrm{MAS}$ therefore
+identifies the harness's contribution but does not, on its own, restore a stable closed-loop ranking.
+
+\paragraph{Benchmark noise bounds what can be claimed.} Repeated evaluations of an identical condition differ by
+up to $\NoiseSpread$ absolute progression on BabyAI (\S\ref{sec:results}). We interpret only effects far larger
+than this, and we explicitly decline to interpret differences among the three weak defaults for models whose valid
+rate is near one. Null-agent floors involve no model, but only the tested BabyAI floor agreed exactly;
+Crafter remains stochastic across realizations.
+
+\paragraph{The public-environment replication unit was very small, and has been repaired.} The original BALROG
+runs used a single fixed environment seed throughout. Every 200-episode BabyAI condition was $\BabyaiFixedMaxRepeat$
+repeats of $\BabyaiFixedDistinct$ distinct configurations, and all $\CrafterFixedFiles$ episode files of the
+Crafter floor were \emph{one} world. Intervals computed over episode files were pseudo-replicated, and we
+withdrew the claims that rested on them. We have since re-run the affected conditions with per-episode seeding,
+which makes each episode a distinct, reproducible world and pins episode $i$ to the same world in every
+condition: $\PairedBabyAIWorlds$ paired BabyAI worlds and $\PairedCrafterWorlds$ paired Crafter worlds
+(\S\ref{sec:balrog}). Corrected paired intervals use those worlds; retained legacy diagnostic panels are historical,
+not independent replications of that corrected design. The descriptive contrasts can be revisited on the paired evidence, but significance claims
+must additionally meet the uncertainty and raw-artifact acceptance requirements above.
+
+\paragraph{Public-environment conditions are now paired.} Under the original fixed seed, conditions were not
+paired by episode identity. We previously attributed this to episode-to-world assignment following worker
+completion order; that mechanism was wrong --- the environment is constructed per episode from the configured
+seed, and completion order plays no part --- and we withdraw it. The actual cause was simpler: one fixed seed for
+every episode. Conditions are now assigned worlds by a hash of (seed base, environment, task, episode index,
+replicate), independent of worker and wall clock, so every condition sees the same worlds and every comparison in
+\S\ref{sec:balrog} is paired within world identity. We verify the pairing against the environment rather than
+trusting our own logs: rebuilding each world from its recorded seed reproduces the recorded mission, and all
+worlds within a task family are distinct.
+
+\paragraph{The expert fallback is privileged, and weaker than it looks.} Our BabyAI expert fallback is given the
+environment's visibility map, so it plans with knowledge of cells the ordinary agent has never observed. It is a
+privileged comparator, not a fallback available on equal terms, and not a bound on what a fallback can achieve
+--- we report its observed score and its permissions, and we label it as such
+throughout. The Crafter random-valid fallback carries no such asymmetry. Instrumenting the fallback revealed that
+granting the visibility map is also what breaks it: with the whole map marked explored, BabyAI's bot has no
+exploration subgoal left and raises an assertion on $\ExpertExceptionPct\%$ of its $\ExpertInvocations$
+invocations in the floor run, whereupon the fallback silently returns the benchmark default. The reported expert
+floor is therefore a \emph{mixture} of expert and benchmark-default actions, not the expert policy. Removing the
+modification eliminates the failures entirely ($\ExpertUnmodExceptions$ of $\ExpertUnmodInvocations$) and lowers
+the floor to $\BabyNullExpertUnmod$ $[\BabyNullExpertUnmodLo, \BabyNullExpertUnmodHi]$, because a bot rebuilt at
+every substitution with no remembered visibility spends its actions re-exploring. We report both, and the models
+sit below the floor either way.
+
+\paragraph{The fallback-of-the-fallback is now instrumented.} The expert fallback catches all exceptions and
+returns the benchmark default. That path was not counted in the saved logs, so a systematic planner failure would
+have been scored silently as a deliberate expert action --- and, as the previous paragraph reports, that is
+exactly what was happening. Every episode record now carries the fallback's invocation count, exception count and
+sanitised exception types.
+
+\paragraph{Crafter never received our episode seeds, and does not reproduce.} Two defects, found while
+validating the pairing rather than by reading logs. First, \texttt{crafter.Env.\_\_init\_\_} takes
+\texttt{seed=None} and then draws \texttt{np.random.randint(0, 2**31-1)}; BALROG constructs it without a seed, so
+the world is keyed on whatever the global numpy stream held at construction, which the evaluator seeds only
+afterwards. \texttt{reset(seed=\ldots)} does not help --- Crafter's own \texttt{reset()} takes no seed and re-keys
+from \texttt{hash((self.\_seed, self.\_episode))}. Each condition ran in its own process, so each drew its own
+worlds: our Crafter conditions were never paired, however faithfully the harness recorded an episode seed. We now
+inject the configured seed at construction, verified identical across separate processes. Second, even correctly
+seeded, Crafter trajectories do not reproduce: with an identical seed, identical initial state and an identical
+world RNG stream, replaying one action tape twice diverges, because its dynamics iterate over \emph{sets} of
+objects whose order follows identity-based hashes. Canonically ordering one such call site moves the first
+divergence from step 8 to step 28 without removing it. This is a property of Crafter, not of our harness, and we
+report it rather than work around it. The pairing a floor comparison needs is at \emph{reset}, which the seed fix
+does establish, so after fixing the seeding we re-ran both models prospectively at
+$\PairedCrafterWorlds$ episodes, twice each on identical worlds, and carry the within-world variation in the
+historical interval by resampling the two runs independently within worlds, an uncertainty
+procedure whose general run-level calibration remains unresolved. The comparison we withdrew is therefore restated --- but only on that
+evidence, and with a point estimate about half the original, the earlier figure having been inflated by the
+fallback-RNG defect. The pre-correction Crafter numbers are not restated at all.
+
+\paragraph{Live-pipeline variability and interval scope.} Exact agreement of a null-policy
+BabyAI sample does not imply zero population variance or reproducibility of the live pipeline.
+The earlier audit observed different action sequences on 46 of 160 BabyAI worlds and 32 of 32
+Crafter worlds in zero-substitution conditions. Raw public requests, responses and batch composition
+were not fully retained, so the serving-stack cause is not identifiable from those records.
+A bootstrap over world means conditions on the observed runs. The historical two-stage bootstrap
+also resamples replicates independently within each world; it does not preserve run-wide shared
+effects and can count within-world variation twice. Neither merely adding an inner resampling step
+nor observing an interval exclude zero establishes correct population coverage. The corrected-seed
+Crafter point estimates remain descriptive; their general run-level significance is not certified.
+
+\paragraph{The fallback RNG was not bound to the episode.} \texttt{\_rng()} read an attribute that was never
+assigned, so every episode keyed on the same literal string and two episodes of a task received the same
+substituted action at the same substitution index --- the ``seeded random valid action'' was one sequence
+replayed across worlds. Episode identity is now bound at environment construction, from the same configuration
+object the environment reads its seed from, and a seeded run that reaches a fallback without one fails rather
+than drawing from a shared stream. Only \texttt{random-valid} draws from this stream; benchmark, sticky and
+expert are unaffected, as is any condition in which the fallback never fired. The corrected BabyAI random-valid
+floor moves from $0.075$ to $\BabyNullRandom$ and the Crafter one from $0.119$ to $\CraftNullRandom$.
+
+\paragraph{Zero-cost execution remains a requirement, not a retrospective finding.}
+The earlier cost gate refused to infer free GPU access from missing scheduler charge fields.
+Subsequent cluster reports describe corrected-harness model runs and four additional CPU-only
+Crafter floor runs; the statement that no re-measurement occurred is therefore obsolete.
+This local revision performs no model inference or GPU job. Any future job still requires
+applicable zero-incremental-cost evidence and policy authorization. We do not infer historical
+billing from the presence or absence of scheduler fields.
+
+\paragraph{Five Crafter floor realizations do not settle interval calibration.}
+The cluster closure report adds four CPU-only null-agent realizations to the original floor.
+Its retained point contrast is $\CraftQwenMinusRandomFloor$ with historical interval
+$[\CraftQwenMinusRandomFloorLo,\CraftQwenMinusRandomFloorHi]$.
+More realizations estimate within-world floor variability, but do not automatically widen a
+confidence interval: averaging can reduce variance. Two model runs also provide very limited
+information about shared run effects. The local synthetic diagnostic demonstrates this distinction,
+not the correct dependence structure of the actual experiments. A conditional world-cluster
+analysis and an explicitly exploratory crossed-run sensitivity are supplied for re-analysis;
+neither is silently substituted for a pre-registered confirmatory result.
+
+\paragraph{Experiments we would run next.} In descending order of what we think they would change: (i) \textbf{per-episode seeding with paired
+assignment} in the public environments, which is a precondition for any powered public-environment claim and
+would replace every interval in \S\ref{sec:balrog} with one at a meaningful sample size --- \textbf{done}, and
+reported here; (ii) ALFWorld, for a
+third environment and the most-used harness; (iii) frontier API models on the public arm, to test whether the
+floor still competes when the models are much stronger; (iv) a repair-protocol sweep, since $\mathcal{P}$ in
+\eqref{eq:harness} is the one component of the harness we vary least; (v) human-written fallbacks elicited from
+benchmark authors, to establish what defaults practitioners actually reach for rather than the four we chose.
+
+\paragraph{Scope of the rehabilitation results.} Rehabilitation results are conditional on a
+descriptive M1 simulator. They do not establish causal dose effects, independent patient
+validation, realistic clinical-language performance or safe automated treatment. Structured JSON
+and controlled English comparisons are not native-vector reinforcement learning versus
+language-model comparisons, and public-environment findings do not by themselves identify a
+representation effect in the rehabilitation task.
+
+\paragraph{Fixed-history attribution.} At fixed histories the executed score decomposes into valid
+model actions, successful repair actions and fallback actions, each averaged over the states on
+which that source actually executed. The mean loss on valid model outputs is conditional on
+validity, and its state subset can differ across models. Invariance to a post-hoc fallback
+substitution does not establish unbiased intrinsic model ability, nor recover an unobserved action
+on an invalid response.
+
+\paragraph{The atlas is fitted on all available data.} The M1 patient atlas underlying every
+controlled-environment result is fitted on all of the available data rather than held out, so
+every simulated quantity is conditional on that fitted model. It is not an independent-patient
+validation of the simulator, and agreement between a policy and the atlas is not evidence that the
+atlas describes real recovery. Byte-level authentication of the atlas establishes only that its
+recorded parameters are unchanged since a previously frozen receipt; it says nothing about how
+those parameters were obtained.
+
+\paragraph{Exact replay is bound to a pinned interpreter.} The recorded closed-loop and
+fixed-history states reproduce bit-for-bit under CPython~3.12 and do not reproduce under
+CPython~3.11, because the two evaluate the builtin \texttt{sum} over floats differently and the
+reconstructed elapsed-time field then differs by one unit in the last place. State identity is an
+exact hash, so a one-ULP difference changes it. This is a property of the verification procedure,
+not of the results: no action, dose, source label or outcome disagrees under either interpreter.
+Replay therefore requires the pinned profile, and the general package support range is unchanged.
+
+\paragraph{Crafter replay carries a further limitation.} The Crafter environment's dynamics depend
+on iteration order over a set of nearby objects, which is not stable across processes. Crafter
+trajectories are therefore reproducible only within the recorded episode files; they are not
+regenerable by re-running the environment, and the Crafter floor contrast is supported by the
+retained records rather than by re-execution.

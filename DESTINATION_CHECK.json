@@ -1,0 +1,51 @@
+{
+  "schema": "hf_destination_check_v1",
+  "checked_utc": "2026-09-24T22:14:27Z",
+  "identity": {
+    "user": "zhengtaoyao",
+    "type": "user",
+    "orgs": [
+      "USC",
+      "adaptive-rehab-research"
+    ],
+    "token_role": "read",
+    "token_is_named_fine_grained": true,
+    "note": "token value never read, printed or stored"
+  },
+  "destination": {
+    "repo_id": "adaptive-rehab-research/adaptive-rehab-runs",
+    "repo_type": "dataset",
+    "private": true,
+    "gated": false,
+    "disabled": false,
+    "current_head_sha": "01850577ba60388cd5e76da8428129dd69b2bb4b",
+    "current_file_count": 309,
+    "target_prefix": "runs/receipt_zt0927_20260924T105830Z/delivery_v1/",
+    "target_prefix_existing_files": [],
+    "prefix_previously_unused": true
+  },
+  "write_capability": {
+    "token_role": "read",
+    "can_write": false,
+    "determined_by": "token role reported by whoami; no mutating probe was attempted",
+    "required_operation": "create-commit (upload) on dataset adaptive-rehab-research/adaptive-rehab-runs under prefix runs/receipt_zt0927_20260924T105830Z/delivery_v1/"
+  },
+  "zero_cost_boundary": {
+    "planned_upload_bytes": 25758964,
+    "planned_verification_download_bytes": 25758964,
+    "planned_total_transfer_bytes": 51517928,
+    "current_repo_listed_bytes": 351851007,
+    "paid_features_used": [],
+    "explicitly_not_used": [
+      "Inference Providers",
+      "Endpoints",
+      "Spaces",
+      "Jobs",
+      "paid plans",
+      "credits",
+      "storage upgrades"
+    ],
+    "billing_changes_made": false,
+    "note": "Public free-tier allowances are not machine-readable from this client, so free capacity is NOT inferred from the absence of an error or from historical quota observations. The transfer is ~24.6 MiB up and the same down, which is small relative to any documented free dataset allowance, but that is a judgement about magnitude, not a quota reading."
+  }
+}

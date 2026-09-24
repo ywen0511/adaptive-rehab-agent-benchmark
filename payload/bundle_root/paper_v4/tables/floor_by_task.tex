@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\caption{The expert floor by BabyAI task family, computed from the episode records. The aggregate
+$\BabyNullExpert$ is a mean over families whose outcomes differ completely: 3 are solved in every
+seeded world, 1 is solved occasionally, and 1 is never solved. ``Solved outright'' counts worlds
+reaching full progression.}
+\label{tab:floor_by_task}
+\begin{tabular}{lrrr}
+\toprule
+Task family & Worlds & Solved outright & Mean progression \\
+\midrule
+\texttt{goto} & 32 & 32 & 1.000 \\
+\texttt{open} & 32 & 32 & 1.000 \\
+\texttt{pick\_up\_seq\_go\_to} & 32 & 2 & 0.062 \\
+\texttt{pickup} & 32 & 32 & 1.000 \\
+\texttt{putnext} & 32 & 0 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

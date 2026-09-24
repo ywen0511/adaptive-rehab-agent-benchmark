@@ -1,0 +1,85 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{What deployed harnesses actually do.} We read the invalid-action path in the source of \SurveyN{}
+widely used agent harnesses (Table~\ref{tab:survey}). Every one resolves an unparseable or inadmissible output
+into \emph{some} executed behaviour: \SurveyNoop{} execute a no-op, others substitute a concrete action, re-prompt
+a bounded number of times, or terminate the episode. A no-op is not the absence of a policy---it is the policy
+``do nothing'', and in most of these harnesses it still consumes a step of the budget. Only \SurveyInvalid{} of
+\SurveyN{} publish an invalid-action rate, and only \SurveyFloor{} publish the score of their fallback alone. A
+recent survey decomposes the harness into observation, context, control, action, state and verification
+components \citep{guo2026survey}; our object of study is the action component's failure branch, which that
+decomposition names but does not measure.
+
+\input{tables/harness_survey}
+
+\paragraph{Scaffolds move scores as much as models do.} A growing body of work holds the model fixed and varies
+the scaffold. AgentOccam reaches a new WebArena state of the art by refining only the observation and action
+spaces \citep{yang2025agentoccam}; CodeAct changes the action representation from JSON to Python and gains up to
+$20$ points across seventeen models \citep{wang2024executable}; Agentless discards autonomous action selection
+entirely and still beats open-source agents \citep{xia2025agentless}; and a controlled coding study reports that
+harness choice moves accuracy nearly as much as model choice \citep{zheng2026claw}. Position papers argue from
+this that capability should be reported at the model--harness configuration level and that the harness must be
+disclosed \citep{discloseharness2026,gorinova2026position,harnessbench2026}, and large-scale infrastructure is
+emerging to standardise it \citep{kapoor2026holistic}. Closest to us, \citet{doublemeasurement2026} names the
+``double measurement'' confound in which a fixed scaffold owns execution-critical decisions, and proposes
+de-scaffolding to hand them back to the model. That work compares whole harnesses, or removes the scaffold. We
+instead isolate a \emph{single} branch inside the episode---what executes when the model's output cannot---and
+show how per-step authorship is identified when $L$ is available \eqref{eq:identity}, and separately
+measure the default-only policy without a model (Definition~\ref{def:null}), and that it is by itself sufficient to invert rankings.
+
+\paragraph{Reliability and validity of agent evaluation.} \citet{kapoor2024agents} show that agent benchmarks
+optimise accuracy while ignoring cost and standardisation, and that trivial retry baselines Pareto-dominate
+several published agents. \citet{zhu2025establishing} audit agentic benchmarks for task- and outcome-validity bugs
+and find errors that mis-estimate performance by up to $100\%$ relative---including a case where empty responses
+were scored as success, which is a one-line instance of the mechanism we formalise. \citet{kirgis2026log} argue
+that outcome-only reporting hides validity threats and that logs must be inspected; our null agent is a way of
+making one such threat visible without reading any logs at all. Others document the fragility of reported numbers
+to pipeline and prompt details \citep{biderman2024lessons,sclar2024quantifying,berriche2026pipeline,
+hochlehnert2025sober,xue2025illusion}, the absence of error bars \citep{miller2024adding}, and construct-validity
+failures across hundreds of benchmarks \citep{bean2025measuring,raji2021everything}. Our run-order control
+(\S\ref{sec:results}) contributes a concrete instance: repeated evaluations of an identical condition on BabyAI
+differ by up to $\NoiseSpread$ absolute progression; this observed range warns against
+uncontrolled comparisons but is not a universal statistical detection threshold.
+
+\paragraph{Trivial, blind and null baselines.} There is a long tradition of showing that a benchmark is solvable
+without the capability it purports to measure: hypothesis-only models on NLI
+\citep{gururangan2018annotation,poliak2018hypothesis}, syntactic heuristics on NLI
+\citep{mccoy2019right}, question-free multiple choice \citep{balepur2024artifacts}, language priors in VQA
+\citep{goyal2017making}, and blind attacks that beat membership-inference methods without querying the model
+\citep{das2025blind}; more broadly, shortcut learning and Clever Hans effects
+\citep{geirhos2020shortcut,lapuschkin2019unmasking} and the repeated finding that strong simple baselines
+undercut reported progress \citep{dacrema2019really,henderson2018deep}. In the LLM era,
+\citet{zheng2025cheating} show that a \emph{constant} null model emitting a single fixed string tops several
+automatic LLM benchmarks. That result is the closest structural analogue to ours, but it lives in the
+LLM-as-judge setting and exploits the judge; our null agent exploits nothing---it is scored by the benchmark's
+ordinary rules, and the points are awarded by the harness's own well-intentioned fallback.
+\citet{wang2026benchjack} and \citet{shao2026protocol} audit agent benchmarks for exploitable flaws and report
+near-perfect scores ``without solving a single task''. Those exploits are adversarial and model-driven; we make no
+attempt to game anything, and the behaviour we measure is the default configuration a benchmark ships.
+
+\paragraph{Action grounding and constrained decoding.} AgentBench supplies the vocabulary we adopt, separating
+\emph{invalid format} from \emph{invalid action}, and reports invalid actions as the single largest outcome class
+on its ALFWorld-derived task \citep{liu2024agentbench}. The Embodied Agent Interface likewise separates
+hallucination errors from affordance errors, i.e. unexecutable actions \citep{li2024embodied}, and a recent audit
+finds malformed output accounts for up to $30\%$ of task failures on a tool-use benchmark
+\citep{chen2026noise}; hierarchical analyses of web-agent failures locate the bottleneck in low-level action
+grounding rather than high-level reasoning \citep{aghzal2026why}. The natural remedy is to constrain decoding to
+the admissible action set \citep{geng2023grammar,willard2023efficient,beurerkellner2024guiding}, and GLAM shows
+functional grounding of an LLM policy on a text BabyAI variant \citep{carta2023grounding}. We take this literature
+seriously in two directions. It supports our premise---invalid output is a first-order share of measured
+failure---but it also bounds our own estimator: constrained decoding provably distorts the model's distribution
+\citep{park2024grammar} and format restriction can degrade reasoning \citep{tam2024let}, so forcing validity is
+itself a policy intervention and not a neutral fix. This is precisely why our enum-constrained condition is used
+as a \emph{reference} ranking rather than as ground-truth model quality (\S\ref{sec:results}).
+
+\paragraph{What is new here.} To our knowledge no prior work runs a null agent through a benchmark's ordinary
+fallback path and decomposes the resulting score. Our contributions relative to the above are (i) the exact
+identification of the harness's contribution \eqref{eq:identity}, verified at $\IdentityErr$ against a
+dynamic-programming oracle; (ii) the closed-form critical default at which any model pair inverts
+\eqref{eq:critical} as an idealised statement of why the ordering is fallback-dependent, together with a direct
+measurement on the implemented fallbacks showing that $\FlipObservedPct\%$ of model-pair contrasts change order
+($\FlipQualifiedPct\%$ with bootstrap support) while an interface admitting every output produces none; and
+(iii) an explicit account of what the model-attributable decomposition does \emph{not} deliver --- it is a
+conditional mean over a model-selected subset, its fixed-panel invariance to the fallback is an implementation
+property, and we do not find it to be a better predictor of the substitution-free ranking than the raw score.

@@ -1,0 +1,239 @@
+{
+  "schema": "input_provenance_v1",
+  "manifest": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/arb_finalize_zt0925/reports/receiving_acceptance/receiving_acceptance_20260923T195439Z/MANIFEST.sha256",
+  "manifest_sha256": "2018d498617ac7e987f2032fd3018f1ac036bbc4de96300fa397f76e146d38a1",
+  "checks": [
+    {
+      "artifact": "COVERAGE.restricted.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "6b2f60f8b20d8a47e3fedc7a6cfda1cc05cbd92e45f6a5f410be3bfecef834e7",
+      "current": "6b2f60f8b20d8a47e3fedc7a6cfda1cc05cbd92e45f6a5f410be3bfecef834e7"
+    },
+    {
+      "artifact": "aggregate_all",
+      "kind": "tree",
+      "status": "match",
+      "recorded": "60accbdb5fadb86aeb24ca19bd91b7f46fa062797ec19fe8d99d1d386f011e72",
+      "current": "60accbdb5fadb86aeb24ca19bd91b7f46fa062797ec19fe8d99d1d386f011e72",
+      "files": 2,
+      "recorded_files": 2,
+      "bytes": 10619586,
+      "recorded_bytes": 10619586
+    },
+    {
+      "artifact": "atlas_312.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "21cb28a05d5fa9c67ad7f61e502e05f98f4abd33cfe41bbd338fc8ce38b3c8bf",
+      "current": "21cb28a05d5fa9c67ad7f61e502e05f98f4abd33cfe41bbd338fc8ce38b3c8bf"
+    },
+    {
+      "artifact": "corrected_flips",
+      "kind": "tree",
+      "status": "match",
+      "recorded": "a5a08b7caa80b4fa8bcac363ee9674890574b951ce30aae8a493d88d031d312f",
+      "current": "a5a08b7caa80b4fa8bcac363ee9674890574b951ce30aae8a493d88d031d312f",
+      "files": 2,
+      "recorded_files": 2,
+      "bytes": 578371,
+      "recorded_bytes": 578371
+    },
+    {
+      "artifact": "corrected_selection",
+      "kind": "tree",
+      "status": "match",
+      "recorded": "668fcba8c83e5640e3d6501977e4cdb3647d59a15d1ffca29c69766da0dc804d",
+      "current": "668fcba8c83e5640e3d6501977e4cdb3647d59a15d1ffca29c69766da0dc804d",
+      "files": 4,
+      "recorded_files": 4,
+      "bytes": 75571,
+      "recorded_bytes": 75571
+    },
+    {
+      "artifact": "drift_locked.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "b946aba0efbd960458738437438b29b7dcfb8010dc128cd6cce8e2b840366618",
+      "current": "b946aba0efbd960458738437438b29b7dcfb8010dc128cd6cce8e2b840366618"
+    },
+    {
+      "artifact": "drift_locked_np235.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "ab05cc4d0d5d99ce3f2597acfd0c8de41071514a9e056db98ba54f3756425ef5",
+      "current": "ab05cc4d0d5d99ce3f2597acfd0c8de41071514a9e056db98ba54f3756425ef5"
+    },
+    {
+      "artifact": "drift_managed312.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "6ef97243c8569a8ce65f956a8ae44dffaae4b377ee6abd23a9f65c92c6400045",
+      "current": "6ef97243c8569a8ce65f956a8ae44dffaae4b377ee6abd23a9f65c92c6400045"
+    },
+    {
+      "artifact": "drift_producer.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "852e3818dbaa1f9e450eb171eb176c718ab9c2e96df5b1ab40c708afcabd8e8b",
+      "current": "852e3818dbaa1f9e450eb171eb176c718ab9c2e96df5b1ab40c708afcabd8e8b"
+    },
+    {
+      "artifact": "drift_py312_np246.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "cf6179ebae8f5e7b3c196881159365cafcbfdfad51a0cc1d480369b0268866a7",
+      "current": "cf6179ebae8f5e7b3c196881159365cafcbfdfad51a0cc1d480369b0268866a7"
+    },
+    {
+      "artifact": "endpoints.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "9fba6ddefd97170e62e99b26465906b616a02a4aa1e71c0de4325958e961bf3a",
+      "current": "9fba6ddefd97170e62e99b26465906b616a02a4aa1e71c0de4325958e961bf3a"
+    },
+    {
+      "artifact": "evidence_copy",
+      "kind": "tree",
+      "status": "match",
+      "recorded": "602449d0f6901a38408e6280d752d35ff9b9fcb97b0a6aff8ddcf9fbd4bef007",
+      "current": "602449d0f6901a38408e6280d752d35ff9b9fcb97b0a6aff8ddcf9fbd4bef007",
+      "files": 43380,
+      "recorded_files": 43380,
+      "bytes": 2146641991,
+      "recorded_bytes": 2146641991
+    },
+    {
+      "artifact": "fixed_history_acceptance.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "d212663dcf8ab9cce94894b95cb5bdcc134ff7cc2d7610d50d2f537b51d728e5",
+      "current": "d212663dcf8ab9cce94894b95cb5bdcc134ff7cc2d7610d50d2f537b51d728e5"
+    },
+    {
+      "artifact": "lineage.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "38f715a3accb46346caa0a5f017f8cd74239fdcf918158d8a1eb11f7d89d9fdd",
+      "current": "38f715a3accb46346caa0a5f017f8cd74239fdcf918158d8a1eb11f7d89d9fdd"
+    },
+    {
+      "artifact": "locked_environment.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "89e6084711e3f588af991319099499c716e8b7938aa6c841637816dad8538abc",
+      "current": "89e6084711e3f588af991319099499c716e8b7938aa6c841637816dad8538abc"
+    },
+    {
+      "artifact": "main_closed_312.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "77423fb58fc336d9a9608d4b9c4610f35afa8a996eaff179bac2bb0f081c896b",
+      "current": "77423fb58fc336d9a9608d4b9c4610f35afa8a996eaff179bac2bb0f081c896b"
+    },
+    {
+      "artifact": "manuscript_inventory.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "9a983b72329b96f89169b75944632b7c210df9437d27fb4271a76c55f1e87b54",
+      "current": "9a983b72329b96f89169b75944632b7c210df9437d27fb4271a76c55f1e87b54"
+    },
+    {
+      "artifact": "panel_manifest.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "c1343c4333d662c6a50823c24e6eae1bb88e6ee7f81af263409029bf80c6a503",
+      "current": "c1343c4333d662c6a50823c24e6eae1bb88e6ee7f81af263409029bf80c6a503"
+    },
+    {
+      "artifact": "panel_manifest_derivation.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "555e90caaf55ea4226d3012097f9ea52e68c852e22fc16cf46b9800578fb360a",
+      "current": "555e90caaf55ea4226d3012097f9ea52e68c852e22fc16cf46b9800578fb360a"
+    },
+    {
+      "artifact": "paper_draft",
+      "kind": "tree",
+      "status": "match",
+      "recorded": "b66bff725fe0c5effc70538ca0774b8165905108173656af7e4ebc9120eb424e",
+      "current": "b66bff725fe0c5effc70538ca0774b8165905108173656af7e4ebc9120eb424e",
+      "files": 48,
+      "recorded_files": 48,
+      "bytes": 932941,
+      "recorded_bytes": 932941
+    },
+    {
+      "artifact": "producer_environment.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "3ab97caf73b53aac7c597a0d5cd4feb3a89152e1d9563fc0703d84236e701b4d",
+      "current": "3ab97caf73b53aac7c597a0d5cd4feb3a89152e1d9563fc0703d84236e701b4d"
+    },
+    {
+      "artifact": "quarantine_duplicate_invocations",
+      "kind": "tree",
+      "status": "match",
+      "recorded": "59797d74515e5a28050b19cb968f390d04e48bab09a09450797a2dc25438e18b",
+      "current": "59797d74515e5a28050b19cb968f390d04e48bab09a09450797a2dc25438e18b",
+      "files": 323,
+      "recorded_files": 323,
+      "bytes": 2362504,
+      "recorded_bytes": 2362504
+    },
+    {
+      "artifact": "replay_environment",
+      "kind": "tree",
+      "status": "match",
+      "recorded": "1a137fdc6eead028f5cc8d978cee5adb05cbc0153e3691e7dd4c74c33020c486",
+      "current": "1a137fdc6eead028f5cc8d978cee5adb05cbc0153e3691e7dd4c74c33020c486",
+      "files": 1,
+      "recorded_files": 1,
+      "bytes": 3895,
+      "recorded_bytes": 3895
+    },
+    {
+      "artifact": "stage_d_312.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "c4f9f8826968f733396ca207d2926b34859a1f05cb056ef5656286db49404c7f",
+      "current": "c4f9f8826968f733396ca207d2926b34859a1f05cb056ef5656286db49404c7f"
+    },
+    {
+      "artifact": "uncertainty_sensitivity.json",
+      "kind": "file",
+      "status": "match",
+      "recorded": "5ad4cc65c0a293de47411e504b234db72f101b6659590317c8be822571909e33",
+      "current": "5ad4cc65c0a293de47411e504b234db72f101b6659590317c8be822571909e33"
+    }
+  ],
+  "missing": [],
+  "original_atlas_anchor": {
+    "anchor": "/data/rtxw01/nbak/robot_intel/kztrgg/projs/code/adaptive-rehab-agent-benchmark/outputs/runs/followup24_v1_20260914T041103Z/audit/inventory_files.json",
+    "present": true,
+    "files": [
+      {
+        "file": "episode_meta.parquet",
+        "match": true
+      },
+      {
+        "file": "episodes.privileged.json",
+        "match": true
+      },
+      {
+        "file": "manifest.json",
+        "match": true
+      },
+      {
+        "file": "provenance.json",
+        "match": true
+      },
+      {
+        "file": "summary.json",
+        "match": true
+      }
+    ],
+    "matched": 5,
+    "total": 5
+  }
+}

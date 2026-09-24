@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\caption{Fallback-dependent order changes measured on the \emph{actually implemented} defaults.
+Each row of the underlying file is one (interface, agent, view, model pair, default pair) contrast;
+the state panel and the stored model outputs are held fixed and only the substituted action
+changes. \emph{Qualified} counts contrasts whose paired patient-cluster bootstrap disagrees in sign
+in at least 95\% of replicates. Contrasts overlap in models, records and patients and are
+\textbf{not} independent replications. Panel: 64 records from 16 patients.}
+\label{tab:flips}
+\begin{tabular}{lrrr}
+\toprule
+Interface & Contrasts & Observed change & Qualified \\
+\midrule
+list-enum & 864 & 0 & 0 \\
+list-free & 864 & 76 & 34 \\
+nolist-free & 864 & 208 & 68 \\
+\bottomrule
+\end{tabular}
+\end{table}

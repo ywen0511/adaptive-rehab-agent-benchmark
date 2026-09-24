@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Repeated evaluations of an \emph{identical} condition: same model, same default policy, same tasks, same seed, same server, nothing changed between them. The spread is the benchmark's own run-to-run variation and is the threshold below which no contrast on this benchmark can be interpreted.}
+\label{tab:noise}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Default & Runs & Min & Max & Spread \\
+\midrule
+Llama-3.1-8B & random-valid & 2 & 0.200 & 0.400 & 0.200 \\
+Llama-3.1-8B & sticky & 2 & 0.240 & 0.400 & 0.160 \\
+Llama-3.1-8B & benchmark & 10 & 0.280 & 0.400 & 0.120 \\
+null-agent & benchmark & 2 & 0.000 & 0.000 & 0.000 \\
+null-agent & expert & 2 & 0.600 & 0.600 & 0.000 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\\ \footnotesize Greedy decoding does not make an LLM-served benchmark reproducible across evaluations sharing a server.
+\end{table}
