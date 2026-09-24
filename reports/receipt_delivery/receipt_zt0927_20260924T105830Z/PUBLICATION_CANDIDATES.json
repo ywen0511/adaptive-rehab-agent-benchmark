@@ -1,0 +1,41 @@
+{
+  "run_id": "receipt_zt0927_20260924T105830Z",
+  "authorization": "The task prompt authorizes no upload, commit or push.",
+  "separation": {
+    "minimal_manuscript_bundle": "56 files: paper_v4 source+PDF and the role receipts. This is NOT the complete raw-study delivery.",
+    "complete_raw_study_delivery": "original traces, trusted manifests, Stage-D and corrected-route receipts and reproducibility inputs, reconciled separately",
+    "byte_integrity": "MANIFEST.sha256 here; report-manifest audit preserved from zt_0926",
+    "raw_to_summary_acceptance": "aggregate/fixed/closed receipts; carried forward, not re-run here",
+    "whole_paper_review": "PDF_VISUAL_REVIEW_V4.md; all 40 pages examined"
+  },
+  "private_github_candidates": {
+    "destination": "ywen0511/adaptive-rehab-agent-benchmark (private)",
+    "paths": [
+      "reports/receipt_delivery/receipt_zt0927_20260924T105830Z/FINAL_REPORT.md",
+      "reports/receipt_delivery/receipt_zt0927_20260924T105830Z/PDF_VISUAL_REVIEW_V4.md",
+      "reports/receipt_delivery/receipt_zt0927_20260924T105830Z/RERUN_CLASSIFICATION_SUPPLEMENT.md",
+      "reports/receipt_delivery/receipt_zt0927_20260924T105830Z/RESOURCE_AND_COST.json",
+      "reports/receipt_delivery/receipt_zt0927_20260924T105830Z/checks/historical_suite.log",
+      "reports/receipt_delivery/receipt_zt0927_20260924T105830Z/checks/resources.jsonl"
+    ]
+  },
+  "private_hf_runs_candidates": {
+    "destination": "adaptive-rehab-research/adaptive-rehab-runs (private)",
+    "items": [
+      "paper_v4 (source + PDF)",
+      "bundle_root (56-file genuine selection)",
+      "genuine_selection.json",
+      "genuine_manifest_01.json",
+      "real_figure_01 (candidate figure + receipt)",
+      "FIGURE_COORDINATES.json",
+      "render_v4 (40 page PNGs + 7 contact sheets)",
+      "producing_code_551d7da.tar (separately scoped, by digest)"
+    ]
+  },
+  "private_hf_inputs_candidates": {
+    "destination": "adaptive-rehab-research/adaptive-rehab-inputs (private)",
+    "note": "frozen inputs remain versioned; never overwrite an existing version"
+  },
+  "trust_blocker": "No owner-approved transfer record exists, so no independently trusted manifest anchor is available. Validation was therefore recorded as labelled local self-consistency only. An owner-approved private Git digest could serve as that anchor and precede any HF publication; no revision is invented and no upload authorization is inferred.",
+  "manual_privacy_review_required": true
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "receipt_zt0927_20260924T105830Z",
+  "generated_utc": "2026-09-24T11:07:29Z",
+  "gpu_jobs": 0,
+  "gpu_seconds": 0,
+  "model_calls": 0,
+  "paid_services": 0,
+  "supervised_checks": 3,
+  "total_supervised_seconds": 194.2,
+  "max_peak_rss_mib": 474.3,
+  "limits": {
+    "timeout_seconds": 600,
+    "rss_bytes": 2147483648,
+    "note": "sampled process-tree RSS; nothing split to evade a limit"
+  },
+  "any_cap_exceeded": false,
+  "historical_cluster_cost": "unknown",
+  "cost_note": "Free local CPU and free dependencies only. This cannot retrospectively establish that historical cluster use was free.",
+  "checks": [
+    {
+      "label": "paper-check",
+      "returncode": 0,
+      "seconds": 10.6,
+      "peak_rss_mib": 130.2,
+      "numerical_threads": 1
+    },
+    {
+      "label": "figure-layout",
+      "returncode": 0,
+      "seconds": 3.4,
+      "peak_rss_mib": 96.8,
+      "numerical_threads": 1
+    },
+    {
+      "label": "historical_suite",
+      "returncode": 1,
+      "seconds": 180.2,
+      "peak_rss_mib": 474.3,
+      "numerical_threads": 1
+    }
+  ]
+}
