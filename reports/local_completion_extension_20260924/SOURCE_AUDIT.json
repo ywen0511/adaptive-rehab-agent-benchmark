@@ -1,0 +1,581 @@
+{
+  "schema": "source_findings_bound_v1",
+  "rows": 20,
+  "findings": [
+    {
+      "harness": "BALROG",
+      "status": "recorded_pin",
+      "finding": "Supports default substitution after action-space membership failure. The wrapper stores rejected candidates; this file alone does not verify every environment's default action or published reporting rates.",
+      "refs": [
+        {
+          "repo": "balrog-ai/BALROG",
+          "path": "balrog/environments/env_wrapper.py",
+          "start": 82,
+          "end": 92,
+          "commit": "b7afe79e3e4265811cfa985ed7c95c4d1a11e3f5",
+          "sha256": "a2bb22fc891f4908a5f2a5336cb57b7e1c300e0b9ca06b0c75728c419bf269af",
+          "bytes": 3385,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/balrog-ai__BALROG/balrog/environments/env_wrapper.py",
+          "lines": 92,
+          "url": "https://github.com/balrog-ai/BALROG/blob/b7afe79e3e4265811cfa985ed7c95c4d1a11e3f5/balrog/environments/env_wrapper.py#L82-L92"
+        }
+      ]
+    },
+    {
+      "harness": "ALFWorld (TextWorld engine)",
+      "status": "dependency_pin_missing",
+      "finding": "The ALFWorld requirement is textworld[pddl]>=1.6.1, not an exact dependency revision. The newly inspected TextWorld step catches ValueError and returns no-effect feedback; internal moves increment in the success path. Turn-budget consumption requires the outer loop, not an assertion about this counter.",
+      "refs": [
+        {
+          "repo": "alfworld/alfworld",
+          "path": "requirements.txt",
+          "start": 1,
+          "end": 2,
+          "commit": "aaba6870f86c5be6a08a491f32a50b906227bc3e",
+          "sha256": "595e39de3b031c7f5d2d3d104ac9b778e407beba4e9842adab13086d3901d817",
+          "bytes": 29,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/alfworld__alfworld/requirements.txt",
+          "lines": 2,
+          "url": "https://github.com/alfworld/alfworld/blob/aaba6870f86c5be6a08a491f32a50b906227bc3e/requirements.txt#L1-L2"
+        },
+        {
+          "repo": "microsoft/TextWorld",
+          "path": "textworld/envs/pddl/pddl.py",
+          "start": 135,
+          "end": 168,
+          "commit": "5b4a085fdeb2199a7aac145e1fcdc1adb09947a4",
+          "sha256": "3795f5fb7471c7a4551e137267785ffb3e21e49653d17491d6be963b41f454b4",
+          "bytes": 6746,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/microsoft__TextWorld/textworld/envs/pddl/pddl.py",
+          "lines": 172,
+          "url": "https://github.com/microsoft/TextWorld/blob/5b4a085fdeb2199a7aac145e1fcdc1adb09947a4/textworld/envs/pddl/pddl.py#L135-L168"
+        }
+      ]
+    },
+    {
+      "harness": "ALFWorld (THOR embodied)",
+      "status": "recorded_pin",
+      "finding": "Controller initializes no-effect feedback and catches dispatch exceptions. This supports an error/no-effect path, not rollback of every partially executed operation.",
+      "refs": [
+        {
+          "repo": "alfworld/alfworld",
+          "path": "alfworld/agents/controller/oracle.py",
+          "start": 164,
+          "end": 172,
+          "commit": "aaba6870f86c5be6a08a491f32a50b906227bc3e",
+          "sha256": "f55b3fce644eb35f9bc9039da9173e35e7cf9c8b5d5aec3f7419e74f06ec69f5",
+          "bytes": 18846,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/alfworld__alfworld/alfworld/agents/controller/oracle.py",
+          "lines": 340,
+          "url": "https://github.com/alfworld/alfworld/blob/aaba6870f86c5be6a08a491f32a50b906227bc3e/alfworld/agents/controller/oracle.py#L164-L172"
+        },
+        {
+          "repo": "alfworld/alfworld",
+          "path": "alfworld/agents/controller/oracle.py",
+          "start": 328,
+          "end": 339,
+          "commit": "aaba6870f86c5be6a08a491f32a50b906227bc3e",
+          "sha256": "f55b3fce644eb35f9bc9039da9173e35e7cf9c8b5d5aec3f7419e74f06ec69f5",
+          "bytes": 18846,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/alfworld__alfworld/alfworld/agents/controller/oracle.py",
+          "lines": 340,
+          "url": "https://github.com/alfworld/alfworld/blob/aaba6870f86c5be6a08a491f32a50b906227bc3e/alfworld/agents/controller/oracle.py#L328-L339"
+        }
+      ]
+    },
+    {
+      "harness": "ReAct ALFWorld loop",
+      "status": "new_snapshot",
+      "finding": "The saved notebook loop passes action strings to env.step and permits 49 iterations. Its behavior inherits the environment dependency; the loop alone does not identify that dependency's historical revision.",
+      "refs": [
+        {
+          "repo": "ysymyth/ReAct",
+          "path": "alfworld.ipynb",
+          "start": 90,
+          "end": 113,
+          "commit": "6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9",
+          "sha256": "bf13b2d204e89d2a078eec19d44b03ebbebb55114322d2573fa070b78316645b",
+          "bytes": 4799,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/ysymyth__ReAct/alfworld.ipynb",
+          "lines": 171,
+          "url": "https://github.com/ysymyth/ReAct/blob/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9/alfworld.ipynb#L90-L113"
+        }
+      ]
+    },
+    {
+      "harness": "AgentBench v0.2",
+      "status": "recorded_pin_correction",
+      "finding": "BLEU mapping happens only above 0.01; otherwise process_action returns the unmatched action. The caller sends it to the environment. Malformed/missing tool calls inject feedback and continue; a repeated-action rule can terminate separately. The catalog's simple substitution-else-termination description is not accurate for this pinned implementation.",
+      "refs": [
+        {
+          "repo": "THUDM/AgentBench",
+          "path": "src/server/tasks/alfworld/utils.py",
+          "start": 21,
+          "end": 48,
+          "commit": "d1e4a10db08c87075c78972e48ecc182be03e2d5",
+          "sha256": "3cdb6c1803d73876243a5472ee01a993abdb150f4991a4ea73bbf1f30cb743c6",
+          "bytes": 1666,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/THUDM__AgentBench/src/server/tasks/alfworld/utils.py",
+          "lines": 59,
+          "url": "https://github.com/THUDM/AgentBench/blob/d1e4a10db08c87075c78972e48ecc182be03e2d5/src/server/tasks/alfworld/utils.py#L21-L48"
+        },
+        {
+          "repo": "THUDM/AgentBench",
+          "path": "src/server/tasks/alfworld/task.py",
+          "start": 150,
+          "end": 218,
+          "commit": "d1e4a10db08c87075c78972e48ecc182be03e2d5",
+          "sha256": "e74b0dd1216dd5b394bce98ffecf5f351be44b0a223a4dd6777f84d0e36c1bbf",
+          "bytes": 9895,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/THUDM__AgentBench/src/server/tasks/alfworld/task.py",
+          "lines": 223,
+          "url": "https://github.com/THUDM/AgentBench/blob/d1e4a10db08c87075c78972e48ecc182be03e2d5/src/server/tasks/alfworld/task.py#L150-L218"
+        }
+      ]
+    },
+    {
+      "harness": "AgentBoard",
+      "status": "new_snapshot",
+      "finding": "The BabyAI wrapper returns observation/reward/done with action_is_valid=False before its low-level environment execution branch for a rejected action. This verifies the wrapper path, not a reporting-frequency claim.",
+      "refs": [
+        {
+          "repo": "hkust-nlp/AgentBoard",
+          "path": "agentboard/environment/babyai_env.py",
+          "start": 670,
+          "end": 740,
+          "commit": "bb7255e2daf1989069a186dad9e53f70680961db",
+          "sha256": "9c6ed31d492772ff902d8bddcb4096199fb8a17d866b5d1841f173b1ebbf6b33",
+          "bytes": 39626,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/hkust-nlp__AgentBoard/agentboard/environment/babyai_env.py",
+          "lines": 877,
+          "url": "https://github.com/hkust-nlp/AgentBoard/blob/bb7255e2daf1989069a186dad9e53f70680961db/agentboard/environment/babyai_env.py#L670-L740"
+        }
+      ]
+    },
+    {
+      "harness": "AgentGym",
+      "status": "new_snapshot",
+      "finding": "The targeted BabyAI wrapper has the same early invalid-action return and validity flag, so this inspection establishes more than flag existence. It does not establish published invalid-rate reporting.",
+      "refs": [
+        {
+          "repo": "WooooDyy/AgentGym",
+          "path": "agentenv-babyai/agentenv_babyai/environment.py",
+          "start": 613,
+          "end": 658,
+          "commit": "3ef9235d23e68e7c2920c5422ad957dc8ced5c6c",
+          "sha256": "7035437627a221bc114d30f98357fff4f4c9ed96b24f3a375f3d5f01f5389baa",
+          "bytes": 39573,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources_targeted/WooooDyy__AgentGym/agentenv-babyai/agentenv_babyai/environment.py",
+          "lines": 937,
+          "url": "https://github.com/WooooDyy/AgentGym/blob/3ef9235d23e68e7c2920c5422ad957dc8ced5c6c/agentenv-babyai/agentenv_babyai/environment.py#L613-L658"
+        }
+      ]
+    },
+    {
+      "harness": "WebArena",
+      "status": "recorded_pin_qualified",
+      "finding": "PromptAgent retries configurable generations then emits NONE. At this pin max_retry defaults to 1, meaning one generation attempt, not one additional retry. The runner defaults to stopping after three consecutive NONE actions; these are configurable settings.",
+      "refs": [
+        {
+          "repo": "web-arena-x/webarena",
+          "path": "agent/agent.py",
+          "start": 120,
+          "end": 154,
+          "commit": "dce04686a56253aefba7b18a4fa0937cf1dc987b",
+          "sha256": "50a90dc9f8abb3b0c01610a9707e910fd5883d0bea4beef1b02bcd47035d1a53",
+          "bytes": 5684,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/web-arena-x__webarena/agent/agent.py",
+          "lines": 182,
+          "url": "https://github.com/web-arena-x/webarena/blob/dce04686a56253aefba7b18a4fa0937cf1dc987b/agent/agent.py#L120-L154"
+        },
+        {
+          "repo": "web-arena-x/webarena",
+          "path": "run.py",
+          "start": 100,
+          "end": 130,
+          "commit": "dce04686a56253aefba7b18a4fa0937cf1dc987b",
+          "sha256": "ca855a6750e7e8546970889c68587c4d4f8476d58f70016293af168a75c41245",
+          "bytes": 14451,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources_targeted/web-arena-x__webarena/run.py",
+          "lines": 439,
+          "url": "https://github.com/web-arena-x/webarena/blob/dce04686a56253aefba7b18a4fa0937cf1dc987b/run.py#L100-L130"
+        },
+        {
+          "repo": "web-arena-x/webarena",
+          "path": "run.py",
+          "start": 161,
+          "end": 185,
+          "commit": "dce04686a56253aefba7b18a4fa0937cf1dc987b",
+          "sha256": "ca855a6750e7e8546970889c68587c4d4f8476d58f70016293af168a75c41245",
+          "bytes": 14451,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources_targeted/web-arena-x__webarena/run.py",
+          "lines": 439,
+          "url": "https://github.com/web-arena-x/webarena/blob/dce04686a56253aefba7b18a4fa0937cf1dc987b/run.py#L161-L185"
+        }
+      ]
+    },
+    {
+      "harness": "VisualWebArena",
+      "status": "new_snapshot",
+      "finding": "PromptAgent retries parsing failures up to its configured bound then emits NONE. Default bound and runner termination must not be inherited from WebArena without separately matching their configuration.",
+      "refs": [
+        {
+          "repo": "web-arena-x/visualwebarena",
+          "path": "agent/agent.py",
+          "start": 161,
+          "end": 198,
+          "commit": "89f5af29305c3d1e9f97ce4421462060a70c9a03",
+          "sha256": "3c11f3f858a11ee3cc8ea4d6af76bb8e3f074db9853eebb987f63343d77cf27f",
+          "bytes": 7901,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/web-arena-x__visualwebarena/agent/agent.py",
+          "lines": 227,
+          "url": "https://github.com/web-arena-x/visualwebarena/blob/89f5af29305c3d1e9f97ce4421462060a70c9a03/agent/agent.py#L161-L198"
+        }
+      ]
+    },
+    {
+      "harness": "BrowserGym core",
+      "status": "new_snapshot_correction",
+      "finding": "Exceptions are caught after attempted action execution and exposed as last_action_error before post_step. Partial action effects are not rolled back here. Categorize as execution error observation, not a guaranteed no-op.",
+      "refs": [
+        {
+          "repo": "ServiceNow/BrowserGym",
+          "path": "browsergym/core/src/browsergym/core/env.py",
+          "start": 443,
+          "end": 465,
+          "commit": "9e779f087de9a65668b6974d11f9ce9816026e96",
+          "sha256": "867cc6efdfead356839fef8a26b492502b8b5e3d165d1b3c17d24aaeec268d63",
+          "bytes": 31574,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/ServiceNow__BrowserGym/browsergym/core/src/browsergym/core/env.py",
+          "lines": 690,
+          "url": "https://github.com/ServiceNow/BrowserGym/blob/9e779f087de9a65668b6974d11f9ce9816026e96/browsergym/core/src/browsergym/core/env.py#L443-L465"
+        }
+      ]
+    },
+    {
+      "harness": "AgentLab GenericAgent",
+      "status": "new_snapshot_qualified",
+      "finding": "GenericAgent uses a configured retry helper (default 4); each parse failure appends feedback. Exhaustion raises ParseError and the agent returns action=None plus retry statistics. Episode truncation depends on the external runner, which is not verified by these files.",
+      "refs": [
+        {
+          "repo": "ServiceNow/AgentLab",
+          "path": "src/agentlab/agents/generic_agent/generic_agent.py",
+          "start": 123,
+          "end": 147,
+          "commit": "cbc35a9bc0facaf731bc858c5825edbe757c719f",
+          "sha256": "9e02ab608fc8c0e5ecb5f89846584a35c120ce97e2c5af5dfc39a9532f51895c",
+          "bytes": 7120,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/ServiceNow__AgentLab/src/agentlab/agents/generic_agent/generic_agent.py",
+          "lines": 203,
+          "url": "https://github.com/ServiceNow/AgentLab/blob/cbc35a9bc0facaf731bc858c5825edbe757c719f/src/agentlab/agents/generic_agent/generic_agent.py#L123-L147"
+        },
+        {
+          "repo": "ServiceNow/AgentLab",
+          "path": "src/agentlab/llm/llm_utils.py",
+          "start": 52,
+          "end": 98,
+          "commit": "cbc35a9bc0facaf731bc858c5825edbe757c719f",
+          "sha256": "c1e24a6f26b52277a012fcf031064732bd24955844738a647dd60caed2a715d1",
+          "bytes": 34929,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources_targeted/ServiceNow__AgentLab/src/agentlab/llm/llm_utils.py",
+          "lines": 928,
+          "url": "https://github.com/ServiceNow/AgentLab/blob/cbc35a9bc0facaf731bc858c5825edbe757c719f/src/agentlab/llm/llm_utils.py#L52-L98"
+        }
+      ]
+    },
+    {
+      "harness": "MiniWoB++ (Farama)",
+      "status": "new_snapshot_correction",
+      "finding": "A structured Dict action-space declaration is not proof that an arbitrary supplied action is valid. create_action can raise on unknown types or fields, and step delegates to an instance. Withdraw the universal cannot-occur claim; classify the interface as structured. The underlying instance implementation was not recovered at the attempted path.",
+      "refs": [
+        {
+          "repo": "Farama-Foundation/miniwob-plusplus",
+          "path": "miniwob/action.py",
+          "start": 196,
+          "end": 220,
+          "commit": "33c3b4ddef8c6eb67c57a29663d844b1eda7e614",
+          "sha256": "da544e3b4c36e3ec7939c8521684e1430c5a21e403f95c4882e195ba2f3e18e9",
+          "bytes": 8906,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/Farama-Foundation__miniwob-plusplus/miniwob/action.py",
+          "lines": 237,
+          "url": "https://github.com/Farama-Foundation/miniwob-plusplus/blob/33c3b4ddef8c6eb67c57a29663d844b1eda7e614/miniwob/action.py#L196-L220"
+        },
+        {
+          "repo": "Farama-Foundation/miniwob-plusplus",
+          "path": "miniwob/environment.py",
+          "start": 146,
+          "end": 177,
+          "commit": "33c3b4ddef8c6eb67c57a29663d844b1eda7e614",
+          "sha256": "1fe34ddbb0cabf848ed2c9c22183fee6f0d90ac68b0054ef2b57623abfa81013",
+          "bytes": 10043,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/Farama-Foundation__miniwob-plusplus/miniwob/environment.py",
+          "lines": 252,
+          "url": "https://github.com/Farama-Foundation/miniwob-plusplus/blob/33c3b4ddef8c6eb67c57a29663d844b1eda7e614/miniwob/environment.py#L146-L177"
+        },
+        {
+          "repo": "Farama-Foundation/miniwob-plusplus",
+          "path": "miniwob/environment.py",
+          "start": 234,
+          "end": 252,
+          "commit": "33c3b4ddef8c6eb67c57a29663d844b1eda7e614",
+          "sha256": "1fe34ddbb0cabf848ed2c9c22183fee6f0d90ac68b0054ef2b57623abfa81013",
+          "bytes": 10043,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/Farama-Foundation__miniwob-plusplus/miniwob/environment.py",
+          "lines": 252,
+          "url": "https://github.com/Farama-Foundation/miniwob-plusplus/blob/33c3b4ddef8c6eb67c57a29663d844b1eda7e614/miniwob/environment.py#L234-L252"
+        }
+      ]
+    },
+    {
+      "harness": "SWE-agent",
+      "status": "recorded_pin_qualified",
+      "finding": "The default configuration bounds requeries at 3. Format errors trigger requery; exhaustion attempts automatic submission. Submission is an attempt, not a guarantee of a nonempty valid patch. Distinguish agent retry/termination from benchmark artifact grading.",
+      "refs": [
+        {
+          "repo": "SWE-agent/SWE-agent",
+          "path": "sweagent/agent/agents.py",
+          "start": 153,
+          "end": 161,
+          "commit": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+          "sha256": "d6cdf7ac66a6509ceba08e3541b856f0734acf79f9a485ed8a6e2c72f0d211a8",
+          "bytes": 55804,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/SWE-agent__SWE-agent/sweagent/agent/agents.py",
+          "lines": 1294,
+          "url": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/agents.py#L153-L161"
+        },
+        {
+          "repo": "SWE-agent/SWE-agent",
+          "path": "sweagent/agent/agents.py",
+          "start": 1106,
+          "end": 1124,
+          "commit": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+          "sha256": "d6cdf7ac66a6509ceba08e3541b856f0734acf79f9a485ed8a6e2c72f0d211a8",
+          "bytes": 55804,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/SWE-agent__SWE-agent/sweagent/agent/agents.py",
+          "lines": 1294,
+          "url": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/agents.py#L1106-L1124"
+        },
+        {
+          "repo": "SWE-agent/SWE-agent",
+          "path": "sweagent/agent/agents.py",
+          "start": 1208,
+          "end": 1220,
+          "commit": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+          "sha256": "d6cdf7ac66a6509ceba08e3541b856f0734acf79f9a485ed8a6e2c72f0d211a8",
+          "bytes": 55804,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/SWE-agent__SWE-agent/sweagent/agent/agents.py",
+          "lines": 1294,
+          "url": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/agents.py#L1208-L1220"
+        }
+      ]
+    },
+    {
+      "harness": "SWE-bench harness",
+      "status": "new_snapshot_qualified",
+      "finding": "Grading initializes resolved=False and retains it when a patch is None or successful evaluation evidence is absent. This is artifact/test scoring, not an executed fallback policy. Current infrastructure-failure annotations further distinguish operational failure from resolution.",
+      "refs": [
+        {
+          "repo": "SWE-bench/SWE-bench",
+          "path": "swebench/harness/grading.py",
+          "start": 345,
+          "end": 390,
+          "commit": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+          "sha256": "a095273010175001a6779e365b3b77abb8657c7ac2e4f80b4bc360faa6f09483",
+          "bytes": 14144,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/SWE-bench__SWE-bench/swebench/harness/grading.py",
+          "lines": 393,
+          "url": "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py#L345-L390"
+        }
+      ]
+    },
+    {
+      "harness": "tau-bench",
+      "status": "new_snapshot_correction",
+      "finding": "Unknown tools return an error observation; tool exceptions are caught after invocation with mutable data. That catch does not prove a no-op or rollback; named terminating tools can still finish the episode.",
+      "refs": [
+        {
+          "repo": "sierra-research/tau-bench",
+          "path": "tau_bench/envs/base.py",
+          "start": 90,
+          "end": 119,
+          "commit": "59a200c6d575d595120f1cb70fea53cef0632f6b",
+          "sha256": "1ad0402073f0ac9ca6b527efa0706e2aa8836dd2e5c1d453ed414ecb768c6d21",
+          "bytes": 5688,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/sierra-research__tau-bench/tau_bench/envs/base.py",
+          "lines": 164,
+          "url": "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/base.py#L90-L119"
+        }
+      ]
+    },
+    {
+      "harness": "tau2-bench",
+      "status": "new_snapshot_qualified",
+      "finding": "The inspected orchestrator defaults max_errors to 10 and terminates when the accumulated count reaches its configured bound, subject to waiting-for-environment gating. This supports error-limit termination, not a universal error=no-op characterization.",
+      "refs": [
+        {
+          "repo": "sierra-research/tau2-bench",
+          "path": "src/tau2/orchestrator/orchestrator.py",
+          "start": 90,
+          "end": 114,
+          "commit": "b7ea9074c1cba482b30687fecdb5c8425fd6f619",
+          "sha256": "ff6c2631a02b68a3341b1ca3d9a6122bb43ab872ee6acc960379c78015eca420",
+          "bytes": 40736,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/sierra-research__tau2-bench/src/tau2/orchestrator/orchestrator.py",
+          "lines": 1026,
+          "url": "https://github.com/sierra-research/tau2-bench/blob/b7ea9074c1cba482b30687fecdb5c8425fd6f619/src/tau2/orchestrator/orchestrator.py#L90-L114"
+        },
+        {
+          "repo": "sierra-research/tau2-bench",
+          "path": "src/tau2/orchestrator/orchestrator.py",
+          "start": 735,
+          "end": 750,
+          "commit": "b7ea9074c1cba482b30687fecdb5c8425fd6f619",
+          "sha256": "ff6c2631a02b68a3341b1ca3d9a6122bb43ab872ee6acc960379c78015eca420",
+          "bytes": 40736,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/sierra-research__tau2-bench/src/tau2/orchestrator/orchestrator.py",
+          "lines": 1026,
+          "url": "https://github.com/sierra-research/tau2-bench/blob/b7ea9074c1cba482b30687fecdb5c8425fd6f619/src/tau2/orchestrator/orchestrator.py#L735-L750"
+        }
+      ]
+    },
+    {
+      "harness": "OSWorld",
+      "status": "new_snapshot_correction",
+      "finding": "The parser accepts sentinel commands and can recover truncated fenced code; truly unmatched text can yield an empty list. One runner skips the execution loop, while other runners break on empty/error output. The old unqualified no-op row conflates parser and runner behavior.",
+      "refs": [
+        {
+          "repo": "xlang-ai/OSWorld",
+          "path": "mm_agents/agent.py",
+          "start": 162,
+          "end": 205,
+          "commit": "b138d348256078fa634fc3b73567a7337c793e6b",
+          "sha256": "af472ad238a1fd1cf28b67541d2235d767d7fd405f9c819a299f2823f8e2a303",
+          "bytes": 48202,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/xlang-ai__OSWorld/mm_agents/agent.py",
+          "lines": 1158,
+          "url": "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/mm_agents/agent.py#L162-L205"
+        },
+        {
+          "repo": "xlang-ai/OSWorld",
+          "path": "lib_run_single.py",
+          "start": 30,
+          "end": 48,
+          "commit": "b138d348256078fa634fc3b73567a7337c793e6b",
+          "sha256": "53d74cb9a6f9ae71e57e89a9350d23312c22fdc1bc791d65d151a90947bde489",
+          "bytes": 61262,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/xlang-ai__OSWorld/lib_run_single.py",
+          "lines": 1485,
+          "url": "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/lib_run_single.py#L30-L48"
+        },
+        {
+          "repo": "xlang-ai/OSWorld",
+          "path": "lib_run_single.py",
+          "start": 119,
+          "end": 131,
+          "commit": "b138d348256078fa634fc3b73567a7337c793e6b",
+          "sha256": "53d74cb9a6f9ae71e57e89a9350d23312c22fdc1bc791d65d151a90947bde489",
+          "bytes": 61262,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/xlang-ai__OSWorld/lib_run_single.py",
+          "lines": 1485,
+          "url": "https://github.com/xlang-ai/OSWorld/blob/b138d348256078fa634fc3b73567a7337c793e6b/lib_run_single.py#L119-L131"
+        }
+      ]
+    },
+    {
+      "harness": "SmartPlay (Crafter and MineDojo)",
+      "status": "recorded_pin",
+      "finding": "The example match_act selects the earliest action-name substring and returns index 0 when none matches. This is a concrete example-agent fallback, not proof that every agent using the benchmark shares that parser or default.",
+      "refs": [
+        {
+          "repo": "microsoft/SmartPlay",
+          "path": "examples/experiment.py",
+          "start": 53,
+          "end": 67,
+          "commit": "9dec5f2247da0dc88a47fe3daf3fb4fa02629b89",
+          "sha256": "8d2b3ff6cf531e06258cc0d779b56258014ee4770fc8495bdb979c616673806f",
+          "bytes": 5067,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/microsoft__SmartPlay/examples/experiment.py",
+          "lines": 137,
+          "url": "https://github.com/microsoft/SmartPlay/blob/9dec5f2247da0dc88a47fe3daf3fb4fa02629b89/examples/experiment.py#L53-L67"
+        }
+      ]
+    },
+    {
+      "harness": "NetPlay",
+      "status": "new_snapshot_qualified",
+      "finding": "Skill parsing returns an error, which the selector raises. The caller catches ordinary exceptions and continues; ten no-progress attempts is the default failure limit. This is retry/control flow, not immediate environmental action substitution.",
+      "refs": [
+        {
+          "repo": "CommanderCero/NetPlay",
+          "path": "netplay/nethack_agent/skill_selection.py",
+          "start": 184,
+          "end": 191,
+          "commit": "6acb90d865411f28d440e042372d9034f971e54a",
+          "sha256": "fda536d4abf4dc2a6f041a31787084a72121efdf61d74f5b03c7ba2c6205e3bc",
+          "bytes": 6448,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/CommanderCero__NetPlay/netplay/nethack_agent/skill_selection.py",
+          "lines": 191,
+          "url": "https://github.com/CommanderCero/NetPlay/blob/6acb90d865411f28d440e042372d9034f971e54a/netplay/nethack_agent/skill_selection.py#L184-L191"
+        },
+        {
+          "repo": "CommanderCero/NetPlay",
+          "path": "netplay/nethack_agent/agent.py",
+          "start": 150,
+          "end": 185,
+          "commit": "6acb90d865411f28d440e042372d9034f971e54a",
+          "sha256": "8aa213e9ddd0ce2ed3bb1d383cc2d6221c6c8d88c98076f624d8efaf284ed8d2",
+          "bytes": 13976,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources_targeted/CommanderCero__NetPlay/netplay/nethack_agent/agent.py",
+          "lines": 330,
+          "url": "https://github.com/CommanderCero/NetPlay/blob/6acb90d865411f28d440e042372d9034f971e54a/netplay/nethack_agent/agent.py#L150-L185"
+        }
+      ]
+    },
+    {
+      "harness": "GLAM / BabyAI-Text",
+      "status": "new_snapshot_qualified",
+      "finding": "The inspected policy obtains candidate scores, samples a categorical index and maps it into environment actions. It avoids free-form command parsing in this path, but does not prove absence of every numerical/environment error or apply to arbitrary LLM wrappers.",
+      "refs": [
+        {
+          "repo": "flowersteam/Grounding_LLMs_with_online_RL",
+          "path": "experiments/agents/ppo/llm_ppo_agent.py",
+          "start": 89,
+          "end": 116,
+          "commit": "31847fb8c1db58bc8f595bea8f8cbaf26fb79dc2",
+          "sha256": "1e24db7fa886e445767a2af8fcdefcbf1f9b595fe0a17569fed5d63688d6fc85",
+          "bytes": 22632,
+          "local_path": "outputs/local_completion_extension_20260924/public_sources/flowersteam__Grounding_LLMs_with_online_RL/experiments/agents/ppo/llm_ppo_agent.py",
+          "lines": 477,
+          "url": "https://github.com/flowersteam/Grounding_LLMs_with_online_RL/blob/31847fb8c1db58bc8f595bea8f8cbaf26fb79dc2/experiments/agents/ppo/llm_ppo_agent.py#L89-L116"
+        }
+      ]
+    }
+  ],
+  "status_counts": {
+    "recorded_pin": 3,
+    "dependency_pin_missing": 1,
+    "new_snapshot": 4,
+    "recorded_pin_correction": 1,
+    "recorded_pin_qualified": 2,
+    "new_snapshot_correction": 4,
+    "new_snapshot_qualified": 5
+  },
+  "source_receipts": [
+    {
+      "path": "outputs/local_completion_extension_20260924/public_sources/SOURCE_RECEIPT.json",
+      "sha256": "d74bdc08a817050ac8bbf411454ce11bdf62b103dd6d79eb16b369526407aa35"
+    },
+    {
+      "path": "outputs/local_completion_extension_20260924/public_sources_followup/SOURCE_RECEIPT.json",
+      "sha256": "c507c84e15e7831239ab27f32bfe17a88c25b878131f13b6ffeb546d334ee1e6"
+    },
+    {
+      "path": "outputs/local_completion_extension_20260924/public_sources_targeted/SOURCE_RECEIPT.json",
+      "sha256": "c592fb042fee665ead3a8a961771df387601a6c03da1b7d2eabf292369626e15"
+    }
+  ],
+  "unique_source_files": 29,
+  "source_execution": false,
+  "historical_reporting_audit": false,
+  "prevalence_estimation": false
+}

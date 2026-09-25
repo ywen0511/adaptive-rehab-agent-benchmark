@@ -8,6 +8,7 @@ __pycache__/
 htmlcov/
 .venv/
 .venv-replay312/
+.venv-review/
 .bootstrap/
 .bootstrap_local/
 .cache_local/
@@ -60,4 +61,6 @@ outputs/local_replay_handoff_zt0925/
 outputs/replay312_*/
 outputs/artifact_acceptance/
 outputs/receipt_delivery/
+outputs/github_evidence_review_20260924/
+outputs/local_completion_extension_20260924/
 outputs/runs

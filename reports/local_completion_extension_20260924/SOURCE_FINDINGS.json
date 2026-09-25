@@ -1,0 +1,346 @@
+[
+  {
+    "harness": "BALROG",
+    "status": "recorded_pin",
+    "finding": "Supports default substitution after action-space membership failure. The wrapper stores rejected candidates; this file alone does not verify every environment's default action or published reporting rates.",
+    "refs": [
+      {
+        "repo": "balrog-ai/BALROG",
+        "path": "balrog/environments/env_wrapper.py",
+        "start": 82,
+        "end": 92
+      }
+    ]
+  },
+  {
+    "harness": "ALFWorld (TextWorld engine)",
+    "status": "dependency_pin_missing",
+    "finding": "The ALFWorld requirement is textworld[pddl]>=1.6.1, not an exact dependency revision. The newly inspected TextWorld step catches ValueError and returns no-effect feedback; internal moves increment in the success path. Turn-budget consumption requires the outer loop, not an assertion about this counter.",
+    "refs": [
+      {
+        "repo": "alfworld/alfworld",
+        "path": "requirements.txt",
+        "start": 1,
+        "end": 2
+      },
+      {
+        "repo": "microsoft/TextWorld",
+        "path": "textworld/envs/pddl/pddl.py",
+        "start": 135,
+        "end": 168
+      }
+    ]
+  },
+  {
+    "harness": "ALFWorld (THOR embodied)",
+    "status": "recorded_pin",
+    "finding": "Controller initializes no-effect feedback and catches dispatch exceptions. This supports an error/no-effect path, not rollback of every partially executed operation.",
+    "refs": [
+      {
+        "repo": "alfworld/alfworld",
+        "path": "alfworld/agents/controller/oracle.py",
+        "start": 164,
+        "end": 172
+      },
+      {
+        "repo": "alfworld/alfworld",
+        "path": "alfworld/agents/controller/oracle.py",
+        "start": 328,
+        "end": 339
+      }
+    ]
+  },
+  {
+    "harness": "ReAct ALFWorld loop",
+    "status": "new_snapshot",
+    "finding": "The saved notebook loop passes action strings to env.step and permits 49 iterations. Its behavior inherits the environment dependency; the loop alone does not identify that dependency's historical revision.",
+    "refs": [
+      {
+        "repo": "ysymyth/ReAct",
+        "path": "alfworld.ipynb",
+        "start": 90,
+        "end": 113
+      }
+    ]
+  },
+  {
+    "harness": "AgentBench v0.2",
+    "status": "recorded_pin_correction",
+    "finding": "BLEU mapping happens only above 0.01; otherwise process_action returns the unmatched action. The caller sends it to the environment. Malformed/missing tool calls inject feedback and continue; a repeated-action rule can terminate separately. The catalog's simple substitution-else-termination description is not accurate for this pinned implementation.",
+    "refs": [
+      {
+        "repo": "THUDM/AgentBench",
+        "path": "src/server/tasks/alfworld/utils.py",
+        "start": 21,
+        "end": 48
+      },
+      {
+        "repo": "THUDM/AgentBench",
+        "path": "src/server/tasks/alfworld/task.py",
+        "start": 150,
+        "end": 218
+      }
+    ]
+  },
+  {
+    "harness": "AgentBoard",
+    "status": "new_snapshot",
+    "finding": "The BabyAI wrapper returns observation/reward/done with action_is_valid=False before its low-level environment execution branch for a rejected action. This verifies the wrapper path, not a reporting-frequency claim.",
+    "refs": [
+      {
+        "repo": "hkust-nlp/AgentBoard",
+        "path": "agentboard/environment/babyai_env.py",
+        "start": 670,
+        "end": 740
+      }
+    ]
+  },
+  {
+    "harness": "AgentGym",
+    "status": "new_snapshot",
+    "finding": "The targeted BabyAI wrapper has the same early invalid-action return and validity flag, so this inspection establishes more than flag existence. It does not establish published invalid-rate reporting.",
+    "refs": [
+      {
+        "repo": "WooooDyy/AgentGym",
+        "path": "agentenv-babyai/agentenv_babyai/environment.py",
+        "start": 613,
+        "end": 658
+      }
+    ]
+  },
+  {
+    "harness": "WebArena",
+    "status": "recorded_pin_qualified",
+    "finding": "PromptAgent retries configurable generations then emits NONE. At this pin max_retry defaults to 1, meaning one generation attempt, not one additional retry. The runner defaults to stopping after three consecutive NONE actions; these are configurable settings.",
+    "refs": [
+      {
+        "repo": "web-arena-x/webarena",
+        "path": "agent/agent.py",
+        "start": 120,
+        "end": 154
+      },
+      {
+        "repo": "web-arena-x/webarena",
+        "path": "run.py",
+        "start": 100,
+        "end": 130
+      },
+      {
+        "repo": "web-arena-x/webarena",
+        "path": "run.py",
+        "start": 161,
+        "end": 185
+      }
+    ]
+  },
+  {
+    "harness": "VisualWebArena",
+    "status": "new_snapshot",
+    "finding": "PromptAgent retries parsing failures up to its configured bound then emits NONE. Default bound and runner termination must not be inherited from WebArena without separately matching their configuration.",
+    "refs": [
+      {
+        "repo": "web-arena-x/visualwebarena",
+        "path": "agent/agent.py",
+        "start": 161,
+        "end": 198
+      }
+    ]
+  },
+  {
+    "harness": "BrowserGym core",
+    "status": "new_snapshot_correction",
+    "finding": "Exceptions are caught after attempted action execution and exposed as last_action_error before post_step. Partial action effects are not rolled back here. Categorize as execution error observation, not a guaranteed no-op.",
+    "refs": [
+      {
+        "repo": "ServiceNow/BrowserGym",
+        "path": "browsergym/core/src/browsergym/core/env.py",
+        "start": 443,
+        "end": 465
+      }
+    ]
+  },
+  {
+    "harness": "AgentLab GenericAgent",
+    "status": "new_snapshot_qualified",
+    "finding": "GenericAgent uses a configured retry helper (default 4); each parse failure appends feedback. Exhaustion raises ParseError and the agent returns action=None plus retry statistics. Episode truncation depends on the external runner, which is not verified by these files.",
+    "refs": [
+      {
+        "repo": "ServiceNow/AgentLab",
+        "path": "src/agentlab/agents/generic_agent/generic_agent.py",
+        "start": 123,
+        "end": 147
+      },
+      {
+        "repo": "ServiceNow/AgentLab",
+        "path": "src/agentlab/llm/llm_utils.py",
+        "start": 52,
+        "end": 98
+      }
+    ]
+  },
+  {
+    "harness": "MiniWoB++ (Farama)",
+    "status": "new_snapshot_correction",
+    "finding": "A structured Dict action-space declaration is not proof that an arbitrary supplied action is valid. create_action can raise on unknown types or fields, and step delegates to an instance. Withdraw the universal cannot-occur claim; classify the interface as structured. The underlying instance implementation was not recovered at the attempted path.",
+    "refs": [
+      {
+        "repo": "Farama-Foundation/miniwob-plusplus",
+        "path": "miniwob/action.py",
+        "start": 196,
+        "end": 220
+      },
+      {
+        "repo": "Farama-Foundation/miniwob-plusplus",
+        "path": "miniwob/environment.py",
+        "start": 146,
+        "end": 177
+      },
+      {
+        "repo": "Farama-Foundation/miniwob-plusplus",
+        "path": "miniwob/environment.py",
+        "start": 234,
+        "end": 252
+      }
+    ]
+  },
+  {
+    "harness": "SWE-agent",
+    "status": "recorded_pin_qualified",
+    "finding": "The default configuration bounds requeries at 3. Format errors trigger requery; exhaustion attempts automatic submission. Submission is an attempt, not a guarantee of a nonempty valid patch. Distinguish agent retry/termination from benchmark artifact grading.",
+    "refs": [
+      {
+        "repo": "SWE-agent/SWE-agent",
+        "path": "sweagent/agent/agents.py",
+        "start": 153,
+        "end": 161
+      },
+      {
+        "repo": "SWE-agent/SWE-agent",
+        "path": "sweagent/agent/agents.py",
+        "start": 1106,
+        "end": 1124
+      },
+      {
+        "repo": "SWE-agent/SWE-agent",
+        "path": "sweagent/agent/agents.py",
+        "start": 1208,
+        "end": 1220
+      }
+    ]
+  },
+  {
+    "harness": "SWE-bench harness",
+    "status": "new_snapshot_qualified",
+    "finding": "Grading initializes resolved=False and retains it when a patch is None or successful evaluation evidence is absent. This is artifact/test scoring, not an executed fallback policy. Current infrastructure-failure annotations further distinguish operational failure from resolution.",
+    "refs": [
+      {
+        "repo": "SWE-bench/SWE-bench",
+        "path": "swebench/harness/grading.py",
+        "start": 345,
+        "end": 390
+      }
+    ]
+  },
+  {
+    "harness": "tau-bench",
+    "status": "new_snapshot_correction",
+    "finding": "Unknown tools return an error observation; tool exceptions are caught after invocation with mutable data. That catch does not prove a no-op or rollback; named terminating tools can still finish the episode.",
+    "refs": [
+      {
+        "repo": "sierra-research/tau-bench",
+        "path": "tau_bench/envs/base.py",
+        "start": 90,
+        "end": 119
+      }
+    ]
+  },
+  {
+    "harness": "tau2-bench",
+    "status": "new_snapshot_qualified",
+    "finding": "The inspected orchestrator defaults max_errors to 10 and terminates when the accumulated count reaches its configured bound, subject to waiting-for-environment gating. This supports error-limit termination, not a universal error=no-op characterization.",
+    "refs": [
+      {
+        "repo": "sierra-research/tau2-bench",
+        "path": "src/tau2/orchestrator/orchestrator.py",
+        "start": 90,
+        "end": 114
+      },
+      {
+        "repo": "sierra-research/tau2-bench",
+        "path": "src/tau2/orchestrator/orchestrator.py",
+        "start": 735,
+        "end": 750
+      }
+    ]
+  },
+  {
+    "harness": "OSWorld",
+    "status": "new_snapshot_correction",
+    "finding": "The parser accepts sentinel commands and can recover truncated fenced code; truly unmatched text can yield an empty list. One runner skips the execution loop, while other runners break on empty/error output. The old unqualified no-op row conflates parser and runner behavior.",
+    "refs": [
+      {
+        "repo": "xlang-ai/OSWorld",
+        "path": "mm_agents/agent.py",
+        "start": 162,
+        "end": 205
+      },
+      {
+        "repo": "xlang-ai/OSWorld",
+        "path": "lib_run_single.py",
+        "start": 30,
+        "end": 48
+      },
+      {
+        "repo": "xlang-ai/OSWorld",
+        "path": "lib_run_single.py",
+        "start": 119,
+        "end": 131
+      }
+    ]
+  },
+  {
+    "harness": "SmartPlay (Crafter and MineDojo)",
+    "status": "recorded_pin",
+    "finding": "The example match_act selects the earliest action-name substring and returns index 0 when none matches. This is a concrete example-agent fallback, not proof that every agent using the benchmark shares that parser or default.",
+    "refs": [
+      {
+        "repo": "microsoft/SmartPlay",
+        "path": "examples/experiment.py",
+        "start": 53,
+        "end": 67
+      }
+    ]
+  },
+  {
+    "harness": "NetPlay",
+    "status": "new_snapshot_qualified",
+    "finding": "Skill parsing returns an error, which the selector raises. The caller catches ordinary exceptions and continues; ten no-progress attempts is the default failure limit. This is retry/control flow, not immediate environmental action substitution.",
+    "refs": [
+      {
+        "repo": "CommanderCero/NetPlay",
+        "path": "netplay/nethack_agent/skill_selection.py",
+        "start": 184,
+        "end": 191
+      },
+      {
+        "repo": "CommanderCero/NetPlay",
+        "path": "netplay/nethack_agent/agent.py",
+        "start": 150,
+        "end": 185
+      }
+    ]
+  },
+  {
+    "harness": "GLAM / BabyAI-Text",
+    "status": "new_snapshot_qualified",
+    "finding": "The inspected policy obtains candidate scores, samples a categorical index and maps it into environment actions. It avoids free-form command parsing in this path, but does not prove absence of every numerical/environment error or apply to arbitrary LLM wrappers.",
+    "refs": [
+      {
+        "repo": "flowersteam/Grounding_LLMs_with_online_RL",
+        "path": "experiments/agents/ppo/llm_ppo_agent.py",
+        "start": 89,
+        "end": 116
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/github_evidence_review_20260924/reports/local_completion_extension_20260924/fetch_sources.py", line 102, in <module>
+    main()
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/github_evidence_review_20260924/reports/local_completion_extension_20260924/fetch_sources.py", line 79, in main
+    tree = get(f"https://api.github.com/repos/{repo}/git/trees/{full}?recursive=1", dest / "tree.json")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yanwen/Desktop/Fall_2026/Research/llm-rehab-dev-main/.handoff_checks/github_evidence_review_20260924/reports/local_completion_extension_20260924/fetch_sources.py", line 43, in get
+    raise RuntimeError("Public source response exceeds byte budget")
+RuntimeError: Public source response exceeds byte budget

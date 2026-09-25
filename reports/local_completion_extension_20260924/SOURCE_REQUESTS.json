@@ -1,0 +1,189 @@
+[
+  {
+    "label": "BALROG",
+    "repo": "balrog-ai/BALROG",
+    "ref": "b7afe79",
+    "paths": [
+      "balrog/environments/env_wrapper.py",
+      "environments/env_wrapper.py"
+    ],
+    "scope": "resolve_recorded_abbreviation"
+  },
+  {
+    "label": "ALFWorld THOR",
+    "repo": "alfworld/alfworld",
+    "ref": "aaba687",
+    "paths": [
+      "alfworld/agents/controller/oracle.py",
+      "requirements.txt"
+    ],
+    "scope": "resolve_recorded_abbreviation"
+  },
+  {
+    "label": "ALFWorld TextWorld dependency",
+    "repo": "microsoft/TextWorld",
+    "ref": "HEAD",
+    "paths": [
+      "textworld/envs/pddl/pddl.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "ReAct",
+    "repo": "ysymyth/ReAct",
+    "ref": "HEAD",
+    "paths": [
+      "alfworld.ipynb"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "AgentBench",
+    "repo": "THUDM/AgentBench",
+    "ref": "d1e4a10",
+    "paths": [
+      "src/server/tasks/alfworld/utils.py",
+      "src/server/tasks/alfworld/task.py"
+    ],
+    "scope": "resolve_recorded_abbreviation"
+  },
+  {
+    "label": "AgentBoard",
+    "repo": "hkust-nlp/AgentBoard",
+    "ref": "HEAD",
+    "paths": [
+      "agentboard/environment/babyai_env.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "AgentGym",
+    "repo": "WooooDyy/AgentGym",
+    "ref": "HEAD",
+    "paths": [
+      "agentenvs/agentenv-babyai/agentenv_babyai/environment.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "WebArena",
+    "repo": "web-arena-x/webarena",
+    "ref": "dce0468",
+    "paths": [
+      "agent/agent.py",
+      "agent/prompts/prompt_constructor.py"
+    ],
+    "scope": "resolve_recorded_abbreviation"
+  },
+  {
+    "label": "VisualWebArena",
+    "repo": "web-arena-x/visualwebarena",
+    "ref": "HEAD",
+    "paths": [
+      "agent/agent.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "BrowserGym",
+    "repo": "ServiceNow/BrowserGym",
+    "ref": "HEAD",
+    "paths": [
+      "browsergym/core/src/browsergym/core/env.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "AgentLab",
+    "repo": "ServiceNow/AgentLab",
+    "ref": "HEAD",
+    "paths": [
+      "src/agentlab/agents/generic_agent/generic_agent.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "MiniWoB++",
+    "repo": "Farama-Foundation/miniwob-plusplus",
+    "ref": "HEAD",
+    "paths": [
+      "miniwob/action.py",
+      "miniwob/environment.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "SWE-agent",
+    "repo": "SWE-agent/SWE-agent",
+    "ref": "3ea751c",
+    "paths": [
+      "sweagent/agent/agents.py"
+    ],
+    "scope": "resolve_recorded_abbreviation"
+  },
+  {
+    "label": "SWE-bench",
+    "repo": "SWE-bench/SWE-bench",
+    "ref": "HEAD",
+    "paths": [
+      "swebench/harness/grading.py",
+      "swebench/harness/run_evaluation.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "tau-bench",
+    "repo": "sierra-research/tau-bench",
+    "ref": "HEAD",
+    "paths": [
+      "tau_bench/envs/base.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "tau2-bench",
+    "repo": "sierra-research/tau2-bench",
+    "ref": "HEAD",
+    "paths": [
+      "src/tau2/orchestrator/orchestrator.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "OSWorld",
+    "repo": "xlang-ai/OSWorld",
+    "ref": "HEAD",
+    "paths": [
+      "mm_agents/agent.py",
+      "lib_run_single.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "SmartPlay",
+    "repo": "microsoft/SmartPlay",
+    "ref": "9dec5f2",
+    "paths": [
+      "examples/experiment.py"
+    ],
+    "scope": "resolve_recorded_abbreviation"
+  },
+  {
+    "label": "NetPlay",
+    "repo": "CommanderCero/NetPlay",
+    "ref": "HEAD",
+    "paths": [
+      "netplay/nethack_agent/skill_selection.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  },
+  {
+    "label": "GLAM",
+    "repo": "flowersteam/Grounding_LLMs_with_online_RL",
+    "ref": "HEAD",
+    "paths": [
+      "experiments/agents/ppo/llm_ppo_agent.py"
+    ],
+    "scope": "new_snapshot_not_historical_recovery"
+  }
+]

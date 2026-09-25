@@ -1,0 +1,3361 @@
+{
+  "schema": "manuscript_static_inventory_v1",
+  "structural_status": "pass",
+  "empirical_acceptance": "not_performed",
+  "pdf_layout": "not_inspected",
+  "source_sha256": {
+    "macros.tex": "0d56a420b42627d3530c3dde918f315df5c855b96e76a2ed3e491cd2d5c6bbf8",
+    "macros_corrected.tex": "c9579989c3b2e24f12c8ccfb6630377a5df69dfd842e53694ef77afb7d73b5a4",
+    "macros_paired.tex": "46b86ef3cc59ffa25d5cddbdbed17029518445e22be815d2018b093fec791c06",
+    "main.tex": "7cbc617601a57ed3c7149d4d2b5eab4b5ebad2894e80e4c81850f34ccfca8c9e",
+    "sec_intro.tex": "f9b4ea1c5e454a5300b42e4c3891ad6424f2b6b0fbbc8515ea71c7e9f376244e",
+    "sec_limitations.tex": "7c5d9824d0ce31934c92aedf55ab8622ca8c25e536d43918e8550f8efbefd035",
+    "sec_method.tex": "8e3db1991e2cb024527d8b9130b7174bcd2bb3e8b2b2c6ad32ebe749ce3192e9",
+    "sec_qualitative.tex": "a7bbb3fb031e49c7eab45ad3f076c82eb9df8625ca8a63876d9b6ad0e63380fe",
+    "sec_related.tex": "c7decf0a02fa3fc42e2b0ce230c36da1b2f3d7c773b87273fb7a342a55870ace",
+    "tables/attributable_invariance.tex": "5a65944d9a57163e8adc3bfb0f4cbc8b3e6d19f01420af7832c74fb8714c2719",
+    "tables/babyai_paired.tex": "744aaba15a875ca36107a7b1c41e00c5e6cf87f0da432915b4b12e4bb7aad0fc",
+    "tables/balrog_floor.tex": "5ccf760086cbd2682cf6ccaf912933b46bdf7bf9f9985fd3a451e2567e51292a",
+    "tables/balrog_models.tex": "ae34aa8bd55513b43db5f1747c852c32a3472b7716082a2182b7089070e83632",
+    "tables/balrog_sweep.tex": "b0ac7f481f9c48f7d9dc7d0b631dda5421ac4914207346891494da082f2706f0",
+    "tables/closed_loop_main.tex": "c6ef4efb5f4696afc5501141f7c7acb11f4ec75fb3fbf6cc7b42e1491bb41deb",
+    "tables/crafter.tex": "15a68d8e86eff06e75f58ab777dc090c219d74f811723fccff6f3ca008e23220",
+    "tables/crafter_paired.tex": "bb3b8715eb031926105fb25fbd3ccd30476e144ad9869bce4be89823f5552eee",
+    "tables/default_swap.tex": "b099f228b101d2214774c1307a18254a3ae5d3d239b812fcd0a9177f8f97a3b4",
+    "tables/fixed_identity.tex": "22059c270095d9d5e338b6eb7fe628a792543f415a5c5a236df1634ba6f7cf3c",
+    "tables/floor_by_task.tex": "99a21c031fcf222ac973177cce56e2f03e20e4d19b8d8680a8f717ebbd701c51",
+    "tables/harness_floor.tex": "6472da548af5acb298f1ed43d407d8a760aaa770029c8a9b68cac8e8a17deb30",
+    "tables/harness_survey.tex": "97108fc5666c11e208bcb8d5a894b5a6d4f9f19dd72b6e7a2c3c25a95bd46ee1",
+    "tables/leaderboard_audit.tex": "9473dc21527629f234c94d54dff8338aa3fb11352735fd1709e33652c052d5c8",
+    "tables/parser_sensitivity.tex": "4a51aa23d2954af9a6ed64a3151ba7207aed723f60b8c94b050e56b844989917",
+    "tables/published_rates.tex": "b612238be8d3ebe1cbf2a5623f4a17c4f6f16a4fcbdfcf6bad33af6a3e47ffdf",
+    "tables/rank_stability.tex": "3d76e74724c1ac9cb4a7699a48ae95fd3af7bc9b248abb27eb8ea5e65e353563",
+    "tables/ranking_recovery.tex": "5f99bd9c7856dfd9a36c7c254bb7505b8780d51860e666b863f1192b92af626f",
+    "tables/run_order_control.tex": "35277d79b992a27cff97c1937b3e25d9fc18457aa276cb08b71da1e3173c6777",
+    "tables_corrected/coverage.tex": "2c3e959b1fc2f84f736a269b4e2a36eddd313913125e6e0abfa23d54438aa7f0",
+    "tables_corrected/flips_observed.tex": "a5b1a191d433a5ee919f5803eb55342bc2afa594418501808a6d6b9d5d4e2c5c",
+    "tables_corrected/macros_corrected.tex": "c9579989c3b2e24f12c8ccfb6630377a5df69dfd842e53694ef77afb7d73b5a4",
+    "tables_corrected/rank_agreement.tex": "480df58dee96b7b6740116cb5833c4b5b900c78c205898ddf5ed216803b69a4b",
+    "tables_corrected/replication_unit.tex": "ce7889b26dd9dea991b9bfa388f1e5c7cc441bc22236e2bfc5a5cd95d2bb2901"
+  },
+  "reachable_tex": [
+    "macros.tex",
+    "macros_corrected.tex",
+    "macros_paired.tex",
+    "main.tex",
+    "sec_intro.tex",
+    "sec_limitations.tex",
+    "sec_method.tex",
+    "sec_qualitative.tex",
+    "sec_related.tex",
+    "tables/attributable_invariance.tex",
+    "tables/babyai_paired.tex",
+    "tables/balrog_models.tex",
+    "tables/balrog_sweep.tex",
+    "tables/closed_loop_main.tex",
+    "tables/crafter_paired.tex",
+    "tables/default_swap.tex",
+    "tables/fixed_identity.tex",
+    "tables/floor_by_task.tex",
+    "tables/harness_floor.tex",
+    "tables/harness_survey.tex",
+    "tables/leaderboard_audit.tex",
+    "tables/parser_sensitivity.tex",
+    "tables/published_rates.tex",
+    "tables/rank_stability.tex",
+    "tables/run_order_control.tex",
+    "tables_corrected/coverage.tex",
+    "tables_corrected/flips_observed.tex",
+    "tables_corrected/rank_agreement.tex",
+    "tables_corrected/replication_unit.tex"
+  ],
+  "unreachable_tex": [
+    "tables/balrog_floor.tex",
+    "tables/crafter.tex",
+    "tables/ranking_recovery.tex",
+    "tables_corrected/macros_corrected.tex"
+  ],
+  "macros": [
+    {
+      "name": "AttrSpread",
+      "literal": "0.0e+00",
+      "source": "macros.tex",
+      "line": 2,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 204
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "name": "AuditWorstEnv",
+      "literal": "babyai",
+      "source": "macros.tex",
+      "line": 3,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "AuditWorstFloor",
+      "literal": "0.600",
+      "source": "macros.tex",
+      "line": 4,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "AuditWorstPolicy",
+      "literal": "expert",
+      "source": "macros.tex",
+      "line": 5,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CrafterBelow",
+      "literal": "0.073",
+      "source": "macros.tex",
+      "line": 6,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CrafterFloor",
+      "literal": "0.130",
+      "source": "macros.tex",
+      "line": 7,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "DefaultSpread",
+      "literal": "482",
+      "source": "macros.tex",
+      "line": 8,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "FloorBenchmark",
+      "literal": "0.00",
+      "source": "macros.tex",
+      "line": 9,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "FloorBenchmarkV",
+      "literal": "0.0",
+      "source": "macros.tex",
+      "line": 10,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "FloorExpert",
+      "literal": "0.60",
+      "source": "macros.tex",
+      "line": 11,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "sec_qualitative.tex",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "name": "FloorExpertV",
+      "literal": "0.0",
+      "source": "macros.tex",
+      "line": 12,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "FloorMinimum",
+      "literal": "192.7",
+      "source": "macros.tex",
+      "line": 13,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "FloorPlanner",
+      "literal": "0.055",
+      "source": "macros.tex",
+      "line": 14,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "FloorUniform",
+      "literal": "0.784",
+      "source": "macros.tex",
+      "line": 15,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "GemmadbcBListMeas",
+      "literal": "62.48",
+      "source": "macros.tex",
+      "line": 16,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "GemmadbcBNoListMeas",
+      "literal": "24.55",
+      "source": "macros.tex",
+      "line": 17,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "IdentityErr",
+      "literal": "8.7e-19",
+      "source": "macros.tex",
+      "line": 18,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 63
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 15
+        },
+        {
+          "source": "sec_related.tex",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "name": "InterfaceWorstFactor",
+      "literal": "74",
+      "source": "macros.tex",
+      "line": 19,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 67
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "name": "LlamadbiBListMeas",
+      "literal": "50.42",
+      "source": "macros.tex",
+      "line": 20,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "LlamadbiBNoListMeas",
+      "literal": "0.95",
+      "source": "macros.tex",
+      "line": 21,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "MeasRatioFixed",
+      "literal": "494",
+      "source": "macros.tex",
+      "line": 22,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 205
+        }
+      ]
+    },
+    {
+      "name": "NoiseRuns",
+      "literal": "10",
+      "source": "macros.tex",
+      "line": 23,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "NoiseSpread",
+      "literal": "0.20",
+      "source": "macros.tex",
+      "line": 24,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 334
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 40
+        },
+        {
+          "source": "sec_related.tex",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "name": "NumModels",
+      "literal": "9",
+      "source": "macros.tex",
+      "line": 25,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "name": "ParserModel",
+      "literal": "Phi-4",
+      "source": "macros.tex",
+      "line": 26,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 236
+        }
+      ]
+    },
+    {
+      "name": "ParserStrict",
+      "literal": "0.01",
+      "source": "macros.tex",
+      "line": 27,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 239
+        },
+        {
+          "source": "sec_qualitative.tex",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "name": "ParserStrictV",
+      "literal": "0.0",
+      "source": "macros.tex",
+      "line": 28,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 237
+        }
+      ]
+    },
+    {
+      "name": "ParserTolerant",
+      "literal": "5.64",
+      "source": "macros.tex",
+      "line": 29,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 239
+        },
+        {
+          "source": "sec_qualitative.tex",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "name": "ParserTolerantV",
+      "literal": "79.7",
+      "source": "macros.tex",
+      "line": 30,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 238
+        },
+        {
+          "source": "sec_qualitative.tex",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "name": "ParserUnaffected",
+      "literal": "8",
+      "source": "macros.tex",
+      "line": 31,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 235
+        }
+      ]
+    },
+    {
+      "name": "PhiBench",
+      "literal": "0.00",
+      "source": "macros.tex",
+      "line": 32,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 351
+        }
+      ]
+    },
+    {
+      "name": "PhiBenchV",
+      "literal": "25.3",
+      "source": "macros.tex",
+      "line": 33,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 350
+        }
+      ]
+    },
+    {
+      "name": "PhiExpert",
+      "literal": "0.60",
+      "source": "macros.tex",
+      "line": 34,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 351
+        }
+      ]
+    },
+    {
+      "name": "PhiExpertV",
+      "literal": "46.1",
+      "source": "macros.tex",
+      "line": 35,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "PhieListMeas",
+      "literal": "57.93",
+      "source": "macros.tex",
+      "line": 36,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "PhieNoListMeas",
+      "literal": "0.78",
+      "source": "macros.tex",
+      "line": 37,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 164
+        },
+        {
+          "source": "sec_qualitative.tex",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "name": "QwendbeBListMeas",
+      "literal": "56.24",
+      "source": "macros.tex",
+      "line": 38,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "QwendbeBNoListMeas",
+      "literal": "67.01",
+      "source": "macros.tex",
+      "line": 39,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "QwendbhBListMeas",
+      "literal": "95.10",
+      "source": "macros.tex",
+      "line": 40,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "QwendbhBNoListMeas",
+      "literal": "1.64",
+      "source": "macros.tex",
+      "line": 41,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "QwendeBListMeas",
+      "literal": "50.35",
+      "source": "macros.tex",
+      "line": 42,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "QwendeBNoListMeas",
+      "literal": "6.91",
+      "source": "macros.tex",
+      "line": 43,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "QwendfjBListMeas",
+      "literal": "59.60",
+      "source": "macros.tex",
+      "line": 44,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "QwendfjBNoListMeas",
+      "literal": "2.65",
+      "source": "macros.tex",
+      "line": 45,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "QwendiBListMeas",
+      "literal": "34.79",
+      "source": "macros.tex",
+      "line": 46,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "QwendiBNoListMeas",
+      "literal": "5.28",
+      "source": "macros.tex",
+      "line": 47,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "SmolLMddBListMeas",
+      "literal": "40.49",
+      "source": "macros.tex",
+      "line": 48,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "SmolLMddBNoListMeas",
+      "literal": "36.03",
+      "source": "macros.tex",
+      "line": 49,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "SurveyFloor",
+      "literal": "2",
+      "source": "macros.tex",
+      "line": 50,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "SurveyInvalid",
+      "literal": "4",
+      "source": "macros.tex",
+      "line": 51,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "SurveyN",
+      "literal": "20",
+      "source": "macros.tex",
+      "line": 52,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 87
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 86
+        },
+        {
+          "source": "sec_related.tex",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "name": "SurveyNoFloor",
+      "literal": "18",
+      "source": "macros.tex",
+      "line": 53,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "SurveyNoop",
+      "literal": "11",
+      "source": "macros.tex",
+      "line": 54,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "SweepBase",
+      "literal": "0.00",
+      "source": "macros.tex",
+      "line": 55,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 361
+        }
+      ]
+    },
+    {
+      "name": "SweepBaseV",
+      "literal": "100.0",
+      "source": "macros.tex",
+      "line": 56,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "SweepBenchBase",
+      "literal": "0.00",
+      "source": "macros.tex",
+      "line": 57,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 363
+        }
+      ]
+    },
+    {
+      "name": "SweepBenchBaseV",
+      "literal": "100.0",
+      "source": "macros.tex",
+      "line": 58,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "SweepBenchHalf",
+      "literal": "0.00",
+      "source": "macros.tex",
+      "line": 59,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 363
+        }
+      ]
+    },
+    {
+      "name": "SweepBenchHalfV",
+      "literal": "51.8",
+      "source": "macros.tex",
+      "line": 60,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "SweepHalf",
+      "literal": "0.60",
+      "source": "macros.tex",
+      "line": 61,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 362
+        }
+      ]
+    },
+    {
+      "name": "SweepHalfV",
+      "literal": "51.8",
+      "source": "macros.tex",
+      "line": 62,
+      "generator_hint": "harness_attr.paper (legacy aggregate assets)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "AgreeCells",
+      "literal": "16",
+      "source": "macros_corrected.tex",
+      "line": 2,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 217
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "name": "AgreeExcludingZero",
+      "literal": "2",
+      "source": "macros_corrected.tex",
+      "line": 3,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 216
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "name": "AgreeNegative",
+      "literal": "6",
+      "source": "macros_corrected.tex",
+      "line": 4,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 217
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "name": "BabyaiFixedDistinct",
+      "literal": "5",
+      "source": "macros_corrected.tex",
+      "line": 5,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 293
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "name": "BabyaiFixedFiles",
+      "literal": "200",
+      "source": "macros_corrected.tex",
+      "line": 6,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 292
+        }
+      ]
+    },
+    {
+      "name": "BabyaiFixedMaxRepeat",
+      "literal": "40",
+      "source": "macros_corrected.tex",
+      "line": 7,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 293
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "name": "BabyaiSeededDistinct",
+      "literal": "160",
+      "source": "macros_corrected.tex",
+      "line": 8,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyaiSeededFiles",
+      "literal": "320",
+      "source": "macros_corrected.tex",
+      "line": 9,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyaiSeededMaxRepeat",
+      "literal": "2",
+      "source": "macros_corrected.tex",
+      "line": 10,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CoverageMin",
+      "literal": "3/64",
+      "source": "macros_corrected.tex",
+      "line": 11,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 226
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "name": "CrafterFixedDistinct",
+      "literal": "1",
+      "source": "macros_corrected.tex",
+      "line": 12,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CrafterFixedFiles",
+      "literal": "50",
+      "source": "macros_corrected.tex",
+      "line": 13,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "sec_limitations.tex",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "name": "CrafterFixedMaxRepeat",
+      "literal": "50",
+      "source": "macros_corrected.tex",
+      "line": 14,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CrafterFloorWorldMean",
+      "literal": "0.000",
+      "source": "macros_corrected.tex",
+      "line": 15,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CrafterFloorWorldSd",
+      "literal": "0.000",
+      "source": "macros_corrected.tex",
+      "line": 16,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CrafterFloorWorlds",
+      "literal": "128",
+      "source": "macros_corrected.tex",
+      "line": 17,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CrafterSeededDistinct",
+      "literal": "128",
+      "source": "macros_corrected.tex",
+      "line": 18,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CrafterSeededFiles",
+      "literal": "128",
+      "source": "macros_corrected.tex",
+      "line": 19,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CrafterSeededMaxRepeat",
+      "literal": "1",
+      "source": "macros_corrected.tex",
+      "line": 20,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "FlipObserved",
+      "literal": "284",
+      "source": "macros_corrected.tex",
+      "line": 21,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 258
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "name": "FlipObservedPct",
+      "literal": "11.0",
+      "source": "macros_corrected.tex",
+      "line": 22,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 71
+        },
+        {
+          "source": "main.tex",
+          "line": 258
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 50
+        },
+        {
+          "source": "sec_related.tex",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "name": "FlipPanelPatients",
+      "literal": "16",
+      "source": "macros_corrected.tex",
+      "line": 23,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "sec_intro.tex",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "name": "FlipPanelRecords",
+      "literal": "64",
+      "source": "macros_corrected.tex",
+      "line": 24,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "sec_intro.tex",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "name": "FlipQualified",
+      "literal": "102",
+      "source": "macros_corrected.tex",
+      "line": 25,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 259
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "name": "FlipQualifiedPct",
+      "literal": "3.9",
+      "source": "macros_corrected.tex",
+      "line": 26,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 71
+        },
+        {
+          "source": "main.tex",
+          "line": 259
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 50
+        },
+        {
+          "source": "sec_related.tex",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "name": "FlipRows",
+      "literal": "2592",
+      "source": "macros_corrected.tex",
+      "line": 27,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 258
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "name": "BabyLlamaBench",
+      "literal": "0.388",
+      "source": "macros_paired.tex",
+      "line": 2,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaBenchHi",
+      "literal": "0.444",
+      "source": "macros_paired.tex",
+      "line": 3,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaBenchLo",
+      "literal": "0.338",
+      "source": "macros_paired.tex",
+      "line": 4,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaBenchSubs",
+      "literal": "24",
+      "source": "macros_paired.tex",
+      "line": 5,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaExpert",
+      "literal": "0.369",
+      "source": "macros_paired.tex",
+      "line": 6,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaExpertHi",
+      "literal": "0.419",
+      "source": "macros_paired.tex",
+      "line": 7,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaExpertLo",
+      "literal": "0.312",
+      "source": "macros_paired.tex",
+      "line": 8,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaExpertSubs",
+      "literal": "23",
+      "source": "macros_paired.tex",
+      "line": 9,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 300
+        }
+      ]
+    },
+    {
+      "name": "BabyLlamaMinusExpertFloor",
+      "literal": "-0.244",
+      "source": "macros_paired.tex",
+      "line": 10,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaMinusExpertFloorHi",
+      "literal": "-0.194",
+      "source": "macros_paired.tex",
+      "line": 11,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaMinusExpertFloorLo",
+      "literal": "-0.294",
+      "source": "macros_paired.tex",
+      "line": 12,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaRandom",
+      "literal": "0.338",
+      "source": "macros_paired.tex",
+      "line": 13,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaRandomHi",
+      "literal": "0.388",
+      "source": "macros_paired.tex",
+      "line": 14,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaRandomLo",
+      "literal": "0.287",
+      "source": "macros_paired.tex",
+      "line": 15,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaRandomSubs",
+      "literal": "25",
+      "source": "macros_paired.tex",
+      "line": 16,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyLlamaReplicates",
+      "literal": "2",
+      "source": "macros_paired.tex",
+      "line": 17,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyNullBench",
+      "literal": "0.013",
+      "source": "macros_paired.tex",
+      "line": 18,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 277
+        },
+        {
+          "source": "main.tex",
+          "line": 422
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 25
+        },
+        {
+          "source": "tables/leaderboard_audit.tex",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "name": "BabyNullBenchHi",
+      "literal": "0.031",
+      "source": "macros_paired.tex",
+      "line": 19,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 277
+        },
+        {
+          "source": "main.tex",
+          "line": 422
+        }
+      ]
+    },
+    {
+      "name": "BabyNullBenchLo",
+      "literal": "0.000",
+      "source": "macros_paired.tex",
+      "line": 20,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 277
+        },
+        {
+          "source": "main.tex",
+          "line": 422
+        }
+      ]
+    },
+    {
+      "name": "BabyNullExpert",
+      "literal": "0.613",
+      "source": "macros_paired.tex",
+      "line": 21,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 285
+        },
+        {
+          "source": "main.tex",
+          "line": 431
+        },
+        {
+          "source": "tables/floor_by_task.tex",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "name": "BabyNullExpertHi",
+      "literal": "0.631",
+      "source": "macros_paired.tex",
+      "line": 22,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyNullExpertLo",
+      "literal": "0.600",
+      "source": "macros_paired.tex",
+      "line": 23,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyNullExpertUnmod",
+      "literal": "0.444",
+      "source": "macros_paired.tex",
+      "line": 24,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "sec_limitations.tex",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "name": "BabyNullExpertUnmodHi",
+      "literal": "0.481",
+      "source": "macros_paired.tex",
+      "line": 25,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "sec_limitations.tex",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "name": "BabyNullExpertUnmodLo",
+      "literal": "0.400",
+      "source": "macros_paired.tex",
+      "line": 26,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "sec_limitations.tex",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "name": "BabyNullRandom",
+      "literal": "0.100",
+      "source": "macros_paired.tex",
+      "line": 27,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 280
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "name": "BabyNullRandomHi",
+      "literal": "0.144",
+      "source": "macros_paired.tex",
+      "line": 28,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 280
+        }
+      ]
+    },
+    {
+      "name": "BabyNullRandomLo",
+      "literal": "0.056",
+      "source": "macros_paired.tex",
+      "line": 29,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 280
+        }
+      ]
+    },
+    {
+      "name": "BabyNullSticky",
+      "literal": "0.013",
+      "source": "macros_paired.tex",
+      "line": 30,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyNullStickyHi",
+      "literal": "0.031",
+      "source": "macros_paired.tex",
+      "line": 31,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyNullStickyLo",
+      "literal": "0.000",
+      "source": "macros_paired.tex",
+      "line": 32,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenBench",
+      "literal": "0.331",
+      "source": "macros_paired.tex",
+      "line": 33,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenBenchHi",
+      "literal": "0.381",
+      "source": "macros_paired.tex",
+      "line": 34,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenBenchLo",
+      "literal": "0.281",
+      "source": "macros_paired.tex",
+      "line": 35,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenBenchSubs",
+      "literal": "0",
+      "source": "macros_paired.tex",
+      "line": 36,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenExpert",
+      "literal": "0.362",
+      "source": "macros_paired.tex",
+      "line": 37,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenExpertHi",
+      "literal": "0.412",
+      "source": "macros_paired.tex",
+      "line": 38,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenExpertLo",
+      "literal": "0.312",
+      "source": "macros_paired.tex",
+      "line": 39,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenExpertSubs",
+      "literal": "0",
+      "source": "macros_paired.tex",
+      "line": 40,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 300
+        }
+      ]
+    },
+    {
+      "name": "BabyQwenMinusExpertFloor",
+      "literal": "-0.256",
+      "source": "macros_paired.tex",
+      "line": 41,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenMinusExpertFloorHi",
+      "literal": "-0.203",
+      "source": "macros_paired.tex",
+      "line": 42,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenMinusExpertFloorLo",
+      "literal": "-0.306",
+      "source": "macros_paired.tex",
+      "line": 43,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenRandom",
+      "literal": "0.325",
+      "source": "macros_paired.tex",
+      "line": 44,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenRandomHi",
+      "literal": "0.375",
+      "source": "macros_paired.tex",
+      "line": 45,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenRandomLo",
+      "literal": "0.281",
+      "source": "macros_paired.tex",
+      "line": 46,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenRandomSubs",
+      "literal": "0",
+      "source": "macros_paired.tex",
+      "line": 47,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "BabyQwenReplicates",
+      "literal": "2",
+      "source": "macros_paired.tex",
+      "line": 48,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftFloorReplicates",
+      "literal": "5",
+      "source": "macros_paired.tex",
+      "line": 49,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftLlamaBench",
+      "literal": "0.165",
+      "source": "macros_paired.tex",
+      "line": 50,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftLlamaBenchHi",
+      "literal": "0.174",
+      "source": "macros_paired.tex",
+      "line": 51,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftLlamaBenchLo",
+      "literal": "0.155",
+      "source": "macros_paired.tex",
+      "line": 52,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftLlamaBenchSubs",
+      "literal": "2{,}742",
+      "source": "macros_paired.tex",
+      "line": 53,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftLlamaMinusRandomFloor",
+      "literal": "+0.072",
+      "source": "macros_paired.tex",
+      "line": 54,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 404
+        }
+      ]
+    },
+    {
+      "name": "CraftLlamaMinusRandomFloorHi",
+      "literal": "+0.090",
+      "source": "macros_paired.tex",
+      "line": 55,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 404
+        }
+      ]
+    },
+    {
+      "name": "CraftLlamaMinusRandomFloorLo",
+      "literal": "+0.057",
+      "source": "macros_paired.tex",
+      "line": 56,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 404
+        }
+      ]
+    },
+    {
+      "name": "CraftLlamaRandom",
+      "literal": "0.180",
+      "source": "macros_paired.tex",
+      "line": 57,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftLlamaRandomHi",
+      "literal": "0.191",
+      "source": "macros_paired.tex",
+      "line": 58,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftLlamaRandomLo",
+      "literal": "0.169",
+      "source": "macros_paired.tex",
+      "line": 59,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftLlamaRandomSubs",
+      "literal": "1{,}425",
+      "source": "macros_paired.tex",
+      "line": 60,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftLlamaReplicates",
+      "literal": "2",
+      "source": "macros_paired.tex",
+      "line": 61,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftNullBench",
+      "literal": "0.000",
+      "source": "macros_paired.tex",
+      "line": 62,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 382
+        },
+        {
+          "source": "main.tex",
+          "line": 421
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "name": "CraftNullBenchHi",
+      "literal": "0.000",
+      "source": "macros_paired.tex",
+      "line": 63,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftNullBenchLo",
+      "literal": "0.000",
+      "source": "macros_paired.tex",
+      "line": 64,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftNullRandom",
+      "literal": "0.107",
+      "source": "macros_paired.tex",
+      "line": 65,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 75
+        },
+        {
+          "source": "main.tex",
+          "line": 383
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 31
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "name": "CraftNullRandomHi",
+      "literal": "0.116",
+      "source": "macros_paired.tex",
+      "line": 66,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 383
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "name": "CraftNullRandomLo",
+      "literal": "0.097",
+      "source": "macros_paired.tex",
+      "line": 67,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 383
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "name": "CraftNullSticky",
+      "literal": "0.000",
+      "source": "macros_paired.tex",
+      "line": 68,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftNullStickyHi",
+      "literal": "0.000",
+      "source": "macros_paired.tex",
+      "line": 69,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftNullStickyLo",
+      "literal": "0.000",
+      "source": "macros_paired.tex",
+      "line": 70,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftQwenBench",
+      "literal": "0.080",
+      "source": "macros_paired.tex",
+      "line": 71,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftQwenBenchHi",
+      "literal": "0.088",
+      "source": "macros_paired.tex",
+      "line": 72,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftQwenBenchLo",
+      "literal": "0.073",
+      "source": "macros_paired.tex",
+      "line": 73,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftQwenBenchSubs",
+      "literal": "0",
+      "source": "macros_paired.tex",
+      "line": 74,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftQwenMinusRandomFloor",
+      "literal": "-0.023",
+      "source": "macros_paired.tex",
+      "line": 75,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 400
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 33
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "name": "CraftQwenMinusRandomFloorHi",
+      "literal": "-0.009",
+      "source": "macros_paired.tex",
+      "line": 76,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 401
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 34
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "name": "CraftQwenMinusRandomFloorLo",
+      "literal": "-0.037",
+      "source": "macros_paired.tex",
+      "line": 77,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 400
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 34
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "name": "CraftQwenRandom",
+      "literal": "0.084",
+      "source": "macros_paired.tex",
+      "line": 78,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftQwenRandomHi",
+      "literal": "0.093",
+      "source": "macros_paired.tex",
+      "line": 79,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftQwenRandomLo",
+      "literal": "0.076",
+      "source": "macros_paired.tex",
+      "line": 80,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "CraftQwenRandomSubs",
+      "literal": "1",
+      "source": "macros_paired.tex",
+      "line": 81,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 413
+        }
+      ]
+    },
+    {
+      "name": "CraftQwenReplicates",
+      "literal": "2",
+      "source": "macros_paired.tex",
+      "line": 82,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "EpisodesPerTask",
+      "literal": "32",
+      "source": "macros_paired.tex",
+      "line": 83,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 75
+        },
+        {
+          "source": "main.tex",
+          "line": 283
+        }
+      ]
+    },
+    {
+      "name": "ExpertExceptionPct",
+      "literal": "87.4",
+      "source": "macros_paired.tex",
+      "line": 84,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "sec_limitations.tex",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "name": "ExpertExceptions",
+      "literal": "7{,}597",
+      "source": "macros_paired.tex",
+      "line": 85,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "ExpertInvocations",
+      "literal": "8{,}693",
+      "source": "macros_paired.tex",
+      "line": 86,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "sec_limitations.tex",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "name": "ExpertUnmodExceptions",
+      "literal": "0",
+      "source": "macros_paired.tex",
+      "line": 87,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "sec_limitations.tex",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "name": "ExpertUnmodInvocations",
+      "literal": "11{,}554",
+      "source": "macros_paired.tex",
+      "line": 88,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "sec_limitations.tex",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "name": "LiveLlamaActionWorlds",
+      "literal": "160",
+      "source": "macros_paired.tex",
+      "line": 89,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 542
+        }
+      ]
+    },
+    {
+      "name": "LiveLlamaDisagreeActions",
+      "literal": "126",
+      "source": "macros_paired.tex",
+      "line": 90,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 542
+        }
+      ]
+    },
+    {
+      "name": "LiveLlamaDisagreeProg",
+      "literal": "12",
+      "source": "macros_paired.tex",
+      "line": 91,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 540
+        }
+      ]
+    },
+    {
+      "name": "LiveLlamaReproProg",
+      "literal": "148",
+      "source": "macros_paired.tex",
+      "line": 92,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "LiveLlamaReproWorlds",
+      "literal": "160",
+      "source": "macros_paired.tex",
+      "line": 93,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 541
+        }
+      ]
+    },
+    {
+      "name": "LiveQwenActionWorlds",
+      "literal": "160",
+      "source": "macros_paired.tex",
+      "line": 94,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "LiveQwenDisagreeActions",
+      "literal": "39",
+      "source": "macros_paired.tex",
+      "line": 95,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 542
+        }
+      ]
+    },
+    {
+      "name": "LiveQwenDisagreeProg",
+      "literal": "2",
+      "source": "macros_paired.tex",
+      "line": 96,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 540
+        }
+      ]
+    },
+    {
+      "name": "LiveQwenReproProg",
+      "literal": "158",
+      "source": "macros_paired.tex",
+      "line": 97,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "LiveQwenReproWorlds",
+      "literal": "160",
+      "source": "macros_paired.tex",
+      "line": 98,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 540
+        }
+      ]
+    },
+    {
+      "name": "PairedBabyAIWorlds",
+      "literal": "160",
+      "source": "macros_paired.tex",
+      "line": 99,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 295
+        },
+        {
+          "source": "main.tex",
+          "line": 533
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "name": "PairedCrafterWorlds",
+      "literal": "128",
+      "source": "macros_paired.tex",
+      "line": 100,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 385
+        },
+        {
+          "source": "main.tex",
+          "line": 397
+        },
+        {
+          "source": "main.tex",
+          "line": 414
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 32
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 51
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "name": "PairedCrafterWorldsModel",
+      "literal": "128",
+      "source": "macros_paired.tex",
+      "line": 101,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": []
+    },
+    {
+      "name": "ReproIdentical",
+      "literal": "160",
+      "source": "macros_paired.tex",
+      "line": 102,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 535
+        }
+      ]
+    },
+    {
+      "name": "ReproWorlds",
+      "literal": "160",
+      "source": "macros_paired.tex",
+      "line": 103,
+      "generator_hint": "evidence_audit.paper_assets (public-panel historical estimators)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 535
+        }
+      ]
+    },
+    {
+      "name": "ReviewedDefaultSpread",
+      "literal": "480.8",
+      "source": "main.tex",
+      "line": 41,
+      "generator_hint": "unmapped",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": true,
+      "uses": [
+        {
+          "source": "main.tex",
+          "line": 66
+        },
+        {
+          "source": "main.tex",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "name": "AgreeCells",
+      "literal": "16",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 2,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 2
+        },
+        {
+          "source": "main.tex",
+          "line": 217
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "name": "AgreeExcludingZero",
+      "literal": "2",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 3,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 3
+        },
+        {
+          "source": "main.tex",
+          "line": 216
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "name": "AgreeNegative",
+      "literal": "6",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 4,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 4
+        },
+        {
+          "source": "main.tex",
+          "line": 217
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "name": "BabyaiFixedDistinct",
+      "literal": "5",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 5,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 5
+        },
+        {
+          "source": "main.tex",
+          "line": 293
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "name": "BabyaiFixedFiles",
+      "literal": "200",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 6,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 6
+        },
+        {
+          "source": "main.tex",
+          "line": 292
+        }
+      ]
+    },
+    {
+      "name": "BabyaiFixedMaxRepeat",
+      "literal": "40",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 7,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 7
+        },
+        {
+          "source": "main.tex",
+          "line": 293
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "name": "BabyaiSeededDistinct",
+      "literal": "160",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 8,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "name": "BabyaiSeededFiles",
+      "literal": "320",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 9,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "name": "BabyaiSeededMaxRepeat",
+      "literal": "2",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 10,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "name": "CoverageMin",
+      "literal": "3/64",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 11,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 11
+        },
+        {
+          "source": "main.tex",
+          "line": 226
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "name": "CrafterFixedDistinct",
+      "literal": "1",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 12,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "name": "CrafterFixedFiles",
+      "literal": "50",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 13,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 13
+        },
+        {
+          "source": "sec_limitations.tex",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "name": "CrafterFixedMaxRepeat",
+      "literal": "50",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 14,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "name": "CrafterFloorWorldMean",
+      "literal": "0.000",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 15,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "name": "CrafterFloorWorldSd",
+      "literal": "0.000",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 16,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "name": "CrafterFloorWorlds",
+      "literal": "128",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 17,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "name": "CrafterSeededDistinct",
+      "literal": "128",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 18,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "name": "CrafterSeededFiles",
+      "literal": "128",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 19,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "name": "CrafterSeededMaxRepeat",
+      "literal": "1",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 20,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "name": "FlipObserved",
+      "literal": "284",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 21,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 21
+        },
+        {
+          "source": "main.tex",
+          "line": 258
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "name": "FlipObservedPct",
+      "literal": "11.0",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 22,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 22
+        },
+        {
+          "source": "main.tex",
+          "line": 71
+        },
+        {
+          "source": "main.tex",
+          "line": 258
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 50
+        },
+        {
+          "source": "sec_related.tex",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "name": "FlipPanelPatients",
+      "literal": "16",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 23,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 23
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "name": "FlipPanelRecords",
+      "literal": "64",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 24,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 24
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "name": "FlipQualified",
+      "literal": "102",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 25,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 25
+        },
+        {
+          "source": "main.tex",
+          "line": 259
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "name": "FlipQualifiedPct",
+      "literal": "3.9",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 26,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 26
+        },
+        {
+          "source": "main.tex",
+          "line": 71
+        },
+        {
+          "source": "main.tex",
+          "line": 259
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 50
+        },
+        {
+          "source": "sec_related.tex",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "name": "FlipRows",
+      "literal": "2592",
+      "source": "tables_corrected/macros_corrected.tex",
+      "line": 27,
+      "generator_hint": "evidence_audit.corrected_assets (corrected selection and observed flips)",
+      "evidence_status": "historical_value_not_empirically_accepted",
+      "reachable_definition": false,
+      "uses": [
+        {
+          "source": "macros_corrected.tex",
+          "line": 27
+        },
+        {
+          "source": "main.tex",
+          "line": 258
+        },
+        {
+          "source": "sec_intro.tex",
+          "line": 49
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "source": "main.tex",
+      "line": 37,
+      "kind": "input",
+      "target": "macros",
+      "resolved": "macros.tex",
+      "sha256": "0d56a420b42627d3530c3dde918f315df5c855b96e76a2ed3e491cd2d5c6bbf8"
+    },
+    {
+      "source": "main.tex",
+      "line": 38,
+      "kind": "input",
+      "target": "macros_corrected",
+      "resolved": "macros_corrected.tex",
+      "sha256": "c9579989c3b2e24f12c8ccfb6630377a5df69dfd842e53694ef77afb7d73b5a4"
+    },
+    {
+      "source": "main.tex",
+      "line": 39,
+      "kind": "input",
+      "target": "macros_paired",
+      "resolved": "macros_paired.tex",
+      "sha256": "46b86ef3cc59ffa25d5cddbdbed17029518445e22be815d2018b093fec791c06"
+    },
+    {
+      "source": "main.tex",
+      "line": 91,
+      "kind": "input",
+      "target": "sec_intro",
+      "resolved": "sec_intro.tex",
+      "sha256": "f9b4ea1c5e454a5300b42e4c3891ad6424f2b6b0fbbc8515ea71c7e9f376244e"
+    },
+    {
+      "source": "main.tex",
+      "line": 93,
+      "kind": "input",
+      "target": "sec_related",
+      "resolved": "sec_related.tex",
+      "sha256": "c7decf0a02fa3fc42e2b0ce230c36da1b2f3d7c773b87273fb7a342a55870ace"
+    },
+    {
+      "source": "main.tex",
+      "line": 95,
+      "kind": "input",
+      "target": "sec_method",
+      "resolved": "sec_method.tex",
+      "sha256": "8e3db1991e2cb024527d8b9130b7174bcd2bb3e8b2b2c6ad32ebe749ce3192e9"
+    },
+    {
+      "source": "main.tex",
+      "line": 167,
+      "kind": "input",
+      "target": "tables/closed_loop_main",
+      "resolved": "tables/closed_loop_main.tex",
+      "sha256": "c6ef4efb5f4696afc5501141f7c7acb11f4ec75fb3fbf6cc7b42e1491bb41deb"
+    },
+    {
+      "source": "main.tex",
+      "line": 173,
+      "kind": "input",
+      "target": "tables/harness_floor",
+      "resolved": "tables/harness_floor.tex",
+      "sha256": "6472da548af5acb298f1ed43d407d8a760aaa770029c8a9b68cac8e8a17deb30"
+    },
+    {
+      "source": "main.tex",
+      "line": 179,
+      "kind": "input",
+      "target": "tables/fixed_identity",
+      "resolved": "tables/fixed_identity.tex",
+      "sha256": "22059c270095d9d5e338b6eb7fe628a792543f415a5c5a236df1634ba6f7cf3c"
+    },
+    {
+      "source": "main.tex",
+      "line": 189,
+      "kind": "includegraphics",
+      "target": "figures/fig_default_swap",
+      "resolved": "figures/fig_default_swap.pdf",
+      "sha256": "7995d6d787cf574fa91bb85d49d6adf1c26bd4d9a47881bea65d14280e9d8d2c"
+    },
+    {
+      "source": "main.tex",
+      "line": 198,
+      "kind": "input",
+      "target": "tables/default_swap",
+      "resolved": "tables/default_swap.tex",
+      "sha256": "b099f228b101d2214774c1307a18254a3ae5d3d239b812fcd0a9177f8f97a3b4"
+    },
+    {
+      "source": "main.tex",
+      "line": 208,
+      "kind": "input",
+      "target": "tables/attributable_invariance",
+      "resolved": "tables/attributable_invariance.tex",
+      "sha256": "5a65944d9a57163e8adc3bfb0f4cbc8b3e6d19f01420af7832c74fb8714c2719"
+    },
+    {
+      "source": "main.tex",
+      "line": 221,
+      "kind": "input",
+      "target": "tables_corrected/rank_agreement",
+      "resolved": "tables_corrected/rank_agreement.tex",
+      "sha256": "480df58dee96b7b6740116cb5833c4b5b900c78c205898ddf5ed216803b69a4b"
+    },
+    {
+      "source": "main.tex",
+      "line": 231,
+      "kind": "input",
+      "target": "tables_corrected/coverage",
+      "resolved": "tables_corrected/coverage.tex",
+      "sha256": "2c3e959b1fc2f84f736a269b4e2a36eddd313913125e6e0abfa23d54438aa7f0"
+    },
+    {
+      "source": "main.tex",
+      "line": 242,
+      "kind": "input",
+      "target": "tables/parser_sensitivity",
+      "resolved": "tables/parser_sensitivity.tex",
+      "sha256": "4a51aa23d2954af9a6ed64a3151ba7207aed723f60b8c94b050e56b844989917"
+    },
+    {
+      "source": "main.tex",
+      "line": 253,
+      "kind": "input",
+      "target": "tables/rank_stability",
+      "resolved": "tables/rank_stability.tex",
+      "sha256": "3d76e74724c1ac9cb4a7699a48ae95fd3af7bc9b248abb27eb8ea5e65e353563"
+    },
+    {
+      "source": "main.tex",
+      "line": 265,
+      "kind": "input",
+      "target": "tables_corrected/flips_observed",
+      "resolved": "tables_corrected/flips_observed.tex",
+      "sha256": "a5b1a191d433a5ee919f5803eb55342bc2afa594418501808a6d6b9d5d4e2c5c"
+    },
+    {
+      "source": "main.tex",
+      "line": 309,
+      "kind": "input",
+      "target": "tables_corrected/replication_unit",
+      "resolved": "tables_corrected/replication_unit.tex",
+      "sha256": "ce7889b26dd9dea991b9bfa388f1e5c7cc441bc22236e2bfc5a5cd95d2bb2901"
+    },
+    {
+      "source": "main.tex",
+      "line": 314,
+      "kind": "includegraphics",
+      "target": "figures/fig_floor_vs_models",
+      "resolved": "figures/fig_floor_vs_models.pdf",
+      "sha256": "99470a759dbe5df83faf4a80700dcfd3321d8a7946353bc1b90cd780d803a7f9"
+    },
+    {
+      "source": "main.tex",
+      "line": 328,
+      "kind": "input",
+      "target": "tables/babyai_paired",
+      "resolved": "tables/babyai_paired.tex",
+      "sha256": "744aaba15a875ca36107a7b1c41e00c5e6cf87f0da432915b4b12e4bb7aad0fc"
+    },
+    {
+      "source": "main.tex",
+      "line": 329,
+      "kind": "input",
+      "target": "tables/floor_by_task",
+      "resolved": "tables/floor_by_task.tex",
+      "sha256": "99a21c031fcf222ac973177cce56e2f03e20e4d19b8d8680a8f717ebbd701c51"
+    },
+    {
+      "source": "main.tex",
+      "line": 342,
+      "kind": "input",
+      "target": "tables/run_order_control",
+      "resolved": "tables/run_order_control.tex",
+      "sha256": "35277d79b992a27cff97c1937b3e25d9fc18457aa276cb08b71da1e3173c6777"
+    },
+    {
+      "source": "main.tex",
+      "line": 354,
+      "kind": "input",
+      "target": "tables/balrog_models",
+      "resolved": "tables/balrog_models.tex",
+      "sha256": "ae34aa8bd55513b43db5f1747c852c32a3472b7716082a2182b7089070e83632"
+    },
+    {
+      "source": "main.tex",
+      "line": 369,
+      "kind": "includegraphics",
+      "target": "figures/fig_compliance_sweep",
+      "resolved": "figures/fig_compliance_sweep.pdf",
+      "sha256": "20e59f56d371c594725749f8425da3b3be8d696f0570763ffb7283a6d979eb8d"
+    },
+    {
+      "source": "main.tex",
+      "line": 378,
+      "kind": "input",
+      "target": "tables/balrog_sweep",
+      "resolved": "tables/balrog_sweep.tex",
+      "sha256": "b0ac7f481f9c48f7d9dc7d0b631dda5421ac4914207346891494da082f2706f0"
+    },
+    {
+      "source": "main.tex",
+      "line": 417,
+      "kind": "input",
+      "target": "tables/crafter_paired",
+      "resolved": "tables/crafter_paired.tex",
+      "sha256": "bb3b8715eb031926105fb25fbd3ccd30476e144ad9869bce4be89823f5552eee"
+    },
+    {
+      "source": "main.tex",
+      "line": 434,
+      "kind": "input",
+      "target": "tables/leaderboard_audit",
+      "resolved": "tables/leaderboard_audit.tex",
+      "sha256": "9473dc21527629f234c94d54dff8338aa3fb11352735fd1709e33652c052d5c8"
+    },
+    {
+      "source": "main.tex",
+      "line": 445,
+      "kind": "input",
+      "target": "tables/published_rates",
+      "resolved": "tables/published_rates.tex",
+      "sha256": "b612238be8d3ebe1cbf2a5623f4a17c4f6f16a4fcbdfcf6bad33af6a3e47ffdf"
+    },
+    {
+      "source": "main.tex",
+      "line": 447,
+      "kind": "input",
+      "target": "sec_qualitative",
+      "resolved": "sec_qualitative.tex",
+      "sha256": "a7bbb3fb031e49c7eab45ad3f076c82eb9df8625ca8a63876d9b6ad0e63380fe"
+    },
+    {
+      "source": "main.tex",
+      "line": 481,
+      "kind": "input",
+      "target": "sec_limitations",
+      "resolved": "sec_limitations.tex",
+      "sha256": "7c5d9824d0ce31934c92aedf55ab8622ca8c25e536d43918e8550f8efbefd035"
+    },
+    {
+      "source": "sec_related.tex",
+      "line": 16,
+      "kind": "input",
+      "target": "tables/harness_survey",
+      "resolved": "tables/harness_survey.tex",
+      "sha256": "97108fc5666c11e208bcb8d5a894b5a6d4f9f19dd72b6e7a2c3c25a95bd46ee1"
+    }
+  ],
+  "missing_reachable_assets": [],
+  "duplicate_reachable_macros": [],
+  "limitations": [
+    "Source index only; generator hints are not validated data lineage.",
+    "Regex supports this repository's literal inputs/macros, not arbitrary TeX expansion.",
+    "Hard-coded prose claims need the separate human-reviewed CLAIM_EVIDENCE_MAP.md.",
+    "Original source/PDF files are read only; no empirical numbers are regenerated."
+  ]
+}

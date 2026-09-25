@@ -1,5 +1,36 @@
 # Adaptive Rehab Agent Benchmark
 
+> **Owner-approved private branch delivery (24 September 2026):** this review
+> bundle is designated for `fix/github_evidence_review_20260924`. Start with
+> [the publication/receiving note](docs/REVIEW_BRANCH_DELIVERY_20260924.md).
+> Read the [English v6 manuscript PDF](reports/review_branch_delivery_20260924/paper_v6_candidate.pdf)
+> and [latest review report](reports/local_completion_extension_20260924/FINAL_REPORT.md).
+> The draft is NOT submission-ready or fully raw-data replayed. Publication does
+> not authorize another study, paid work, HF transfer or automatic CI.
+> **The status blocks and sealed reports below describe earlier local phases.**
+> Their no-push wording is superseded only for this owner-approved branch delivery;
+> their evidence limitations and other execution restrictions remain in force.
+
+> **Latest local supplement:** read [the editorial/source handoff](docs/EDITORIAL_SOURCE_HANDOFF.md)
+> and [the extension report](reports/local_completion_extension_20260924/FINAL_REPORT.md).
+> The current manuscript candidate is **v6**, preserving v4/v5. Its source rebuild
+> is hash-pinned and rejects stale generated captions; it is not a raw-study replay.
+> Twenty catalog rows have line-scoped source findings with explicit version limits.
+> No HF, paid/model/GPU operation, commit/push or automatic publication is authorized.
+> This supplement remains local and uncommitted on `fix/github_evidence_review_20260924`.
+
+> **Start here: GitHub-only evidence review, 24 September 2026.** The owner has
+> cancelled HF upload for this delivery. Read
+> [the current receiving guide](docs/GITHUB_EVIDENCE_RECEIVING.md) and
+> [the local review report](reports/github_evidence_review_20260924/FINAL_REPORT.md).
+> `zt_09241843` contains real manuscript/receipt artifacts, not project code.
+> Its 121 payload files must be paired with the separately pinned code checkout.
+> Historical summary CSVs already in the code branch match 11 delivered receipt
+> digests; raw-study inputs are still a separate missing dependency.
+> This local supplement is **not yet committed or pushed**. It does not authorize
+> HF operations, model/GPU jobs, paid services or automatic publication.
+> The new paper candidate is not submission-ready; old status blocks below are history.
+
 > **Current private branch handoff:** the owner subsequently approved publishing
 > this reviewed bundle to `fix/receipt_delivery_zt0927`, without merging other
 > branches or transferring HF evidence. On this branch, use

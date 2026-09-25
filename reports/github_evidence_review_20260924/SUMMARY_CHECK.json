@@ -1,0 +1,145 @@
+{
+  "schema": "cross_branch_summary_review_v1",
+  "status": "summary_bindings_and_selected_arithmetic_pass",
+  "receipt_bound_summary_files": [
+    {
+      "path": "reports/harness_attr/harness_attr_20260916T034836Z/closed_loop_summary.csv",
+      "sha256": "6a55227d3a5a96294452f11b650ae4a021a80fa68e7e6bd022aed76caa0eedb0",
+      "rows": 180
+    },
+    {
+      "path": "reports/harness_attr/harness_attr_20260916T034836Z/rank_stability.csv",
+      "sha256": "8dc6a88c14fa8d72a6d4223570ea8e8f990e290e0a35941a3d8751ba471c834a",
+      "rows": 60
+    },
+    {
+      "path": "reports/harness_attr/harness_attr_20260916T034836Z/rank_flips.csv",
+      "sha256": "3364a967d460a7865dcaee043ec7b2cd3c00f3a77d37f8df1383c8e70d053133",
+      "rows": 58
+    },
+    {
+      "path": "reports/harness_attr/harness_attr_20260916T034836Z/parser_sensitivity.csv",
+      "sha256": "71583f544fe746a40c86f8e2018ab98c157f77b412842275431971b2e6db8f4a",
+      "rows": 216
+    },
+    {
+      "path": "reports/harness_attr/harness_attr_20260916T034836Z/parser_shift.csv",
+      "sha256": "80c22c8bdb559fe8f56117c5dbd60ae517e827506d7a583c938aea313c0f93fe",
+      "rows": 108
+    },
+    {
+      "path": "reports/harness_attr/harness_attr_20260916T034836Z/attributable_invariance.csv",
+      "sha256": "062195912bfe2501a7c8606212bfd2d9e21e97ce1b0da9b35b9df9758406af8f",
+      "rows": 324
+    },
+    {
+      "path": "reports/harness_attr/harness_attr_20260916T034836Z/rank_inversion.csv",
+      "sha256": "960ae5960bcdd832c81415ca03641733cdfc41ee395b10a5cced97927a35b4d3",
+      "rows": 285
+    },
+    {
+      "path": "reports/harness_attr/harness_attr_20260916T034836Z/harness_floor.csv",
+      "sha256": "50b748caa20f9e7b2d6e5a92672e6e6186adca368601beab5c0673b517a72192",
+      "rows": 6
+    },
+    {
+      "path": "reports/harness_attr/harness_attr_20260916T034836Z/analysis_summary.json",
+      "sha256": "5b90bcb54066b21807f2595a7897e1169a177cfe611859a7afbc9b3d865e6bf9",
+      "rows": null
+    },
+    {
+      "path": "reports/harness_attr/harness_attr_20260916T034836Z/fixed_history_summary.csv",
+      "sha256": "5721595d9a0cec82345f00bc9b236951b35d730363521d03804e32188db8c593",
+      "rows": 1296
+    },
+    {
+      "path": "reports/harness_attr/harness_attr_20260916T034836Z/ranking_recovery.csv",
+      "sha256": "44ae8664250bb7d44aee052f48e7edd47da9a386c4a54051307c9c8fe35e74f5",
+      "rows": 4
+    }
+  ],
+  "figure_coordinates_checked": 36,
+  "source_csv_in_evidence_only_branch": false,
+  "source_csv_available_in_pinned_code_branch": true,
+  "rank_stability": {
+    "direct_json_six_default_pairs": {
+      "rows": 6,
+      "kendall_tau_measured_regret": 0.23148148148148148,
+      "kendall_tau_model_attributable": 0.1904761904761905
+    },
+    "all_four_agent_view_cells_24_pairs_exploratory": {
+      "rows": 24,
+      "kendall_tau_measured_regret": 0.39467592592592593,
+      "kendall_tau_model_attributable": 0.4920634920634921
+    }
+  },
+  "rank_statistic": "historical tau-a-like sign product, not corrected tau-b",
+  "identity_table_rows": 27,
+  "identity_table_default_column": "unconditional all-state floor, NOT failure-conditioned mixture term",
+  "corrected_result_arithmetic": {
+    "scope": "Existing code-branch result arithmetic only; not independent raw or bootstrap regeneration",
+    "flip_rows": 2592,
+    "observed": 284,
+    "qualified": 102,
+    "agreement_cells": 16,
+    "difference_excludes_zero": 2,
+    "negative_difference_points": 6,
+    "source_sha256": {
+      "rank_flip_observed.csv": "d63004b45bba2f95eaa6c27d2f58171f49ff81b24dfc1236ad5df13cfc949071",
+      "selection_and_rank_agreement.csv": "41e43f20e29aa47214394381d049c9ccfaaf391118b86ef8b4cb2e55bc231e1a",
+      "rank_flip_summary.json": "858adae38d45074b801cd47753309869de31af409afc4286f682013658d8fe4f"
+    }
+  },
+  "survey": {
+    "rows": 20,
+    "missing_commits": [
+      "ReAct ALFWorld loop",
+      "AgentBoard",
+      "AgentGym",
+      "VisualWebArena",
+      "BrowserGym core",
+      "AgentLab GenericAgent",
+      "MiniWoB++ (Farama)",
+      "SWE-bench harness",
+      "tau-bench",
+      "tau2-bench",
+      "OSWorld",
+      "NetPlay",
+      "GLAM / BabyAI-Text"
+    ],
+    "abbreviated_commits": {
+      "BALROG": "b7afe79",
+      "ALFWorld (TextWorld engine)": "aaba687",
+      "ALFWorld (THOR embodied)": "aaba687",
+      "AgentBench v0.2": "d1e4a10",
+      "WebArena": "dce0468",
+      "SWE-agent": "3ea751c",
+      "SmartPlay (Crafter and MineDojo)": "9dec5f2"
+    },
+    "invalid_rate_labels": {
+      "no": 11,
+      "yes": 4,
+      "unverified": 1,
+      "computed but unpublished": 1,
+      "not applicable": 2,
+      "aggregated but unpublished": 1
+    },
+    "floor_labels": {
+      "no": 15,
+      "unverified": 1,
+      "not applicable": 1,
+      "computed but unpublished": 1,
+      "yes": 2
+    },
+    "cannot_occur": [
+      "MiniWoB++ (Farama)",
+      "GLAM / BabyAI-Text"
+    ],
+    "artifact_scoring": [
+      "SWE-bench harness"
+    ],
+    "source_sha256": "0969921bb747a45af45ae73532a6d69cf40f392391ef9299d1352c53954a2fe4",
+    "fresh_external_source_audit": false
+  },
+  "limitation": "Does not validate raw selection, original outputs, bootstrap calibration, source-survey claims or historical runtime provenance."
+}

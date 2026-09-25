@@ -1,0 +1,46 @@
+[
+  {
+    "label": "AgentGym",
+    "repo": "WooooDyy/AgentGym",
+    "ref": "3ef9235d23e68e7c2920c5422ad957dc8ced5c6c",
+    "paths": [],
+    "find_suffix": "babyai/environment.py",
+    "scope": "follow_callers_at_same_snapshot_not_new_historical_recovery"
+  },
+  {
+    "label": "NetPlay caller",
+    "repo": "CommanderCero/NetPlay",
+    "ref": "6acb90d865411f28d440e042372d9034f971e54a",
+    "paths": [
+      "netplay/nethack_agent/agent.py"
+    ],
+    "scope": "follow_callers_at_same_snapshot_not_new_historical_recovery"
+  },
+  {
+    "label": "MiniWoB++ instance",
+    "repo": "Farama-Foundation/miniwob-plusplus",
+    "ref": "33c3b4ddef8c6eb67c57a29663d844b1eda7e614",
+    "paths": [
+      "miniwob/instance.py"
+    ],
+    "scope": "follow_callers_at_same_snapshot_not_new_historical_recovery"
+  },
+  {
+    "label": "AgentLab retry",
+    "repo": "ServiceNow/AgentLab",
+    "ref": "cbc35a9bc0facaf731bc858c5825edbe757c719f",
+    "paths": [
+      "src/agentlab/llm/llm_utils.py"
+    ],
+    "scope": "follow_callers_at_same_snapshot_not_new_historical_recovery"
+  },
+  {
+    "label": "WebArena runner",
+    "repo": "web-arena-x/webarena",
+    "ref": "dce04686a56253aefba7b18a4fa0937cf1dc987b",
+    "paths": [
+      "run.py"
+    ],
+    "scope": "follow_callers_at_same_snapshot_not_new_historical_recovery"
+  }
+]

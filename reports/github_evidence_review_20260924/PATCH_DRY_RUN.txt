@@ -1,0 +1,14 @@
+patching file main.tex
+patching file sec_intro.tex
+patching file sec_limitations.tex
+patching file sec_method.tex
+patching file sec_qualitative.tex
+patching file sec_related.tex
+patching file 'tables/balrog_sweep.tex'
+patching file 'tables/crafter_paired.tex'
+patching file 'tables/default_swap.tex'
+patching file 'tables/fixed_identity.tex'
+patching file 'tables/harness_survey.tex'
+patching file 'tables/leaderboard_audit.tex'
+patching file 'tables/rank_stability.tex'
+patching file 'tables/run_order_control.tex'

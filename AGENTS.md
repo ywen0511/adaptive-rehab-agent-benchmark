@@ -1,5 +1,35 @@
 # Coding-agent contract
 
+> **Subsequent owner authorization, 24 September 2026:** commit and push this
+> reviewed supplement ONLY to private branch `fix/github_evidence_review_20260924`.
+> Read `docs/REVIEW_BRANCH_DELIVERY_20260924.md` first. Include the verified v6
+> PDF, report-local helpers, patches and review records; exclude raw study inputs,
+> environments, caches and downloaded upstream source copies. No merge, force-push,
+> HF operation, hosted CI, model/GPU run or public release is authorized.
+> This one-time branch delivery does not authorize the receiver's future uploads
+> or additional studies. Keep sealed local reports unchanged as historical records.
+
+> **Latest continuation: free editorial/source completion.** Read
+> `docs/EDITORIAL_SOURCE_HANDOFF.md` and the extension report first. Use the pinned
+> v6 editorial builder, not old finalizers, for this frozen evidence snapshot.
+> Preserve original paper_v4, prior v5 candidate, original source CSVs, legacy
+> empirical generators and all prior reports/manifests. New source snapshots do
+> not recover missing historical versions. No upload, credentials, paid/model/GPU
+> operations, Git commit/push or broader scientific study is authorized here.
+
+> **Current owner task: GitHub receiving review (24 September 2026).** HF upload
+> is cancelled. Start with `docs/GITHUB_EVIDENCE_RECEIVING.md` and
+> `reports/github_evidence_review_20260924/FINAL_REPORT.md`. Evidence commit
+> `287ed0dd8aaf714f1003ebc04291381ef93758ce` is an artifact-only snapshot, NOT a
+> runnable code checkout; keep it separate from the code branch. Free local
+> review, bounded CPU checks and a new manuscript candidate are authorized.
+> No commit/push, HF operation, new model/GPU run, paid service or public release
+> is authorized in this phase. Old upload prompts are historical, not work queues.
+> Preserve all original receipts, manifests, `paper2/`, delivered `paper_v4`,
+> reference inputs, simulator, dependency locks and execution-policy gates.
+> The candidate corrects prose/captions and display arithmetic; it does not certify
+> missing raw-data replay or general run-population interval coverage.
+
 > **Subsequent publication authorization for this bundle:** the owner approved
 > committing and pushing the verified receipt/layout supplement ONLY to private
 > branch `fix/receipt_delivery_zt0927`. No merge, force-push, HF transfer, hosted CI,
