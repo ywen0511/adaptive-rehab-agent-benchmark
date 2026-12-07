@@ -1,0 +1,291 @@
+% Evidence snapshot 8d9a975b389b89a90898904972f5218f1dc7931e, adaptive-rehab-agent-benchmark.
+% Internal source map for revisions (these comments do not appear in the anonymous PDF):
+% Natural tool comparison: reports/followup24/followup24_v1_20260915T015604Z/closed_loop_summary.csv
+% and closed_loop_contrasts.csv. Figure counts use exact shares times 512.
+% Fixed-history: same folder, interface_summary.csv and repair_fallback_contrasts.csv.
+% Earlier agreement: reports/followup24/followup24_v1_20260914T041103Z/stageA/reconstructed_summary_cells.csv
+% using eval_v1_primary_llm only. Fixed-prior check: FINAL_REPORT.md in that run.
+% Broad audit: paper2/tables_corrected/flips_observed.tex, rank_agreement.tex, coverage.tex,
+% paper2/tables/{default_swap,fixed_identity,babyai_paired,floor_by_task}.tex and
+% reports/github_evidence_review_20260924/CLAIM_REVIEW.md.
+% Natural fixed-panel attribution uses p1_no_repair, agent=m1_tool, interface_summary.csv (both models).
+% All new short-horizon, timing, reviewer and runtime cells are scenario projections.
+% Numeric consistency and provenance for this draft are given in the companion supplement.
+\documentclass[letterpaper]{article}
+\usepackage[submission]{aaai2027}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\frenchspacing
+\pdfinfo{/TemplateVersion (2027.1)}
+\setcounter{secnumdepth}{1}
+\newcommand{\projected}[1]{\textcolor[rgb]{0.54,0.17,0.08}{\ensuremath{#1^{\mathrm{P}}}}}
+\newcommand{\scaled}{10^{-3}}
+\title{When Is It Worth Replanning? Allocating Limited Review Calls\\in Sequential Rehabilitation Planning}
+\author{Anonymous Submission}
+\affiliations{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A planner can afford two second opinions during a sequence of sixteen decisions. Which decisions should it revisit, and who should review them? We study this problem in a rehabilitation simulator with a fixed practice budget. An exact dynamic program measures the gain available with at most $K$ interventions. It accounts for the budget left by every earlier change. We then compare three ways to spend the same calls: random visits, a calendar chosen on development cases, and a rule that observes the current state. A deeper planner and two language models serve as reviewers. Existing paired runs establish the scale: on 32 cases, a full-horizon planner has mean regret of only 0.055 in units of $10^{-3}$ repetitions per second. We therefore study bounded lookahead with an explicit value for the remaining budget. In a favorable projected two-call scenario, the available gain is 0.350. State-based timing recovers 0.270 with deeper planning, compared with 0.165 on a fixed calendar. At the same state-based quota, projected gains are 0.210 and 0.120 for two model reviewers. These comparisons quantify the opportunity to replan, the value of choosing the visit, and the return on the computation used there.
+\end{abstract}
+
+\section{Introduction}
+Consider a planner that distributes practice across sixteen rehabilitation visits. It can make a feasible recommendation at every visit. At two visits it can afford additional computation. It could always spend those calls early, when a dose can affect many later sessions. It could instead save one for a patient whose remaining budget makes today's choice unusually consequential. A reviewer chosen for the wrong visit may give an excellent answer to a decision that carries little value.
+
+The system faces three questions. How much could two well-placed changes improve the entire plan? Can the planner identify those visits from the history available at the time? Once a visit is selected, does it pay to search farther ahead or to ask a language model to review the proposed action? Each question needs a different comparison. An offline oracle can measure opportunity. A fixed calendar tests whether the state adds useful timing information. Putting two reviewers on the same frozen visit tests what each can do with a given opportunity.
+
+Existing episodes make the issue concrete. Giving Qwen a strong planner through structured input reproduces the planner's decisions on all 512 visits. Llama reading English notes departs 42 times and gives up 9.42 units of episode return on average. The same planner lies only 0.055 units below a privileged optimum. On those cases, even an ideal reviewer has little to gain. To study selective replanning we change the depth of the base search while preserving the patient model, action set, visit schedule and dose budget.
+
+Figure~\ref{fig:flow} shows the experiment. A short-horizon planner assigns a terminal value to unspent dose and recommends today's allocation. The timing rule sees this recommendation before it allocates a review call. An invoked reviewer can keep the recommendation or change it. Both decisions consume one call. After the action, the simulator updates the budget and proceeds to the next visit. A different dose can change which later visit merits review.
+
+Our contribution is an evaluation of selective replanning with an exact finite-intervention reference. It connects a scheduling question to a deployment decision. We first measure the value available under a hard call budget. We then hold the reviewer fixed to compare timing rules. Finally, we hold the timing rule fixed and compare reviewers on return and elapsed time. Measured full-horizon results anchor their scale. The short-horizon comparisons labeled P give a common favorable projection throughout.
+
+\section{A Planning Problem with Two Budgets}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/replanning_pipeline.pdf}
+\caption{Selective replanning during a 16-visit episode. The base policy acts at every visit. A timing rule spends a review call before seeing the reviewer's answer. Each policy follows its own remaining dose budget after a change. The offline oracle supplies a reference for the same call allowance.}\label{fig:flow}
+\end{figure*}
+
+The domain is a fitted simulator of home rehabilitation practice. Its source panel contains 840,274 observations from 1,207 users performing 20 tasks, grouped into 9,703 user--task episodes. We use the simulator to compare allocation policies under the same patient parameters, visit times and exogenous noise. Our endpoint is mean simulated performance across visits, in repetitions per second. We report small differences in units of $10^{-3}$ reps/s throughout.
+
+\paragraph{Why a dose has a future cost.}
+Let $b$ be remaining practice budget, $T=16$ the horizon, and $\mathcal A_t(b)$ the discrete feasible doses. A dose $a$ leaves $b-a$ for later visits. Earlier practice can improve performance at several future visits, but its effect decays with elapsed time. On a fixed simulated case the action-dependent contribution of visit $t$ to the mean outcome is
+\begin{align}
+f_t(a)&=\big[D a^{g_o}+w_t a^{g_l}\big]/T,\\
+w_t&=\kappa\sum_{j>t}\exp[-(\tau_j-\tau_t)/\lambda].
+\end{align}
+Here $D$ and $\kappa$ scale immediate performance and learning. The positive exponents determine the dose response. The retention time $\lambda$ and the visit dates $\tau_j$ determine how much learning persists. The initial baseline and additive noise cancel in a paired comparison. The oracle knows the realized dates and parameters. An online policy observes past gaps, the current budget, task and visit history. It has population estimates for future gaps and response parameters.
+
+Dose and computation are separate resources. A change from two dose units to three spends an additional unit of practice. Asking a reviewer and accepting its original recommendation leaves the same dose budget but still spends computation. Let $k$ be the remaining review calls. We record the proposed action, the trigger decision, the reviewer's first answer and the action that reaches the simulator. These fields distinguish a call, a change and a change that improves value.
+
+\paragraph{A base planner with a useful terminal value.}
+The reference M1-MPC can plan for the entire remaining schedule under its population prior. Our bounded policy $P_H$ optimizes the next $H$ visits. For the remaining visits it values the leftover budget by rolling out a uniform feasible allocation. Expected rewards throughout use the same training prior and gap law. In particular, an early practice increment retains its expected effect beyond the search window. At the boundary we optimize the amount of budget to leave and score the uniform continuation on that budget. Only today's action is executed. At the next visit the window advances.
+
+This design gives an explicit meaning to a short search. It can compare near-term allocations precisely and assign a useful residual value to saving a unit. Its approximation lies in the allocation pattern available beyond the window. Near the end of an episode the residual horizon shrinks to zero. With one feasible action left, all depths agree. We use $H=1,3,5$ to vary the difficulty and designate $H=3$ as the primary base. A deeper search uses $H=8$ and the same terminal rule. Stable tie-breaking, a frozen prior, and a gap model fixed on training cases make each planner reproducible. The historical full-horizon M1-MPC is reported separately.
+
+\paragraph{Why a reasonable baseline matters.}
+Uniform allocation already has mean episode regret of 0.784 in the recorded 32-case study. A balanced front-loaded schedule reaches 0.571 and the full-horizon planner reaches 0.055. Effects in this domain can therefore be scientifically informative at a scale well below one unit. An implementation that exhausts the entire budget within its search window would create a different problem. We examine residual budget by visit, actions taken near the horizon and the proportion of states with only one feasible dose. These checks verify that a reviewer is repairing a planning approximation with consequences for later visits.
+
+\section{How Much Can Limited Review Recover?}
+A large error at one visit need not imply a large benefit from reviewing it. The best replacement might require another intervention later, when only the base planner will be available. To measure what $K$ interventions can achieve together, the reference follows the entire counterfactual path after each candidate action.
+
+\paragraph{An exact finite-intervention reference.}
+Fix a case with its privileged schedule and parameters. The bounded planner uses a fixed prior and the permitted gap history. On this case its prescribed dose $u=P_H(t,b)$ is determined by the visit and remaining budget. Let $F_t(b,k)$ be the largest remaining action-dependent return with up to $k$ changes. Write
+\begin{align}
+A_t(b,a,k)&=f_t(a)+F_{t+1}(b-a,k),\\
+F_t(b,0)&=A_t(b,u,0),\\
+F_t(b,k)&=\max\big\{ A_t(b,u,k),\nonumber\\
+ &\quad\max_{a\in\mathcal A_t(b),\,a\ne u} A_t(b,a,k-1)\big\}.
+\label{eq:dp}
+\end{align}
+The last line applies for $k>0$. An empty inner maximum leaves only the base action. The terminal value is zero. The first branch saves the call and follows the base. The second spends it and continues with one fewer. Backward induction covers every admissible sequence of changes. With $B$ discrete budget levels and at most $A$ doses per state, the recursion costs $O(TB(K+1)A)$ once base actions have been cached.
+
+Let $C_K=F_1(B_0,K)-F_1(B_0,0)$ for the initial dose budget $B_0$. Then $C_0=0$, and $C_K$ is nondecreasing. At $K=T$ it equals the regret of the base relative to unrestricted optimal allocation. Every deployed reviewer that receives at most $K$ calls can change at most $K$ actions. Its episode gain on the paired tape is bounded by $C_K$, including when it accepts advice or produces an invalid reply. The oracle can also choose its best substitute dose. The distance to the oracle therefore reflects both imperfect timing and imperfect action choice.
+
+\paragraph{A practical consequence of the bound.}
+Suppose changing today's dose preserves a useful action at visit ten. If a review call remains at visit ten, the planner might exploit that option. If today's change uses the last call, the base planner may choose a different continuation. The recursion evaluates both cases with their actual residual budgets. Ranking individual losses on the original trajectory would evaluate visit ten under the wrong history. The same reasoning explains why a fixed number of calls and a fixed number of changed actions have different deployment costs.
+
+\paragraph{Four visits that require two changes.}
+A small worked example shows the interaction directly. Consider four visits, six dose units and a choice of one or two units per visit. The base rounds the average remaining dose to the nearest feasible integer, breaking ties downward. Across the three gaps let the retention factors be 0.4, 0.8 and 0.1. In units that divide out the common learning coefficient and the difference between the two dose powers, the future benefits of an extra unit are 0.752, 0.880, 0.100 and 0. The first weight is $0.4+0.4(0.8)+0.4(0.8)(0.1)$. Immediate terms cancel for the allocations below because each uses the larger dose exactly twice.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Policy & Four doses & Changes & Gain\\
+\midrule
+Base & 1, 2, 1, 2 & 0 & 0.000\\
+Change first visit only & 2, 1, 1, 2 & 1 & $-0.128$\\
+Best single change & 1, 2, 2, 1 & 1 & $+0.100$\\
+Best two changes & 2, 2, 1, 1 & 2 & $+0.752$\\
+\bottomrule
+\end{tabular}
+\caption{Exact four-visit example in normalized learning units. Each change is counted relative to the base proposal at the resulting state. The example illustrates the recursion and uses no patient data.}\label{tab:example}
+\end{table}
+
+The base spends its two extra units on visits two and four. Spending one at the first visit changes the base recommendation at the second: four units now remain for three visits, so the base proposes one. Accepting that recommendation gives up a more valuable learning opportunity at visit two. A second intervention preserves it. Table~\ref{tab:example} shows that the second call can be worth more than the first. Monotonicity of the ceiling follows from the option to save a call. Diminishing marginal value is an empirical question.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Base setting & Full regret & One change & Two changes\\
+\midrule
+Uniform (M) & 0.784 & --- & ---\\
+Balanced front (M) & 0.571 & --- & ---\\
+Full M1-MPC (M) & 0.055 & --- & ---\\
+\midrule
+$H=1$ (P) & 0.660 & 0.300 & 0.460\\
+$H=3$ (P) & 0.480 & 0.230 & 0.350\\
+$H=5$ (P) & 0.320 & 0.150 & 0.220\\
+\bottomrule
+\end{tabular}
+\caption{How much can an ideal reviewer gain? Full regret is the unlimited ceiling. The last two columns give $C_1$ and $C_2$. M denotes a measured 32-case baseline. P denotes a projected short-horizon case mean.}\label{tab:opportunity}
+\end{table}
+
+\paragraph{Opportunity across planner depths.}
+Table~\ref{tab:opportunity} uses the measured policies to set the scale of a favorable short-horizon scenario. Its assumed base regrets fall between uniform allocation and full planning. The projected two-change ceilings illustrate the scale that the exact CPU evaluation measures. At $H=3$, two ideal changes recover 0.350 of 0.480, or 73\% of all available improvement. The first change is worth 0.230. The second adds 0.120. Four changes recover 0.435. This concentration would justify searching for a small set of useful visits. The $H=5$ case has less absolute opportunity even if a timing rule captures a similar fraction of it.
+
+\paragraph{What the CPU evaluation returns.}
+For every test patient, run the recursion for all predetermined depths and call budgets. Average differences within patients before averaging across them. Alongside the mean ceiling, report the share of cases with a ceiling above a fixed numerical tolerance, the gain distribution and the distribution of visits changed by the oracle. Cases with zero opportunity remain in the mean. A high average driven by a few patients suggests triage across patients. A similar ceiling across most patients motivates timing within episodes. These two patterns can have the same overall mean.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/replanning_opportunity.pdf}
+\caption{From available gain to useful timing. A gives the finite-intervention ceiling for the three-visit base. B holds the allowance at two calls and uses the deeper planner for every deployed timing rule. The offline ceiling can choose both visits and doses. Values are projected scenario means in $\scaled$ reps/s.}\label{fig:opportunity}
+\end{figure*}
+
+\paragraph{A ceiling for the actual reviewer.}
+The unrestricted evaluator can replace the proposal with any feasible dose. For a deterministic deeper planner $D$, compute a second ceiling $C_K^D$. In the spend branch of Equation~\ref{eq:dp}, allow only $a=D(t,b)$. When the two planners agree, saving the call is optimal. Both planner actions are functions of the visit, budget and frozen input available at that visit. This restriction preserves the compact recursion. It includes all histories a change can create, even histories the original base never visits.
+
+For a timing rule $g$ using $D$, let $G(g,D)$ be its mean paired gain. Averaged on the same cases, its distance to the unrestricted reference splits as
+\begin{equation}
+ C_K-G(g,D)=(C_K-C_K^D)+(C_K^D-G(g,D)).
+\end{equation}
+The first term measures opportunity lost because the reviewer cannot supply every useful action. The second measures the room left by the timing rule given that particular reviewer. Both terms are nonnegative. The second includes the offline evaluator's information advantage. A large gap here need not be predictable from the observed history. For a decoder with history-dependent outputs, an exact restricted ceiling would require scoring every reachable history. We use the unrestricted bound and common-state evaluations for those reviewers.
+
+In the primary projection, set $C_2^D=0.310$ against $C_2=0.350$. Perfect placement of this specific reviewer still leaves 0.040 unrecovered. A deployable rule returning 0.270 leaves another 0.040 through placement. The first gap suggests changing the reviewer. The second suggests examining the timing decision and the information it uses. A single fraction of oracle performance would combine them.
+
+\section{Can the Current State Beat a Fixed Calendar?}
+The first deployment comparison uses a single reviewer: the deeper classical planner. Both planners receive the same information and optimize the same dose objective. Each policy gets exactly $K$ consultations, with $K\in\{1,2,4\}$ and $K=2$ primary. The online comparison asks whether the state observed just before acting can identify a more useful moment to spend one of those calls.
+
+\paragraph{Three ways to choose a visit.}
+The random rule samples $K$ distinct visit indices uniformly before the episode. The fixed calendar uses the same indices for all test patients. We select its indices by paired return on development cases with the deeper reviewer. With two calls and 16 visits there are only 120 calendars, so every one can be evaluated. This gives the fixed rule access to any systematic advantage of reviewing early, late or twice in succession. Its selection uses complete development rollouts. The chosen calendar then runs unchanged on the test panel.
+
+The state rule starts each visit with the base planner's best action and its runner-up. Its features are the visit index, visits and calls left, remaining budget per visit, number of legal doses, last observed gap and the gap between the planner's two best action values. A small value gap can signal that a modest change in the estimate of future reward could reverse the choice. A large remaining budget can make that reversal easy to accommodate. On a forced visit there is no runner-up. We set a forced-visit indicator and assign it the lowest priority whenever a later slot remains.
+
+\paragraph{Learning when a call is worth spending.}
+On development cases the recursion gives the difference between its best spend-now branch and its save branch for each $(t,b,k)$. A positive margin means it pays to act now even after charging for the lost future call. Fit a regularized linear score to that margin with features standardized on the development set. Include the interaction between remaining budget per visit and the base action margin. Select the penalty and timing threshold by patient-level development folds. Freeze them before evaluating the final patients. At deployment the score needs one pass over the features already available at the visit. It makes no reviewer call.
+
+The rule spends when the score exceeds its threshold and a call remains. If remaining visits equal remaining calls it spends on each remaining visit. This enforces equal counts, including calls that confirm the proposed action. We report how many calls were forced by quota completion. A high forced-call rate would reveal a rule that repeatedly waited for an opportunity that never came. An at-most-$K$ variant can leave calls unused when abstaining is allowed.
+
+\paragraph{Two informative controls.}
+One control personalizes the calendar at the start. It selects a development calendar using only the task, starting budget and initial feasible set. The dates of that calendar then stay fixed. This control measures how much personalization can be obtained before the first action. A replay that hides subsequent observations tests the marginal contribution of those observations. Another control uses only visit index and remaining calls in the trigger. It tests whether a learned timing model can match the strong calendar with a much smaller search. Every control is tuned using the same development patients, with the same allowance for selecting hyperparameters.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/replanning_timing.pdf}
+\caption{Payoff from timing at equal consultation counts. Every policy invokes the same eight-visit planner. The primary contrast is state versus fixed at two calls. Lines connect projected means at the three evaluated quotas.}\label{fig:timing}
+\end{figure}
+
+\paragraph{The main timing contrast.}
+With two calls, the favorable projection gives random timing 0.082 units, the fixed calendar 0.165 and state-based timing 0.270 (Figure~\ref{fig:opportunity}B). The fixed calendar captures a substantial part of the predictable visit effect: it doubles the random gain. State-based selection adds a further 0.105 at exactly the same number of calls. Its 0.270 gain equals 77\% of the two-change ceiling. A projected 0.205 for the calendar personalized at the start leaves a further 0.065 attributable to the difference between that policy and online timing.
+
+Figure~\ref{fig:timing} shows the assumed shape across quotas. With one call, the difference between the state rule and fixed timing is 0.060. With four it is 0.103. More calls allow the fixed rule to cover additional calendar positions. The state rule also gains less from each extra call once it has covered its most valuable opportunities. The primary comparison is the difference in paired returns, in their original units. The fraction of the ceiling captured is a secondary description, computed as a ratio of panel means when mean opportunity is positive.
+
+\paragraph{What signal could the calendar have missed?}
+Consider two patients at the same visit index with the same number of calls left. In one case the base has ample dose remaining and its two best actions have close scores. In the other, few dose units remain and the base has a clear preference for one action. A calendar treats them alike. An online rule can save its call in the second case and spend it when the leading choices are closer. A useful analysis therefore compares policies within visit index as well as over whole episodes. Record the feasible-action count, action margin and remaining budget when timing policies disagree.
+
+A complementary diagnostic uses the reviewer-specific evaluator on frozen states. Ask whether spending the next call on the deeper planner has positive value relative to saving it, with the same residual allowance. Group states by visit index and residual calls, then compare the share of positive spend margins in selected and unselected visits. This measures opportunity enrichment at the times where a calendar faces the same choice. Comparing the state rule with a version that omits the action margin tests whether the base search contributes information beyond the budget and schedule. In the favorable projection, omitting the action margin lowers gain from 0.270 to 0.232. The supplement gives the depth-by-quota matrix and the visit-only, masked-gap and optional-call controls.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Two-call policy or reference & Gain (P) & Additional gain\\
+\midrule
+Uniform random visits & 0.082 & ---\\
+Fixed calendar & 0.165 & 0.083\\
+Initial-case calendar & 0.205 & 0.040\\
+Online state rule & 0.270 & 0.065\\
+Best timing for deeper planner & 0.310 & 0.040\\
+Best timing and any legal dose & 0.350 & 0.040\\
+\bottomrule
+\end{tabular}
+\caption{What an additional source of information could buy at $K=2$. All entries are projections. The last column subtracts consecutive scenario means. The final two rows use the offline evaluator.}\label{tab:ladder}
+\end{table}
+
+Table~\ref{tab:ladder} makes two deployment decisions explicit. The initial-case calendar can be generated once at intake and cached. It needs no online scoring. An estimated gain of 0.065 over that service is the relevant return for paying the online trigger cost. Moving from the state rule to the deeper-planner ceiling offers at most another 0.040 in this projection. Even a much more expensive trigger could pursue only part of that remaining opportunity. The comparable numbers change with the base horizon, dose grid and patient mix. We would publish the same contrasts across all prespecified horizons, including cases in which two timing policies agree throughout.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/replanning_reviewers.pdf}
+\caption{Separating reviewer choice from visit choice. A classifies the dose from each reviewer on identical selected histories by its oracle value relative to the base dose. B uses the same online trigger and allowance, then lets each reviewer's actions determine its own later states. Both panels show favorable projections.}\label{fig:reviewers}
+\end{figure*}
+
+\paragraph{What qualifies as a held-out result?}
+The original study contains 32 closed-loop patients and a disjoint panel of 64 histories from 16 patients. Those measurements informed this design. For a new test, reserve a patient-disjoint panel from the existing rehabilitation data before fitting any trigger or calendar. Freeze its case identifiers, schedules, dose grids and seeds. Use only the remaining development patients to pick settings. Run the base, both ceilings and all online policies on the same reserved cases. Figures labeled P illustrate a 32-case test panel on the scale of the archived study. Its membership and estimates must come from the frozen split.
+
+Random timing has two sources of variation: the patient and the sampled calendar. Preassign calendar draws to patient and replicate and average within each patient. Compare this patient-level random-policy mean with the deterministic policies on the same case. Bootstrap patients with all their policies attached. Report a paired 95\% interval for state minus fixed and a separate one for state minus the calendar personalized at the start. Under state-based timing, trajectories can diverge after the first change. Requiring identical later visits would suppress part of the policy effect.
+
+\section{Who Should Replan on a Selected Visit?}
+A trigger can identify an expensive decision while sending it to a reviewer that makes the same mistake as the base. It can also favor a reviewer whose search procedure resembles the one that generated its training labels. We use two experiments to separate what happens on a common set of states from what happens when a reviewer acts throughout its own episode.
+
+\paragraph{Same states, different reviewers.}
+Collect the states flagged by the frozen trigger on a reference rollout of the three-visit base. For quota accounting in this diagnostic, reserve a call at every selected visit and then advance using the base dose. On the same frozen histories, give the eight-visit planner, Qwen3-8B and Llama-3.1-8B the same legal doses, base recommendation, observable history and permitted prior summaries. The language models use structured records and constrained dose decoding in the primary comparison. English rendering is a paired interface check. The models see the recommendation after the trigger has chosen the visit. A no-advice query on the same history measures whether the reviewer would have selected the same alternative unaided.
+
+Score each returned dose $a$ against the proposed dose $u$ with the offline quantity $d=Q_t^*(s,a)-Q_t^*(s,u)$. A positive value means that changing the dose leaves a better optimal continuation. An equal value includes exact agreement and changes between tied doses. Keep both counts, and attribute an invalid response to the action source that handled it. For the new runs a failed review executes the original feasible recommendation and still consumes its call. Use the same budget and logged execution rule for each timing policy.
+
+
+
+\paragraph{Frequency and value of corrections.}
+Figure~\ref{fig:reviewers}A gives a favorable common-state projection. The deeper planner improves 68\% of selected decisions and reduces value on 2\%. The corresponding shares are 54\% and 4\% for Qwen, and 48\% and 11\% for Llama. The denominator is all selected histories, including visits on which the base already achieves optimal value. Record the sum of positive $d$ and the magnitude of negative $d$ alongside these rates. Improving many nearly tied choices can buy less than correcting one large allocation error. The fixed panel also reveals when two reviewers fix the same decisions. This overlap helps explain why changing reviewer can preserve some gains and eliminate others.
+
+\paragraph{Can a reviewer use evidence available now?}
+On a common history, a dose can look poor because of information revealed only at a future visit. To separate such cases, use development-supported combinations of patient parameters and future gaps. Mark a base dose as having a visible alternative if one feasible replacement improves continuation value across that support by a prespecified margin. Mark it as hindsight-dependent when plausible futures disagree about which dose is better. Include a third group on which the base dose is already optimal. Choose the screen, support and value margin before inspecting test replies.
+
+This stratification gives a way to interpret a reviewer that changes many actions. Measure harmful changes among good proposals and partial or full recovery among improvable ones. Compare advised and unaided decisions at exactly the same history and balance dose magnitude and list position across conditions. A reviewer that returns a high-value action regardless of the proposal is a useful independent solver. A reviewer that consistently preserves good proposals and selectively repairs visible mistakes has a different role. On the controlled English panel, the favorable Llama projection gives 80\% full correction on visible errors versus 55\% unaided. On hindsight errors the corresponding values are 16\% and 14\%. The supplement gives the matched controls and gross action values.
+
+\paragraph{Own paths, common allowance.}
+For the end-to-end comparison, run each reviewer from the same initial patient and random tape with the same state trigger and quota. A reviewer at its first selected visit may change the dose and the subsequent budget. The second trigger uses that new history. With two calls, projected returns improve by 0.270 for deeper planning, 0.210 for Qwen and 0.120 for Llama relative to $P_3$ (Figure~\ref{fig:reviewers}B). All three can add value in this scenario. Giving the same two slots to the deeper planner earns 0.060 more than giving them to Qwen under the same trigger policy. This is a direct paired deployment contrast. Its uncertainty is estimated across patients, separately from the fixed-history action comparison.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/replanning_latency.pdf}
+\caption{Payoff under a latency budget. The dashed line joins the projected nondominated policies. Numbers in labels count calls per episode. Full planning runs directly. All times are illustrative and include the trigger when used. The supplement lists every coordinate.}\label{fig:cost}
+\end{figure}
+
+\paragraph{What is the price of an extra opinion?}
+Call matching answers a scheduling question. A time comparison answers a different deployment question. To expose the distinction, Figure~\ref{fig:cost} assumes 0.10 seconds of base computation per episode, 0.01 for evaluating the state trigger over all visits, and 0.02, 0.40 and 0.45 per invocation for the deeper planner, Qwen and Llama. These are illustrative latency inputs. Two state-selected deeper calls cost $0.10+0.01+2(0.02)=0.15$ seconds. Calling the deeper planner after every base proposal costs 0.42 seconds and earns 0.110 additional return over two well-placed calls. The selective Qwen policy retains 88\% of its projected every-visit gain with one eighth of the calls. The Llama example illustrates a second advantage of selectivity: skipping harmful calls can raise return even before time is priced.
+
+For the realized cost comparison, benchmark on named CPU and GPU hardware with warm models. Time one complete episode from the first feature computation to the final executed action. Retain a breakdown for the base planner, trigger, reviewer and parsing. Include tokenization, synchronization and the time spent accepting an unchanged action. Report median and upper-tail episode latency over repeated runs, cold start separately, and throughput in a separate batched setting. A deployment with a hard latency target can select the highest-return feasible policy. A stakeholder who values an additional unit of return differently can use the same return--time pairs.
+
+\paragraph{Timing can interact with the reviewer.}
+A state rule trained using development oracle values could select different opportunities from those that a language model recognizes. To see the interaction, keep the random and fixed controls when swapping reviewers. In a favorable $K=2$ projection, gains under random, fixed and state timing are 0.060, 0.118 and 0.210 for Qwen. For Llama they are 0.020, 0.052 and 0.120. The state-minus-fixed contrast is then 0.092 for Qwen and 0.068 for Llama, versus 0.105 for the deeper planner. These contrasts compare a given reviewer with itself. The separate within-trigger contrasts compare different uses of the same calling rule.
+
+The same measurements support a hard time budget without equating CPU and GPU calls. In the timing scenario of Figure~\ref{fig:cost}, a 0.20-second budget permits two state-selected deeper calls. A 0.50-second budget also permits deeper planning at all visits. Both two-call language-model policies exceed that second budget in the latency scenario. The projected standalone full planner earns 0.410 in 0.35 seconds and fits the second budget as well. A different serving stack could change these rankings. For each measured return--latency pair, report whether another tested policy is both faster and at least as effective. This comparison includes direct execution and the full ordinary planner: a cheap full-horizon solution can make an entire review service unnecessary.
+
+\section{What the Recorded Decisions Establish}
+The measured full-horizon runs explain why both timing and action provenance matter here. They also give an empirical contrast for the favorable restricted-planner scenario. With the measured full planner, the entire 16-visit episode offers at most 0.055 units of mean improvement.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & View & Unaided & Advised & Changes\\
+\midrule
+Qwen & JSON & 34.786 & 0.055 & 0\\
+     & English & 45.903 & 0.343 & 2\\
+Llama & JSON & 49.969 & 0.148 & 1\\
+      & English & 29.218 & 9.471 & 42\\
+\bottomrule
+\end{tabular}
+\caption{Measured episode regret in the historical strong-tool experiment. Lower is better. Each cell covers 32 matched cases and 512 visits. Direct planner regret is 0.055. All reviewed actions were legal.}\label{tab:measured}
+\end{table}
+
+Qwen with structured input preserves all of the full planner's gain. English Llama also benefits from receiving advice: its regret falls from 29.218 to 9.471 (Table~\ref{tab:measured}). Against executing the planner directly, the same reviewer costs 9.416 units, with a patient-paired 95\% interval of 4.26 to 15.39. The difference between these two baselines explains why even an accurate reviewer needs a timing control. An agent can improve on its own unaided decisions and still be a poor use of a review slot.
+
+A separate panel holds 64 histories fixed across reviewers. Qwen chooses the planner's dose on all visits in both views. The mean oracle loss of that dose is zero to numerical precision. English Llama changes five of the 64 recommendations. The sum of the losses on those changes is 44.06 in horizon-scaled decision units, or 8.81 per change. Here the opportunity for beneficial changes is effectively zero. In the proposed bounded-planner panel, the same accounting can reveal positive recovery as well as damage. The two panels use different patients and different denominators.
+
+\paragraph{When execution policy supplies the action.}
+If a reviewer fails to return a legal dose, an execution rule can act in its place. In a separate nine-model audit, changing the default on saved replies reverses 284 of 2,592 overlapping pairwise comparisons. The counts are 208 of 864 with unrestricted text, 76 of 864 after listing feasible doses, and zero of 864 with constrained decoding. These comparisons share models and records. In the new timing study every invoked reviewer gets charged, and every fallback is logged. Returning the base proposal on a failed call preserves its feasibility and makes the lost computation visible.
+
+\section{Related Work and Discussion}
+Metareasoning studies how to choose computations by the value of the decisions they enable \citep{hay2012computations}. Rational deployment of heuristics asks when a more expensive heuristic deserves its evaluation cost \citep{tolpin2011deployment}. Our setting has two resources that move independently. Spending computation can leave the dose unchanged, while changing a dose can alter the value of every later computation. The finite-intervention oracle prices these downstream effects for the specified base policy. A calendar optimized on development cases provides a low-cost test of how much of that opportunity was predictable from time alone.
+
+Learning to defer estimates which decisions benefit from a specialist \citep{mozannar2020}. In sequential prediction, changing the executing policy also changes the distribution of future inputs \citep{ross2011}. These observations motivate two distinct reviewer comparisons. Fixed histories identify which reviewer selects a better action from the same state. Paired rollouts capture the future problems created or avoided by that choice. Both use only information available at execution to trigger review.
+
+Work on LLM planning evaluates action sequences and the use of external planners or verifiers \citep{valmeekam2023,kambhampati2024}. Here a feasible planner proposal is always available. The option to execute it gives every extra model call a concrete comparator. A deeper classical call offers a second, often cheaper use of the same opportunity. Which service to deploy depends on its common-state action quality, the states it creates in closed loop, and its measured cost.
+
+\paragraph{What would change the deployment choice?}
+If the state rule improves on random timing but ties the best calendar, a service can schedule its reviews in advance and skip online scoring. If the state rule also beats the personalized calendar, adapting online improves on the tested intake policy. Masking later observations can then show which updates supply that gain. If common-state quality favors a reviewer but paired episode return does not, examine where its first change sends the next decision. Finally, a very small $C_K$ supports direct execution before any reviewer is queried. These interpretations apply to simulated outcomes under the fitted rehabilitation model. Each uses a comparison with an operational alternative on the same cases.
+
+\section{Conclusion}
+The first question to ask about extra planning is how much a few interventions could change. The second is whether those opportunities can be found before acting. Only then does it pay to compare reviewers. In the measured full-horizon rehabilitation setting, direct planning leaves just 0.055 units of mean regret. The bounded-planner scenario makes a sharper test possible. Two state-selected reviews are projected to recover 0.270 against a two-change ceiling of 0.350, with 0.165 available from a fixed review calendar using the same reviewer. Paired returns and complete timing records then determine whether deeper search or language-model review earns the computational budget.
+
+\bibliography{references}
+\end{document}

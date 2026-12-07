@@ -1,0 +1,19 @@
+{
+  "status": "measured_development_only",
+  "units": "0.001 reps/s, all gains vs same depth",
+  "cohort": "historical atlas; validation episodes only, one per patient",
+  "grid": "historical temporal-training grid, across patients; refit on patient-training data for final",
+  "cases": 32,
+  "atlas_episodes": 9703,
+  "simulator_inputs": "5ecf81bf98df1a7992163d3a313530c20fd10a5ba81f0e6e54d7ebbfcc4e4c52",
+  "ordered_case_digest": "e5db45632d3844c4c7dfc5a36b52d375c2da16d7bcb675f9d40d8f769366c290",
+  "bootstrap": "none; exploratory development pilot",
+  "passed": [
+    "full prior DP",
+    "C0 equals base",
+    "C16 equals oracle",
+    "monotone ceilings",
+    "reviewer ceiling <= free ceiling",
+    "exhaustive timing vs reviewer DP at K=2"
+  ]
+}
