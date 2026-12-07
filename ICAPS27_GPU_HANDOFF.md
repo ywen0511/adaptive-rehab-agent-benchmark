@@ -1,6 +1,6 @@
 # Run the ICAPS 2027 budgeted replanning study
 
-Start here on the machine with eight already-allocated GPUs. Work from branch `results/icaps27-budgeted-replanning` in `ywen0511/adaptive-rehab-agent-benchmark`. Finish the rehabilitation-domain experiments, validate the evidence, update the paper, and deliver the paper and shareable evidence to this private GitHub branch. Use local inference and existing compute. Exclude paid APIs, new cloud allocations and hosted CI. The Git base for the experiment is `6738cbd865385d26ed6039547c82bd013566fb95`. Record your actual starting and producing commits.
+Start here on the machine with eight already-allocated GPUs. Work from branch `results/icaps27-budgeted-replanning` in `ywen0511/adaptive-rehab-agent-benchmark`. Finish the rehabilitation-domain experiments, validate the evidence, update the paper, and deliver the paper and shareable evidence to this public GitHub branch. Use local inference and existing compute. Exclude paid APIs, new cloud allocations and hosted CI. The Git base for the experiment is `6738cbd865385d26ed6039547c82bd013566fb95`. Record your actual starting and producing commits.
 
 ## Read these first
 
@@ -71,13 +71,25 @@ Use the existing shared input data and model snapshots in place. Eight workers c
 
 Give each worker its own small active shard on scratch. Write raw replies once, using compression for text logs. Journal request IDs, RNG state and committed steps so the worker can resume. Reduce each finished shard immediately into paired returns, action-source counts, timings, the signed action-value differences used in the paper and the frozen display trace. Preserve pairing across policies and patients inside the authorized workspace. Validate those outputs before moving to the next shard. Keep one consistent resume snapshot per active shard; record whether previous shards can be replayed using their recorded versions and seeds. Measure bytes produced in the smoke test, multiply by the number of simultaneous shards, and cap concurrency if scratch space is insufficient. Never silently omit completed requests to save disk space.
 
-Have the dependent final job publish the sanitized final report, aggregate tables, numerical data behind each figure suitable for sharing, paper PDFs, plotting code, run configuration, model revisions, fitted timing rule and test results on this private GitHub branch. Publish a checkpoint catalog stating which new artifacts exist and where they can be restored. Do not copy base model weights, source patient data, raw prompts, patient-linked traces, identifying split maps, secrets or unreviewed worker journals to GitHub. If restricted audit records need retention, use an existing authorized shared project volume and link its access procedure in the report. If no such volume exists, record the coverage and replay limitation. This runbook authorizes no automatic deletion of unique records. Temporary reproducible caches can be regenerated. Report any storage limit before it would cause data loss.
+The repository and its Releases are public. The dependent final job delivers all results cleared for public distribution to this GitHub repository. Use both locations below; include the measured values behind each scientific claim.
 
-From the repository root, stage only reviewed shareable files in a clean `reports/runs/$RUN_ID/` delivery directory. Keep restricted inputs outside that directory. Use a unique ID and store the checksums next to the results:
+| Destination | Deliverables |
+|---|---|
+| Branch, under `reports/runs/<run-id>/` | Final report, all shareable main and supplementary tables, estimates and paired intervals, denominators and units, numerical source for each figure, timing and failure summaries, resolved settings, software/model revisions, commands, public file inventory, checkpoint catalog, release asset checksums and restore instructions. Commit the plotting code, updated manuscript and PDFs too. |
+| GitHub Release tagged with the same run ID | All newly produced, publicly releasable checkpoints, including the fitted trigger, feature scaling, thresholds, selected calendars and any eligible learned weights or adapters. Attach larger shareable outputs in compressed archives, including machine-readable results, ablation outputs, reproducibility logs and verification reports. For an inference-only run, list exactly which fitted objects were produced. |
+
+Test restoration before packaging. Review archive contents as well as filenames. Publish generic prompt templates and aggregate diagnostics. Patient records, per-patient fitted parameters, patient-linked histories, raw responses containing clinical context, access tokens and licensed upstream weights stay outside public artifacts. A fitted prior can contain individual patient parameters: inspect the actual serialized object. Where the underlying rows require restricted access, publish the aggregation procedure, sample size, estimate and interval, and record the replay limitation. Use the existing authorized workspace for restricted records. Make the public inventory account for each experiment and checkpoint, including any item requiring restricted access. Record incomplete experiments explicitly.
+
+From the repository root, stage only reviewed shareable files in a clean `reports/runs/$RUN_ID/` delivery directory. Keep restricted inputs outside that directory. Use a unique ID. Add a relative link to the final report in this handoff and the expected Release URL in that report. Store checksums next to the results:
 
 ```bash
 set -eu
 REPORT="reports/runs/$RUN_ID"
+# PUBLIC_ASSETS holds the flat, reviewed Release files. Use simple portable filenames.
+# List every intended asset explicitly in RELEASE_FILES, one basename per line.
+# Create the checksum file outside the asset directory, then include it in the Git report.
+REPORT_ABS=$(cd "$REPORT" && pwd)
+(cd "$PUBLIC_ASSETS" && while IFS= read -r f; do sha256sum -- "$f" || exit 1; done < "$REPORT_ABS/RELEASE_FILES") > "$REPORT/RELEASE_SHA256SUMS"
 python -m icaps27.deliver "$REPORT" --write
 python -m icaps27.deliver "$REPORT" --verify
 git add -- "$REPORT" ICAPS27_GPU_HANDOFF.md
@@ -88,4 +100,12 @@ git push origin HEAD:refs/heads/results/icaps27-budgeted-replanning
 test "$(git rev-parse HEAD)" = "$(git ls-remote --heads origin refs/heads/results/icaps27-budgeted-replanning | cut -f1)"
 ```
 
-In the final report, give the producing commit, measured results, uncertainty, missing cells, retained artifacts and limitations. Append a relative link to that report here before committing. Check the manifest again from a clean checkout of the pushed commit. The branch currently contains the draft, CPU pilot code and aggregate pilot results. The held-out study is pending.
+After the push, run the Release step in the same dependent final job. Provide the runner with GitHub write access to this repository. Set `RUN_ID` and `PUBLIC_ASSETS` in its environment:
+
+```bash
+export RUN_ID PUBLIC_ASSETS
+git fetch origin "refs/heads/results/icaps27-budgeted-replanning:refs/remotes/origin/results/icaps27-budgeted-replanning"
+bash icaps27/publish_release.sh
+```
+
+The helper attaches the files listed in the committed checksum manifest to a draft, streams each asset back to verify its SHA-256 and publishes the Release. Retries reuse matching assets. The report should link to `https://github.com/ywen0511/adaptive-rehab-agent-benchmark/releases/tag/<run-id>` and list the producing commit and restore command. Verify the branch manifest again from a clean checkout. The held-out GPU study and its first results Release are pending.
