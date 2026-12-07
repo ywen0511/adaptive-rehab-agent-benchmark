@@ -1,6 +1,6 @@
 # Run the ICAPS 2027 budgeted replanning study
 
-Start here on the machine with eight already-allocated GPUs. Work from branch `results/icaps27-budgeted-replanning` in `ywen0511/adaptive-rehab-agent-benchmark`. Finish the rehabilitation-domain experiments, validate the evidence, update the paper, and deliver the complete run to the owner's existing private repositories. Use local inference and existing compute. Exclude paid APIs, new cloud allocations and hosted CI. The Git base for the experiment is `6738cbd865385d26ed6039547c82bd013566fb95`. Record your actual starting and producing commits.
+Start here on the machine with eight already-allocated GPUs. Work from branch `results/icaps27-budgeted-replanning` in `ywen0511/adaptive-rehab-agent-benchmark`. Finish the rehabilitation-domain experiments, validate the evidence, update the paper, and deliver the paper and shareable evidence to this private GitHub branch. Use local inference and existing compute. Exclude paid APIs, new cloud allocations and hosted CI. The Git base for the experiment is `6738cbd865385d26ed6039547c82bd013566fb95`. Record your actual starting and producing commits.
 
 ## Read these first
 
@@ -11,7 +11,7 @@ Start here on the machine with eight already-allocated GPUs. Work from branch `r
 | `reports/followup24/followup24_v1_20260915T015604Z/` | Historical Stage C fixed histories and Stage D closed loop. Read the integrity files, paired contrasts, closed-loop CSVs and resource report. Stage D used 32 patients; Stage C used 64 states from 16 other patients. Some CPU rows recur in per-model copies. |
 | `gm_fullstudy_zt_0913/study_code/fullstudy/atlas_build.py`, `src/rehab_benchmark/{environment,planning}.py`, `followup24/{permissions,audit_evidence}.py` | Atlas construction, deterministic split identities, simulator, ordinary priors, trusted scoring and truth-access checks. |
 | `followup24/{backend,stage_c,stage_d,interface,journal,live_release}.py` | Existing local GPU transport, prompts, trajectory replay, parsing, durable request journal and pinned models. Stage D's uniform fallback differs from the new design. Its legacy runner and release are for the historical experiment. |
-| `configs/remotes.json`, `scripts/fetch_inputs.py`, `reports/evidence_closure/closure_20260923T014046Z/ATLAS_VERIFY.json` | Trusted input revision, bundle layout, restricted atlas hashes and original cluster locations. Code, receipts and aggregate CSVs live on GitHub. The cluster data paths in historical receipts describe the producing machine. |
+| `reference/adaptive_visit_ssm/BUNDLE_MANIFEST.json`, `reports/evidence_closure/closure_20260923T014046Z/ATLAS_VERIFY.json` | Trusted input manifest, bundle layout, restricted atlas hashes and original cluster locations. Code, receipts and aggregate CSVs live on GitHub. The cluster data paths in historical receipts describe the producing machine. |
 
 ## What is known before this run
 
@@ -37,18 +37,17 @@ git rev-parse HEAD
 uv sync --locked
 export REHAB_REPO="$PWD"
 export PYTHONPATH=".:src:gm_fullstudy_zt_0913/study_code"
-# If the inputs are absent, inject read access through the node's secret store.
-uv run python scripts/fetch_inputs.py
+# Use existing read-only reference payloads mounted at the three repository reference paths.
 uv run python scripts/verify_bundle.py
 uv run python -m pytest -q icaps27/test_pilot.py
 uv run python -m icaps27.cpu_pilot --out outputs/runs/icaps27-dev-replay/summary --restricted outputs/runs/icaps27-dev-replay/private
 ```
 
-A hydrated checkout only needs verification. Inputs are the private dataset `adaptive-rehab-research/adaptive-rehab-inputs` at revision `ba9e1b0b9551f31f19f8ca5a54a3a675bc06a9bd`. The main bundle has 624 files and 961,668,502 bytes. Compare the replay's ordered case digest with the committed receipt, numeric means with the CSV (tolerance 1e-8 in scaled units) and use its private patient keys for exclusion. The simulator data and clinical source records remain on their authorized private storage. Record exact Python, NumPy, pandas/pyarrow, torch, vLLM, driver, model and tokenizer revisions. Use a separate GPU environment compatible with the node's drivers. Preserve its lock or explicit package versions. Inspect the historical model manifests and the current GPU backend sampling settings before freezing the new run.
+Use the cluster’s existing authorized data mount and shared model snapshots. Check that the three reference bundles and both model snapshots are readable before allocating GPUs. Record missing paths if a mount is unavailable. The main bundle has 624 files and 961,668,502 bytes. Compare the replay's ordered case digest with the committed receipt, numeric means with the CSV (tolerance 1e-8 in scaled units) and use its private patient keys for exclusion. The simulator data and clinical source records remain on their authorized private storage. Record exact Python, NumPy, pandas/pyarrow, torch, vLLM, driver, model and tokenizer revisions. Use a separate GPU environment compatible with the node's drivers. Preserve its lock or explicit package versions. Inspect the historical model manifests and the current GPU backend sampling settings before freezing the new run.
 
 ## Build the new run in this order
 
-The pilot and private delivery command below are executable today. The merged eight-GPU study driver **still needs implementation**. Implement it on this branch as a separate entry point using the modules above. Commit the tested driver, configs, output schema and exact invocation. Do not invoke the September full-study supervisor with unchanged settings. It schedules different experiments. Preserve historical evidence and policies.
+The pilot and local checksum command below are executable today. The merged eight-GPU study driver **still needs implementation**. Implement it on this branch as a separate entry point using the modules above. Commit the tested driver, configs, output schema and exact invocation. Do not invoke the September full-study supervisor with unchanged settings. It schedules different experiments. Preserve historical evidence and policies.
 
 1. **Freeze the population and ordinary interface.** Use the existing patient, task and time identities. Recover the historical Stage C/D patient lists from the restricted plans on the producing machine or a verified private archive. Hash-check the source atlas. Reserve a result-blind, patient-disjoint test panel targeting 32 distinct patients and save the sampled IDs and exclusion ledger before opening scores. Exclude both historical panels and the 32 pilot patients from the new test. Choose cases by a documented fixed ordering, one episode per patient; record counts eligible and excluded. Match every policy on initial episode, budget, seed and tape. Keep prior fitting, timing development and test patients disjoint across tasks. Refit the ordinary dose grid, gap law and prior using training patients only as specified in the paper. Record the mapping from the historical simulator grid to the new grid, including legal dose units and rounding of the budget. Preserve a distinct fixed historical comparison. If available cases cannot support the promised split, document actual overlap and reduce or relabel the panel before scoring. Never claim a fresh panel using the pilot or a previously inspected patient. Retain protected split manifests and all seeds.
 2. **Run the CPU experiment first.** Use the pilot's bounded planner and exact finite-intervention DP. Match ordinary full-depth DP, brute-force a tiny case, check monotonicity and ceilings, and replay an optimal witness for each case. Save per-case base regret and free and reviewer-specific ceilings at H=1,3,5 and K=1,2,4, plus K=0 and 16 endpoint tests. Score terminal uniform allocations over *all* remaining visits. Export the top-two legal action gap, not only the argmax. For opportunity concentration, compute quantiles including zero cases, time of oracle changes, budget after the early visits and forced-action rates. Keep all cases. Run the holdout after settings are frozen.
@@ -66,43 +65,27 @@ Smoke-test one episode per model through all 16 visits, replay a deliberately in
 
 Use durable per-request transactions. Save raw reply before scoring, journal status, executed action and RNG state. Write atomic checkpoints after committed batches. For a closed-loop restart reconstruct the environment from the initial tape and accepted prefix; verify the first resumed observation. For preemption, flush and requeue only missing IDs. During seal, reject duplicate/conflicting keys, missing arms, incomplete trajectories, mixed model revisions and missing outcomes. Keep unsuccessful attempts and their reasons separate from committed requests.
 
-## Automatic delivery and where to look tomorrow
+## Low-disk execution and GitHub delivery
 
-Set one unique run ID for all job dependencies, e.g. `icaps27-YYYYMMDDTHHMMSSZ` converted to lowercase. Run the reducer and publisher as the dependent final job after all shards and CPU outputs validate; make Git receipt publication the final step. The delivery target for large outputs and restricted run records is the **existing private** HF dataset `adaptive-rehab-research/adaptive-rehab-runs`, under `runs/<run-id>/`. Keep licensed upstream model weights in their original repository; save their pinned references, snapshot hashes and environment. This is an inference study. Deliver **every checkpoint actually produced**: fitted trigger plus preprocessing, all learned weights/adapters if produced, planner priors and calendars, durable worker progress, seeds/RNG and request journals. Include restore instructions. Explicitly list categories with no newly produced checkpoint. Do not substitute the entire base model cache for these files.
+Use the existing shared input data and model snapshots in place. Eight workers can read the same two model snapshots. This study runs inference, so save the upstream model identifiers, exact revisions and tokenizer configuration once. There are no newly trained LLM weights to export. The learned timing rule is small: save its coefficients, feature scaling, threshold and selected calendars.
 
-Prepare a dedicated bundle with only the following subdirectories. Each must contain its files. Keep upstream clinical records, access tokens, credentials, local model caches and unrelated home-directory contents out of the bundle.
+Give each worker its own small active shard on scratch. Write raw replies once, using compression for text logs. Journal request IDs, RNG state and committed steps so the worker can resume. Reduce each finished shard immediately into paired returns, action-source counts, timings, the signed action-value differences used in the paper and the frozen display trace. Preserve pairing across policies and patients inside the authorized workspace. Validate those outputs before moving to the next shard. Keep one consistent resume snapshot per active shard; record whether previous shards can be replayed using their recorded versions and seeds. Measure bytes produced in the smoke test, multiply by the number of simultaneous shards, and cap concurrency if scratch space is insufficient. Never silently omit completed requests to save disk space.
 
-| Directory in the HF run | Required contents |
-|---|---|
-| `config/` | All resolved settings, actual run commands, model/tokenizer revisions, prompts, frozen splits, fold maps, case/tape IDs and input receipts. |
-| `checkpoints/` | Fitted features/trigger/thresholds, priors/calendars, RNG and journal checkpoints, learned weights if any, catalog with paths/hashes and restore test. Close SQLite and checkpoint its WAL before snapshotting. |
-| `ledgers/` | Full restricted step and raw response rows, request and episode manifests, patient pairs, action sources, scores, worker/attempt logs, timings and failures. |
-| `analysis/` | All cell-level and patient-paired tables, numerical output behind every panel, bootstrap settings/draw metadata, CIs, latency/throughput and machine-readable claim map. |
-| `paper/` | Final TeX, figures, source data or pointers, plotting scripts, bibliography, PDFs and build instructions. |
-| `provenance/` | Producing commit, dependency locks, hardware, private input revisions and digests, run start/end/status, full file inventory and completion matrix. |
-| `tests/` | Integrity, no-leakage, scientist-facing regression tests, resume/replay checks, render checks and results. |
+Have the dependent final job publish the sanitized final report, aggregate tables, numerical data behind each figure suitable for sharing, paper PDFs, plotting code, run configuration, model revisions, fitted timing rule and test results on this private GitHub branch. Publish a checkpoint catalog stating which new artifacts exist and where they can be restored. Do not copy base model weights, source patient data, raw prompts, patient-linked traces, identifying split maps, secrets or unreviewed worker journals to GitHub. If restricted audit records need retention, use an existing authorized shared project volume and link its access procedure in the report. If no such volume exists, record the coverage and replay limitation. This runbook authorizes no automatic deletion of unique records. Temporary reproducible caches can be regenerated. Report any storage limit before it would cause data loss.
 
-Validate the scientific completion matrix first. Use private runner secret injection for `HF_TOKEN` and the existing GitHub credential helper. Set `RUN_ID`, `BUNDLE` (dedicated complete staging folder) and export them consistently across workers. Call from the repository root:
+From the repository root, stage only reviewed shareable files in a clean `reports/runs/$RUN_ID/` delivery directory. Keep restricted inputs outside that directory. Use a unique ID and store the checksums next to the results:
 
 ```bash
 set -eu
 REPORT="reports/runs/$RUN_ID"
-mkdir -p "$REPORT"
-uv run python -m icaps27.deliver --bundle "$BUNDLE" --run-id "$RUN_ID" --receipt "$REPORT/DELIVERY.json"
-uv run python -m icaps27.deliver --bundle "$BUNDLE" --run-id "$RUN_ID" --receipt "$REPORT/DELIVERY.json" --publish
-```
-
-The first command checks layout and computes hashes offline. The second checks HF privacy, creates one immutable run prefix and downloads **every uploaded file** at the exact commit into a new cache to verify SHA-256. Allow enough local scratch disk for the verification copy. On transient upload errors retry the identical bundle/run ID; an existing payload must match exactly. A changed bundle needs a new run ID. For a large number of tiny files, first group journals/logs into well-named archives with an internal hash manifest and verify extraction before delivery. A missing permission or storage quota should produce a precise blocked report and a preserved local bundle. Use only existing zero-incremental-cost storage. Do not announce verified delivery without a receipt.
-
-Publish `reports/runs/<run-id>/FINAL_REPORT.md`, sanitized aggregate CSVs, the HF receipt, the producing code/configs and updated paper on this Git branch. Keep restricted files, journals, patient keys and high-volume outputs on private HF. The final Git report must state real versus constructed results, changes in conclusions, missing cells and links to the **pinned HF revision**, per-file manifest and checkpoint catalog. Append a “Latest verified delivery” link here, so this same URL is also the owner's entry point after completion. Stage explicit reviewed file paths, commit, push without force, then compare HEAD with the remote:
-
-```bash
+python -m icaps27.deliver "$REPORT" --write
+python -m icaps27.deliver "$REPORT" --verify
+git add -- "$REPORT" ICAPS27_GPU_HANDOFF.md
+# Stage the producing code, paper and figures by explicit reviewed path too.
+git diff --cached --stat
+git commit -m "Deliver verified ICAPS replanning results for $RUN_ID"
 git push origin HEAD:refs/heads/results/icaps27-budgeted-replanning
-git ls-remote --heads origin refs/heads/results/icaps27-budgeted-replanning
+test "$(git rev-parse HEAD)" = "$(git ls-remote --heads origin refs/heads/results/icaps27-budgeted-replanning | cut -f1)"
 ```
 
-A successful run ends with both a verified private HF receipt and a readable Git report at the confirmed remote commit. If one system is unavailable, preserve the completed work and retry only the remaining delivery step. No PR or merge to main is needed.
-
-### Current delivery status
-
-The branch contains the manuscript draft, pilot code, aggregate pilot results and this runbook. The new held-out CPU/GPU study, its checkpoints and its remote results receipt are pending.
+In the final report, give the producing commit, measured results, uncertainty, missing cells, retained artifacts and limitations. Append a relative link to that report here before committing. Check the manifest again from a clean checkout of the pushed commit. The branch currently contains the draft, CPU pilot code and aggregate pilot results. The held-out study is pending.
