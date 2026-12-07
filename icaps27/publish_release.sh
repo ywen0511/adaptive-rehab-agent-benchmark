@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Publish reviewed public assets from one flat folder. Run after pushing the report commit.
+# Publish run assets from one flat folder. Run after pushing the report commit.
 set -euo pipefail
 repo=ywen0511/adaptive-rehab-agent-benchmark
 branch=results/icaps27-budgeted-replanning
 tag=${RUN_ID:?Set RUN_ID to the unique icaps27- identifier}
-assets=${PUBLIC_ASSETS:?Set PUBLIC_ASSETS to the reviewed public asset directory}
+assets=${RELEASE_ASSETS:?Set RELEASE_ASSETS to the reviewed Release asset directory}
 [[ "$tag" =~ ^icaps27-[a-z0-9][a-z0-9-]*$ ]]
 report="reports/runs/$tag"
 commit=$(git rev-parse "${REPORT_COMMIT:-HEAD}^{commit}")
@@ -21,7 +21,6 @@ while read -r hash name extra; do
     names+=("$name")
 done < "$expected"
 (cd "$assets" && sha256sum --strict -c "$expected")
-[[ "$(gh repo view "$repo" --json visibility --jq .visibility)" == PUBLIC ]]
 if [[ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]]; then
     [[ "$(gh api "repos/$repo/commits/$tag" --jq .sha)" == "$commit" ]]
 fi

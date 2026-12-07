@@ -1,6 +1,6 @@
 # Run the ICAPS 2027 budgeted replanning study
 
-Start here on the machine with eight already-allocated GPUs. Work from branch `results/icaps27-budgeted-replanning` in `ywen0511/adaptive-rehab-agent-benchmark`. Finish the rehabilitation-domain experiments, validate the evidence, update the paper, and deliver the paper and shareable evidence to this public GitHub branch. Use local inference and existing compute. Exclude paid APIs, new cloud allocations and hosted CI. The Git base for the experiment is `6738cbd865385d26ed6039547c82bd013566fb95`. Record your actual starting and producing commits.
+Start here on the machine with eight already-allocated GPUs. Work from branch `results/icaps27-budgeted-replanning` in `ywen0511/adaptive-rehab-agent-benchmark`. Finish the rehabilitation-domain experiments, validate the evidence, update the paper, and deliver all study results and checkpoints to this GitHub repository. Use local inference and existing compute. Exclude paid APIs, new cloud allocations and hosted CI. The Git base for the experiment is `6738cbd865385d26ed6039547c82bd013566fb95`. Record your actual starting and producing commits.
 
 ## Read these first
 
@@ -69,27 +69,27 @@ Use durable per-request transactions. Save raw reply before scoring, journal sta
 
 Use the existing shared input data and model snapshots in place. Eight workers can read the same two model snapshots. This study runs inference, so save the upstream model identifiers, exact revisions and tokenizer configuration once. There are no newly trained LLM weights to export. The learned timing rule is small: save its coefficients, feature scaling, threshold and selected calendars.
 
-Give each worker its own small active shard on scratch. Write raw replies once, using compression for text logs. Journal request IDs, RNG state and committed steps so the worker can resume. Reduce each finished shard immediately into paired returns, action-source counts, timings, the signed action-value differences used in the paper and the frozen display trace. Preserve pairing across policies and patients inside the authorized workspace. Validate those outputs before moving to the next shard. Keep one consistent resume snapshot per active shard; record whether previous shards can be replayed using their recorded versions and seeds. Measure bytes produced in the smoke test, multiply by the number of simultaneous shards, and cap concurrency if scratch space is insufficient. Never silently omit completed requests to save disk space.
+Give each worker its own small active shard on scratch. Write raw replies once, using compression for text logs. Journal request IDs, RNG state and committed steps so the worker can resume. Reduce each finished shard immediately into paired returns, action-source counts, timings, the signed action-value differences used in the paper and the frozen display trace. Preserve pairing across policies and visits using run-scoped case identifiers. Keep the source identity mapping in the input environment. Validate those outputs before moving to the next shard. Keep one consistent resume snapshot per active shard; record whether previous shards can be replayed using their recorded versions and seeds. Measure bytes produced in the smoke test, multiply by the number of simultaneous shards, and cap concurrency if scratch space is insufficient. Never silently omit completed requests to save disk space.
 
-The repository and its Releases are public. The dependent final job delivers all results cleared for public distribution to this GitHub repository. Use both locations below; include the measured values behind each scientific claim.
+Deliver the complete experiment to `ywen0511/adaptive-rehab-agent-benchmark`. Use the branch for files readers need to inspect and a Release for the full run artifacts.
 
 | Destination | Deliverables |
 |---|---|
-| Branch, under `reports/runs/<run-id>/` | Final report, all shareable main and supplementary tables, estimates and paired intervals, denominators and units, numerical source for each figure, timing and failure summaries, resolved settings, software/model revisions, commands, public file inventory, checkpoint catalog, release asset checksums and restore instructions. Commit the plotting code, updated manuscript and PDFs too. |
-| GitHub Release tagged with the same run ID | All newly produced, publicly releasable checkpoints, including the fitted trigger, feature scaling, thresholds, selected calendars and any eligible learned weights or adapters. Attach larger shareable outputs in compressed archives, including machine-readable results, ablation outputs, reproducibility logs and verification reports. For an inference-only run, list exactly which fitted objects were produced. |
+| Branch, under `reports/runs/<run-id>/` | Final report, all main and supplementary result tables, paired estimates and intervals, numerators, denominators and units, numerical data behind each figure, timing and failure summaries, resolved configs, software and model revisions, test output, run commands, hashes and checkpoint restore instructions. Include the code, manuscript, figures and both PDFs. |
+| GitHub Release tagged with the same run ID | Compressed per-episode and per-step result ledgers across all conditions, simulated trajectories, model replies and parsed/executed actions, fallback sources, oracle diagnostics, bootstrap and latency outputs, prompts/templates, sanitized job and resume logs, split/fold assignments under run-scoped IDs, and all study-produced checkpoints. Include fitted trigger coefficients, scaling, thresholds, calendars, any learned weights/adapters, RNG state and durable progress journals needed to resume. |
 
-Test restoration before packaging. Review archive contents as well as filenames. Publish generic prompt templates and aggregate diagnostics. Patient records, per-patient fitted parameters, patient-linked histories, raw responses containing clinical context, access tokens and licensed upstream weights stay outside public artifacts. A fitted prior can contain individual patient parameters: inspect the actual serialized object. Where the underlying rows require restricted access, publish the aggregation procedure, sample size, estimate and interval, and record the replay limitation. Use the existing authorized workspace for restricted records. Make the public inventory account for each experiment and checkpoint, including any item requiring restricted access. Record incomplete experiments explicitly.
+Use run-scoped identifiers throughout the exports. Check both the contents of archives and free-text logs for credentials, original patient identifiers and source clinical records. Keep upstream data and base weights reproducible through their versions, hashes and restore instructions. For any field subject to source-data restrictions, include the permitted derived evidence and record the exact omission in the inventory. Restore-test checkpoints before sealing. Reconcile the file inventory against every experimental condition, including unsuccessful arms. Store large outputs in compressed shards with per-file hashes and a restore order. This lets the verifier stream the assets without creating another local copy.
 
-From the repository root, stage only reviewed shareable files in a clean `reports/runs/$RUN_ID/` delivery directory. Keep restricted inputs outside that directory. Use a unique ID. Add a relative link to the final report in this handoff and the expected Release URL in that report. Store checksums next to the results:
+From the repository root, stage the branch deliverables in a clean `reports/runs/$RUN_ID/` directory. Use a unique ID. Add a relative link to the final report in this handoff and the expected Release URL in that report. Store checksums next to the results:
 
 ```bash
 set -eu
 REPORT="reports/runs/$RUN_ID"
-# PUBLIC_ASSETS holds the flat, reviewed Release files. Use simple portable filenames.
+# RELEASE_ASSETS holds the Release files in a single directory. Use simple portable filenames.
 # List every intended asset explicitly in RELEASE_FILES, one basename per line.
 # Create the checksum file outside the asset directory, then include it in the Git report.
 REPORT_ABS=$(cd "$REPORT" && pwd)
-(cd "$PUBLIC_ASSETS" && while IFS= read -r f; do sha256sum -- "$f" || exit 1; done < "$REPORT_ABS/RELEASE_FILES") > "$REPORT/RELEASE_SHA256SUMS"
+(cd "$RELEASE_ASSETS" && while IFS= read -r f; do sha256sum -- "$f" || exit 1; done < "$REPORT_ABS/RELEASE_FILES") > "$REPORT/RELEASE_SHA256SUMS"
 python -m icaps27.deliver "$REPORT" --write
 python -m icaps27.deliver "$REPORT" --verify
 git add -- "$REPORT" ICAPS27_GPU_HANDOFF.md
@@ -100,10 +100,10 @@ git push origin HEAD:refs/heads/results/icaps27-budgeted-replanning
 test "$(git rev-parse HEAD)" = "$(git ls-remote --heads origin refs/heads/results/icaps27-budgeted-replanning | cut -f1)"
 ```
 
-After the push, run the Release step in the same dependent final job. Provide the runner with GitHub write access to this repository. Set `RUN_ID` and `PUBLIC_ASSETS` in its environment:
+After the push, run the Release step in the same dependent final job. Provide the runner with GitHub write access to this repository. Set `RUN_ID` and `RELEASE_ASSETS` in its environment:
 
 ```bash
-export RUN_ID PUBLIC_ASSETS
+export RUN_ID RELEASE_ASSETS
 git fetch origin "refs/heads/results/icaps27-budgeted-replanning:refs/remotes/origin/results/icaps27-budgeted-replanning"
 bash icaps27/publish_release.sh
 ```
