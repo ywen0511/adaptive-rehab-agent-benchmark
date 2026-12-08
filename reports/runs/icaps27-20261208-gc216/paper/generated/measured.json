@@ -1,0 +1,704 @@
+{
+ "closed_loop": {
+  "deeper_planner/json_always": {
+   "calls_mean": 16.0,
+   "changes_mean": 0.0,
+   "ci_hi": 0.0,
+   "ci_lo": 0.0,
+   "episodes": 32,
+   "fallbacks_total": 0,
+   "mean": 0.0,
+   "n": 32,
+   "random_draws_per_patient": 1
+  },
+  "deeper_planner/json_fixed": {
+   "calls_mean": 2.0,
+   "changes_mean": 0.0,
+   "ci_hi": 0.0,
+   "ci_lo": 0.0,
+   "episodes": 32,
+   "fallbacks_total": 0,
+   "mean": 0.0,
+   "n": 32,
+   "random_draws_per_patient": 1
+  },
+  "deeper_planner/json_random": {
+   "calls_mean": 2.0,
+   "changes_mean": 0.0,
+   "ci_hi": 0.0,
+   "ci_lo": 0.0,
+   "episodes": 256,
+   "fallbacks_total": 0,
+   "mean": 0.0,
+   "n": 32,
+   "random_draws_per_patient": 8
+  },
+  "deeper_planner/json_state": {
+   "calls_mean": 2.0,
+   "changes_mean": 0.0,
+   "ci_hi": 0.0,
+   "ci_lo": 0.0,
+   "episodes": 32,
+   "fallbacks_total": 0,
+   "mean": 0.0,
+   "n": 32,
+   "random_draws_per_patient": 1
+  },
+  "llama/english_state": {
+   "calls_mean": 2.0,
+   "changes_mean": 0.75,
+   "ci_hi": -2.478722393866912,
+   "ci_lo": -7.243953775968988,
+   "episodes": 32,
+   "fallbacks_total": 0,
+   "mean": -4.6085055510311586,
+   "n": 32,
+   "random_draws_per_patient": 1
+  },
+  "llama/json_always": {
+   "calls_mean": 16.0,
+   "changes_mean": 7.5,
+   "ci_hi": -10.32020589972869,
+   "ci_lo": -21.268165226308806,
+   "episodes": 32,
+   "fallbacks_total": 0,
+   "mean": -15.416821976589134,
+   "n": 32,
+   "random_draws_per_patient": 1
+  },
+  "llama/json_fixed": {
+   "calls_mean": 2.0,
+   "changes_mean": 1.0,
+   "ci_hi": -0.377265989461725,
+   "ci_lo": -1.4919368822435826,
+   "episodes": 32,
+   "fallbacks_total": 0,
+   "mean": -0.8895106479656201,
+   "n": 32,
+   "random_draws_per_patient": 1
+  },
+  "llama/json_random": {
+   "calls_mean": 2.0,
+   "changes_mean": 0.484375,
+   "ci_hi": -0.7550865175404395,
+   "ci_lo": -2.4047021826045274,
+   "episodes": 256,
+   "fallbacks_total": 0,
+   "mean": -1.5270370122822212,
+   "n": 32,
+   "random_draws_per_patient": 8
+  },
+  "llama/json_state": {
+   "calls_mean": 2.0,
+   "changes_mean": 0.90625,
+   "ci_hi": -0.9095861907357268,
+   "ci_lo": -2.766282832833924,
+   "episodes": 32,
+   "fallbacks_total": 0,
+   "mean": -1.7686129686368939,
+   "n": 32,
+   "random_draws_per_patient": 1
+  },
+  "qwen/english_state": {
+   "calls_mean": 2.0,
+   "changes_mean": 0.0,
+   "ci_hi": 0.0,
+   "ci_lo": 0.0,
+   "episodes": 32,
+   "fallbacks_total": 0,
+   "mean": 0.0,
+   "n": 32,
+   "random_draws_per_patient": 1
+  },
+  "qwen/json_always": {
+   "calls_mean": 16.0,
+   "changes_mean": 0.0,
+   "ci_hi": 0.0,
+   "ci_lo": 0.0,
+   "episodes": 32,
+   "fallbacks_total": 0,
+   "mean": 0.0,
+   "n": 32,
+   "random_draws_per_patient": 1
+  },
+  "qwen/json_fixed": {
+   "calls_mean": 2.0,
+   "changes_mean": 0.0,
+   "ci_hi": 0.0,
+   "ci_lo": 0.0,
+   "episodes": 32,
+   "fallbacks_total": 0,
+   "mean": 0.0,
+   "n": 32,
+   "random_draws_per_patient": 1
+  },
+  "qwen/json_random": {
+   "calls_mean": 2.0,
+   "changes_mean": 0.0,
+   "ci_hi": 0.0,
+   "ci_lo": 0.0,
+   "episodes": 256,
+   "fallbacks_total": 0,
+   "mean": 0.0,
+   "n": 32,
+   "random_draws_per_patient": 8
+  },
+  "qwen/json_state": {
+   "calls_mean": 2.0,
+   "changes_mean": 0.0,
+   "ci_hi": 0.0,
+   "ci_lo": 0.0,
+   "episodes": 32,
+   "fallbacks_total": 0,
+   "mean": 0.0,
+   "n": 32,
+   "random_draws_per_patient": 1
+  }
+ },
+ "common_state": {
+  "deeper_planner|native|replan": {
+   "better": 0,
+   "damage_1e3": 0.0,
+   "equal": 64,
+   "states": 64,
+   "worse": 0
+  },
+  "llama|english|advised": {
+   "better": 0,
+   "damage_1e3": 1.609298048132676,
+   "equal": 45,
+   "states": 64,
+   "worse": 19
+  },
+  "llama|english|unaided": {
+   "better": 0,
+   "damage_1e3": 1.8024565353819584,
+   "equal": 35,
+   "states": 64,
+   "worse": 29
+  },
+  "llama|json|advised": {
+   "better": 0,
+   "damage_1e3": 0.8357434484078186,
+   "equal": 40,
+   "states": 64,
+   "worse": 24
+  },
+  "llama|json|unaided": {
+   "better": 0,
+   "damage_1e3": 1.0020717127136904,
+   "equal": 34,
+   "states": 64,
+   "worse": 30
+  },
+  "qwen|english|advised": {
+   "better": 0,
+   "damage_1e3": 0.0,
+   "equal": 64,
+   "states": 64,
+   "worse": 0
+  },
+  "qwen|english|unaided": {
+   "better": 0,
+   "damage_1e3": 2.3148071089983575,
+   "equal": 32,
+   "states": 64,
+   "worse": 32
+  },
+  "qwen|json|advised": {
+   "better": 0,
+   "damage_1e3": 0.0,
+   "equal": 64,
+   "states": 64,
+   "worse": 0
+  },
+  "qwen|json|unaided": {
+   "better": 0,
+   "damage_1e3": 0.518935083329009,
+   "equal": 54,
+   "states": 64,
+   "worse": 10
+  }
+ },
+ "latency": {
+  "cpu": {
+   "always_deeper": {
+    "cold_seconds_median": 0.006921065505594015,
+    "cold_seconds_p95": 0.007230900041759014,
+    "warm_seconds_median": 4.858709871768951e-06,
+    "warm_seconds_p95": 5.4799485951662065e-06
+   },
+   "base_only": {
+    "cold_seconds_median": 0.003936695400625467,
+    "cold_seconds_p95": 0.004069154523313046,
+    "warm_seconds_median": 4.748813807964325e-06,
+    "warm_seconds_p95": 5.360273644328117e-06
+   },
+   "full_planner": {
+    "cold_seconds_median": 0.011677626054733992,
+    "cold_seconds_p95": 0.012264065397903322,
+    "warm_seconds_median": 4.978850483894348e-06,
+    "warm_seconds_p95": 5.661975592374802e-06
+   },
+   "state_deeper": {
+    "cold_seconds_median": 0.007031820248812437,
+    "cold_seconds_p95": 0.00731992470100522,
+    "warm_seconds_median": 0.0001118360087275505,
+    "warm_seconds_p95": 0.00012409030459821223
+   }
+  },
+  "gpu_median": {
+   "llama_always": 3.342342467047274,
+   "llama_state": 0.42724940786138177,
+   "qwen_always": 5.300756891723722,
+   "qwen_state": 0.6702648387290537
+  }
+ },
+ "opportunity_curve": {
+  "1": [
+   0.0,
+   0.15149365372880802,
+   0.263744440264016,
+   0.27535106250708813,
+   0.3336380371546481
+  ],
+  "3": [
+   0.0,
+   0.007316503272299102,
+   0.011229042851479062,
+   0.011412814826299023,
+   0.011412814826299023
+  ],
+  "5": [
+   0.0,
+   0.007316503272299102,
+   0.011229042851479062,
+   0.011412814826299023,
+   0.011412814826299023
+  ]
+ },
+ "reviewer_curve": {
+  "1": [
+   0.0,
+   0.14417715045647594,
+   0.25251539741250395,
+   0.26393824768075613
+  ],
+  "3": [
+   0.0,
+   -3.2959746043559335e-14,
+   -3.2959746043559335e-14,
+   -3.2959746043559335e-14
+  ],
+  "5": [
+   0.0,
+   -3.2959746043559335e-14,
+   -3.2959746043559335e-14,
+   -3.2959746043559335e-14
+  ]
+ },
+ "timing": {
+  "1": {
+   "Fixed": [
+    0.14417715045649848,
+    0.2525153974125335,
+    0.26393824768078217
+   ],
+   "Intake": [
+    0.14417715045649848,
+    0.2525153974125335,
+    0.26393824768078217
+   ],
+   "Random": [
+    0.009011071903531481,
+    0.01892496253167071,
+    0.04150245019809637
+   ],
+   "Reviewer ceiling": [
+    0.14417715045647594,
+    0.25251539741250395,
+    0.26393824768075613
+   ],
+   "State": [
+    0.12991327733844793,
+    0.12991327733844793,
+    0.12991327733844793
+   ]
+  },
+  "3": {
+   "Fixed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Intake": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Random": [
+    0.0,
+    -1.5612511283791264e-14,
+    -1.734723475976807e-15
+   ],
+   "Reviewer ceiling": [
+    -3.2959746043559335e-14,
+    -3.2959746043559335e-14,
+    -3.2959746043559335e-14
+   ],
+   "State": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "5": {
+   "Fixed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Intake": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Random": [
+    0.0,
+    -1.5612511283791264e-14,
+    -1.734723475976807e-15
+   ],
+   "Reviewer ceiling": [
+    -3.2959746043559335e-14,
+    -3.2959746043559335e-14,
+    -3.2959746043559335e-14
+   ],
+   "State": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "timing_ci": {
+  "1": {
+   "Fixed": [
+    [
+     0.04966035335540204,
+     0.2694763903769761
+    ],
+    [
+     0.10181433115513468,
+     0.43875378632461143
+    ],
+    [
+     0.11346954085080449,
+     0.45148065286567096
+    ]
+   ],
+   "State": [
+    [
+     0.03693280948032412,
+     0.2553868062010476
+    ],
+    [
+     0.03693280948032412,
+     0.2553868062010476
+    ],
+    [
+     0.03693280948032412,
+     0.2553868062010476
+    ]
+   ]
+  },
+  "3": {
+   "Fixed": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "State": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "5": {
+   "Fixed": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "State": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "trace": {
+  "case": "test00",
+  "policies": {
+   "base": {
+    "budget_before": [
+     56,
+     50,
+     44,
+     38,
+     35,
+     32,
+     29,
+     26,
+     23,
+     20,
+     17,
+     14,
+     11,
+     8,
+     5,
+     2
+    ],
+    "calls": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cum_gain_1e3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "units": [
+     6,
+     6,
+     6,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2
+    ]
+   },
+   "fixed": {
+    "budget_before": [
+     56,
+     50,
+     44,
+     38,
+     35,
+     32,
+     29,
+     26,
+     23,
+     20,
+     17,
+     14,
+     11,
+     8,
+     5,
+     2
+    ],
+    "calls": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cum_gain_1e3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "units": [
+     6,
+     6,
+     6,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2
+    ]
+   },
+   "state": {
+    "budget_before": [
+     56,
+     50,
+     44,
+     38,
+     35,
+     32,
+     29,
+     26,
+     23,
+     20,
+     17,
+     14,
+     11,
+     8,
+     5,
+     2
+    ],
+    "calls": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cum_gain_1e3": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "units": [
+     6,
+     6,
+     6,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2
+    ]
+   }
+  },
+  "rule": "lowest test index with state call visits != fixed calendar (H=3, K=2)"
+ },
+ "units": "1e-3 reps/s per episode; latency seconds"
+}

@@ -1,0 +1,24 @@
+{
+ "Qwen/Qwen3-8B": {
+  "cases": 32,
+  "journal_requests": 2808,
+  "revision": [
+   "b968826d9c46dd6066d109eabc6255188de91218",
+   "d6c400c41f6c977ec4151bd58184a3e153844e375dc6ca9b5a9fce700362e944"
+  ],
+  "shards": 2,
+  "steps": 6144
+ },
+ "meta-llama/Llama-3.1-8B-Instruct": {
+  "cases": 32,
+  "journal_requests": 2808,
+  "revision": [
+   "0e9e39f249a16976918f6564b8830bc894c89659",
+   "aa94b017ad770bdfc73e6331c554af00fa6ec5a10ba10443e9352600f9375726"
+  ],
+  "shards": 2,
+  "steps": 6144
+ },
+ "problems": [],
+ "status": "sealed"
+}

@@ -1,0 +1,44 @@
+## .venv/bin/python -m pytest -q   (repository suite)
+........................................................................ [ 31%]
+...............................................................ssss..... [ 62%]
+.........................sssssss.s.s.................................... [ 93%]
+...............                                                          [100%]
+218 passed, 13 skipped in 9.31s
+
+## .venv/bin/python -m pytest -q icaps27/test_pilot.py icaps27/test_study.py
+...........                                                              [100%]
+11 passed in 0.65s
+
+## scripts/verify_bundle.py
+BUNDLE VERIFICATION PASS version=adaptive_rehab_handoff_20260910_v5 files=624 bytes=961668502
+
+## cpu_checks.json
+{
+ "expected": {
+  "C0_equals_base": 96,
+  "C16_equals_oracle": 96,
+  "exhaustive_reviewer_K2": 96,
+  "monotone_free": 96,
+  "monotone_reviewer": 96,
+  "reviewer_le_free": 96,
+  "reviewer_witness_replay": 288,
+  "witness_replay": 384
+ },
+ "failed": {},
+ "passed": {
+  "C0_equals_base": 96.0,
+  "C16_equals_oracle": 96.0,
+  "bruteforce_cases": 3,
+  "bruteforce_full_dp": 1.0,
+  "bruteforce_matches_dp": 3,
+  "exhaustive_reviewer_K2": 96.0,
+  "monotone_free": 96,
+  "monotone_reviewer": 96,
+  "reviewer_le_free": 96,
+  "reviewer_witness_replay": 288.0,
+  "witness_replay": 384
+ },
+ "zero_tolerance_reps_per_s": 1e-12
+}
+## seal.json status
+sealed []

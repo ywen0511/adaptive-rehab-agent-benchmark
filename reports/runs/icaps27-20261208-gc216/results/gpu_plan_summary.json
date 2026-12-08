@@ -1,0 +1,12 @@
+{
+ "advice_exclusions": {
+  "fewer_than_3_legal": 26,
+  "missing_hindsight": 305,
+  "missing_visible_hindsight": 2
+ },
+ "advice_histories": 179,
+ "advice_margin_reps_per_s": 0.0004290932463779651,
+ "common_forced": 29,
+ "common_states": 64,
+ "gpu_plan_sha256": "32a9763ab288190334b9937bee80e876e90d6ed5cc50f0a9bff5a3297c25c192"
+}

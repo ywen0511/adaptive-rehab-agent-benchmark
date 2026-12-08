@@ -1,0 +1,252 @@
+\documentclass[letterpaper]{article}
+\usepackage[submission]{aaai2027}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\frenchspacing
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\pdfinfo{/TemplateVersion (2027.1)}
+\input{generated/numbers.tex}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+\title{When Is It Worth Replanning?\\Supplementary Analysis}
+\author{Anonymous Submission}
+\affiliations{}
+\begin{document}
+\maketitle
+
+\section{What Each Result Uses}
+All new results come from one frozen run on \TestPatients{} held-out patients, one horizon-16 episode each, selected in hashed order from \TestEligible{} eligible test patients after excluding the \InspectedPatients{} patients inspected in the archived panels (16 fixed-history, 32 closed-loop) and in the 32-patient CPU development pilot. Patient roles were assigned once by a typed SHA-256 hash: test (hash below 0.15, never previously inspected), development (\DevPatients{} patients with a horizon-16 episode) and training (\TrainPatients{} patients). Dose grids, budgets, the gap law and the 32-candidate task priors were refit on training patients only; the mapping from the archived grid to the new grid is archived per task. The split, exclusion ledger and test identifiers were written before any score was computed. Units are $10^{-3}$ reps/s per episode throughout; common-state action values use the same episode-normalized scale. Intervals resample patients with one shared index set of 10,000 draws (seed 20271208).
+
+The archived panels supply the rows marked M in the main text and the historical numerical check below. The four-visit example and the sixteen-visit replay are constructed calculations without patient data.
+
+\section{Finite-Intervention Evaluation}
+Index a case by its frozen schedule and model parameters. Tabulate $P_H(t,b)$ for each admissible remaining budget. The planner's prior is frozen and independent of past simulated outcomes, so the dose budget summarizes the action-dependent planner state. A planner that updates its own posterior would require including that memory in the recursion.
+
+Initialize terminal values to zero for every remaining budget and call count. Work backward, evaluating the base action with all remaining calls and each feasible alternative with one fewer call. Retain the best action, prefer saving a call on an exact tie and then the smaller dose. Following these backpointers from the initial state yields a witness for every reported ceiling; replaying each witness reproduced its dynamic-programming value on every test case. We checked $C_0=0$, monotonicity, $C^D_K\le C_K$ and $C_{16}$ equal to unrestricted oracle regret for all \TestPatients{} cases and three depths, enumerated all one- and two-visit schedules to confirm $C^D_2$, and compared the recursion with brute-force enumeration of every legal dose sequence on truncated six-visit cases. All checks passed.
+
+\section{Building a Bounded Planner}
+At visit $t$, let $b$ be the remaining dose budget, $n=T-t+1$ and $m=\min(H,n)$. Write $\bar f_{j|t}(a)$ for the prior-expected contribution of giving dose $a$ at visit $j$. The ordinary planner uses information available at $t$. The offline evaluator uses realized parameters and visit times. Both share the same dose grid.
+
+\paragraph{Keep the return horizon fixed.}
+Each $\bar f_{j|t}$ includes the immediate dose effect and the carryover from $j$ through visit $T$, divided by $T$. For a parameter candidate with retention constant $\lambda$ and independent future gaps from the training distribution, let $\rho=\mathrm{E}[\exp(-\Delta/\lambda)]$. The expected learning weight at $j$ is $\kappa\sum_{l=1}^{T-j}\rho^l$. Average the whole action value across prior candidates. This preserves each candidate's combination of retention and learning rate. The search window limits how many doses can be optimized jointly. Today's dose can still affect visits beyond that window.
+
+\paragraph{Value the remaining budget.}
+Let $s=t+m$ be the first visit beyond the window. For each reachable residual budget $c$, build a feasible tail allocation. At tail visit $j$, select the legal dose closest to $c_j/(T-j+1)$, breaking ties toward the smaller dose. Set $c_{j+1}=c_j-a_j$ and repeat. Each legal dose leaves enough units for the cheapest dose at every later visit. The tail value is
+\begin{equation}
+ U_{s|t}(c)=\sum_{j=s}^{T}\bar f_{j|t}(a_j).
+\end{equation}
+Set $U_{T+1|t}(c)=0$. The uniform tail converts leftover budget into future practice. A nonuniform grid may leave indivisible units unused.
+
+Initialize $V_{s|t}(c)=U_{s|t}(c)$. For $j=s-1,\ldots,t$, compute
+\begin{align}
+ Q_{j|t}(c,a)&=\bar f_{j|t}(a)+V_{j+1|t}(c-a),\\
+ V_{j|t}(c)&=\max_{a\in\mathcal A_j(c)}Q_{j|t}(c,a).
+\end{align}
+Execute the first action and recompute at the next visit. Retain the two best legal action values at $t$ for the trigger. Their difference is the action margin. With one legal action, log a forced-action indicator. Reuse cached tail values only while the prior and gap forecast agree. Charge cache construction and lookup to the planner's timer.
+
+\paragraph{Check the boundary.}
+When $H$ covers all remaining visits the root value must match full dynamic programming under the same prior. With one visit left, rank doses by immediate contribution. With fixed forecasts, extending the window by one step cannot lower the root optimum: following the first action of the old uniform tail remains feasible. Closed-loop realized returns can move in either direction as later visits reveal their gaps.
+
+\section{Selecting and Freezing Review Times}
+The following settings specify the primary experiment as run. Compare policies using exactly two calls per 16 visits. Repeat with one and four calls. During timing selection use $P_3$ as the base and $P_8$ as reviewer. Keep the selected rules when swapping reviewers.
+
+\paragraph{Split and fitting score.}
+Keep training, development and test users disjoint across tasks. Fit the dose grid, prior and gap law on training patients. Freeze a five-fold patient-grouped map on development patients. In each fold fit the transformations and timing policies on the other four folds. Score each candidate by mean paired closed-loop gain. First average repeated episodes within a patient, then average patients. Refit the selected settings on all development patients. Save the split and test identifiers before fitting.
+
+\paragraph{Fixed calendar.}
+Enumerate all $\binom{16}{K}$ schedules: 16, 120 and 1,820 calendars for $K=1,2,4$. Run each calendar to completion with $P_8$. A change at the first call can affect the proposal at the second call. Choose the indices with the highest mean development gain. Use lexicographic order to break ties. For fold validation, first select the schedule inside the fit fold, then evaluate it on the validation patients. The final calendar uses only the current visit index at test time.
+
+\paragraph{Calendar personalized at intake.}
+Select a schedule from the task, starting budget and initial legal-dose mask. Use the sum of a task-mismatch indicator, the absolute standardized budget difference and the fraction of mask bits that disagree as the distance between initial records. Estimate the budget scale on the fit fold. A zero-variance budget contributes zero distance. Select the five closest distinct development patients, or all if fewer are available. Use the nearest episode per patient and break equal distances by saved identifier order. Choose the calendar with the highest mean gain on those five matched episodes. Both neighbor selection and schedule assignment occur before the first action. Keep that schedule for the whole test episode.
+
+\paragraph{Learn a score for spending now.}
+For each development state, subtract the value of following the base and saving the call from the best branch that spends it now. The unrestricted finite-intervention recursion supplies this label. The input row contains the visit index, remaining visits and calls, budget per remaining visit, last observed gap, feasible-dose count and base action margin. Include the interaction between budget per visit and margin. Encode the first gap as zero with a first-visit indicator. All inputs are available before the review query.
+
+On each development tape enumerate feasible $(t,b)$ states reachable from its initial budget. Use $1\le k\le\min(K,T-t+1)$, excluding states where a call is compulsory or only one action is feasible from the score fit. Those cases have explicit deployment rules below. Weight patients equally, visits equally within patient, and eligible states equally within patient and visit. Standardize continuous features inside the fit fold. Fit a weighted ridge regression with an unpenalized intercept. Set constant features to zero after centering. The fit targets the signed offline margin. Hyperparameter selection uses closed-loop return with the ordinary reviewer.
+
+Test penalties $0.01,0.1,1,10$ on mean-square loss normalized by total weight. Test thresholds at the 50th, 70th, 85th and 95th percentiles of fit-fold scores. Select the penalty and percentile by patient-paired validation return. Break ties in favor of stronger regularization, then the higher percentile. Convert the chosen percentile to a numeric threshold on the complete development fit. Archive its coefficients, feature scales, threshold, calendar indices, fold map and tie rules. These settings were frozen (\texttt{frozen\_settings.json}, SHA-256 recorded) before any test case was scored; Section~\ref{sec:realized} lists the realized choices.
+
+\paragraph{Decide before observing the reviewer.}
+When $k=0$, execute the base. When remaining visits equal unused calls, invoke the reviewer and record quota completion. Otherwise, save the call on a forced-action visit. At other visits, call if the score exceeds the frozen threshold. Decrement $k$ on invocation. A legal response may keep or replace the base dose. An invalid response falls back to that dose. Confirmations and failed calls both consume one slot. The random control draws $K$ distinct indices before the first visit. Reuse its draws across reviewers on the same patient tape.
+
+
+
+
+
+\section{Realized Development Choices}\label{sec:realized}
+For each depth and quota the development fit used five patient-grouped folds of the \DevPatients{} development patients. At $H=3$ every timing candidate had cross-validated gain \CvStateThree, so the frozen state rule follows the tie rules (penalty \PenaltyThree, \PercentileThree th percentile) and the frozen calendar is the lexicographically first, visits \FixedCalThree. At $H=1$ the state rule selected penalty \PenaltyOne{} and the \PercentileOne th percentile (cross-validated gain \CvStateOne), and the calendar selected visits \FixedCalOne{} (development gain \CvFixedOne). Coefficients, feature means and scales, thresholds, calendars and the fold map are archived. The controlled-advice margin, \AdviceMargin{} in the units above, is the median positive top-two true action gap over development base-path states, fixed before any model was queried.
+
+\section{A Held-Out Trajectory}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/measured_trace.pdf}
+\caption{Held-out trajectory selected by the predeclared rule: the lowest preassigned test index whose state-rule call times differ from the fixed calendar at $H=3$, $K=2$. A shows the executed doses with review calls marked, B the budget before each visit, and C the cumulative realized difference from the base divided by 16. All three paths coincide because every reviewer call confirmed the base dose.}\label{fig:trace}
+\end{figure*}
+The display case was selected by the rule frozen in the design, before test returns were inspected. Figure~\ref{fig:trace} populates the three panels from that patient's rollout ledger. The state rule and the calendar call at different visits, and at every call the deeper planner returns the base dose, so the executed doses, budgets and cumulative return are identical. This is the typical held-out case at $H=3$.
+
+\section{A Complete Sixteen-Visit Replay}
+Table~\ref{tab:trace} is a constructed arithmetic example with known parameters. It illustrates the information available before a call and the budget after it. It also shows a case in which the fixed calendar earns the higher return. No patient records enter this calculation.
+
+There are 16 visits, an initial budget of 32 and a dose grid of $\{1,2,3,4\}$. Every interval has retention 0.85. Set $D=0.5$, $\kappa=1$, $g_o=0.3$ and $g_l=0.5$. The prior is concentrated on these values and the noise tape is zero. Both planners use the window recursion above. The calendar calls at visits 4 and 8. The illustrative state rule calls when the base margin is at most 0.015 in episode objective units. It uses the same forced-action and quota-completion logic. This explicit threshold makes the example reproducible without fitted coefficients. The patient experiment uses the learned score.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}r rrrr rrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Fixed calendar}&\multicolumn{4}{c}{State rule}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Visit & $b$ & $k$ & $u$ & $a$ & $b$ & $k$ & $u$ & $a$\\
+\midrule
+1 & 32 & 2 & 3 & 3 & 32 & 2 & 3 & \textbf{4}\\
+2 & 29 & 2 & 3 & 3 & 28 & 1 & 3 & \textbf{3}\\
+3 & 26 & 2 & 3 & 3 & 25 & 0 & 2 & 2\\
+4 & 23 & 2 & 2 & \textbf{3} & 23 & 0 & 2 & 2\\
+5 & 20 & 1 & 4 & 4 & 21 & 0 & 4 & 4\\
+6 & 16 & 1 & 3 & 3 & 17 & 0 & 3 & 3\\
+7 & 13 & 1 & 2 & 2 & 14 & 0 & 3 & 3\\
+8 & 11 & 1 & 2 & \textbf{2} & 11 & 0 & 2 & 2\\
+9 & 9 & 0 & 2 & 2 & 9 & 0 & 2 & 2\\
+10 & 7 & 0 & 1 & 1 & 7 & 0 & 1 & 1\\
+11 & 6 & 0 & 1 & 1 & 6 & 0 & 1 & 1\\
+12 & 5 & 0 & 1 & 1 & 5 & 0 & 1 & 1\\
+13 & 4 & 0 & 1 & 1 & 4 & 0 & 1 & 1\\
+14 & 3 & 0 & 1 & 1 & 3 & 0 & 1 & 1\\
+15 & 2 & 0 & 1 & 1 & 2 & 0 & 1 & 1\\
+16 & 1 & 0 & 1 & 1 & 1 & 0 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\caption{Constructed 16-visit replay. $b$ and $k$ are dose and call budgets before the decision. $u$ is the base proposal and $a$ the executed dose. Bold actions mark reviewer calls, including confirmations. Each executed action determines the budget in the following row.}\label{tab:trace}
+\end{table}
+
+At visit one the base planner's margin is 0.01341. The state rule calls, and the eight-visit planner chooses four units in place of three. At visit two the state rule calls again on a margin of 0.00204. The reviewer confirms three units. The calendar still has both calls available. At visit three its base proposes three units against a budget of 26. The state rollout has 25 units and proposes two. Even without another review, the earlier change has altered a later action.
+
+At visit four the paths reach the same budget of 23. The calendar calls and increases the dose from two to three. At visit eight it calls again and confirms two. From visit ten onward both paths have exactly one unit per remaining visit. Both finish with zero dose units and zero calls. The timing of the early doses still changes the return.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/supplement_trace.pdf}
+\caption{Where the return changes in the constructed replay. Triangles mark review calls. Bars show the change in that visit's dose contribution relative to the base path, in normalized episode units. A later bar can appear without a call.}\label{fig:toy}
+\end{figure}
+
+Figure~\ref{fig:toy} shows why the second call count alone does not explain the return. The state rule moves one unit from visit three to visit one. The calendar moves one unit from visit seven to visit four. A call that confirms the proposal can still leave the policy following a different history. The bars charge carryover to the visit at which the practice occurred. Their sum equals the paired return difference.
+
+\paragraph{Recover the episode scores.}
+For each executed dose $a_t$, add
+\[
+ \left[0.5a_t^{0.3}+a_t^{0.5}\sum_{l=1}^{16-t}0.85^l\right]/16.
+\]
+The base return is 5.811392, the calendar return is 5.821452, and the state-rule return is 5.797983 in normalized example units. The respective reviewer gains over the base are $+0.010061$ and $-0.013408$. Each policy used two calls and changed one dose. The unrestricted two-change oracle and the deeper-reviewer ceiling both give $+0.018597$ for this instance. The accompanying Python replay prints all proposals, margins, actions, returns and ceilings using only the standard library.
+
+
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+Base depth & Calls & Random & Fixed & Intake calendar & State rule & Reviewer ceiling & Free ceiling & Base regret\\
+\midrule
+\tabinput{generated/depthgrid.tex}
+\bottomrule
+\end{tabular}
+\caption{Measured depth-by-quota results on the held-out panel. Calendars and the trigger are selected on development patients for their own depth and quota. All reviewer calls use the eight-visit planner; random timing is integrated exactly over all calendars. Base regret equals the free ceiling at 16 changes.}\label{tab:depthgrid}
+\end{table*}
+
+\section{Measured Arithmetic}
+At the primary setting the base regret is \RegretThree{} \RegretCIThree, the two-change ceiling \FreeTwoThree{} and the deeper-reviewer ceiling \RevTwoThree. Every timing policy gains zero, so the share of opportunity recovered is zero; its bootstrap ratio is undefined in draws whose resampled ceiling is numerically zero (tolerance $10^{-9}$). With the one-visit base the state rule recovers \StateRecoveredOne\% of the two-change ceiling and the fixed calendar \FixedRecoveredOne\%. Paired state-minus-fixed contrasts at two calls are \StateMinusFixedOne{} ($H=1$), \StateMinusFixedThree{} ($H=3$) and \StateMinusFixedFive{} ($H=5$).
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Reviewer & Random & Fixed & State\\
+\midrule
+\tabinput{generated/factorial.tex}
+\bottomrule
+\end{tabular}
+\caption{Measured paired gain [95\% CI] at two calls on the three-visit base. Random timing averages eight frozen calendar draws per patient, shared across reviewers.}\label{tab:factorial}
+\end{table*}
+
+Table~\ref{tab:factorial} separates the within-reviewer timing contrast from the within-trigger reviewer contrast. For Llama, state minus fixed is \LlamaStateMinusFixedCL{} and state minus random \LlamaStateMinusRandomCL; for Qwen and the deeper planner both are exactly zero.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy on $P_3$ & Calls & Gain & Median time\\
+\midrule
+\tabinput{generated/cost.tex}
+\bottomrule
+\end{tabular}
+\caption{Measured return and median end-to-end time per episode. Classical rows: one core of an AMD EPYC 7543, planner tables rebuilt each episode (warm rollouts take microseconds). Model rows: warm vLLM 0.34 engine on one A100-80GB at batch size one, including trigger, prompt construction, tokenization, generation, parsing and the simulator step; 24 episodes per row.}\label{tab:cost}
+\end{table}
+
+The 95th-percentile episode times are \QwenLatPnState{} s and \QwenLatPnAlways{} s for Qwen and \LlamaLatPnState{} s and \LlamaLatPnAlways{} s for Llama (two calls and every visit). Cold engine start takes \QwenCold{} s and \LlamaCold{} s. In the batched production run, 32 patients and twelve arms per model, generation for each model's 2,808 requests took a few minutes on two A100s.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+Reviewer & View & Query & Better & Equal & Worse & Recovery & Damage\\
+\midrule
+\tabinput{generated/access.tex}
+\bottomrule
+\end{tabular}
+\caption{Measured common-state response profiles (repeated from the main text with all views). Equal includes tied doses. Recovery and damage are gross means over the same \CommonStates{} histories.}\label{tab:access}
+\end{table*}
+
+\section{Additional Experimental Contrasts}
+\paragraph{Is the opportunity widespread?}
+No. With the three-visit base \ZeroShareThree\% of patients have zero two-change opportunity and a single patient holds all of it. With the one-visit base \ZeroShareOne\% have none and the eight largest hold \TopEightShareOne\% of the total. All oracle changes on two-call witnesses occur in visits 1--4. After visit three \BudgetAfterThreeOne\% of the budget remains at $H=1$ and \BudgetAfterThreeThree\% at $H=3$, and \ForcedShareThree\% of later visits at $H=3$ have only one legal dose.
+
+\paragraph{Which trigger inputs matter?}
+Table~\ref{tab:triggerdetails} refits each ablation on development patients. All gains are zero because the reviewer ceiling is zero; the rows differ only in where calls are placed. The full rule completes its quota at the last visits in \CommonForced{} of the \CommonStates{} selections along the base path.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Timing policy & Calls & Gain & Forced calls\\
+\midrule
+\tabinput{generated/ablations.tex}
+\bottomrule
+\end{tabular}
+\caption{Measured trigger ablations at $H=3$, $K=2$. Calls are means per episode. Forced calls are the share of invocations caused by quota completion.}\label{tab:triggerdetails}
+\end{table}
+
+For a common-state check we compared base-path states with matching visit indices and remaining-call counts, restricted to the \EnrichCellsOne{} cells containing both selected and unselected states and weighting cells equally. Positive deeper-reviewer spend margins occur at \EnrichSelOne\% of \EnrichSelNOne{} selected versus \EnrichUnsOne\% of \EnrichUnsNOne{} unselected states with the one-visit base, and \EnrichSelThree\% versus \EnrichUnsThree\% with the three-visit base. The trigger does not enrich for reviewer opportunity.
+
+\paragraph{Does seeing the proposal improve the decision?}
+Table~\ref{tab:access} keeps histories and base doses fixed across queries. Seeing the proposal made Qwen copy it; without it Qwen departed and every departure lost value. Llama departed in both conditions and lost value in both.
+
+\paragraph{Can a reviewer distinguish a visible error?}
+Table~\ref{tab:visibility} uses the controlled advice panel. Of the base-path histories, 26 had fewer than three legal doses and 307 lacked a constructible hindsight or visible fault under the declared support and margin; the remaining \AdviceHistories{} histories carry all three offers. Within a history the offers differ only in the recommended dose; the unaided query is shared.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Qwen3-8B} & \multicolumn{2}{c}{Llama-3.1-8B}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Offered advice & View & Given & Omitted & Given & Omitted\\
+\midrule
+\tabinput{generated/visibility.tex}
+\bottomrule
+\end{tabular}
+\caption{Measured counts (percent) on the \AdviceHistories{} controlled-advice histories. Given and omitted refer to whether the model sees the offered advice. Optimal advice is scored by harmful choices; faulty advice by full corrections to an optimal dose. No reply was invalid.}\label{tab:visibility}
+\end{table*}
+
+\paragraph{Which reviewer fixes the same opportunities?}
+On the common-state panel neither the deeper planner nor either model improves any history, so the joint cross-tabulation is 0 both, 0 deeper only, 0 model only and \CommonStates{} neither for each model.
+
+\section{Patient Pairing and Action Attribution}
+Every test patient contributes one episode and one noise tape. All policies share its initial state, budget and seed; random calendars use eight frozen draws per patient shared across reviewers and averaged within patient. At each visit the ledgers save the visit index, dose budget, call budget, base action, runner-up margin, gate score, trigger decision, the reviewer's raw reply, parser status, executed action and its source. A confirmation and a failed call each consume one slot; a failed call executes the base dose. In common-state diagnostics both action values are saved with a tie tolerance of $10^{-12}$ reps/s. Model replies were committed to a durable journal before any action was applied; an interrupted worker resumed from the journal and reproduced an uninterrupted ledger exactly.
+
+\paragraph{Historical numerical check.}
+In the archived fixed-history panel Qwen's mean oracle loss when executing all recommendations is $-2.6\times10^{-18}$ reps/s, a rounding residual. English Llama changes five actions with unrounded mean loss $6.88459\times10^{-4}$ reps/s; multiplying by $64\times1000$ gives 44.06 cumulative loss in horizon-scaled units, or 8.81 per departure. On the separate 32-case closed-loop panel, English Llama changes 42 actions and incurs mean excess regret of 9.416 per episode.
+
+\end{document}

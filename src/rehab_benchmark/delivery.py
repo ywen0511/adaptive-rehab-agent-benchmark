@@ -84,6 +84,9 @@ LEDGER_NAMES = {
     "GPU_LEDGER.jsonl",
     "LEDGER.jsonl",
     "resources.jsonl",
+    # ICAPS27_GPU_HANDOFF.md names these delivery manifests without a suffix.
+    "RELEASE_FILES",
+    "RELEASE_SHA256SUMS",
 }
 SKIP_NAMES = {"__pycache__", ".DS_Store", "resource.lock", "supervisor.lock"}
 SECRET_PATTERNS = (

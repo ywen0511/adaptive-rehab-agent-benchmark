@@ -1,0 +1,6 @@
+{"measured_shard": "shard0 of 2 per model (19 of 32 test cases, 12 closed-loop arms + static panels)",
+ "qwen_shard0_wall_s": 178.6, "llama_shard0_wall_s": 138.2, "requests_per_shard0": 1630,
+ "remaining": "shard1, 13 cases per model, run concurrently on GPUs 1 and 3",
+ "eta_s_estimate": "13/19 x shard0 wall ~ 95-125 s generation + ~55-140 s engine start",
+ "disk_per_shard0_MB": 29, "scratch_free_TB": 5.4, "concurrency_cap_needed": false,
+ "recorded_utc": "2026-12-08T00:01:32Z"}

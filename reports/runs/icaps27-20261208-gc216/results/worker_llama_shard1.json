@@ -1,0 +1,82 @@
+{
+ "done": {
+  "episodes": 156,
+  "generation_wall_seconds": 55.505940675735474,
+  "journal_attempts": 1178,
+  "journal_tokens": 5051391,
+  "static_requests": 684,
+  "steps": 2496,
+  "utc": "2026-12-08T00:03:26Z",
+  "worker_wall_seconds": 112.27251720428467
+ },
+ "identity": {
+  "arms": [
+   "json_random_r0",
+   "json_random_r1",
+   "json_random_r2",
+   "json_random_r3",
+   "json_random_r4",
+   "json_random_r5",
+   "json_random_r6",
+   "json_random_r7",
+   "json_fixed",
+   "json_state",
+   "json_always",
+   "english_state"
+  ],
+  "backend": {
+   "backend": "vllm_local_open_weight",
+   "chat_template_call": "apply_chat_template(add_generation_prompt=True, enable_thinking=False)",
+   "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+   "decoding": {
+    "n": 1,
+    "seed": 0,
+    "temperature": 0.0,
+    "top_p": 1.0
+   },
+   "dtype": "bfloat16",
+   "gpu_memory_utilization": 0.8,
+   "manifest_sha256": "aa94b017ad770bdfc73e6331c554af00fa6ec5a10ba10443e9352600f9375726",
+   "max_input_tokens": 12000,
+   "max_model_len": 12160,
+   "max_new_tokens": 128,
+   "max_num_seqs": 32,
+   "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "prefix_caching": true,
+   "torch": "2.14.0+cu130",
+   "transformers": "5.22.2",
+   "vllm": "0.34.0"
+  },
+  "cases": [
+   "test03",
+   "test08",
+   "test09",
+   "test12",
+   "test14",
+   "test15",
+   "test16",
+   "test18",
+   "test19",
+   "test20",
+   "test22",
+   "test27",
+   "test28"
+  ],
+  "device": {
+   "cuda_visible_devices": "3",
+   "host": "dcwipphhgc216.edc.nam.gm.com",
+   "lsf_job": null,
+   "nvidia_smi": "0, GPU-f54b56c4-93c6-8a1e-b7e8-04d2b50a6968, NVIDIA A100-SXM4-80GB, 81920 MiB, 580.105.08\n1, GPU-ae730c22-46a6-cab2-3b4c-8fecb731f5da, NVIDIA A100-SXM4-80GB, 81920 MiB, 580.105.08\n2, GPU-c06a8554-0c5f-909d-573a-6142f285159a, NVIDIA A100-SXM4-80GB, 81920 MiB, 580.105.08\n3, GPU-b4820e16-e112-53a6-b78c-a660d9961384, NVIDIA A100-SXM4-80GB, 81920 MiB, 580.105.08"
+  },
+  "engine_ready_seconds": 54.94780969619751,
+  "gpu_plan_sha256": "32a9763ab288190334b9937bee80e876e90d6ed5cc50f0a9bff5a3297c25c192",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "population_sha256": "33325c0abd0a0cab059867e56b634d2554316e0e24810fa9a2aa7ca46a0ce4e2",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "settings_sha256": "98e908813c033e5b811bade120168e1d6ef23cc1f32303063cdd88a03328868b",
+  "shard": 1,
+  "shards": 2,
+  "template": "icaps27_reviewer_v1"
+ }
+}

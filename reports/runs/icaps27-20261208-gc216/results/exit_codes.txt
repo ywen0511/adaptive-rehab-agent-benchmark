@@ -1,0 +1,5 @@
+meta-llama-Llama-3.1-8B-Instruct_shard0 gpu=2 rc=0 seconds=143
+Qwen-Qwen3-8B_shard0 gpu=0 rc=0 seconds=184
+meta-llama-Llama-3.1-8B-Instruct_shard1 gpu=3 rc=0 seconds=117
+Qwen-Qwen3-8B_shard1 gpu=1 rc=0 seconds=146
+SHARDS_DONE

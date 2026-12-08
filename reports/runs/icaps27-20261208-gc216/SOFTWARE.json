@@ -1,0 +1,12 @@
+{
+ "run_id": "icaps27-20261208-gc216",
+ "git": {"experiment_base": "6738cbd865385d26ed6039547c82bd013566fb95", "starting_commit": "b56756adf6040896e2637d820f3dddd731503225", "producing_commit": "commit adding reports/runs/icaps27-20261208-gc216", "uv_lock_sha256": "72a98d3b74df01349da1650b6a90a6c60d67d13c6ab722d539a751c067581409"},
+ "cpu_env": {"python": "3.11.16", "numpy": "2.4.6", "pandas": "2.3.3", "pyarrow": "23.0.1", "scipy": "1.17.1", "matplotlib": "3.11.2", "lock": "uv.lock (uv sync --locked --all-extras, uv 0.13.13)"},
+ "gpu_env": {"python": "3.12.16 (uv-managed)", "numpy": "2.3.5", "pandas": "3.1.2", "pyarrow": "26.0.1", "torch": "2.14.0+cu130", "cuda": "13.0", "vllm": "0.34.0", "transformers": "5.22.2", "lock": "explicit freeze (pip freeze) in Release configs-and-templates.json.gz"},
+ "hardware": {"gpu": "4x NVIDIA A100-SXM4-80GB (dcwipphhgc216)", "driver": "580.105.08", "cpu": "AMD EPYC 7543 32-Core (128 threads)", "scheduler": "IBM LSF 10.1, queue gpu_large, job 8712984"},
+ "models": {
+  "Qwen/Qwen3-8B": {"revision": "b968826d9c46dd6066d109eabc6255188de91218", "file_manifest_sha256": "d6c400c41f6c977ec4151bd58184a3e153844e375dc6ca9b5a9fce700362e944", "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8", "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4", "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"},
+  "meta-llama/Llama-3.1-8B-Instruct": {"revision": "0e9e39f249a16976918f6564b8830bc894c89659", "file_manifest_sha256": "aa94b017ad770bdfc73e6331c554af00fa6ec5a10ba10443e9352600f9375726", "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65", "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4", "tokenizer_config.json": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424"}},
+ "decoding": {"temperature": 0.0, "top_p": 1.0, "n": 1, "seed": 0, "max_new_tokens": 128, "max_input_tokens": 12000, "max_model_len": 12160, "max_num_seqs": 32, "gpu_memory_utilization": 0.8, "dtype": "bfloat16", "prefix_caching": true, "thinking": "disabled (enable_thinking=False)", "constrained": "JSON schema enum over legal normalized doses", "template": "icaps27_reviewer_v1"},
+ "tex": "TeX Live 2026 pdfTeX 3.141592653-2.6-1.40.29 (docker texlive/texlive:latest-full)"
+}

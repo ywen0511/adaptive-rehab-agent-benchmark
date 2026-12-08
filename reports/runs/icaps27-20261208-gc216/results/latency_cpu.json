@@ -1,0 +1,34 @@
+{
+ "cases": 32,
+ "cpu": "x86_64",
+ "host": "dcwipphhgc216.edc.nam.gm.com",
+ "note": "cold = forecast + planner tables rebuilt + trigger + rollout; warm = trigger + rollout with tables cached; privileged truth tables are never built in timed code",
+ "repeats": 20,
+ "summary": {
+  "always_deeper": {
+   "cold_seconds_median": 0.006921065505594015,
+   "cold_seconds_p95": 0.007230900041759014,
+   "warm_seconds_median": 4.858709871768951e-06,
+   "warm_seconds_p95": 5.4799485951662065e-06
+  },
+  "base_only": {
+   "cold_seconds_median": 0.003936695400625467,
+   "cold_seconds_p95": 0.004069154523313046,
+   "warm_seconds_median": 4.748813807964325e-06,
+   "warm_seconds_p95": 5.360273644328117e-06
+  },
+  "full_planner": {
+   "cold_seconds_median": 0.011677626054733992,
+   "cold_seconds_p95": 0.012264065397903322,
+   "warm_seconds_median": 4.978850483894348e-06,
+   "warm_seconds_p95": 5.661975592374802e-06
+  },
+  "state_deeper": {
+   "cold_seconds_median": 0.007031820248812437,
+   "cold_seconds_p95": 0.00731992470100522,
+   "warm_seconds_median": 0.0001118360087275505,
+   "warm_seconds_p95": 0.00012409030459821223
+  }
+ },
+ "threads": "1"
+}

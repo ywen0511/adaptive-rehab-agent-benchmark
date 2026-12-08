@@ -1,0 +1,8 @@
+{
+ "checkpoint_sha256": "98e908813c033e5b811bade120168e1d6ef23cc1f32303063cdd88a03328868b",
+ "closed_loop_episodes_rescored": 768,
+ "closed_loop_mismatches": 0,
+ "passed": true,
+ "state_rule_decisions_checked": 288,
+ "state_rule_mismatches": 0
+}
