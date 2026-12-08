@@ -1,0 +1,18 @@
+# 2026-12-08T03:47:35Z host dcwipphhgc211.edc.nam.gm.com base commit e56d50c36d7fbad25c80d0fbf9d6ffaa82bb1204 + extension working tree
+# CPU interpreter 3.11.16 numpy 2.4.6
+
+$ .venv/bin/python -m pytest -q
+...............................................................ssss..... [ 62%]
+.........................sssssss.s.s.................................... [ 93%]
+...............                                                          [100%]
+218 passed, 13 skipped in 9.18s
+
+$ .venv/bin/python -m pytest -q icaps27/test_study.py icaps27/test_extension.py
+..............                                                           [100%]
+14 passed in 0.67s
+
+## Before the delivery.py allowlist fix (same tree otherwise), the suite reported:
+>                       raise ValueError(f"Unexpected code payload file: {p.relative_to(root)}")
+E                       ValueError: Unexpected code payload file: reports/icaps27_replanning_extension/cpu_latency.csv.gz
+FAILED tests/test_delivery.py::test_code_allowlist_excludes_data_and_caches
+1 failed, 217 passed, 13 skipped in 9.33s

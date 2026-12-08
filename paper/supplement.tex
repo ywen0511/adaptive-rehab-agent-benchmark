@@ -13,7 +13,9 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\theequation}{S\arabic{equation}}
 \pdfinfo{/TemplateVersion (2027.1)}
+\newcommand{\scaled}{10^{-3}}
 \input{generated/numbers.tex}
+\input{generated/ext_numbers.tex}
 \makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
 \title{When Is It Worth Replanning?\\Supplementary Analysis}
 \author{Anonymous Submission}
@@ -242,6 +244,50 @@ Offered advice & View & Given & Omitted & Given & Omitted\\
 
 \paragraph{Which reviewer fixes the same opportunities?}
 On the common-state panel neither the deeper planner nor either model improves any history, so the joint cross-tabulation is 0 both, 0 deeper only, 0 model only and \CommonStates{} neither for each model.
+
+\section{Validation on \ExtN{} Further Patients}
+\paragraph{Panels.} The validation takes every remaining eligible test patient in the same frozen hashed order, one horizon-16 episode each: the original \OrigN{} patients and the new \ExtN{} are disjoint, and all rules were fit on the \DevN{} development patients. Every table labels the panel it uses. A combined 185-patient summary is not used for any claim. The node rebuilt the population from the archived inputs and reproduced the original prior digest, patient ordering, settings digest and the 390 selected common histories before any model was queried. A native replay of both panels on the GPU node matched every one of 21,090 published CPU values exactly (largest absolute difference zero).
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{5}{c}{Original 32} & \multicolumn{5}{c}{New 153}\\
+\cmidrule(lr){3-7}\cmidrule(l){8-12}
+Base & $K$ & Regret & $C_K$ & $C^D_K$ & Calendar & State & Regret & $C_K$ & $C^D_K$ & Calendar & State\\
+\midrule
+\tabinput{generated/ext_depthgrid.tex}
+\bottomrule
+\end{tabular}
+\caption{Depth and quota on both panels (means, $\scaled$ reps/s). Regret is the base's gap to the privileged optimum. $^\dagger$The $H=2$ rule and calendar are a new diagnostic fit on development folds only and frozen before scoring; all sixteen cross-validated candidates tied at zero, so the frozen tie rules chose them.}\label{tab:extdepth}
+\end{table*}
+
+\paragraph{Shared-visit responses on the weak base.}
+Table~\ref{tab:extcommon} scores each model's reply at the \ExtCommonStates{} distinct base-path histories visited by either frozen timing rule on the one-visit base. Identical histories selected by both rules are queried once. Recovery and damage are gross sums of $\max(\pm d, 0)$ per patient; the signed column is their difference with a patient-bootstrap interval. These shared-visit effects are kept separate from the whole-episode effects reported in the main text.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}llrrrrrrl@{}}
+\toprule
+Model & Advice & Changed & Better & Equal & Worse & Recovery & Damage & Signed per patient [95\% CI]\\
+\midrule
+\tabinput{generated/ext_common.tex}
+\bottomrule
+\end{tabular}
+\caption{Common-state responses on the new panel's one-visit base path (\ExtCommonStates{} histories, structured view, greedy constrained decoding). Values in $\scaled$ reps/s per patient.}\label{tab:extcommon}
+\end{table*}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/ext_calendars.pdf}
+\caption{Mean gain of every two-visit review calendar (deeper reviewer, $P_1$ base) over the patients with positive opportunity in each panel. All 120 calendars are shown; circles mark the best calendar, which is the frozen calendar at visits 1 and 2 in both panels.}\label{fig:calendars}
+\end{figure*}
+
+\paragraph{Contrasts.} Qwen minus Llama is \ExtQwenMinusLlamaFixed{} \ExtQwenMinusLlamaFixedCI{} on the calendar and \ExtQwenMinusLlamaState{} \ExtQwenMinusLlamaStateCI{} with the trigger. State minus calendar is \ExtQwenStateMinusFixed{} \ExtQwenStateMinusFixedCI{} for Qwen, which changed 3.6\% of advised trigger-selected shared visits but 10.8\% of calendar visits, and \ExtLlamaStateMinusFixed{} \ExtLlamaStateMinusFixedCI{} for Llama. Counted per patient, the Qwen calendar arm gains on \ExtQwenFixedPos, ties on \ExtQwenFixedZero{} and loses on \ExtQwenFixedNeg; Llama gains on \ExtLlamaFixedPos, ties on \ExtLlamaFixedZero{} and loses on \ExtLlamaFixedNeg. With the trigger, Qwen gains on \ExtQwenStatePos, ties on \ExtQwenStateZero{} and loses on \ExtQwenStateNeg; Llama gains on \ExtLlamaStatePos, ties on \ExtLlamaStateZero{} and loses on \ExtLlamaStateNeg.
+
+\paragraph{Two traced cases.} By the predeclared rule we trace the largest calendar shortfall and the first exact hit in identifier order. In the shortfall the base doses the first three visits at 3, 8 and 8 units; the calendar's deeper planner raises the first to 8, leaving 63 instead of 68 units after visit 1, and the episode loses 0.462. The best schedule calls at visits 2 and 3 and changes nothing. In the exact hit the calendar raises the first dose from 2 to 6 units and gains 0.579, equal to that patient's ceiling.
+
+\paragraph{Reproducibility of the GPU run.} Each model ran as four single-device shards with whole patients per shard, journaled before any action was applied. The node had three free A100-80GB devices, not eight, so the eight shard jobs were queued over them; inference took 4.7 minutes of wall time in total. An injected interruption of one new patient per model resumed to records identical to the formal run, and a smoke test of the original study on the new node reproduced the historical replies exactly. The reducer replayed every executed step, matched every request to its schedule and sealed all expected identifiers. Two cautions apply. First, the records are exact only under the worker's numerical library: replaying with a newer numpy changes the last bit of the elapsed-day sum in 476 of 4,896 records per model, and this value enters the structured prompt, so 14 (Qwen) and 10 (Llama) call requests would differ in their final digit. Actions, budgets and outcomes are unchanged. Second, greedy decoding is not batch-invariant: the closed-loop request at visit 1 equals the shared-visit request for every patient, yet the replies agree on 150 of 153 patients for Qwen and 138 for Llama. Latency was measured warm at batch size one on the same A100 model as before: a two-call episode took 0.667 s with Qwen and 0.432 s with Llama, and every-visit review 5.31 s and 3.41 s.
 
 \section{Patient Pairing and Action Attribution}
 Every test patient contributes one episode and one noise tape. All policies share its initial state, budget and seed; random calendars use eight frozen draws per patient shared across reviewers and averaged within patient. At each visit the ledgers save the visit index, dose budget, call budget, base action, runner-up margin, gate score, trigger decision, the reviewer's raw reply, parser status, executed action and its source. A confirmation and a failed call each consume one slot; a failed call executes the base dose. In common-state diagnostics both action values are saved with a tie tolerance of $10^{-12}$ reps/s. Model replies were committed to a durable journal before any action was applied; an interrupted worker resumed from the journal and reproduced an uninterrupted ledger exactly.

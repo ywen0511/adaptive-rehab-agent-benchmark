@@ -6,6 +6,9 @@ export RUN_ID=${RUN_ID:?Set a unique lowercase icaps27- tag}
 export RELEASE_ASSETS=${RELEASE_ASSETS:?Set a dedicated artifact directory outside Git}
 run=${1:?Supply run directory}; report="reports/runs/$RUN_ID"
 cpu=${CPU_PY:-.venv/bin/python}
+# Exact replay must use the numerical library that produced the worker records (record hashes include
+# float sums that differ in the last bit across numpy releases); default to the CPU interpreter.
+reduce_py=${REDUCE_PY:-$cpu}
 [[ "$(git branch --show-current)" == "$RESULTS_BRANCH" ]]
 test -s "$report/FINAL_REPORT.md"
 test -s "$report/RESTORE.md"
@@ -26,7 +29,7 @@ if [[ ! -s "$run/summary/host_cpu_comparison.json" ]]; then
     "$cpu" -m icaps27.extension_gpu crosscheck --run "$run"
 fi
 "$cpu" -c 'import json,sys; assert all(x["passed"] for x in json.load(open(sys.argv[1])).values())' "$run/summary/host_cpu_comparison.json"
-"$cpu" -m icaps27.extension_gpu reduce --run "$run"
+"$reduce_py" -m icaps27.extension_gpu reduce --run "$run"
 "$cpu" -m icaps27.extension_gpu package --run "$run" --report "$report" --assets "$RELEASE_ASSETS"
 # Keep the committed bytes identical to their published digests on all hosts.
 "$cpu" -c 'import pathlib,sys; [(p.write_bytes(p.read_bytes().replace(b"\r\n", b"\n"))) for p in pathlib.Path(sys.argv[1]).rglob("*.csv")]' "$report"

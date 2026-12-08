@@ -1,0 +1,366 @@
+{
+ "Qwen/Qwen3-8B": {
+  "json_fixed": {
+   "ci_hi": -0.18556586529186872,
+   "ci_lo": -0.4562734308615298,
+   "mean": -0.31178756968516963,
+   "n": 153
+  },
+  "json_fixed_minus_P8": {
+   "ci_hi": -0.38742135074958894,
+   "ci_lo": -0.712952300353056,
+   "mean": -0.5424342664529317,
+   "n": 153
+  },
+  "json_state": {
+   "ci_hi": -0.022377015713893538,
+   "ci_lo": -0.09225067142563173,
+   "mean": -0.053873712552532795,
+   "n": 153
+  },
+  "json_state_minus_P8": {
+   "ci_hi": -0.07977315344281369,
+   "ci_lo": -0.17673562336438373,
+   "mean": -0.1254583054182015,
+   "n": 153
+  },
+  "state_minus_fixed": {
+   "ci_hi": 0.3704385440412678,
+   "ci_lo": 0.1598470177018321,
+   "mean": 0.2579138571326368,
+   "n": 153
+  }
+ },
+ "Qwen/Qwen3-8B/advised/fixed/better": {
+  "ci_hi": 0.14052287581699346,
+  "ci_lo": 0.0784313725490196,
+  "mean": 0.10784313725490197,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/advised/fixed/changed": {
+  "ci_hi": 0.14052287581699346,
+  "ci_lo": 0.0784313725490196,
+  "mean": 0.10784313725490197,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/advised/fixed/damage": {
+  "ci_hi": 0.0,
+  "ci_lo": 0.0,
+  "mean": 0.0,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/advised/fixed/delta": {
+  "ci_hi": 0.09442441111896252,
+  "ci_lo": 0.045985613596378906,
+  "mean": 0.0690021218946528,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/advised/fixed/harm": {
+  "ci_hi": 0.0,
+  "ci_lo": 0.0,
+  "mean": 0.0,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/advised/fixed/recovery": {
+  "ci_hi": 0.09442441111896252,
+  "ci_lo": 0.045985613596378906,
+  "mean": 0.0690021218946528,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/advised/state/better": {
+  "ci_hi": 0.058823529411764705,
+  "ci_lo": 0.016339869281045753,
+  "mean": 0.03594771241830065,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/advised/state/changed": {
+  "ci_hi": 0.058823529411764705,
+  "ci_lo": 0.016339869281045753,
+  "mean": 0.03594771241830065,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/advised/state/damage": {
+  "ci_hi": 0.0,
+  "ci_lo": 0.0,
+  "mean": 0.0,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/advised/state/delta": {
+  "ci_hi": 0.022101838383779927,
+  "ci_lo": 0.00539210198667952,
+  "mean": 0.012879362706927265,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/advised/state/harm": {
+  "ci_hi": 0.0,
+  "ci_lo": 0.0,
+  "mean": 0.0,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/advised/state/recovery": {
+  "ci_hi": 0.022101838383779927,
+  "ci_lo": 0.00539210198667952,
+  "mean": 0.012879362706927265,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/unaided/fixed/better": {
+  "ci_hi": 0.21895424836601307,
+  "ci_lo": 0.1437908496732026,
+  "mean": 0.17973856209150327,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/unaided/fixed/changed": {
+  "ci_hi": 0.7124183006535948,
+  "ci_lo": 0.6078431372549019,
+  "mean": 0.6601307189542484,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/unaided/fixed/damage": {
+  "ci_hi": 1.825300289328268,
+  "ci_lo": 1.1532907667340937,
+  "mean": 1.4756836707447532,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/unaided/fixed/delta": {
+  "ci_hi": -0.9934955187685476,
+  "ci_lo": -1.6963434435949902,
+  "mean": -1.3317717188672873,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/unaided/fixed/harm": {
+  "ci_hi": 0.545751633986928,
+  "ci_lo": 0.41830065359477125,
+  "mean": 0.4803921568627451,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/unaided/fixed/recovery": {
+  "ci_hi": 0.18597625683100139,
+  "ci_lo": 0.10547068231456407,
+  "mean": 0.14391195187746594,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/unaided/state/better": {
+  "ci_hi": 0.14052287581699346,
+  "ci_lo": 0.07516339869281045,
+  "mean": 0.10784313725490197,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/unaided/state/changed": {
+  "ci_hi": 0.4445261437908485,
+  "ci_lo": 0.3235294117647059,
+  "mean": 0.38562091503267976,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/unaided/state/damage": {
+  "ci_hi": 1.0182937802011367,
+  "ci_lo": 0.5310078680810552,
+  "mean": 0.7617273790224018,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/unaided/state/delta": {
+  "ci_hi": -0.4609988912767806,
+  "ci_lo": -0.956069403449841,
+  "mean": -0.6947512959496691,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/unaided/state/harm": {
+  "ci_hi": 0.3300653594771242,
+  "ci_lo": 0.22875816993464052,
+  "mean": 0.2777777777777778,
+  "n": 153
+ },
+ "Qwen/Qwen3-8B/unaided/state/recovery": {
+  "ci_hi": 0.09727567082605444,
+  "ci_lo": 0.04121605346657933,
+  "mean": 0.06697608307273278,
+  "n": 153
+ },
+ "Qwen_minus_Llama_json_fixed": {
+  "ci_hi": 1.4982387659379595,
+  "ci_lo": 0.8103001236598669,
+  "mean": 1.1429895177239933,
+  "n": 153
+ },
+ "Qwen_minus_Llama_json_state": {
+  "ci_hi": 2.0368161480576994,
+  "ci_lo": 1.15335853459326,
+  "mean": 1.5788126502798991,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct": {
+  "json_fixed": {
+   "ci_hi": -1.090238029221607,
+   "ci_lo": -1.8380124804655946,
+   "mean": -1.4547770874091628,
+   "n": 153
+  },
+  "json_fixed_minus_P8": {
+   "ci_hi": -1.2847966145781184,
+   "ci_lo": -2.1070218983233726,
+   "mean": -1.685423784176925,
+   "n": 153
+  },
+  "json_state": {
+   "ci_hi": -1.2017169220262807,
+   "ci_lo": -2.0918264224724887,
+   "mean": -1.632686362832432,
+   "n": 153
+  },
+  "json_state_minus_P8": {
+   "ci_hi": -1.2813188530115456,
+   "ci_lo": -2.1577420969643817,
+   "mean": -1.7042709556981008,
+   "n": 153
+  },
+  "state_minus_fixed": {
+   "ci_hi": -0.031680129515589045,
+   "ci_lo": -0.336293021302969,
+   "mean": -0.1779092754232692,
+   "n": 153
+  }
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/advised/fixed/better": {
+  "ci_hi": 0.1568627450980392,
+  "ci_lo": 0.08169934640522876,
+  "mean": 0.11764705882352941,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/advised/fixed/changed": {
+  "ci_hi": 0.5032679738562091,
+  "ci_lo": 0.37254901960784315,
+  "mean": 0.43790849673202614,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/advised/fixed/damage": {
+  "ci_hi": 0.9245454303424666,
+  "ci_lo": 0.5430931143505927,
+  "mean": 0.7252095599109689,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/advised/fixed/delta": {
+  "ci_hi": -0.49539507998376076,
+  "ci_lo": -0.8851927671863116,
+  "mean": -0.6823686387457872,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/advised/fixed/harm": {
+  "ci_hi": 0.3790849673202614,
+  "ci_lo": 0.2647058823529412,
+  "mean": 0.3202614379084967,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/advised/fixed/recovery": {
+  "ci_hi": 0.06321094294379319,
+  "ci_lo": 0.02589090146456254,
+  "mean": 0.04284092116518176,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/advised/state/better": {
+  "ci_hi": 0.1568627450980392,
+  "ci_lo": 0.08169934640522876,
+  "mean": 0.11764705882352941,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/advised/state/changed": {
+  "ci_hi": 0.5,
+  "ci_lo": 0.3660130718954248,
+  "mean": 0.43137254901960786,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/advised/state/damage": {
+  "ci_hi": 0.9265292366692636,
+  "ci_lo": 0.5237577260668834,
+  "mean": 0.7134016515009579,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/advised/state/delta": {
+  "ci_hi": -0.47834341072488906,
+  "ci_lo": -0.8880395168177497,
+  "mean": -0.6705607303357761,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/advised/state/harm": {
+  "ci_hi": 0.3758169934640523,
+  "ci_lo": 0.2549019607843137,
+  "mean": 0.3137254901960784,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/advised/state/recovery": {
+  "ci_hi": 0.06321094294379319,
+  "ci_lo": 0.02589090146456254,
+  "mean": 0.04284092116518176,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/unaided/fixed/better": {
+  "ci_hi": 0.16339869281045752,
+  "ci_lo": 0.08823529411764706,
+  "mean": 0.12418300653594772,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/unaided/fixed/changed": {
+  "ci_hi": 0.6045751633986928,
+  "ci_lo": 0.4673202614379085,
+  "mean": 0.5359477124183006,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/unaided/fixed/damage": {
+  "ci_hi": 1.5574974318833408,
+  "ci_lo": 0.9760067725366894,
+  "mean": 1.2506969282943579,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/unaided/fixed/delta": {
+  "ci_hi": -0.9328168884062403,
+  "ci_lo": -1.5098996051002587,
+  "mean": -1.205607100318201,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/unaided/fixed/harm": {
+  "ci_hi": 0.4673202614379085,
+  "ci_lo": 0.3562091503267974,
+  "mean": 0.4117647058823529,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/unaided/fixed/recovery": {
+  "ci_hi": 0.0654078600174373,
+  "ci_lo": 0.02822094852919234,
+  "mean": 0.045089827976156745,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/unaided/state/better": {
+  "ci_hi": 0.16339869281045752,
+  "ci_lo": 0.08823529411764706,
+  "mean": 0.12418300653594772,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/unaided/state/changed": {
+  "ci_hi": 0.673202614379085,
+  "ci_lo": 0.5326797385620915,
+  "mean": 0.6045751633986928,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/unaided/state/damage": {
+  "ci_hi": 2.0761760461266454,
+  "ci_lo": 1.3362866622252723,
+  "mean": 1.6930281425225115,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/unaided/state/delta": {
+  "ci_hi": -1.2919552636062972,
+  "ci_lo": -2.026670797258761,
+  "mean": -1.6479383145463549,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/unaided/state/harm": {
+  "ci_hi": 0.5424836601307189,
+  "ci_lo": 0.41830065359477125,
+  "mean": 0.4803921568627451,
+  "n": 153
+ },
+ "meta-llama/Llama-3.1-8B-Instruct/unaided/state/recovery": {
+  "ci_hi": 0.0654078600174373,
+  "ci_lo": 0.02822094852919234,
+  "mean": 0.045089827976156745,
+  "n": 153
+ }
+}

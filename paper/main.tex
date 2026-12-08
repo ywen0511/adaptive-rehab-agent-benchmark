@@ -5,6 +5,8 @@
 %   generated/ are written by icaps27/report_build.py from that run; nothing in them is typed by hand.
 % Historical measured rows (M): reports/followup24/followup24_v1_20260915T015604Z/closed_loop_summary.csv,
 %   closed_loop_contrasts.csv, interface_summary.csv, repair_fallback_contrasts.csv.
+% Extension (153 further held-out patients, H1/K2 GPU replication): reports/icaps27_replanning_extension/ (CPU) and
+%   reports/runs/icaps27-extension-20261208031814/ (GPU); generated/ext_*.tex written by icaps27/extension_paper.py.
 % Broad audit: paper2/tables_corrected/*.tex and reports/github_evidence_review_20260924/CLAIM_REVIEW.md.
 \documentclass[letterpaper]{article}
 \usepackage[submission]{aaai2027}
@@ -21,6 +23,7 @@
 \setcounter{secnumdepth}{1}
 \newcommand{\scaled}{10^{-3}}
 \input{generated/numbers.tex}
+\input{generated/ext_numbers.tex}
 \makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
 \title{When Is It Worth Replanning? Allocating Limited Review Calls\\in Sequential Rehabilitation Planning}
 \author{Anonymous Submission}
@@ -29,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-A planner can afford two second opinions during a sequence of sixteen decisions. Which decisions should it revisit, and who should review them? We study this problem in a fitted rehabilitation simulator with a fixed practice budget. An exact dynamic program measures the gain available with at most $K$ interventions, accounting for the budget left by every earlier change. On \TestPatients{} held-out patients we compare random visits, a development-selected calendar, an intake-personalized calendar and a learned state trigger, with a deeper planner, Qwen3-8B and Llama-3.1-8B as reviewers. The measured answer is mostly negative. A three-visit lookahead with a uniform value for leftover budget already has mean regret \RegretThree{} (units $\scaled$ reps/s), equal to full-horizon planning; two ideal changes could recover \FreeTwoThree{}, and a deeper planner \RevTwoThree. Every timing rule therefore ties at zero. Advised Qwen confirms every proposal, while Llama loses \LlamaState{} with two state-selected calls and \LlamaAlways{} when consulted at every visit. With a one-visit base the opportunity is real (\FreeTwoOne), but a fixed calendar captures \FixedTwoOne{} and the learned trigger only \StateTwoOne. Measuring opportunity first decides whether extra computation is worth deploying.
+A planner can afford two second opinions during a sequence of sixteen decisions. Which decisions should it revisit, and who should review them? We study this problem in a fitted rehabilitation simulator with a fixed practice budget. An exact dynamic program measures the gain available with at most $K$ interventions, accounting for the budget left by every earlier change. On \TestPatients{} held-out patients we compare random visits, a development-selected calendar, an intake-personalized calendar and a learned state trigger, with a deeper planner, Qwen3-8B and Llama-3.1-8B as reviewers. The measured answer is mostly negative. A three-visit lookahead with a uniform value for leftover budget already has mean regret \RegretThree{} (units $\scaled$ reps/s), equal to full-horizon planning; two ideal changes could recover \FreeTwoThree{}, and a deeper planner \RevTwoThree. Every timing rule therefore ties at zero. Advised Qwen confirms every proposal, while Llama loses \LlamaState{} with two state-selected calls and \LlamaAlways{} when consulted at every visit. With a one-visit base the opportunity is real (\FreeTwoOne), but a fixed calendar captures \FixedTwoOne{} and the learned trigger only \StateTwoOne. On \ExtN{} further held-out patients the frozen calendar reached the deeper planner's ceiling for \ExtHitsAll{} (all \ExtHitsPositive{} with opportunity), leaving \ExtGap{} on average, while two forced calls cost two patients value. Both language models lost value on this weaker base as well. Measuring opportunity first decides whether extra computation is worth deploying.
 \end{abstract}
 
 \section{Introduction}
@@ -39,7 +42,7 @@ The system faces three questions. How much could two well-placed changes improve
 
 Archived episodes motivated the design. Given a strong full-horizon planner through structured input, Qwen reproduced the planner on all 512 visits; Llama reading English notes departed 42 times and lost 9.42 units of return on average. That planner lies only 0.055 units below a privileged optimum, leaving little for any reviewer. We therefore shortened the base search while keeping the patient model, action set, visit schedule and dose budget, and froze a new patient-disjoint test panel before fitting any rule.
 
-Our contribution is a measured evaluation of selective replanning against an exact finite-intervention reference. The main finding is that the reference changes the deployment decision before any reviewer is queried. A three-visit base with an explicit terminal value is already as good as full planning on the new panel; the deeper reviewer's ceiling is exactly zero, so no timing rule can help it, and language-model reviewers can only confirm or damage. Where opportunity does exist, with a one-visit base, it is concentrated in a few patients and at the first two visits, and a calendar captures it more reliably than the learned state trigger.
+Our contribution is a measured evaluation of selective replanning against an exact finite-intervention reference. The main finding is that the reference changes the deployment decision before any reviewer is queried. A three-visit base with an explicit terminal value is already as good as full planning on the new panel; the deeper reviewer's ceiling is exactly zero, so no timing rule can help it, and language-model reviewers can only confirm or damage. Where opportunity does exist, with a one-visit base, it is concentrated in a few patients and at the first two visits, and a calendar captures it more reliably than the learned state trigger. A validation on the remaining \ExtN{} eligible test patients, scored with every rule frozen, reproduces both findings and shows where the calendar fails.
 
 \section{A Planning Problem with Two Budgets}
 \begin{figure*}[t]
@@ -149,6 +152,36 @@ The one-visit base is informative. The fixed calendar, which reviews visits \Fix
 \paragraph{Why the observed state did not help.}
 The spend-now label is computed for the free oracle, which can choose any dose, while the deployed reviewer can only supply the deeper planner's dose. A state with a large free margin need not be one where the reviewer disagrees with the base. Among base-path states with matching visit and calls-left cells, positive deeper-reviewer spend margins occur at \EnrichSelOne\% of selected states versus \EnrichUnsOne\% of unselected ones at $H=1$, and at \EnrichSelThree\% versus \EnrichUnsThree\% at $H=3$. The early-visit effect that the calendar exploits is captured directly by its schedule. Trigger ablations at $H=3$ (supplement) are all zero for the same reason as the main rule.
 
+\section{Does the Calendar Result Replicate?}
+The \TestPatients-patient panel left an obvious doubt: the calendar's advantage at $H=1$ rests on eleven patients with opportunity. We therefore scored the remaining \ExtN{} eligible test patients from the same frozen ordering, one episode each, disjoint from the original panel. Nothing was refit: the calendar, intake rule and state trigger are the ones chosen on the \DevN{} development patients. The primary quantity, fixed before scoring, is the deeper-reviewer ceiling minus the calendar's gain.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$P_8$ reviewer & Original 32 & New 153\\
+\midrule
+\tabinput{generated/ext_validation.tex}
+\bottomrule
+\end{tabular}
+\caption{Validation of the frozen timing rules at $H=1$, $K=2$. Means and paired 95\% patient-bootstrap intervals ($\scaled$ reps/s, 10,000 draws). Rules were fit on the \DevN{} development patients; the original 32 and new 153 patients are disjoint. Ceilings allow up to two changes; policies spend exactly two calls.}\label{tab:validation}
+\end{table}
+
+\paragraph{The calendar holds, with two exceptions.}
+On the new panel the ceiling minus the calendar gain is \ExtGap{} \ExtGapCI{} with median zero (Table~\ref{tab:validation}). The calendar reached the ceiling, within the frozen tolerance of $10^{-12}$ reps/s, on \ExtHitsAll{} of \ExtN{} patients: all \ExtHitsPositive{} of the \ExtPositive{} with positive opportunity and \ExtHitsZero{} of the \ExtZero{} without. On the other two, every deeper-planner change from a reachable state loses value, so the best two-call policy saves both calls; the calendar must spend them and loses \ExtHarmLosses. As a ratio of population means, the calendar recovers \ExtRecovered\% of the deeper reviewer's ceiling and \ExtFixedOfFree\% of the ceiling for any legal change. The state trigger again trails it, by \ExtStateMinusFixed{} \ExtStateMinusFixedCI, while still beating random visits by \ExtStateMinusRandom{} \ExtStateMinusRandomCI.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/ext_validation.pdf}
+\caption{Ceilings and frozen policies on the original and new panels, kept separate. The fixed calendar and the deeper-reviewer ceiling have separate entries even where they coincide. C: on the new panel no lookahead beyond one visit leaves the deeper reviewer anything to recover with two calls. Bars: 95\% patient-bootstrap intervals.}\label{fig:validation}
+\end{figure*}
+
+\paragraph{Why the first two visits?}
+Enumerating all 120 two-visit calendars on each panel (supplement) shows the opportunity sits almost entirely at visit 1, where an increased dose still has fifteen visits to pay back. Among the \ExtPositive{} opportunity-positive new patients, \ExtUniqueBest{} have a unique best pair and \ExtTiedBest{} have ties. Relative to each patient's best pair, skipping visit 1 costs \ExtSkipFirst{} on average and keeping visit 1 but delaying the second call costs \ExtDelaySecond{} (original panel: \OrigSkipFirst{} and \OrigDelaySecond). The largest miss illustrates the exception: there the calendar raises the first dose from three to eight units and loses 0.462, whereas the best schedule leaves the base unchanged. These per-patient best schedules are explanatory upper bounds chosen after seeing the test data; the deployed calendar stayed frozen.
+
+\paragraph{Depth.}
+Adding one visit of lookahead removes this opportunity. With $H=2$, 3 or 5 and two calls, the deeper-reviewer ceiling is positive for \ExtRevPositiveTwo{} of \ExtN{} new patients; the ceiling for any legal change falls to \ExtFreeTwo{} from \ExtFree{} at $H=1$, and the base regret to \ExtRegretTwo. The $H=2$ trigger and calendar, a new diagnostic fit on development folds only, therefore gain zero, as do the frozen $H=3$ and $H=5$ rules. On the CPU machine used for the validation (Apple arm64, one core, tables rebuilt per episode) the one-visit base took \ExtLatBase{} ms per episode, its calendar or trigger with two deeper calls \ExtLatState{} ms and the full planner \ExtLatFull{} ms; these are not comparable to the cluster CPU timings in Figure~\ref{fig:cost}.
+
 \section{Who Should Replan on a Selected Visit?}
 \paragraph{Same states, different reviewers.}
 On the three-visit base path of each test patient, the frozen trigger selects \CommonStates{} histories (\CommonForced{} by quota completion). The deeper planner, Qwen3-8B and Llama-3.1-8B receive the same observable history, legal doses and prior summary, in a structured JSON record or a lossless English note, with or without the base recommendation. Model decoding is greedy and constrained to the legal doses. We score each returned dose by $d=Q_t^*(s,a)-Q_t^*(s,u)$ against the base dose $u$.
@@ -186,6 +219,29 @@ For the end-to-end comparison every reviewer starts from the same patient and ta
 \paragraph{What is the price of an extra opinion?}
 We timed complete episodes from the first feature computation to the final executed action, excluding privileged scoring (Figure~\ref{fig:cost}). The base takes \CpuLatBase{} ms per episode with its tables rebuilt, two state-selected deeper calls \CpuLatStateDeeper{} ms and the full planner \CpuLatFull{} ms on one CPU core. Warm on one A100, a two-call episode takes \QwenLatState{} s with Qwen and \LlamaLatState{} s with Llama, and every-visit review \QwenLatAlways{} s and \LlamaLatAlways{} s; engine start adds \QwenCold{} s and \LlamaCold{} s. Under any latency budget the classical policies dominate: they are 60 to 800 times faster per episode, and no model policy has a positive return.
 
+\paragraph{Reviewers on a weak base.}
+The three-visit base left the language models nothing to fix. On the \ExtN{} new patients we therefore repeated the paired closed loop on the one-visit base, where the deeper planner gains \ExtFixed{} with the calendar: same tape, quota and fallback to the base proposal, Qwen and Llama with the structured interface and the base advice, timed by the frozen calendar or the frozen trigger. On the deduplicated union of the calendar's and the trigger's visits along the common base path (\ExtCommonStates{} histories) the base is often wrong, and advised Qwen now corrects it: it changes \ExtCSQwenAdvisedChanged{} doses, all improving the oracle value $Q^*$ and none harming it. Unaided, Qwen changes \ExtCSQwenUnaidedChanged{} doses, \ExtCSQwenUnaidedWorse{} for the worse. Advised Llama changes \ExtCSLlamaAdvisedChanged, of which \ExtCSLlamaAdvisedWorse{} are harmful (supplement).
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Reviewer & Timing & Gain & Minus $P_8$\\
+\midrule
+\tabinput{generated/ext_closedloop.tex}
+\bottomrule
+\end{tabular}
+\caption{Paired whole-episode gain over the one-visit base on the \ExtN{} new patients with two calls ($\scaled$ reps/s, 95\% patient-bootstrap intervals). Cal.\ is the frozen calendar at visits 1 and 2; State is the frozen trigger. Per-patient gain, tie and loss counts are in the supplement.}\label{tab:extloop}
+\end{table}
+
+These shared-visit improvements do not survive the episode (Table~\ref{tab:extloop}). On the calendar Qwen loses \ExtQwenFixed{} \ExtQwenFixedCI{} and Llama \ExtLlamaFixed{} \ExtLlamaFixedCI; with the trigger they lose \ExtQwenState{} and \ExtLlamaState. Every model arm is below the deeper planner under the same timing. An exploratory look at Qwen's calendar episodes shows why. All of its visit-1 changes raise the dose by one unit, where the deeper planner raises it by four on average. $Q^*$ credits each such step assuming optimal play afterwards, but here the one-visit base executes the remaining visits from the changed budget, and 32 of the 33 changed episodes end below the base. A partial correction is the constructed example of Table~\ref{tab:example} at scale: a common-state recovery is not a whole-episode gain when the continuation is a weak planner. The deeper planner's ceiling therefore does not bound a model that can propose any legal dose; only the free ceiling does, and no model episode exceeded it.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/ext_reviewers.pdf}
+\caption{Reviewer substitution on the one-visit base, new panel. A classifies each model's dose on the \ExtCommonStates{} shared base-path visits by its oracle value relative to the base dose. B lets each reviewer's doses determine its own path under the same allowance; bars are 95\% patient-bootstrap intervals.}\label{fig:extreviewers}
+\end{figure*}
+
 \section{What the Recorded Decisions Establish}
 The archived full-horizon runs show the same structure on a different panel.
 
@@ -210,10 +266,10 @@ Qwen with structured input preserved the full planner's gain, and English Llama 
 Metareasoning chooses computations by the value of the decisions they enable \citep{hay2012computations}, and rational deployment of heuristics asks when a costlier evaluation is justified \citep{tolpin2011deployment}. Our setting has two resources: computation can leave the dose unchanged, and a changed dose alters the value of every later computation. The finite-intervention oracle prices these effects exactly for a given base policy. Learning to defer estimates which decisions benefit from a specialist \citep{mozannar2020}, and in sequential prediction the executing policy changes future inputs \citep{ross2011}; we therefore separate common-state from own-path comparisons. Work on LLM planning evaluates action sequences and external planners or verifiers \citep{valmeekam2023,kambhampati2024}. Here a feasible planner proposal is always available, which gives every model call a concrete comparator.
 
 \paragraph{What changes the deployment choice.}
-The measurements answer the planned decision tree. A near-zero $C_K$ supports direct execution before any reviewer is queried: on the three-visit base, the planner itself is the right deployment. Where $C_K$ is substantial, a calendar optimized on development patients captured the reviewer's entire ceiling, and online state scoring was not worth its cost. Language-model reviewers given a good proposal either anchored on it or damaged it; they did not recover visible errors they could solve unaided. These conclusions are conditional on the fitted simulator, the bounded-planner family, the two 8-billion-parameter models and the prompt and decoding settings we froze.
+The measurements answer the planned decision tree. A near-zero $C_K$ supports direct execution before any reviewer is queried: on the three-visit base, the planner itself is the right deployment. Where $C_K$ is substantial, a calendar optimized on development patients captured the reviewer's entire ceiling, and online state scoring was not worth its cost. Language-model reviewers given a good proposal either anchored on it or damaged it; they did not recover visible errors they could solve unaided. Given a weak proposal, Qwen did correct some shared decisions, but its small corrections lost value once the weak base resumed control. The validation on \ExtN{} further patients kept the calendar's lead and exposed its failure mode: forced calls on patients where every change hurts. These conclusions are conditional on the fitted simulator, the bounded-planner family, the two 8-billion-parameter models and the prompt and decoding settings we froze.
 
 \section{Conclusion}
-The first question to ask about extra planning is how much a few interventions could change. On held-out rehabilitation cases, a three-visit planner with an explicit terminal value leaves \RegretThree{} units of regret, the same as full planning, and its deeper reviewer has nothing to add. Timing rules then cannot matter, and language-model reviews range from harmless confirmation to measurable damage. With a weaker base the opportunity appears, concentrated early and in few patients, and a fixed calendar recovers it more reliably than a learned state trigger. Measuring the finite-intervention ceiling first is cheap and decides which comparison is worth running.
+The first question to ask about extra planning is how much a few interventions could change. On held-out rehabilitation cases, a three-visit planner with an explicit terminal value leaves \RegretThree{} units of regret, the same as full planning, and its deeper reviewer has nothing to add. Timing rules then cannot matter, and language-model reviews range from harmless confirmation to measurable damage. With a weaker base the opportunity appears, concentrated at the first visit and in about a third of patients, and a fixed calendar recovers it more reliably than a learned state trigger; on \ExtN{} further patients it reached the deeper reviewer's bound on all \ExtHitsPositive{} with opportunity and lost value on two without. Language-model reviewers still lost value there. Measuring the finite-intervention ceiling first is cheap and decides which comparison is worth running.
 
 \bibliography{references}
 \end{document}

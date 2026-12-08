@@ -1,0 +1,13 @@
+{
+ "cases": 153,
+ "common_rows": 1560,
+ "episodes": 612,
+ "gpu_plan": "f90b18124ea740e87f43665cc7896c4de11740de82ad4b2a3cff98b789ccc18b",
+ "models": [
+  "Qwen/Qwen3-8B",
+  "meta-llama/Llama-3.1-8B-Instruct"
+ ],
+ "paired_draws": 10000,
+ "seed": 20271208,
+ "verified": true
+}

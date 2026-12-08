@@ -87,7 +87,11 @@ LEDGER_NAMES = {
     # ICAPS27_GPU_HANDOFF.md names these delivery manifests without a suffix.
     "RELEASE_FILES",
     "RELEASE_SHA256SUMS",
+    # ICAPS27_REPLANNING_EXTENSION_HANDOFF.md lists extra Release assets in this flat-name manifest.
+    "EXTRA_RELEASE_FILES",
 }
+# Derived evidence tables committed in gzip form (extension CPU report); size and secret scans still apply.
+COMPRESSED_TABLES = (".csv.gz",)
 SKIP_NAMES = {"__pycache__", ".DS_Store", "resource.lock", "supervisor.lock"}
 SECRET_PATTERNS = (
     re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
@@ -265,7 +269,7 @@ def code_files(root):
             if p.is_symlink():
                 raise ValueError("Symlink in selected source tree")
             if p.is_file():
-                if p.suffix not in SUFFIXES and p.name not in LEDGER_NAMES:
+                if p.suffix not in SUFFIXES and p.name not in LEDGER_NAMES and not p.name.endswith(COMPRESSED_TABLES):
                     raise ValueError(f"Unexpected code payload file: {p.relative_to(root)}")
                 files.append(p.relative_to(root).as_posix())
     for relative in files:

@@ -1,0 +1,10 @@
+{
+ "closed_calls_per_model": 612,
+ "closed_steps_per_model": 4896,
+ "formal_cases": 153,
+ "ordered_test_digest": "e90b40e1764a0f96313e42f534020c1d440e979438269001c2d7b945752229c3",
+ "selection_digest": "ee50ead1208d39b3d04f92fbc91d9ecf5c3d1c7792c18729bed8d907795609b1",
+ "settings_sha256": "c5558f82f03e25a6587fbc9b7979d51f3fe2acfc5f21442cb1f7b57522889167",
+ "static_requests_per_model": 780,
+ "static_states": 390
+}

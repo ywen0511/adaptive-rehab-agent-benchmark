@@ -6,6 +6,8 @@
 
 The local CPU owner reconstructs the population, checks the original 32 cases, validates frozen H=1,3,5 rules, fits the new H=2/K=2 rule on the original development patients, enumerates schedules, and publishes the extension evidence. The GPU owner can immediately reserve the existing eight devices, verify the two pinned 8B model snapshots and data mounts, rebuild the previously tested environment and run a smoke test on the *original* study. Do not fit a second trigger, pick new test patients or score extension patients during environment preparation.
 
+**Delivered (run `icaps27-extension-20261208031814`).** [Final report](reports/runs/icaps27-extension-20261208031814/FINAL_REPORT.md) · Release: https://github.com/ywen0511/adaptive-rehab-agent-benchmark/releases/tag/icaps27-extension-20261208031814
+
 **GPU kickoff status: ready for the node-side input check and formal run.** Use the run-scoped hashes and commands in the Ready section below. Pull the latest commit before starting. Use a new run directory and never reuse a historical GPU journal.
 
 ## Locked questions and analysis
