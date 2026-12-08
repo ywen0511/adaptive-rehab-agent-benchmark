@@ -52,7 +52,8 @@ class Study:
         self.rid = self.data["run_ids"]
         self.key_of = {self.rid[k]: k for k in self.keys}
         self.cases, self.tabs = prepare(self.data, self.keys)
-        self.H, self.K = PRIMARY
+        self.H = self.plan.get("base_depth", PRIMARY[0])
+        self.K = self.plan.get("calls", PRIMARY[1])
         self.frozen = Frozen(self.settings, self.H, self.K)
         self.records = {}
 
@@ -90,7 +91,7 @@ def static_requests(st, cases):
         if rec.remaining_budget_units != item["budget"]:
             raise ValueError("frozen history does not replay")
         e = st.data["episode_objects"][st.key_of[case_id]]
-        for view in rv.VIEWS:
+        for view in st.plan.get("static_views", rv.VIEWS):
             units = None if offered is None else rec.action_units[offered]
             rid = f"u/{case_id}/{t:02d}/{view}" if offered is None else f"a/{case_id}/{t:02d}/{view}/j{offered}"
             req = rv.request(rec, view, st.ctx(case_id), units, True, e.initialization)
@@ -229,10 +230,10 @@ def make_backend(st, model):
 def run_worker(st, model, shard, shards, case_filter=None, crash_after_visit=None, out=None, arms=None):
     started = time.time()
     cases = sorted(c for c in st.key_of if shard_of(c, shards) == shard and (case_filter is None or c in case_filter))
-    arms = arms or ARMS
+    arms = arms or st.plan.get("arms", ARMS)
     out = Path(out or st.run / "gpu" / safe(model) / f"shard{shard}")
     out.mkdir(parents=True, exist_ok=True)
-    static = static_requests(st, set(cases)) if case_filter is None or arms == ARMS else {}
+    static = static_requests(st, set(cases)) if case_filter is None or arms == st.plan.get("arms", ARMS) else {}
     episodes = [Episode(st, c, a) for c in cases for a in arms]
     plan_ids = sorted(static) + [ep.rid(t) for ep in episodes for t in range(16)]
     backend = make_backend(st, model)

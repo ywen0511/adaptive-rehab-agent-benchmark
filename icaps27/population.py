@@ -96,7 +96,7 @@ def regrid(e, grid):
                    provenance="icaps27_training_patient_grid")
 
 
-def freeze():
+def freeze(*, all_test=False):
     """Returns (restricted dict with privileged episodes, public summary). Deterministic."""
     episodes, meta, inputs = build_episodes()
     panels, panel_patients, meta = historical_panels(episodes, meta, inputs)
@@ -149,7 +149,7 @@ def freeze():
     test_all = one_per_patient(eligible["test"], "test")
     if len(test_all) < TEST_PATIENTS:
         raise ValueError(f"only {len(test_all)} eligible test patients")
-    test_cases = test_all[:TEST_PATIENTS]
+    test_cases = test_all if all_test else test_all[:TEST_PATIENTS]
     for e in dev_cases + test_cases:
         ctx = priors[f"task/{e.task_code}"]
         if any(by_key[k].patient_cluster == e.patient_cluster for k in ctx["candidate_keys"]):

@@ -2,7 +2,7 @@
 # Publish run assets from one flat folder. Run after pushing the report commit.
 set -euo pipefail
 repo=ywen0511/adaptive-rehab-agent-benchmark
-branch=results/icaps27-budgeted-replanning
+branch=${RESULTS_BRANCH:-results/icaps27-budgeted-replanning}
 tag=${RUN_ID:?Set RUN_ID to the unique icaps27- identifier}
 assets=${RELEASE_ASSETS:?Set RELEASE_ASSETS to the reviewed Release asset directory}
 [[ "$tag" =~ ^icaps27-[a-z0-9][a-z0-9-]*$ ]]

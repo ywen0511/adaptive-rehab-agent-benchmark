@@ -1,0 +1,64 @@
+{
+ "cases": 153,
+ "cells": [
+  {
+   "depth": 1,
+   "median_ms": 2.1112081594765186,
+   "method": "base",
+   "p95_ms": 2.2343667689710855
+  },
+  {
+   "depth": 1,
+   "median_ms": 5.213750060647726,
+   "method": "state",
+   "p95_ms": 5.458950065076351
+  },
+  {
+   "depth": 2,
+   "median_ms": 2.5447499938309193,
+   "method": "base",
+   "p95_ms": 2.6858419878408313
+  },
+  {
+   "depth": 2,
+   "median_ms": 5.235333926975727,
+   "method": "state",
+   "p95_ms": 5.5489578284323215
+  },
+  {
+   "depth": 3,
+   "median_ms": 2.9743339400738478,
+   "method": "base",
+   "p95_ms": 3.149166516959667
+  },
+  {
+   "depth": 3,
+   "median_ms": 5.226417211815715,
+   "method": "state",
+   "p95_ms": 5.551674822345376
+  },
+  {
+   "depth": 5,
+   "median_ms": 3.860916942358017,
+   "method": "base",
+   "p95_ms": 4.075338179245591
+  },
+  {
+   "depth": 5,
+   "median_ms": 5.225499859079719,
+   "method": "state",
+   "p95_ms": 5.522270291112363
+  },
+  {
+   "depth": 16,
+   "median_ms": 8.683749940246344,
+   "method": "base",
+   "p95_ms": 9.196424880065024
+  }
+ ],
+ "cpu": "arm64",
+ "platform": "macOS-14.8.3-arm64-arm-64bit",
+ "python": "3.11.16",
+ "repetitions": 3,
+ "timing": "CPU only, frozen prior, cache rebuilt per episode; scoring excluded"
+}
