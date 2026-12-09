@@ -23,10 +23,13 @@ def main():
     stats = data[(data.panel == "extension153") & (data.depth == 1) & (data.calls == 2)].set_index(
         "metric"
     )
+    matched = json.loads(Path("reports/icaps27_trigger_sensitivity/summary.json").read_text())["observed"]["exact"]
+    stats.loc["matched", ["mean", "ci_low", "ci_high"]] = [matched["mean"], matched["ci_lo"], matched["ci_hi"]]
     labels = [
         ("reviewer_ceiling", "P8 ceiling", navy),
         ("fixed_gain", "Visits 1 + 2", teal),
-        ("state_gain", "State trigger", amber),
+        ("matched", "P8 target", "#4f5586"),
+        ("state_gain", "Any-action target", amber),
         ("random_exact_gain", "Random", grey),
     ]
     for i, (metric, label, color) in enumerate(labels):
@@ -41,11 +44,11 @@ def main():
             color=color,
         )
     a.set(
-        yticks=range(4),
+        yticks=range(len(labels)),
         yticklabels=[x[1] for x in labels],
         xticks=[0, 0.1, 0.2, 0.3],
         xlabel="Gain over one-visit base",
-        ylim=(3.65, -0.65),
+        ylim=(len(labels)-0.35, -0.65),
         xlim=(-0.01, 0.32),
     )
     a.set_title("A   Two calls", loc="left", weight="bold", fontsize=9)
