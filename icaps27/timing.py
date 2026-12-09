@@ -71,8 +71,8 @@ def vec(feat, names):
     return np.array([feat[n] for n in names], float)
 
 
-def training_states(case, tab, F, K, names, gap_mean=None):
-    """Eligible (t, b, k) states with unrestricted spend-now labels and equal-patient weights."""
+def training_states(case, tab, F, K, names, gap_mean=None, reviewer=None):
+    """Eligible (t, b, k) states with spend-now labels and equal-patient weights."""
     rows, labels, visit_of = [], [], []
     reach = case.reachable()
     base = tab["policy"]
@@ -84,7 +84,14 @@ def training_states(case, tab, F, K, names, gap_mean=None):
                 if case.n - t == k:
                     continue  # compulsory call: explicit deployment rule
                 rows.append(vec(features(case, tab, t, b, k, gap_mean), names))
-                labels.append(case.spend_margin(F, base, t, b, k) * SCALE)
+                if reviewer is None:
+                    margin = case.spend_margin(F, base, t, b, k)
+                else:
+                    proposal, advice = base[t, b], reviewer[t, b]
+                    spend = case.truth[t, advice] + F[t + 1, k - 1, b - case.units[advice]]
+                    save = case.truth[t, proposal] + F[t + 1, k, b - case.units[proposal]]
+                    margin = spend - save
+                labels.append(margin * SCALE)
                 visit_of.append(t)
     if not rows:
         return np.zeros((0, len(names))), np.zeros(0), np.zeros(0)
@@ -153,9 +160,10 @@ def intake_calendar(target_sig, fit_keys, sigs, returns_by_case, base_by_case, i
     return best_calendar(returns_by_case, chosen, base_by_case), chosen, scale
 
 
-def select_state_rule(cases, tabs, reviewers, Fs, K, keys, folds, names, base_ret, gap_mean=None, optional=False):
+def select_state_rule(cases, tabs, reviewers, Fs, K, keys, folds, names, base_ret, gap_mean=None, optional=False, *, reviewer_targets=False):
     """Grouped five-fold selection of (penalty, percentile); returns frozen model, threshold and CV table."""
-    data = {k: training_states(cases[k], tabs[k], Fs[k], K, names, gap_mean) for k in keys}
+    data = {k: training_states(cases[k], tabs[k], Fs[k], K, names, gap_mean,
+                               reviewers[k] if reviewer_targets else None) for k in keys}
     cv = []
     for penalty in PENALTIES:
         for pct in PERCENTILES:
