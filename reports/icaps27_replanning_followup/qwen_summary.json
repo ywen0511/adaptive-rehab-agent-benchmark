@@ -1,0 +1,103 @@
+{
+  "unit": "0.001 repetitions/s",
+  "subset": "Qwen3-8B, H1/K2, JSON fixed calendar",
+  "verified_steps": 2448,
+  "max_abs_published_difference": 0.0,
+  "max_abs_decomposition_difference": 0.0,
+  "estimates": {
+    "all": {
+      "first_only": {
+        "mean": -0.08700508906038454,
+        "ci_lo": -0.128617925608179,
+        "ci_hi": -0.05113681848107373,
+        "n": 153,
+        "positive": 2,
+        "negative": 31,
+        "tie": 120
+      },
+      "second_given_first": {
+        "mean": -0.22478248062478504,
+        "ci_lo": -0.33693574606452514,
+        "ci_hi": -0.1284840025799024,
+        "n": 153,
+        "positive": 0,
+        "negative": 33,
+        "tie": 120
+      },
+      "both": {
+        "mean": -0.31178756968516963,
+        "ci_lo": -0.4562734308615298,
+        "ci_hi": -0.18556586529186872,
+        "n": 153,
+        "positive": 1,
+        "negative": 32,
+        "tie": 120
+      },
+      "oracle_delta_1": {
+        "mean": 0.1380042437893056,
+        "ci_lo": 0.09197122719275781,
+        "ci_hi": 0.18884882223792504,
+        "n": 153,
+        "positive": 33,
+        "negative": 0,
+        "tie": 120
+      },
+      "oracle_delta_2": {
+        "mean": 0.006245535282645955,
+        "ci_lo": -0.08258052039880837,
+        "ci_hi": 0.08510917660703692,
+        "n": 153,
+        "positive": 23,
+        "negative": 10,
+        "tie": 120
+      }
+    },
+    "first_changed": {
+      "first_only": {
+        "mean": -0.40338723109814645,
+        "ci_lo": -0.5388948069984012,
+        "ci_hi": -0.2809096926158397,
+        "n": 33,
+        "positive": 2,
+        "negative": 31,
+        "tie": 0
+      },
+      "second_given_first": {
+        "mean": -1.0421733192603673,
+        "ci_lo": -1.4212664504956256,
+        "ci_hi": -0.6898132778637253,
+        "n": 33,
+        "positive": 0,
+        "negative": 33,
+        "tie": 0
+      },
+      "both": {
+        "mean": -1.4455605503585134,
+        "ci_lo": -1.9120681842220568,
+        "ci_hi": -1.0057549418238483,
+        "n": 33,
+        "positive": 1,
+        "negative": 32,
+        "tie": 0
+      },
+      "oracle_delta_1": {
+        "mean": 0.6398378575685986,
+        "ci_lo": 0.5256044588372908,
+        "ci_hi": 0.7630371410515967,
+        "n": 33,
+        "positive": 33,
+        "negative": 0,
+        "tie": 0
+      },
+      "oracle_delta_2": {
+        "mean": 0.028956572674085777,
+        "ci_lo": -0.3773730024343433,
+        "ci_hi": 0.3979912137297762,
+        "n": 33,
+        "positive": 23,
+        "negative": 10,
+        "tie": 0
+      }
+    }
+  }
+}

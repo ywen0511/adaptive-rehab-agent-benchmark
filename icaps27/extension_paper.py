@@ -46,6 +46,14 @@ def style(ax, axis="y"):
     ax.tick_params(length=2.5)
 
 
+def write_common_panels(lines):
+    """Separate counts and values so both tables fit a single supplement column."""
+    split = [line.removesuffix(r"\\").split("&") for line in lines]
+    for filename, cols in (("counts", [0, 1, 2, 3, 4, 5]), ("values", [0, 1, 6, 7, 8])):
+        rows = [" & ".join(fields[c].strip() for c in cols) + r" \\" for fields in split]
+        (GEN / f"ext_common_{filename}.tex").write_text("\n".join(rows) + "\n")
+
+
 def main(report):
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "pdf.fonttype": 42, "axes.labelcolor": INK,
                          "axes.edgecolor": "#aab5b8", "xtick.color": INK, "ytick.color": INK})
@@ -212,6 +220,8 @@ def main(report):
                          f" & {f3(rec)} & {f3(dam)} & {f3(s['mean'])} [{f3(s['ci_lo'])}, {f3(s['ci_hi'])}] \\\\")
     measured["common_state"] = cs
     (GEN / "ext_common.tex").write_text("\n".join(lines) + "\n")
+    write_common_panels(lines)
+
 
     (GEN / "ext_numbers.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(macros.items())))
     measured["macros"] = macros

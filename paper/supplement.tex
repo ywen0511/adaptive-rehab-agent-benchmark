@@ -24,7 +24,7 @@
 \maketitle
 
 \section{What Each Result Uses}
-All new results come from one frozen run on \TestPatients{} held-out patients, one horizon-16 episode each, selected in hashed order from \TestEligible{} eligible test patients after excluding the \InspectedPatients{} patients inspected in the archived panels (16 fixed-history, 32 closed-loop) and in the 32-patient CPU development pilot. Patient roles were assigned once by a typed SHA-256 hash: test (hash below 0.15, never previously inspected), development (\DevPatients{} patients with a horizon-16 episode) and training (\TrainPatients{} patients). Dose grids, budgets, the gap law and the 32-candidate task priors were refit on training patients only; the mapping from the archived grid to the new grid is archived per task. The split, exclusion ledger and test identifiers were written before any score was computed. Units are $10^{-3}$ reps/s per episode throughout; common-state action values use the same episode-normalized scale. Intervals resample patients with one shared index set of 10,000 draws (seed 20271208).
+The initial evaluation used \TestPatients{} held-out patients, one horizon-16 episode each, selected in hashed order from \TestEligible{} eligible test patients after excluding the \InspectedPatients{} patients inspected in the archived panels (16 fixed-history, 32 closed-loop) and in the 32-patient CPU development pilot. Patient roles were assigned once by a typed SHA-256 hash: test (hash below 0.15, never previously inspected), development (\DevPatients{} patients with a horizon-16 episode) and training (\TrainPatients{} patients). Dose grids, budgets, the gap law and the 32-candidate task priors were refit on training patients only; the mapping from the archived grid to the new grid is archived per task. The split, exclusion ledger and test identifiers were written before any score was computed. Units are $10^{-3}$ reps/s per episode throughout; common-state action values use the same episode-normalized scale. Intervals resample patients with one shared index set of 10,000 draws (seed 20271208).
 
 The archived panels supply the rows marked M in the main text and the historical numerical check below. The four-visit example and the sixteen-visit replay are constructed calculations without patient data.
 
@@ -266,17 +266,27 @@ Base & $K$ & Regret & $C_K$ & $C^D_K$ & Calendar & State & Regret & $C_K$ & $C^D
 \paragraph{Shared-visit responses on the weak base.}
 Table~\ref{tab:extcommon} scores each model's reply at the \ExtCommonStates{} distinct base-path histories visited by either frozen timing rule on the one-visit base. Identical histories selected by both rules are queried once. Recovery and damage are gross sums of $\max(\pm d, 0)$ per patient; the signed column is their difference with a patient-bootstrap interval. These shared-visit effects are kept separate from the whole-episode effects reported in the main text.
 
-\begin{table*}[t]
-\centering\small
-\begin{tabular}{@{}llrrrrrrl@{}}
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
 \toprule
-Model & Advice & Changed & Better & Equal & Worse & Recovery & Damage & Signed per patient [95\% CI]\\
+Model & Advice & Changed & Better & Equal & Worse\\
 \midrule
-\tabinput{generated/ext_common.tex}
+\tabinput{generated/ext_common_counts.tex}
 \bottomrule
 \end{tabular}
-\caption{Common-state responses on the new panel's one-visit base path (\ExtCommonStates{} histories, structured view, greedy constrained decoding). Values in $\scaled$ reps/s per patient.}\label{tab:extcommon}
-\end{table*}
+
+\smallskip
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Model & Advice & Recovery & Damage & Signed [95\% CI]\\
+\midrule
+\tabinput{generated/ext_common_values.tex}
+\bottomrule
+\end{tabular}
+\caption{Action counts and per-patient gains on the 390 shared one-visit base histories (structured input, constrained decoding; gains in $\scaled$ reps/s).}\label{tab:extcommon}
+\end{table}
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{figures/ext_calendars.pdf}
@@ -284,6 +294,12 @@ Model & Advice & Changed & Better & Equal & Worse & Recovery & Damage & Signed p
 \end{figure*}
 
 \paragraph{Contrasts.} Qwen minus Llama is \ExtQwenMinusLlamaFixed{} \ExtQwenMinusLlamaFixedCI{} on the calendar and \ExtQwenMinusLlamaState{} \ExtQwenMinusLlamaStateCI{} with the trigger. State minus calendar is \ExtQwenStateMinusFixed{} \ExtQwenStateMinusFixedCI{} for Qwen, which changed 3.6\% of advised trigger-selected shared visits but 10.8\% of calendar visits, and \ExtLlamaStateMinusFixed{} \ExtLlamaStateMinusFixedCI{} for Llama. Counted per patient, the Qwen calendar arm gains on \ExtQwenFixedPos, ties on \ExtQwenFixedZero{} and loses on \ExtQwenFixedNeg; Llama gains on \ExtLlamaFixedPos, ties on \ExtLlamaFixedZero{} and loses on \ExtLlamaFixedNeg. With the trigger, Qwen gains on \ExtQwenStatePos, ties on \ExtQwenStateZero{} and loses on \ExtQwenStateNeg; Llama gains on \ExtLlamaStatePos, ties on \ExtLlamaStateZero{} and loses on \ExtLlamaStateNeg.
+
+\paragraph{Paired CPU timing on the 153 validation cases.}
+On the same Apple arm64 CPU we timed the fixed $P_1/P_8$ calendar and direct $P_2$ on each case three times. We alternated execution order within case and repetition, after one untimed warm-up per method. Each timed episode rebuilt its planner tables under the frozen prior and executed all sixteen actions. Simulator scoring was outside the timed region. Each numerical library used one thread. All 918 timed action paths matched the scored reference. Median (95th percentile) episode time was 5.14 (5.43) ms for the calendar and 2.53 (2.64) ms for direct $P_2$. The mean paired difference of within-patient median times was 2.58 ms [2.56, 2.60]. The earlier 5.21 ms measurement applies to the state trigger.
+
+\paragraph{Qwen replay with two continuations.}
+For each fixed-calendar episode we replayed three action sequences from the same initial budget: base throughout, the recorded first action followed by the base, and both recorded actions followed by the base. Under optimal continuation the first change improved action value by 0.640 on average among the 33 changed cases. Under base continuation its mean effect in these cases was $-0.403$. Over all 153 cases the first change contributed $-0.087$ [$-0.129$, $-0.051$]; the second, conditional on the first, added $-0.225$ [$-0.337$, $-0.128$]. The two changes together gave $-0.312$ [$-0.456$, $-0.186$]. The other 120 trajectories matched the base. This post hoc decomposition uses the actual visit order and makes no model calls.
 
 \paragraph{Two traced cases.} By the predeclared rule we trace the largest calendar shortfall and the first exact hit in identifier order. In the shortfall the base doses the first three visits at 3, 8 and 8 units; the calendar's deeper planner raises the first to 8, leaving 63 instead of 68 units after visit 1, and the episode loses 0.462. The best schedule calls at visits 2 and 3 and changes nothing. In the exact hit the calendar raises the first dose from 2 to 6 units and gains 0.579, equal to that patient's ceiling.
 

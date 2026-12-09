@@ -1,0 +1,38 @@
+{
+  "platform": "macOS-14.8.3-arm64-arm-64bit",
+  "processor": "arm",
+  "python": "3.11.16",
+  "numpy": "2.4.6",
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "cases": 153,
+  "repeats": 3,
+  "timings": 918,
+  "methods": {
+    "fixed_P1_P8": {
+      "median_ms": 5.143209,
+      "p95_ms": 5.4278002999999995,
+      "mean_regret": 0.1029081683001033
+    },
+    "direct_P2": {
+      "median_ms": 2.531917,
+      "p95_ms": 2.6435874999999998,
+      "mean_regret": 0.03355682640350585
+    }
+  },
+  "fixed_minus_direct_ms": {
+    "mean": 2.5813695163398696,
+    "ci_lo": 2.555787483986928,
+    "ci_hi": 2.6049518279411767,
+    "n": 153
+  },
+  "direct_minus_fixed_return": {
+    "mean": 0.06935134189659745,
+    "ci_lo": 0.028911373451557962,
+    "ci_hi": 0.11909377952961508,
+    "n": 153
+  }
+}
