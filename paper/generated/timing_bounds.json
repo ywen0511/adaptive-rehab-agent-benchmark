@@ -1,0 +1,34 @@
+{
+  "patients": 153,
+  "fixed_gain": 0.23064669676776217,
+  "exact_two_gain": 0.23397095269448195,
+  "at_most_two_gain": 0.23397095269449103,
+  "largest_discrepancy": 3.329975184485079e-13,
+  "exact_minus_fixed": {
+    "mean": 0.0033242559267198045,
+    "ci_lo": 0.0,
+    "ci_hi": 0.00966839675960854,
+    "n": 153
+  },
+  "direct_minus_best_return": {
+    "mean": 0.06602708596986859,
+    "ci_lo": 0.02459816292117341,
+    "ci_hi": 0.1162655769743869,
+    "n": 153
+  },
+  "direct_wins": 11,
+  "ties": 140,
+  "direct_losses": 2,
+  "common_minus_intake": {
+    "mean": 0.01043488247816653,
+    "ci_lo": 0.0017482271117966316,
+    "ci_hi": 0.022944827196608543,
+    "n": 153
+  },
+  "separate_minus_common": {
+    "mean": 0.001389202689319849,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0041148308287251014,
+    "n": 153
+  }
+}

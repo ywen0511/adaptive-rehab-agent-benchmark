@@ -198,7 +198,7 @@ Reviewer & View & Query & Better & Equal & Worse & Recovery & Damage\\
 \tabinput{generated/access.tex}
 \bottomrule
 \end{tabular}
-\caption{Measured common-state response profiles (repeated from the main text with all views). Equal includes tied doses. Recovery and damage are gross means over the same \CommonStates{} histories.}\label{tab:access}
+\caption{Measured common-state responses on the initial 32-patient panel. Equal includes tied doses. Recovery and damage are gross means over the same \CommonStates{} histories.}\label{tab:access}
 \end{table*}
 
 \section{Additional Experimental Contrasts}
@@ -264,7 +264,7 @@ Base & $K$ & Regret & $C_K$ & $C^D_K$ & Calendar & State & Regret & $C_K$ & $C^D
 \end{table*}
 
 \paragraph{Shared-visit responses on the weak base.}
-Table~\ref{tab:extcommon} scores each model's reply at the \ExtCommonStates{} distinct base-path histories visited by either frozen timing rule on the one-visit base. Identical histories selected by both rules are queried once. Recovery and damage are gross sums of $\max(\pm d, 0)$ per patient; the signed column is their difference with a patient-bootstrap interval. These shared-visit effects are kept separate from the whole-episode effects reported in the main text.
+Table~\ref{tab:extcommon} scores each model's reply at the \ExtCommonStates{} distinct base-path histories visited by either frozen timing rule on the one-visit base. Identical histories selected by both rules are queried once. Recovery and damage are gross sums of $\max(\pm d, 0)$ per patient; the signed column is their difference with a patient-bootstrap interval. Table~\ref{tab:weakloop} gives the corresponding whole-episode effects.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -293,13 +293,32 @@ Model & Advice & Recovery & Damage & Signed [95\% CI]\\
 \caption{Mean gain of every two-visit review calendar (deeper reviewer, $P_1$ base) over the patients with positive opportunity in each panel. All 120 calendars are shown; circles mark the best calendar, which is the frozen calendar at visits 1 and 2 in both panels.}\label{fig:calendars}
 \end{figure*}
 
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Reviewer & Timing & Gain & Minus $P_8$\\
+\midrule
+\tabinput{generated/ext_closedloop.tex}
+\bottomrule
+\end{tabular}
+\caption{Whole-episode gain over $P_1$ on the 153 validation patients. Calendar and state arms use two calls and the original frozen timing rules. All differences and intervals are patient-paired.}\label{tab:weakloop}
+\end{table}
+
 \paragraph{Contrasts.} Qwen minus Llama is \ExtQwenMinusLlamaFixed{} \ExtQwenMinusLlamaFixedCI{} on the calendar and \ExtQwenMinusLlamaState{} \ExtQwenMinusLlamaStateCI{} with the trigger. State minus calendar is \ExtQwenStateMinusFixed{} \ExtQwenStateMinusFixedCI{} for Qwen, which changed 3.6\% of advised trigger-selected shared visits but 10.8\% of calendar visits, and \ExtLlamaStateMinusFixed{} \ExtLlamaStateMinusFixedCI{} for Llama. Counted per patient, the Qwen calendar arm gains on \ExtQwenFixedPos, ties on \ExtQwenFixedZero{} and loses on \ExtQwenFixedNeg; Llama gains on \ExtLlamaFixedPos, ties on \ExtLlamaFixedZero{} and loses on \ExtLlamaFixedNeg. With the trigger, Qwen gains on \ExtQwenStatePos, ties on \ExtQwenStateZero{} and loses on \ExtQwenStateNeg; Llama gains on \ExtLlamaStatePos, ties on \ExtLlamaStateZero{} and loses on \ExtLlamaStateNeg.
 
 \paragraph{Post hoc reviewer-specific labels.}
-For each development state we compared executing the $P_8$ action with $k-1$ calls left against executing the $P_1$ action with $k$ left. Each branch used the best subsequent $P_8$ timing subject to the deployed quota. We kept the original state grid, weights, nine features and five folds. Both the exact-quota target and a control using at-most-$k$ continuation selected ridge penalty 10 and the 95th percentile on 298 development cases. Both deployed rules used exactly two calls and gave the same return on each of the 153 validation cases. The original target gave 0.072 [0.041, 0.107]; the matched target gave 0.231 [0.165, 0.303]. The observed validation outcomes were known before this sensitivity analysis.
+For each development state we compared executing the $P_8$ action with $k-1$ calls left against executing the $P_1$ action with $k$ left. Each branch used the best subsequent $P_8$ timing subject to the deployed quota. We kept the original state grid, weights, nine features and five folds. Both the exact-quota target and a control using at-most-$k$ continuation selected ridge penalty 10 and the 95th percentile on 298 development cases. Both deployed rules used exactly two calls. Each matched the fixed calendar's return on all 153 validation cases; the exact-quota rule chose different visits for 80 of them. The original target gave 0.072 [0.041, 0.107]; the matched target gave 0.231 [0.165, 0.303]. The observed validation outcomes were known before this sensitivity analysis.
 
 \paragraph{Visit-spacing stress test.}
 Within each of the same 153 episodes we placed the five shortest inter-visit intervals first or in positions 6--10. We preserved duration and the order within both sets of intervals. Patient parameters, dose constraints, forecasts and all timing rules stayed fixed. The trigger could observe each elapsed gap. With early spacing the $P_8$ ceiling, fixed calendar and matched trigger each gained 0.274; the original trigger gained 0.092. With middle spacing the respective gains were 0.221, 0.218, 0.218 and 0.066. Moving the block reduced the paired mean ceiling by 0.053 [0.032, 0.080]. The calendar attained it on 56/56 positive cases with early spacing and 53/54 with middle spacing. These are controlled perturbations of the same cases.
+
+\paragraph{Best exact pair and best optional pair.}
+For each validation patient we maximized gain across all 120 exact two-visit schedules and compared that value with the dynamic program allowing zero, one or two calls. The largest absolute difference was below $4\times10^{-13}$ in the reported units. Both references gave mean gain 0.233971. The fixed calendar gained 0.230647. At full precision the paired mean gap was 0.003324 [0, 0.009668]. These numbers use the original appointment schedules.
+
+\paragraph{Quality comparison with direct planning.}
+For each patient we subtracted the reviewer's up-to-two ceiling from the base regret, then subtracted direct $P_2$ regret. Positive differences favor $P_2$. The mean was 0.06603 [0.02460, 0.11627]. Direct planning won on 11 patients, tied on 140 and lost on two, using a tie tolerance of $10^{-12}$ reps/s before scaling. This comparison needs no model calls and no estimate of oracle runtime.
 
 \paragraph{Paired CPU timing on the 153 validation cases.}
 On the same Apple arm64 CPU we timed the fixed $P_1/P_8$ calendar and direct $P_2$ on each case three times. We alternated execution order within case and repetition, after one untimed warm-up per method. Each timed episode rebuilt its planner tables under the frozen prior and executed all sixteen actions. Simulator scoring was outside the timed region. Each numerical library used one thread. All 918 timed action paths matched the scored reference. Median (95th percentile) episode time was 5.14 (5.43) ms for the calendar and 2.53 (2.64) ms for direct $P_2$. The mean paired difference of within-patient median times was 2.58 ms [2.56, 2.60]. The earlier 5.21 ms measurement applies to the state trigger.
@@ -317,7 +336,6 @@ Every test patient contributes one episode and one noise tape. All policies shar
 \paragraph{Historical numerical check.}
 In the archived fixed-history panel Qwen's mean oracle loss when executing all recommendations is $-2.6\times10^{-18}$ reps/s, a rounding residual. English Llama changes five actions with unrounded mean loss $6.88459\times10^{-4}$ reps/s; multiplying by $64\times1000$ gives 44.06 cumulative loss in horizon-scaled units, or 8.81 per departure. On the separate 32-case closed-loop panel, English Llama changes 42 actions and incurs mean excess regret of 9.416 per episode.
 
-\clearpage
 \section{Scheduling After an Appointment Is Confirmed}
 For each patient we compared three equally weighted futures. The same three shortest inter-visit gaps followed visit 3, 7 or 11. We preserved their order and that of the twelve remaining gaps. The futures shared their first two intervals, intake information, patient parameters and total dose budget. Before each decision both $P_1$ and $P_8$ learned the next confirmed interval. They used a task-specific development gap distribution for more distant visits. This changes the current dose's expected effect on later visits; the conditional retention factor for the next interval replaces its prior expectation. Both planners could change their doses even when their two review visits were fixed.
 
@@ -327,7 +345,7 @@ Let $g_{pf}(s)$ be the gain over direct $P_1$ when patient $p$ follows calendar 
  D_p=\tfrac13\sum_f\max_s g_{pf}(s)
         -\max_s\tfrac13\sum_f g_{pf}(s).
 \]
-The second term allows a different common pair for each patient. A tie between two schedules carries no penalty when the same pair is optimal across all futures. Both terms use hindsight. Each patient's three futures contributed one observation to the bootstrap.
+The second term allows a different common pair for each patient. The difference between this term and the intake rule averaged 0.01043 [0.00175, 0.02294]. A tie between two schedules carries no penalty when the same pair is optimal across all futures. Both terms use hindsight. Each patient's three futures contributed one observation to the bootstrap.
 
 \paragraph{Development decision.}
 Fitting an online trigger required a mean $D_p$ of at least 0.010 and $D_p\geq 0.010$ on at least 5\% of development patients. We specified these research thresholds before computing the new outcomes. The mean was 0.00068; 293 of 298 patients had zero gap and only three reached 0.010. We therefore froze the global and intake calendars and used the validation panel only for the opportunity and calendar comparisons.
