@@ -1,0 +1,10 @@
+{
+  "global_pair_index": 0,
+  "global_visits": [
+    1,
+    2
+  ],
+  "nearest_development_patients": 5,
+  "development_calendar_sha256": "a2785e53479a6d74aa0fd650593472a064b1a0abda45278189273376647c83f5",
+  "protocol_commit": "d8e6e66"
+}
