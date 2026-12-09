@@ -1,0 +1,40 @@
+{
+  "global": {
+    "mean": 0.21881098786923842,
+    "ci_lo": 0.15191889095800043,
+    "ci_hi": 0.2911848645339458,
+    "n": 153,
+    "wins": 58,
+    "ties": 93,
+    "losses": 2
+  },
+  "intake": {
+    "mean": 0.21881098786923842,
+    "ci_lo": 0.15191889095800043,
+    "ci_hi": 0.2911848645339458,
+    "n": 153,
+    "wins": 58,
+    "ties": 93,
+    "losses": 2
+  },
+  "first_two": {
+    "mean": 0.21881098786923842,
+    "ci_lo": 0.15191889095800043,
+    "ci_hi": 0.2911848645339458,
+    "n": 153,
+    "wins": 58,
+    "ties": 93,
+    "losses": 2
+  },
+  "intake_minus_global": {
+    "mean": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "n": 153,
+    "wins": 0,
+    "ties": 153,
+    "losses": 0
+  },
+  "base_action_paths_vary": 5,
+  "global_policy_action_paths_vary": 5
+}

@@ -1,0 +1,13 @@
+{
+  "PROTOCOL.md": "4ac3e0105cc86285e768632af9407c937c421cc22676f7872455e4843f1fec70",
+  "README.md": "34a1ef42a7db987bb57ed28e6af9e738db7316a0dad06cb5eb1c110d79d388d9",
+  "calendar_rules.json": "1837c9fd8843430198d55e1248f93acc54e9e21347ba75401cd3bb9265e41ab6",
+  "development_calendars.csv.gz": "a2785e53479a6d74aa0fd650593472a064b1a0abda45278189273376647c83f5",
+  "development_opportunity.csv": "87ff3b3ce0bbb4d38a70ed95653fd61d25d3c1cab6efa186de7c2a13104401d0",
+  "development_screen.json": "aceda3a6163b343ef597c1dad102be2c94fc6128a8d8f06dddb0f7f5c2d7d318",
+  "validation_calendars.csv.gz": "d1152503c027646ef2c483ca50fae513639da0531c969500314109492421dfab",
+  "validation_opportunity.csv": "0160c9c4ccb78fcae6694ef0196bada86c68cca17cf6637d98ea02259078d755",
+  "validation_policies.csv": "507f9ecb8f1a9f75e407fab2ff7147254a70fe0f3fa3394de89581f3be0cdbbd",
+  "validation_policy_summary.json": "0fedbd4c24728dbabb8b7e67665e17d394aafacbffc8fadea1053a284e92892d",
+  "validation_screen.json": "87fba47d8dd224c8b41441de2ecdae7bd15463450e51e6973ceae37b26789cc6"
+}

@@ -317,4 +317,37 @@ Every test patient contributes one episode and one noise tape. All policies shar
 \paragraph{Historical numerical check.}
 In the archived fixed-history panel Qwen's mean oracle loss when executing all recommendations is $-2.6\times10^{-18}$ reps/s, a rounding residual. English Llama changes five actions with unrounded mean loss $6.88459\times10^{-4}$ reps/s; multiplying by $64\times1000$ gives 44.06 cumulative loss in horizon-scaled units, or 8.81 per departure. On the separate 32-case closed-loop panel, English Llama changes 42 actions and incurs mean excess regret of 9.416 per episode.
 
+\clearpage
+\section{Scheduling After an Appointment Is Confirmed}
+For each patient we compared three equally weighted futures. The same three shortest inter-visit gaps followed visit 3, 7 or 11. We preserved their order and that of the twelve remaining gaps. The futures shared their first two intervals, intake information, patient parameters and total dose budget. Before each decision both $P_1$ and $P_8$ learned the next confirmed interval. They used a task-specific development gap distribution for more distant visits. This changes the current dose's expected effect on later visits; the conditional retention factor for the next interval replaces its prior expectation. Both planners could change their doses even when their two review visits were fixed.
+
+\paragraph{What perfect advance scheduling could add.}
+Let $g_{pf}(s)$ be the gain over direct $P_1$ when patient $p$ follows calendar $s$ in future $f$. We replayed all 120 pairs of visits in each future. For each patient we computed
+\[
+ D_p=\tfrac13\sum_f\max_s g_{pf}(s)
+        -\max_s\tfrac13\sum_f g_{pf}(s).
+\]
+The second term allows a different common pair for each patient. A tie between two schedules carries no penalty when the same pair is optimal across all futures. Both terms use hindsight. Each patient's three futures contributed one observation to the bootstrap.
+
+\paragraph{Development decision.}
+Fitting an online trigger required a mean $D_p$ of at least 0.010 and $D_p\geq 0.010$ on at least 5\% of development patients. We specified these research thresholds before computing the new outcomes. The mean was 0.00068; 293 of 298 patients had zero gap and only three reached 0.010. We therefore froze the global and intake calendars and used the validation panel only for the opportunity and calendar comparisons.
+
+\paragraph{Validation and the two exceptions.}
+Across the 153 validation patients the future-specific maximum averaged 0.23064. The best patient-specific common calendar averaged 0.22925. Their paired difference was 0.00139 [0, 0.00411]. The median and 95th percentile were zero. Only two patients had positive gaps (Table~\ref{tab:appointmentexceptions}). For the larger exception, visits 1 and 5 were optimal in the middle and late futures; using this pair in the early future lost 0.613 relative to that future's best pair.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Common pair & Early & Middle & Late & Mean\\
+\midrule
+2, 3 & 0.024 & 0 & 0 & 0.008\\
+1, 5 & 0.613 & 0 & 0 & 0.204\\
+\bottomrule
+\end{tabular}
+\caption{Return forgone by the best common pair relative to each future's best pair, for the only two validation patients with a positive gap. Units are $10^{-3}$ reps/s.}\label{tab:appointmentexceptions}
+\end{table}
+
+The development-selected calendar (visits 1 and 2) and five-neighbor intake rule each gained 0.21881 [0.15192, 0.29118] on validation. The 0.01043 gap from these deployable policies to the best common pair reflects room for better selection at intake. The smaller $D_p$ estimates the additional value of advance knowledge of the future after that selection is optimized. We did not estimate the performance of a newly fitted online trigger in this scenario.
+
 \end{document}
